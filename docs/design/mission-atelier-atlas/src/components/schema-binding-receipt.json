@@ -1,0 +1,1 @@
+{"id":"schema-binding-receipt","kind":"component","name":"Schema Binding Receipt","band":"schema","figma_node":"41:42","description":"Known binding facts without invented lifecycle completion.","variants":["Known facts","Partial facts"],"surfaces":["web","ipados","macos"],"states":["settled","neutral"],"related":["mission-binding","view-wide-schema"]}

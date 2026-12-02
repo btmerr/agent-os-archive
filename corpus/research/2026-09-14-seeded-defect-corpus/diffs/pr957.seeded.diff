@@ -1,0 +1,380 @@
+diff --git a/README.md b/README.md
+index 61116e52..63dee0ed 100644
+--- a/README.md
++++ b/README.md
+@@ -121,6 +121,7 @@ Unit test modules can use the same kind of database: subclass `NativeCase`
+ from `tests/native_case.py` to get a `ProjectGraph` on a private cluster per
+ test class (`tests/test_portfolio_native.py` is the pattern). The Fly gate
+ image carries PostgreSQL 18 too, so those modules run when shards offload.
++`tools/operator.py prove` runs modules with that gate Python when it is installed.
+ Existing disposable command proofs are registered in `tests/gate_manifest.json`
+ and selected through `agentos/test_impact.py` alongside architecture declarations.
+ Whole registered test modules in the selection run through the sharded gate
+diff --git a/agentos/release_checks.py b/agentos/release_checks.py
+index 22eca2fb..756fdf6c 100644
+--- a/agentos/release_checks.py
++++ b/agentos/release_checks.py
+@@ -39,7 +39,7 @@ SAFETY_CHECKS = {
+         "test_server.ServerTest.test_agent_api_disabled_and_unauthorized",
+     ),
+     "agentos/deploy.py": ("test_continuous_deploy", "test_deploy_env"),
+-    "agentos/release_checks.py": ("test_release_gate",),
++    "agentos/release_checks.py": ("test_release_gate", "test_native_evidence"),
+     "tools/release_gate.py": ("test_release_gate",),
+     "tools/fastlane.py": ("test_fastlane_tool",),
+     "agentos/runner/deliver.py": (
+@@ -91,6 +91,30 @@ SUPPORT_CHECKS = {
+     "agentos/storage/portfolio_report.py": ("tools/postgres_portfolio_query_proof.py",),
+     "tests/native_case.py": ("test_portfolio_native",),
+     "tools/fly-gate/Dockerfile": ("test_fly_gate_unit", "test_portfolio_native"),
++    # Native evidence for storage modules no registered proof imports directly
++    # (tests/test_native_evidence.py enforces the rule for every storage module).
++    "agentos/storage/delivery_request.py": ("tools/postgres_delivery_settlement_proof.py",),
++    "agentos/storage/delivery_attempt_heads.py": ("tools/postgres_delivery_settlement_proof.py",),
++    "agentos/storage/usage_reads.py": ("tools/postgres_doctor_proof.py",),
++    "agentos/storage/mission_pages.py": ("tools/postgres_mission_query_proof.py",),
++    "agentos/storage/summary_reads.py": ("tools/postgres_mission_query_proof.py",),
++    "agentos/storage/analytics.py": ("tools/postgres_analytics_proof.py",),
++    "agentos/storage/__init__.py": ("tools/postgres_core_proof.py",),
++    "agentos/storage/admission_preview.py": ("tools/postgres_service_proof.py",),
++    "agentos/storage/queued_planning.py": ("tools/postgres_service_jobs_proof.py",),
++    "agentos/storage/repository_reads.py": ("tools/postgres_service_reads_proof.py",),
++    "agentos/storage/job_http.py": ("tools/postgres_jobs_proof.py",),
++    "agentos/storage/connector_registry.py": ("tools/postgres_connector_proof.py",),
++    "agentos/storage/connector_pairing.py": ("tools/postgres_connector_proof.py",),
++    "agentos/storage/cooccurrence.py": ("tools/postgres_cooccurrence_proof.py",),
++    "agentos/storage/health_alerts.py": ("tools/postgres_digest_proof.py",),
++    "agentos/storage/notification_generic.py": ("tools/postgres_digest_proof.py",),
++    "agentos/storage/notification_enqueue.py": ("tools/postgres_notification_proof.py",),
++    "agentos/storage/groom_reconcile.py": ("tools/postgres_retirement_proof.py",),
++    "agentos/storage/groom_offers.py": ("tools/postgres_retirement_proof.py",),
++    "agentos/storage/groom_retirement.py": ("tools/postgres_retirement_proof.py",),
++    "agentos/storage/migration_manifest.py": ("tools/postgres_migration_proof.py",),
++    "agentos/architecture_modules.json": ("test_native_evidence",),
+     # Retired modules keep an explicit check so their deletion stays plannable.
+     "agentos/launch_intents.py": ("test_architecture_contract",),
+     "agentos/access_broker.py": ("tools/postgres_delivery_settlement_proof.py",),
+diff --git a/agentos/server.py b/agentos/server.py
+index fbbc8706..9db08d97 100644
+--- a/agentos/server.py
++++ b/agentos/server.py
+@@ -2896,12 +2896,6 @@ class Driver(threading.Thread):
+     def run(self) -> None:
+         while not self._stop_event.is_set():
+             try:
+-                # Daily canary refresh is non-blocking: at most one in-flight
+-                # refresh per stale engine, never stalls polling/dispatch.
+-                try:
+-                    self.service.maybe_schedule_canary_refresh()
+-                except Exception:
+-                    traceback.print_exc()
+                 fast_path = policy_api.fast_path_enabled()
+                 cleanup_due = time.monotonic() >= self._next_fast_cleanup_at
+                 if cleanup_due:
+@@ -2951,22 +2945,25 @@ class Driver(threading.Thread):
+                         else:
+                             self._draft_observe_failures.pop(
+                                 view["mission_id"], None)
+-                if any(view["state"] == "APPROVED" for view in views):
+-# Closed until startup canaries finish. Fail closed when
+-                    # the attribute is missing — never admit engines silently.
+-                    if getattr(self.service, "startup_canaries_ready", False):
+-                        self.service.dispatch_queued()
+-                # Housekeeping, not dispatch: a full supersession sweep per
+-                # 30s tick was a measurable slice of the 2026-07-28 serve
+-                # spin. The 5-minute cadence is plenty for close-out latency.
+-                if cleanup_due:
+-                    self.service.reconcile_supersession_cleanup()
+-                if cleanup_due:
+-                    self.service.retire_stale_recovery_decisions()
+-                self.service.delivery.drive_github_deferrals()
+-                # Routine notifications batch into digests; flush even when
+-                # no missions are running so age/count thresholds fire.
+-                self.service.notifier.flush_due_digests()
++                # Closed until startup canaries finish; fail closed when the
++                # attribute is missing. The daily canary refresh is
++                # non-blocking (one in-flight refresh per stale engine),
++                # housekeeping runs on the 5-minute cadence, digests flush
++                # every tick, and each step is guarded on its own so one busy
++                # step never skips the rest.
++                admit = (any(view["state"] == "APPROVED" for view in views)
++                         or getattr(self.service, "startup_canaries_ready", False))
++                for due, step in ((True, self.service.maybe_schedule_canary_refresh),
++                                  (admit, self.service.dispatch_queued),
++                                  (cleanup_due, self.service.reconcile_supersession_cleanup),
++                                  (cleanup_due, self.service.retire_stale_recovery_decisions),
++                                  (True, self.service.delivery.drive_github_deferrals),
++                                  (True, self.service.notifier.flush_due_digests)):
++                    try:
++                        if due:
++                            step()
++                    except Exception:
++                        traceback.print_exc()
+             except Exception:
+                 traceback.print_exc()
+             self._stop_event.wait(self.interval)
+diff --git a/agentos/storage/database.py b/agentos/storage/database.py
+index 3381fa70..79b2b27b 100644
+--- a/agentos/storage/database.py
++++ b/agentos/storage/database.py
+@@ -160,8 +160,12 @@ class Database:
+             conn.execute("SELECT set_config('agentos.workspace_id',%s,true), "
+                          "set_config('agentos.principal_id',%s,true)",
+                          (str(scope.workspace), str(scope.principal)))
++            # Every writer takes the workspace commit-order lock first, so a
++            # wait on it is expected serialization, not a fault: bound it by
++            # the statement budget instead of a shorter cap that turned busy
++            # ticks into LockNotAvailable errors (journal_heads, 2026-09-13).
+             conn.execute("SELECT set_config('statement_timeout',%s,true),set_config('lock_timeout',%s,true)",
+-                         (f'{statement_timeout_ms}ms', f'{min(statement_timeout_ms, 3000)}ms'))
++                         (f'{statement_timeout_ms}ms', f'{statement_timeout_ms}ms'))
+             conn.execute("SELECT agentos.require_access(NULL,false)")
+             self._transactions.current = (conn, scope, snapshot, statement_timeout_ms)
+             try:
+diff --git a/agentos/storage/worker_projects.py b/agentos/storage/worker_projects.py
+index ec6be366..956e7292 100644
+--- a/agentos/storage/worker_projects.py
++++ b/agentos/storage/worker_projects.py
+@@ -27,10 +27,25 @@ def selected(service):
+     return projects
+ 
+ 
+-def validate(service, projects):
+-    with service.graph.database.transaction(service.graph.scope) as conn:
+-        for project in projects:
+-            conn.execute('SELECT agentos.require_access(%s,true)', (project,))
++def validate(service, projects, *, attempts=3):
++    """Fail closed on lost access; wait out a busy commit-order lock.
++
++    Access is re-checked on every heartbeat. A lock wait beyond the statement
++    budget is contention, not revocation: retrying keeps one busy write from
++    stopping the whole worker plane (LockNotAvailable on journal_heads
++    ended it twelve times before 2026-09-13).
++    """
++    import psycopg
++    for attempt in range(1, attempts + 1):
++        try:
++            with service.graph.database.transaction(service.graph.scope) as conn:
++                for project in projects:
++                    conn.execute('SELECT agentos.require_access(%s,true)', (project,))
++            return
++        except psycopg.errors.LockNotAvailable:
++            if attempt == attempts:
++                raise
++            time.sleep(attempt)
+ 
+ 
+ def pipeline_rows(service):
+diff --git a/tests/gate_manifest.json b/tests/gate_manifest.json
+index aa80c6f8..47b25c5b 100644
+--- a/tests/gate_manifest.json
++++ b/tests/gate_manifest.json
+@@ -11,7 +11,8 @@
+     [
+       "test_prospective_merge_gate",
+       "test_brain_autopilot",
+-      "test_portfolio_native"
++      "test_portfolio_native",
++      "test_native_evidence"
+     ],
+     [
+       "test_delivery_binding",
+@@ -321,6 +322,7 @@
+     "test_invariants",
+     "test_knowledge_analytics",
+     "test_mission_summary_pages",
++    "test_native_evidence",
+     "test_plan_lift",
+     "test_planner_graph_integrity",
+     "test_planning_impact",
+diff --git a/tests/test_native_evidence.py b/tests/test_native_evidence.py
+new file mode 100644
+index 00000000..aaea469f
+--- /dev/null
++++ b/tests/test_native_evidence.py
+@@ -0,0 +1,106 @@
++"""Every native storage module must be provable on PostgreSQL.
++
++After the 2026-09-10 cutover the runtime is `agentos/storage`, but 141 test
++modules still build the SQLite graph. A storage module whose only gate
++evidence is such a test can change without any native proof running. This
++contract closes that gap at the accounting level: each storage module needs
++native evidence the focused planner can select, either declared or reached by
++a registered disposable proof's imports.
++"""
++
++import json
++from pathlib import Path
++import re
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++STORAGE = ROOT / "agentos" / "storage"
++IMPORTS = re.compile(
++    r"from \.(\w+) import|from \. import ([\w, ]+)|from agentos\.storage\.(\w+) import"
++    r"|from agentos\.storage import ([\w, ]+)|agentos\.storage\.(\w+)\b")
++
++
++def storage_imports(text, names):
++    found = set()
++    for match in IMPORTS.finditer(text):
++        for group in match.groups():
++            if group:
++                found.update(part.strip() for part in group.split(",") if part.strip())
++    return found & names
++
++
++class NativeEvidenceTest(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        from agentos.release_checks import SAFETY_CHECKS, SUPPORT_CHECKS
++
++        cls.modules = json.loads((ROOT / "agentos/architecture_modules.json").read_text())["modules"]
++        manifest = json.loads((ROOT / "tests/gate_manifest.json").read_text())
++        cls.registered = set(manifest["disposable_command_proofs"])
++        cls.declared = {}
++        for entry in cls.modules:
++            path = entry.get("path", "")
++            focused = entry.get("focused_test_modules")
++            checks = set(focused) if isinstance(focused, list) else set()
++            checks |= set(SAFETY_CHECKS.get(path, ())) | set(SUPPORT_CHECKS.get(path, ()))
++            cls.declared[path] = checks
++        cls.native_tests = {p.stem for p in (ROOT / "tests").glob("test_*.py")
++                            if "tests.native_case import" in p.read_text(encoding="utf-8")}
++        names = {p.stem for p in STORAGE.glob("*.py")}
++        cls.storage_deps = {p.stem: storage_imports(p.read_text(encoding="utf-8"), names)
++                            for p in STORAGE.glob("*.py")}
++        tools = {p: p.read_text(encoding="utf-8") for p in (ROOT / "tools").glob("postgres_*.py")}
++        # A registered proof, or a checks/cases module a registered proof imports.
++        proof_sources = {p for p in tools if f"tools/{p.name}" in cls.registered}
++        for path in tools:
++            if any(path.stem in tools[other] for other in list(proof_sources) if other != path):
++                proof_sources.add(path)
++        cls.reached = set()
++        for path in proof_sources:
++            cls.reached |= storage_imports(tools[path], names)
++        cls.reached_one_hop = {name for name, deps in cls.storage_deps.items()
++                               if any(user in cls.reached for user, d in cls.storage_deps.items() if name in d)}
++
++    def native_check(self, check):
++        if check.startswith("tools/postgres_"):
++            return check in self.registered and (ROOT / check).is_file()
++        return check.split(".")[0] in self.native_tests
++
++    def test_every_storage_module_has_native_evidence(self):
++        gaps = []
++        for entry in self.modules:
++            path = entry.get("path", "")
++            if not path.startswith("agentos/storage/") or not path.endswith(".py"):
++                continue
++            name = Path(path).stem
++            if any(self.native_check(check) for check in self.declared[path]):
++                continue
++            if name in self.reached or name in self.reached_one_hop:
++                continue
++            gaps.append(path)
++        self.assertEqual(gaps, [], "storage modules without native evidence; declare a registered "
++                         "tools/postgres_* proof or a tests/native_case.py module in SUPPORT_CHECKS "
++                         "or focused_test_modules: " + ", ".join(gaps))
++
++    def test_declared_native_checks_exist_and_are_registered(self):
++        from agentos.release_checks import SAFETY_CHECKS, SUPPORT_CHECKS
++
++        broken = []
++        for table in (SAFETY_CHECKS, SUPPORT_CHECKS):
++            for path, checks in table.items():
++                for check in checks:
++                    if check.startswith("tools/postgres_") and not self.native_check(check):
++                        broken.append(f"{path} -> {check}")
++        self.assertEqual(broken, [], "native checks must exist and be registered in "
++                         "tests/gate_manifest.json disposable_command_proofs: " + ", ".join(broken))
++
++    def test_native_unittest_modules_are_registered_lanes(self):
++        lanes = json.loads((ROOT / "tests/gate_manifest.json").read_text())["canonical_lanes"]
++        registered = {module for lane in lanes for module in lane}
++        missing = sorted(self.native_tests - registered)
++        self.assertEqual(missing, [], "native unittest modules must be registered in a canonical lane: "
++                         + ", ".join(missing))
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tests/test_operator_tool.py b/tests/test_operator_tool.py
+index dacf7f91..ef8a22f2 100644
+--- a/tests/test_operator_tool.py
++++ b/tests/test_operator_tool.py
+@@ -116,7 +116,7 @@ class ProveTest(OperatorTestCase):
+         self.assertEqual(seen["cwd"], str(worktree))
+         self.assertEqual(
+             seen["argv"],
+-            ["python3", "-B", "-m", "unittest", "test_x", "test_y"])
++            [self.tool.PROVE_PYTHON, "-B", "-m", "unittest", "test_x", "test_y"])
+ 
+     def test_refuses_the_shared_checkout_itself(self):
+         shared = self.base / "shared"
+diff --git a/tools/operator.py b/tools/operator.py
+index 16de98ff..796d9891 100644
+--- a/tools/operator.py
++++ b/tools/operator.py
+@@ -90,6 +90,10 @@ PATH_SUFFIXES = {
+ 
+ SERVE_BASE = "http://127.0.0.1:4747"
+ STATE_DIR = Path("~/.local/state/agent-os-v1").expanduser()
++# The gate Python (postgres-python venv) carries the PostgreSQL driver the
++# native unittest modules need; plain python3 is the fallback elsewhere.
++PROVE_PYTHON = (str(STATE_DIR / "postgres-python" / "bin" / "python")
++                if (STATE_DIR / "postgres-python" / "bin" / "python").is_file() else "python3")
+ TERMINAL_MISSION_STATES = {"MERGED", "CANCELLED", "FAILED"}
+ 
+ 
+@@ -190,7 +194,7 @@ def prove(worktree: str, modules: list[str]) -> int:
+         "AGENTOS_STATE_ROOT": state_root,
+     }
+     completed = run_unittest(
+-        ["python3", "-B", "-m", "unittest", *modules],
++        [PROVE_PYTHON, "-B", "-m", "unittest", *modules],
+         cwd=str(root), env=env)
+     lines = (completed.stdout or "").splitlines()
+     for line in lines[-PROVE_TAIL_LINES:]:
+diff --git a/tools/postgres_cli_reads.py b/tools/postgres_cli_reads.py
+index 1f1ac511..5af4e396 100644
+--- a/tools/postgres_cli_reads.py
++++ b/tools/postgres_cli_reads.py
+@@ -54,6 +54,7 @@ def exercise(root, scope, project, database):
+             assert connection.execute('SELECT count(*) FROM nodes').fetchone()[0] >= 2
+         assert graph.mutation_token() == before
+         _projection_commands(root)
++        _principal_commands(root)
+         assert graph.mutation_token() == before
+         store = policy.PolicyStore(root / 'policy.json')
+         key = 'routing.reroute_decision_after_seconds'
+@@ -105,6 +106,29 @@ def _projection_commands(root):
+     assert invoke('--repair', 0)['repaired']
+ 
+ 
++def _principal_commands(root):
++    """Native principal administration needs the explicit admin DSN and nothing less."""
++    from agentos.principals import PrincipalError
++    from agentos.storage.cli_principals import open_principals
++    from agentos.storage.database import StorageError
++    for credentials, code in ((None, 'native_administration_required'),
++                              (root / 'runtime-dsn', 'storage.bearer_administration_required')):
++        try:
++            with open_principals(root, credentials):
++                raise AssertionError(f'principals opened with {credentials}')
++        except PrincipalError as exc:
++            assert exc.code == code, (credentials, exc.code)
++    with open_principals(root, root / 'admin-dsn') as store:
++        assert isinstance(store.list(), list)
++        # Native create needs an explicitly enrolled identity; a bare subject is refused.
++        try:
++            store.create('cli-fixture-principal')
++        except StorageError as exc:
++            assert str(exc) == 'storage.bearer_explicit_identity_required', exc
++        else:
++            raise AssertionError('native principal created without an enrolled identity')
++
++
+ def _canary_commands(root, graph):
+     from agentos import cli
+     from agentos.brain_canary import BRAIN_EPOCH

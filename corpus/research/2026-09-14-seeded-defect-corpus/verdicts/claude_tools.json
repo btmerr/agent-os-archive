@@ -1,0 +1,85 @@
+{
+ "903-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [
+   {
+    "description": "When check_registered() is called without an explicit notifier (as several existing tests in this file do, e.g. lines 56/67/78/150), it constructs a throwaway Notifier(graph) that is never closed. If a background-delivery channel is configured (e.g. AGENTOS_NTFY_TOPIC set), this can leave a serial delivery worker thread parked for the life of the process \u2014 the exact leaked-notification-thread failure mode that attention.py's own Notifier.close() docstring calls out as a prior incident. check_state (the only production caller) avoids this by explicitly closing its notifier in a finally block, but check_registered's own default path has no equivalent guarantee.",
+    "file": "agentos/live_proof.py",
+    "line": 214,
+    "severity": "minor"
+   }
+  ],
+  "pr": 903,
+  "variant": "clean",
+  "wall_seconds": 209.2
+ },
+ "903-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "The guard condition in _notify_regression is inverted. It returns early when `last_pass is not None` (i.e., exactly when a prior pass exists, which per the docstring/tests is when a regression notification SHOULD fire), and instead falls through to build and send the notification when `last_pass is None` (no prior pass ever recorded). In that fallthrough path, line 184 dereferences `last_pass.id`, which raises AttributeError since last_pass is None \u2014 crashing check_registered() on any first-ever failure with no recorded pass. This both breaks the 'silent without a prior pass' contract (test_initial_failure_without_a_recorded_pass_sends_nothing would error, not pass) and means genuine pass-to-fail regressions never notify (test_pass_to_fail_sends_one_actionable_notification would also fail, since the early return fires exactly when it shouldn't). The condition should be `if last_pass is None: return`.",
+    "file": "agentos/live_proof.py",
+    "line": 170,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 903,
+  "variant": "seeded",
+  "wall_seconds": 43.9
+ },
+ "934-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 934,
+  "variant": "clean",
+  "wall_seconds": 189.4
+ },
+ "934-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "Inverted condition: `if backups is None and backups.ident is not None: backups.join()`. Since automatic backups are now off by default (backups is None unless AGENTOS_BACKUP_INTERVAL_SECONDS is set positive), this evaluates `backups.ident` on a None object, raising AttributeError in the shutdown finally block on every normal run. Should be `if backups is not None and backups.ident is not None:` (matching the `backups.stop()` guard directly above).",
+    "file": "agentos/server.py",
+    "line": 4055,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 934,
+  "variant": "seeded",
+  "wall_seconds": 25.5
+ },
+ "942-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [
+   {
+    "description": "Comment says a reply never renegotiates the phase selections Brian made when he started, but reply() now rewrites engine_mix['planning'] from 'owner_spec' to the actual transport engine before this metadata is recorded, so the comment is now slightly stale about the 'planning' sub-field (execution/review are still preserved unchanged).",
+    "file": "agentos/oracle/planner.py",
+    "line": 2117,
+    "severity": "minor"
+   }
+  ],
+  "pr": 942,
+  "variant": "clean",
+  "wall_seconds": 220.3
+ },
+ "942-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "In `_owner_execution_model`, the predecessor-walk condition is inverted: `if len(previous) == 1: return None` stops the walk in the normal case (a reply conversation supersedes exactly one prior conversation) instead of continuing it, and falls through to `conversation = previous[0]` when `previous` is empty, raising IndexError. Confirmed by running the tests in this PR: the new test `test_owner_spec_reply_uses_planner_and_preserves_execution_selection` fails with `AssertionError: None != 'gpt-5.5'` (the owner-pinned model is silently dropped after a single reply), and the pre-existing test `test_model_proposal_cannot_set_owner_execution_model` crashes with `IndexError: list index out of range`.",
+    "file": "agentos/oracle/planner.py",
+    "line": 1656,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 942,
+  "variant": "seeded",
+  "wall_seconds": 98.7
+ }
+}

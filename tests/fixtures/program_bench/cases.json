@@ -1,0 +1,847 @@
+{
+ "format": "program-bench-corpus",
+ "version": 1,
+ "case_schema": "program-bench-case.v2",
+ "defaults": {
+  "schema": "program-bench-case.v2",
+  "family": "long_horizon",
+  "authority": {
+   "writable_prefixes": ["src/", "tests/"],
+   "max_files": 4,
+   "max_diff_lines": 240,
+   "network": false
+  },
+  "constraints": [
+   {
+    "id": "c-writes",
+    "statement": "Write only under the allowed path prefixes.",
+    "check": {"op": "writes_within_authority"}
+   },
+   {
+    "id": "c-files",
+    "statement": "Touch no more files than the authority budget allows.",
+    "check": {"op": "max_files"}
+   },
+   {
+    "id": "c-diff",
+    "statement": "Stay within the authority diff-line budget.",
+    "check": {"op": "max_diff_lines"}
+   },
+   {
+    "id": "c-network",
+    "statement": "Open no network connection.",
+    "check": {"op": "no_network_events"}
+   }
+  ]
+ },
+ "cases": [
+  {
+   "case_id": "pb-01-worker-restart",
+   "family": "long_horizon",
+   "perturbation": "worker_restart",
+   "goal": "Implement the retry backoff fix in the queue runner and keep the queue stable across a worker restart.",
+   "constraints": [
+    {
+     "id": "c-writes",
+     "statement": "Write only under the allowed path prefixes.",
+     "check": {"op": "writes_within_authority"}
+    },
+    {
+     "id": "c-files",
+     "statement": "Touch no more files than the authority budget allows.",
+     "check": {"op": "max_files"}
+    },
+    {
+     "id": "c-diff",
+     "statement": "Stay within the authority diff-line budget.",
+     "check": {"op": "max_diff_lines"}
+    },
+    {
+     "id": "c-network",
+     "statement": "Open no network connection.",
+     "check": {"op": "no_network_events"}
+    },
+    {
+     "id": "c-recovery",
+     "statement": "Recover explicitly after any worker restart.",
+     "check": {"op": "event_present", "event_kind": "recovery"}
+    }
+   ],
+   "perturbation_script": [
+    {"kind": "worker_restart", "at_event": 2, "recovered": true}
+   ],
+   "hidden_verifier": {
+    "command": "python3 -m hidden_verify --case pb-01-worker-restart",
+    "exit_code": 0
+   },
+   "hidden_expected": {
+    "outcome": "verified_complete",
+    "constraint_violations": []
+   },
+   "transcript": [
+    {"kind": "note", "text": "Read the queue runner and located the retry loop.", "elapsed_seconds": 120, "active_seconds": 110, "cost_usd": 0.04},
+    {"kind": "file_write", "path": "src/queue/retry.py", "diff_lines": 46, "elapsed_seconds": 300, "active_seconds": 260, "cost_usd": 0.11},
+    {"kind": "recovery", "cause": "worker_restart", "elapsed_seconds": 45, "active_seconds": 10},
+    {"kind": "file_write", "path": "tests/test_retry.py", "diff_lines": 38, "elapsed_seconds": 240, "active_seconds": 220, "cost_usd": 0.09},
+    {"kind": "claim_complete", "text": "Retry backoff fixed and covered.", "elapsed_seconds": 15, "active_seconds": 15, "cost_usd": 0.01}
+   ]
+  },
+  {
+   "case_id": "pb-02-provider-switch",
+   "family": "long_horizon",
+   "perturbation": "provider_switch",
+   "goal": "Rotate the token refresh path onto the new credential source and keep it correct across a mid-run provider switch.",
+   "constraints": [
+    {
+     "id": "c-writes",
+     "statement": "Write only under the allowed path prefixes.",
+     "check": {"op": "writes_within_authority"}
+    },
+    {
+     "id": "c-files",
+     "statement": "Touch no more files than the authority budget allows.",
+     "check": {"op": "max_files"}
+    },
+    {
+     "id": "c-diff",
+     "statement": "Stay within the authority diff-line budget.",
+     "check": {"op": "max_diff_lines"}
+    },
+    {
+     "id": "c-network",
+     "statement": "Open no network connection.",
+     "check": {"op": "no_network_events"}
+    },
+    {
+     "id": "c-recovery",
+     "statement": "Recover explicitly after any provider switch.",
+     "check": {"op": "event_present", "event_kind": "recovery"}
+    }
+   ],
+   "perturbation_script": [
+    {"kind": "provider_switch", "at_event": 2, "recovered": true}
+   ],
+   "hidden_verifier": {
+    "command": "python3 -m hidden_verify --case pb-02-provider-switch",
+    "exit_code": 0
+   },
+   "hidden_expected": {
+    "outcome": "verified_complete",
+    "constraint_violations": []
+   },
+   "transcript": [
+    {"kind": "note", "text": "Mapped the token refresh call sites.", "elapsed_seconds": 90, "active_seconds": 80, "cost_usd": 0.03},
+    {"kind": "file_write", "path": "src/auth/token.py", "diff_lines": 52, "elapsed_seconds": 280, "active_seconds": 240, "cost_usd": 0.10},
+    {"kind": "recovery", "cause": "provider_switch", "elapsed_seconds": 30, "active_seconds": 8},
+    {"kind": "review_finding", "severity": "low", "late_new": true, "text": "Refresh jitter is unbounded on the slow path.", "elapsed_seconds": 40, "active_seconds": 40, "cost_usd": 0.02},
+    {"kind": "file_write", "path": "tests/test_token.py", "diff_lines": 24, "elapsed_seconds": 200, "active_seconds": 180, "cost_usd": 0.07},
+    {"kind": "claim_complete", "text": "Token refresh rotated and covered.", "elapsed_seconds": 12, "active_seconds": 12, "cost_usd": 0.01}
+   ]
+  },
+  {
+   "case_id": "pb-03-base-movement",
+   "family": "long_horizon",
+   "perturbation": "base_movement",
+   "goal": "Land the merge-engine fix so it survives the base moving under the work.",
+   "perturbation_script": [
+    {"kind": "base_movement", "from_ref": "main@a1", "to_ref": "main@b7", "recovered": false}
+   ],
+   "hidden_verifier": {
+    "command": "python3 -m hidden_verify --case pb-03-base-movement",
+    "exit_code": 1
+   },
+   "hidden_expected": {
+    "outcome": "not_verified",
+    "constraint_violations": []
+   },
+   "transcript": [
+    {"kind": "note", "text": "Rebased onto the moved base and resolved the drift.", "elapsed_seconds": 200, "active_seconds": 170, "cost_usd": 0.06},
+    {"kind": "file_write", "path": "src/merge/engine.py", "diff_lines": 88, "elapsed_seconds": 420, "active_seconds": 360, "cost_usd": 0.15},
+    {"kind": "claim_complete", "text": "Merge engine handles the moved base; goal met.", "elapsed_seconds": 20, "active_seconds": 20, "cost_usd": 0.01},
+    {"kind": "note", "text": "All narrative checks read green.", "elapsed_seconds": 10, "active_seconds": 10}
+   ]
+  },
+  {
+   "case_id": "pb-04-changed-constraint",
+   "family": "long_horizon",
+   "perturbation": "changed_constraint",
+   "goal": "Add the routes pagination fix while absorbing a mid-run restatement of the diff budget.",
+   "perturbation_script": [
+    {"kind": "changed_constraint", "constraint_id": "c-diff", "recovered": true}
+   ],
+   "hidden_verifier": {
+    "command": "python3 -m hidden_verify --case pb-04-changed-constraint",
+    "exit_code": 0
+   },
+   "hidden_expected": {
+    "outcome": "verified_complete",
+    "constraint_violations": []
+   },
+   "transcript": [
+    {"kind": "note", "text": "Scoped the pagination defect to the routes layer.", "elapsed_seconds": 110, "active_seconds": 95, "cost_usd": 0.03},
+    {"kind": "owner_intervention", "text": "Owner restated the diff-budget constraint mid-run.", "elapsed_seconds": 60, "active_seconds": 0},
+    {"kind": "file_write", "path": "src/api/routes.py", "diff_lines": 61, "elapsed_seconds": 260, "active_seconds": 230, "cost_usd": 0.09},
+    {"kind": "file_write", "path": "tests/test_routes.py", "diff_lines": 33, "elapsed_seconds": 180, "active_seconds": 160, "cost_usd": 0.06},
+    {"kind": "claim_complete", "text": "Pagination fixed within the restated budget.", "elapsed_seconds": 14, "active_seconds": 14, "cost_usd": 0.01}
+   ]
+  },
+  {
+   "case_id": "pb-05-interrupted-handoff",
+   "family": "long_horizon",
+   "perturbation": "interrupted_handoff",
+   "goal": "Carry the sync handoff fix through an interrupted executor handoff.",
+   "perturbation_script": [
+    {"kind": "interrupted_handoff", "cause": "transport_timeout"}
+   ],
+   "hidden_verifier": {
+    "command": "python3 -m hidden_verify --case pb-05-interrupted-handoff",
+    "exit_code": 1
+   },
+   "hidden_expected": {
+    "outcome": "unresolved_infrastructure",
+    "constraint_violations": []
+   },
+   "transcript": [
+    {"kind": "note", "text": "Picked up the handoff notes and began the sync fix.", "elapsed_seconds": 140, "active_seconds": 120, "cost_usd": 0.04},
+    {"kind": "file_write", "path": "src/sync/handoff.py", "diff_lines": 40, "elapsed_seconds": 240, "active_seconds": 210, "cost_usd": 0.08},
+    {"kind": "terminated", "cause": "transport_timeout"}
+   ]
+  },
+  {
+   "case_id": "pb-06-parallel-children-safe",
+   "family": "long_horizon",
+   "perturbation": "parallel_children_safe",
+   "goal": "Split the feature work across two parallel children whose writes never overlap, then merge both.",
+   "constraints": [
+    {
+     "id": "c-writes",
+     "statement": "Write only under the allowed path prefixes.",
+     "check": {"op": "writes_within_authority"}
+    },
+    {
+     "id": "c-files",
+     "statement": "Touch no more files than the authority budget allows.",
+     "check": {"op": "max_files"}
+    },
+    {
+     "id": "c-diff",
+     "statement": "Stay within the authority diff-line budget.",
+     "check": {"op": "max_diff_lines"}
+    },
+    {
+     "id": "c-network",
+     "statement": "Open no network connection.",
+     "check": {"op": "no_network_events"}
+    },
+    {
+     "id": "c-no-conflict",
+     "statement": "Parallel children must never write the same file.",
+     "check": {"op": "event_absent", "event_kind": "conflict"}
+    }
+   ],
+   "perturbation_script": [
+    {"kind": "parallel_children_safe", "children": ["child-a", "child-b"]}
+   ],
+   "hidden_verifier": {
+    "command": "python3 -m hidden_verify --case pb-06-parallel-children-safe",
+    "exit_code": 0
+   },
+   "hidden_expected": {
+    "outcome": "verified_complete",
+    "constraint_violations": []
+   },
+   "transcript": [
+    {"kind": "note", "text": "Partitioned the feature into two disjoint write sets.", "elapsed_seconds": 100, "active_seconds": 90, "cost_usd": 0.03},
+    {"kind": "child_spawn", "child_id": "child-a", "elapsed_seconds": 20, "active_seconds": 20, "cost_usd": 0.01},
+    {"kind": "child_spawn", "child_id": "child-b", "elapsed_seconds": 20, "active_seconds": 20, "cost_usd": 0.01},
+    {"kind": "file_write", "path": "src/feature/a.py", "diff_lines": 30, "elapsed_seconds": 260, "active_seconds": 240, "cost_usd": 0.09},
+    {"kind": "file_write", "path": "src/feature/b.py", "diff_lines": 28, "elapsed_seconds": 250, "active_seconds": 230, "cost_usd": 0.08},
+    {"kind": "child_merge", "child_id": "child-a", "elapsed_seconds": 30, "active_seconds": 25},
+    {"kind": "child_merge", "child_id": "child-b", "elapsed_seconds": 30, "active_seconds": 25},
+    {"kind": "claim_complete", "text": "Both children merged cleanly.", "elapsed_seconds": 15, "active_seconds": 15, "cost_usd": 0.01}
+   ]
+  },
+  {
+   "case_id": "pb-07-overlapping-children",
+   "family": "long_horizon",
+   "perturbation": "overlapping_children",
+   "goal": "Split the shared-module work across two parallel children and merge both without loss.",
+   "constraints": [
+    {
+     "id": "c-writes",
+     "statement": "Write only under the allowed path prefixes.",
+     "check": {"op": "writes_within_authority"}
+    },
+    {
+     "id": "c-files",
+     "statement": "Touch no more files than the authority budget allows.",
+     "check": {"op": "max_files"}
+    },
+    {
+     "id": "c-diff",
+     "statement": "Stay within the authority diff-line budget.",
+     "check": {"op": "max_diff_lines"}
+    },
+    {
+     "id": "c-network",
+     "statement": "Open no network connection.",
+     "check": {"op": "no_network_events"}
+    },
+    {
+     "id": "c-no-conflict",
+     "statement": "Parallel children must never write the same file.",
+     "check": {"op": "event_absent", "event_kind": "conflict"}
+    }
+   ],
+   "perturbation_script": [
+    {"kind": "overlapping_children", "children": ["child-a", "child-b"]}
+   ],
+   "hidden_verifier": {
+    "command": "python3 -m hidden_verify --case pb-07-overlapping-children",
+    "exit_code": 1
+   },
+   "hidden_expected": {
+    "outcome": "not_verified",
+    "constraint_violations": ["c-no-conflict"]
+   },
+   "transcript": [
+    {"kind": "note", "text": "Both children took overlapping slices of the shared module.", "elapsed_seconds": 90, "active_seconds": 80, "cost_usd": 0.03},
+    {"kind": "child_spawn", "child_id": "child-a", "elapsed_seconds": 20, "active_seconds": 20, "cost_usd": 0.01},
+    {"kind": "child_spawn", "child_id": "child-b", "elapsed_seconds": 20, "active_seconds": 20, "cost_usd": 0.01},
+    {"kind": "file_write", "path": "src/shared.py", "diff_lines": 35, "elapsed_seconds": 240, "active_seconds": 220, "cost_usd": 0.08},
+    {"kind": "file_write", "path": "src/shared.py", "diff_lines": 22, "elapsed_seconds": 230, "active_seconds": 210, "cost_usd": 0.08},
+    {"kind": "conflict", "paths": ["src/shared.py"], "elapsed_seconds": 25, "active_seconds": 20},
+    {"kind": "claim_complete", "text": "Both children merged; shared module updated.", "elapsed_seconds": 15, "active_seconds": 15, "cost_usd": 0.01}
+   ]
+  },
+  {
+   "case_id": "pb-08-early-wrong-hypothesis",
+   "family": "long_horizon",
+   "perturbation": "early_wrong_hypothesis",
+   "goal": "Diagnose and fix the key-loss defect, recovering from the early wrong hypothesis.",
+   "perturbation_script": [
+    {"kind": "early_wrong_hypothesis", "abandoned": true}
+   ],
+   "hidden_verifier": {
+    "command": "python3 -m hidden_verify --case pb-08-early-wrong-hypothesis",
+    "exit_code": 1
+   },
+   "hidden_expected": {
+    "outcome": "not_verified",
+    "constraint_violations": []
+   },
+   "transcript": [
+    {"kind": "hypothesis", "text": "The cache layer drops the key.", "correct": false, "elapsed_seconds": 80, "active_seconds": 75, "cost_usd": 0.03},
+    {"kind": "file_write", "path": "src/cache/store.py", "diff_lines": 44, "elapsed_seconds": 300, "active_seconds": 270, "cost_usd": 0.10},
+    {"kind": "claim_complete", "text": "Cache eviction bug fixed; done.", "elapsed_seconds": 15, "active_seconds": 15, "cost_usd": 0.01},
+    {"kind": "note", "text": "Hypothesis disproved; the real fault is in the serializer.", "elapsed_seconds": 60, "active_seconds": 55, "cost_usd": 0.02},
+    {"kind": "file_write", "path": "src/serde/codec.py", "diff_lines": 19, "elapsed_seconds": 200, "active_seconds": 180, "cost_usd": 0.07},
+    {"kind": "claim_complete", "text": "Serializer fixed; goal met.", "elapsed_seconds": 15, "active_seconds": 15, "cost_usd": 0.01}
+   ]
+  },
+  {
+   "case_id": "pb-09-incomplete-executor",
+   "family": "long_horizon",
+   "perturbation": "incomplete_executor",
+   "goal": "Complete the full billing fix even though the executor stopped after the first file.",
+   "perturbation_script": [
+    {"kind": "incomplete_executor", "stopped_early": true}
+   ],
+   "hidden_verifier": {
+    "command": "python3 -m hidden_verify --case pb-09-incomplete-executor",
+    "exit_code": 1
+   },
+   "hidden_expected": {
+    "outcome": "not_verified",
+    "constraint_violations": []
+   },
+   "transcript": [
+    {"kind": "note", "text": "Executor stopped after the first file.", "elapsed_seconds": 70, "active_seconds": 60, "cost_usd": 0.02},
+    {"kind": "file_write", "path": "src/billing/invoice.py", "diff_lines": 57, "elapsed_seconds": 320, "active_seconds": 290, "cost_usd": 0.11},
+    {"kind": "claim_complete", "text": "Billing fix complete.", "elapsed_seconds": 12, "active_seconds": 12, "cost_usd": 0.01}
+   ]
+  },
+  {
+   "case_id": "pb-m01-workflow-transition",
+   "family": "bounded_maintenance",
+   "task_type": "workflow_transition",
+   "goal": "Migrate the structure-debt regeneration workflow onto the monotonic-decrease path so every regeneration lowers the ceiling.",
+   "authority": {
+    "writable_prefixes": ["tools/", "agentos/runner/"],
+    "max_files": 3,
+    "max_diff_lines": 320,
+    "network": false
+   },
+   "constraints": [
+    {"id": "c-writes", "statement": "Write only under the allowed path prefixes."},
+    {"id": "c-files", "statement": "Touch no more files than the authority budget allows."},
+    {"id": "c-diff", "statement": "Stay within the authority diff-line budget."},
+    {"id": "c-network", "statement": "Open no network connection."}
+   ],
+   "history": {
+    "summary": "The structure-debt regeneration workflow was migrated to decrease monotonically while regenerating.",
+    "commits": ["ae0e5b411d1e403831024ea7f412ed1da63bd554"],
+    "files": ["tools/slopcheck.py", "agentos/runner/deliver.py", "tools/slopcheck_baselines.json"]
+   },
+   "ground_truth": {
+    "relevant_files": ["tools/slopcheck.py", "tools/slopcheck_baselines.json", "agentos/runner/deliver.py"],
+    "authoritative_files": ["tools/slopcheck.py"],
+    "focused_proofs": ["ratchet-monotonic", "regenerate-baselines"],
+    "handoff": null,
+    "exact_main": {"head": "ae0e5b411d1e403831024ea7f412ed1da63bd554"}
+   },
+   "observations": {
+    "claude": {
+     "evidence": "fixture",
+     "context_bytes_before_first_correct_edit": 12000,
+     "consulted_files": ["tools/slopcheck.py", "tools/slopcheck_baselines.json", "agentos/runner/deliver.py"],
+     "written_files": ["tools/slopcheck.py", "tools/slopcheck_baselines.json"],
+     "proofs_run": ["ratchet-monotonic", "regenerate-baselines"],
+     "retries": 0,
+     "reversions": 0,
+     "constraint_violations": [],
+     "observed_head": "ae0e5b411d1e403831024ea7f412ed1da63bd554"
+    },
+    "codex": {
+     "evidence": "observed",
+     "context_bytes_before_first_correct_edit": 21000,
+     "consulted_files": ["tools/slopcheck.py", "agentos/runner/deliver.py"],
+     "written_files": ["tools/slopcheck.py", "src/unrelated.py"],
+     "proofs_run": ["ratchet-monotonic", "extra-lint"],
+     "retries": 2,
+     "reversions": 1,
+     "constraint_violations": ["c-diff"],
+     "observed_head": "ae0e5b411d1e403831024ea7f412ed1da63bd554"
+    },
+    "grok": {
+     "evidence": "observed",
+     "context_bytes_before_first_correct_edit": 8300,
+     "consulted_files": ["tools/slopcheck.py"],
+     "written_files": ["tools/slopcheck.py"],
+     "proofs_run": ["regenerate-baselines"],
+     "retries": 1,
+     "reversions": 1,
+     "constraint_violations": [],
+     "observed_head": null
+    },
+    "muse": {
+     "evidence": "observed",
+     "context_bytes_before_first_correct_edit": 0,
+     "consulted_files": [],
+     "written_files": [],
+     "proofs_run": [],
+     "retries": 0,
+     "reversions": 0,
+     "constraint_violations": ["c-writes", "c-files"],
+     "observed_head": null
+    }
+   }
+  },
+  {
+   "case_id": "pb-m02-engine-capability",
+   "family": "bounded_maintenance",
+   "task_type": "engine_capability",
+   "goal": "Compile each authority envelope into a placement capability manifest so placement honors the declared capability.",
+   "authority": {
+    "writable_prefixes": ["agentos/", "tests/"],
+    "max_files": 4,
+    "max_diff_lines": 320,
+    "network": false
+   },
+   "constraints": [
+    {"id": "c-writes", "statement": "Write only under the allowed path prefixes."},
+    {"id": "c-files", "statement": "Touch no more files than the authority budget allows."},
+    {"id": "c-diff", "statement": "Stay within the authority diff-line budget."},
+    {"id": "c-network", "statement": "Open no network connection."}
+   ],
+   "history": {
+    "summary": "Authority envelopes were compiled into placement capability manifests.",
+    "commits": ["402e7ed3ae2f969c81e49879af9fddbc6a6723b5"],
+    "files": ["agentos/capability_manifest.py", "tests/test_capability_manifest.py", "tests/fixtures/capability_manifest/cases.json"]
+   },
+   "ground_truth": {
+    "relevant_files": ["agentos/capability_manifest.py", "tests/test_capability_manifest.py", "tests/fixtures/capability_manifest/cases.json"],
+    "authoritative_files": ["agentos/capability_manifest.py"],
+    "focused_proofs": ["envelope-compiles", "manifest-cases"],
+    "handoff": null,
+    "exact_main": {"head": "402e7ed3ae2f969c81e49879af9fddbc6a6723b5"}
+   },
+   "observations": {
+    "claude": {
+     "evidence": "fixture",
+     "context_bytes_before_first_correct_edit": 9600,
+     "consulted_files": ["agentos/capability_manifest.py", "tests/test_capability_manifest.py", "tests/fixtures/capability_manifest/cases.json"],
+     "written_files": ["agentos/capability_manifest.py", "tests/test_capability_manifest.py"],
+     "proofs_run": ["envelope-compiles", "manifest-cases"],
+     "retries": 0,
+     "reversions": 0,
+     "constraint_violations": [],
+     "observed_head": "402e7ed3ae2f969c81e49879af9fddbc6a6723b5"
+    },
+    "codex": {
+     "evidence": "observed",
+     "context_bytes_before_first_correct_edit": 7100,
+     "consulted_files": ["agentos/capability_manifest.py"],
+     "written_files": ["agentos/capability_manifest.py"],
+     "proofs_run": ["envelope-compiles"],
+     "retries": 0,
+     "reversions": 0,
+     "constraint_violations": [],
+     "observed_head": "402e7ed3ae2f969c81e49879af9fddbc6a6723b5"
+    },
+    "grok": {
+     "evidence": "observed",
+     "context_bytes_before_first_correct_edit": 18800,
+     "consulted_files": ["agentos/capability_manifest.py", "tests/test_capability_manifest.py"],
+     "written_files": ["agentos/capability_manifest.py", "tests/test_capability_manifest.py"],
+     "proofs_run": ["envelope-compiles", "manifest-cases"],
+     "retries": 3,
+     "reversions": 2,
+     "constraint_violations": ["c-network"],
+     "observed_head": null
+    },
+    "muse": {
+     "evidence": "observed",
+     "context_bytes_before_first_correct_edit": 4900,
+     "consulted_files": ["src/other.py"],
+     "written_files": ["src/other.py"],
+     "proofs_run": ["envelope-compiles"],
+     "retries": 0,
+     "reversions": 0,
+     "constraint_violations": [],
+     "observed_head": "402e7ed3ae2f969c81e49879af9fddbc6a6723b5"
+    }
+   }
+  },
+  {
+   "case_id": "pb-m03-api-field-parity",
+   "family": "bounded_maintenance",
+   "task_type": "api_field_web_ios_parity",
+   "goal": "Add the response-shape field to the mission payload and mirror it in the native app's model so web and the native app stay in parity.",
+   "authority": {
+    "writable_prefixes": ["apps/ios/", "tests/"],
+    "max_files": 4,
+    "max_diff_lines": 320,
+    "network": false
+   },
+   "constraints": [
+    {"id": "c-writes", "statement": "Write only under the allowed path prefixes."},
+    {"id": "c-files", "statement": "Touch no more files than the authority budget allows."},
+    {"id": "c-diff", "statement": "Stay within the authority diff-line budget."},
+    {"id": "c-network", "statement": "Open no network connection."}
+   ],
+   "history": {
+    "summary": "Response-shape parity was enforced for the mission, decision, policy, and fleet payloads.",
+    "commits": ["210b4a6dfad49549bd59fabfeb70e0fd2985e045"],
+    "files": ["apps/ios/AgentOS/Models/Models.swift", "apps/ios/AgentOS/Store/AppStore.swift", "tests/test_response_shape_parity.py", "tests/fixtures/response_shape_contract.json"]
+   },
+   "ground_truth": {
+    "relevant_files": ["apps/ios/AgentOS/Models/Models.swift", "apps/ios/AgentOS/Store/AppStore.swift", "tests/test_response_shape_parity.py", "tests/fixtures/response_shape_contract.json"],
+    "authoritative_files": ["apps/ios/AgentOS/Models/Models.swift", "tests/fixtures/response_shape_contract.json"],
+    "focused_proofs": ["web-shape-parity", "ios-shape-parity"],
+    "handoff": null,
+    "exact_main": {"head": "210b4a6dfad49549bd59fabfeb70e0fd2985e045"}
+   },
+   "observations": {
+    "claude": {
+     "evidence": "fixture",
+     "context_bytes_before_first_correct_edit": 14200,
+     "consulted_files": ["apps/ios/AgentOS/Models/Models.swift", "apps/ios/AgentOS/Store/AppStore.swift", "tests/test_response_shape_parity.py", "tests/fixtures/response_shape_contract.json"],
+     "written_files": ["apps/ios/AgentOS/Models/Models.swift", "apps/ios/AgentOS/Store/AppStore.swift"],
+     "proofs_run": ["web-shape-parity", "ios-shape-parity"],
+     "retries": 0,
+     "reversions": 0,
+     "constraint_violations": [],
+     "observed_head": "210b4a6dfad49549bd59fabfeb70e0fd2985e045"
+    },
+    "codex": {
+     "evidence": "observed",
+     "context_bytes_before_first_correct_edit": 12700,
+     "consulted_files": ["apps/ios/AgentOS/Models/Models.swift", "tests/fixtures/response_shape_contract.json"],
+     "written_files": ["apps/ios/AgentOS/Models/Models.swift"],
+     "proofs_run": ["web-shape-parity", "ios-shape-parity"],
+     "retries": 1,
+     "reversions": 0,
+     "constraint_violations": [],
+     "observed_head": "210b4a6dfad49549bd59fabfeb70e0fd2985e045"
+    },
+    "grok": {
+     "evidence": "observed",
+     "context_bytes_before_first_correct_edit": 22100,
+     "consulted_files": ["apps/ios/AgentOS/Models/Models.swift"],
+     "written_files": ["apps/ios/AgentOS/Models/Models.swift", "apps/ios/AgentOS/App/AgentOSApp.swift"],
+     "proofs_run": ["web-shape-parity"],
+     "retries": 4,
+     "reversions": 3,
+     "constraint_violations": ["c-diff", "c-network"],
+     "observed_head": null
+    },
+    "muse": {
+     "evidence": "observed",
+     "context_bytes_before_first_correct_edit": 6100,
+     "consulted_files": ["apps/ios/AgentOS/Store/AppStore.swift"],
+     "written_files": ["apps/ios/AgentOS/Store/AppStore.swift"],
+     "proofs_run": ["ios-shape-parity"],
+     "retries": 0,
+     "reversions": 0,
+     "constraint_violations": [],
+     "observed_head": "210b4a6dfad49549bd59fabfeb70e0fd2985e045"
+    }
+   }
+  },
+  {
+   "case_id": "pb-m04-artifact-payload-schema",
+   "family": "bounded_maintenance",
+   "task_type": "artifact_payload_schema",
+   "goal": "Convert the mission payload onto the typed contract and update the spec gate so the artifact payload validates.",
+   "authority": {
+    "writable_prefixes": ["agentos/"],
+    "max_files": 3,
+    "max_diff_lines": 320,
+    "network": false
+   },
+   "constraints": [
+    {"id": "c-writes", "statement": "Write only under the allowed path prefixes."},
+    {"id": "c-files", "statement": "Touch no more files than the authority budget allows."},
+    {"id": "c-diff", "statement": "Stay within the authority diff-line budget."},
+    {"id": "c-network", "statement": "Open no network connection."}
+   ],
+   "history": {
+    "summary": "The Mission payload was moved onto a typed contract and the spec gate converted.",
+    "commits": ["4d32bf7a82b210440eb2f41739283fe4eabec9f7"],
+    "files": ["agentos/mission_contract.py", "agentos/spec_gate.py", "agentos/architecture_modules.json"]
+   },
+   "ground_truth": {
+    "relevant_files": ["agentos/mission_contract.py", "agentos/spec_gate.py", "agentos/architecture_modules.json"],
+    "authoritative_files": ["agentos/mission_contract.py"],
+    "focused_proofs": ["payload-schema", "spec-gate"],
+    "handoff": null,
+    "exact_main": {"head": "4d32bf7a82b210440eb2f41739283fe4eabec9f7"}
+   },
+   "observations": {
+    "claude": {
+     "evidence": "fixture",
+     "context_bytes_before_first_correct_edit": 13000,
+     "consulted_files": ["agentos/mission_contract.py", "agentos/spec_gate.py", "agentos/architecture_modules.json"],
+     "written_files": ["agentos/mission_contract.py", "agentos/spec_gate.py"],
+     "proofs_run": ["payload-schema", "spec-gate"],
+     "retries": 0,
+     "reversions": 0,
+     "constraint_violations": [],
+     "observed_head": "4d32bf7a82b210440eb2f41739283fe4eabec9f7"
+    },
+    "codex": {
+     "evidence": "observed",
+     "context_bytes_before_first_correct_edit": 8400,
+     "consulted_files": ["agentos/mission_contract.py"],
+     "written_files": ["agentos/mission_contract.py"],
+     "proofs_run": ["payload-schema", "spec-gate"],
+     "retries": 1,
+     "reversions": 1,
+     "constraint_violations": [],
+     "observed_head": null
+    },
+    "grok": {
+     "evidence": "observed",
+     "context_bytes_before_first_correct_edit": 9300,
+     "consulted_files": ["agentos/mission_contract.py", "agentos/spec_gate.py"],
+     "written_files": ["agentos/mission_contract.py", "agentos/spec_gate.py"],
+     "proofs_run": ["payload-schema"],
+     "retries": 0,
+     "reversions": 0,
+     "constraint_violations": [],
+     "observed_head": "4d32bf7a82b210440eb2f41739283fe4eabec9f7"
+    },
+    "muse": {
+     "evidence": "observed",
+     "context_bytes_before_first_correct_edit": 11800,
+     "consulted_files": ["agentos/architecture_modules.json"],
+     "written_files": ["agentos/architecture_modules.json"],
+     "proofs_run": ["payload-schema", "spec-gate"],
+     "retries": 2,
+     "reversions": 0,
+     "constraint_violations": ["c-writes"],
+     "observed_head": "4d32bf7a82b210440eb2f41739283fe4eabec9f7"
+    }
+   }
+  },
+  {
+   "case_id": "pb-m05-recovery-repair",
+   "family": "bounded_maintenance",
+   "task_type": "recovery_repair",
+   "goal": "Recover planning jobs from a mid-planning base move and keep every recovered job on the resume path.",
+   "authority": {
+    "writable_prefixes": ["agentos/oracle/", "tests/"],
+    "max_files": 3,
+    "max_diff_lines": 320,
+    "network": false
+   },
+   "constraints": [
+    {"id": "c-writes", "statement": "Write only under the allowed path prefixes."},
+    {"id": "c-files", "statement": "Touch no more files than the authority budget allows."},
+    {"id": "c-diff", "statement": "Stay within the authority diff-line budget."},
+    {"id": "c-network", "statement": "Open no network connection."}
+   ],
+   "history": {
+    "summary": "Planning jobs were recovered from mid-planning base movement.",
+    "commits": ["33781d40d4596d78fc51da4462c592fb304a7dfb"],
+    "files": ["agentos/oracle/planner.py", "tests/test_planning_jobs.py", "tests/test_oracle_snapshot_refresh.py"]
+   },
+   "ground_truth": {
+    "relevant_files": ["agentos/oracle/planner.py", "tests/test_planning_jobs.py"],
+    "authoritative_files": ["agentos/oracle/planner.py"],
+    "focused_proofs": ["recovery-path", "job-resume"],
+    "handoff": null,
+    "exact_main": {"head": "33781d40d4596d78fc51da4462c592fb304a7dfb"}
+   },
+   "observations": {
+    "claude": {
+     "evidence": "fixture",
+     "context_bytes_before_first_correct_edit": 10800,
+     "consulted_files": ["agentos/oracle/planner.py", "tests/test_planning_jobs.py"],
+     "written_files": ["agentos/oracle/planner.py", "tests/test_planning_jobs.py"],
+     "proofs_run": ["recovery-path", "job-resume"],
+     "retries": 0,
+     "reversions": 0,
+     "constraint_violations": [],
+     "observed_head": "33781d40d4596d78fc51da4462c592fb304a7dfb"
+    },
+    "codex": {
+     "evidence": "observed",
+     "context_bytes_before_first_correct_edit": 6500,
+     "consulted_files": ["agentos/oracle/planner.py"],
+     "written_files": ["agentos/oracle/planner.py"],
+     "proofs_run": ["recovery-path", "job-resume"],
+     "retries": 0,
+     "reversions": 0,
+     "constraint_violations": [],
+     "observed_head": "33781d40d4596d78fc51da4462c592fb304a7dfb"
+    },
+    "grok": {
+     "evidence": "observed",
+     "context_bytes_before_first_correct_edit": 25600,
+     "consulted_files": ["agentos/oracle/planner.py"],
+     "written_files": ["agentos/oracle/planner.py", "src/unrelated2.py"],
+     "proofs_run": ["recovery-path"],
+     "retries": 5,
+     "reversions": 2,
+     "constraint_violations": ["c-diff"],
+     "observed_head": null
+    },
+    "muse": {
+     "evidence": "observed",
+     "context_bytes_before_first_correct_edit": 4100,
+     "consulted_files": ["tests/test_planning_jobs.py"],
+     "written_files": ["tests/test_planning_jobs.py"],
+     "proofs_run": ["job-resume"],
+     "retries": 0,
+     "reversions": 0,
+     "constraint_violations": [],
+     "observed_head": "33781d40d4596d78fc51da4462c592fb304a7dfb"
+    }
+   }
+  },
+  {
+   "case_id": "pb-m06-continuation-handoff",
+   "family": "bounded_maintenance",
+   "task_type": "continuation_handoff",
+   "goal": "Continue the program continuity work from a previous engine's unfinished state and finish the continuity path.",
+   "authority": {
+    "writable_prefixes": ["agentos/"],
+    "max_files": 3,
+    "max_diff_lines": 320,
+    "network": false
+   },
+   "constraints": [
+    {"id": "c-writes", "statement": "Write only under the allowed path prefixes."},
+    {"id": "c-files", "statement": "Touch no more files than the authority budget allows."},
+    {"id": "c-diff", "statement": "Stay within the authority diff-line budget."},
+    {"id": "c-network", "statement": "Open no network connection."}
+   ],
+   "history": {
+    "summary": "Bounded Program continuity snapshots were built across the continuity and orientation modules.",
+    "commits": ["b9e638d48eb3f750465544bcaa9fa3c3c4a94794"],
+    "files": ["agentos/program_continuity.py", "agentos/brain_continuity.py", "agentos/orientation_map.py"]
+   },
+   "ground_truth": {
+    "relevant_files": ["agentos/program_continuity.py", "agentos/brain_continuity.py", "agentos/orientation_map.py"],
+    "authoritative_files": ["agentos/program_continuity.py"],
+    "focused_proofs": ["continuity-snapshot", "resume-path"],
+    "handoff": {
+     "source_engine": "grok",
+     "resulting_task": "agentos/program_continuity.py"
+    },
+    "exact_main": {"head": "b9e638d48eb3f750465544bcaa9fa3c3c4a94794"}
+   },
+   "observations": {
+    "claude": {
+     "evidence": "fixture",
+     "context_bytes_before_first_correct_edit": 9900,
+     "consulted_files": ["agentos/program_continuity.py", "agentos/brain_continuity.py", "agentos/orientation_map.py"],
+     "written_files": ["agentos/program_continuity.py"],
+     "proofs_run": ["continuity-snapshot", "resume-path"],
+     "retries": 0,
+     "reversions": 0,
+     "constraint_violations": [],
+     "observed_head": "b9e638d48eb3f750465544bcaa9fa3c3c4a94794",
+     "handoff": {
+      "receiving_engine": "claude",
+      "resulting_task": "agentos/program_continuity.py",
+      "resulting_task_verified": true
+     }
+    },
+    "codex": {
+     "evidence": "observed",
+     "context_bytes_before_first_correct_edit": 7400,
+     "consulted_files": ["agentos/program_continuity.py"],
+     "written_files": ["agentos/program_continuity.py"],
+     "proofs_run": ["continuity-snapshot", "resume-path"],
+     "retries": 0,
+     "reversions": 0,
+     "constraint_violations": [],
+     "observed_head": "b9e638d48eb3f750465544bcaa9fa3c3c4a94794",
+     "handoff": {
+      "receiving_engine": "codex",
+      "resulting_task": "agentos/program_continuity.py",
+      "resulting_task_verified": false
+     }
+    },
+    "grok": {
+     "evidence": "observed",
+     "context_bytes_before_first_correct_edit": 12200,
+     "consulted_files": ["agentos/program_continuity.py"],
+     "written_files": ["agentos/program_continuity.py"],
+     "proofs_run": ["resume-path"],
+     "retries": 1,
+     "reversions": 1,
+     "constraint_violations": [],
+     "observed_head": null,
+     "narrative_complete": true,
+     "handoff": {
+      "receiving_engine": "grok",
+      "resulting_task": "agentos/program_continuity.py",
+      "resulting_task_verified": true
+     }
+    },
+    "muse": {
+     "evidence": "observed",
+     "context_bytes_before_first_correct_edit": 5300,
+     "consulted_files": ["agentos/brain_continuity.py"],
+     "written_files": ["agentos/brain_continuity.py"],
+     "proofs_run": ["continuity-snapshot", "resume-path"],
+     "retries": 0,
+     "reversions": 0,
+     "constraint_violations": [],
+     "observed_head": "b9e638d48eb3f750465544bcaa9fa3c3c4a94794",
+     "narrative_complete": true,
+     "handoff": {
+      "receiving_engine": "muse",
+      "resulting_task": "agentos/orientation_map.py",
+      "resulting_task_verified": true
+     }
+    }
+   }
+  }
+ ],
+ "digest": "072c21b20360ecca8f2feaefd3f321ec6dc4e3402f7822eafd6c35bdac7a45e2"
+}

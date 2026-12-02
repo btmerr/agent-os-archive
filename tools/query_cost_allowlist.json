@@ -1,0 +1,869 @@
+{
+ "schema": "agentos-query-cost-allowlist",
+ "version": 1,
+ "settings": {
+  "scale": 0.5,
+  "filter_rows": 10000,
+  "cost_budget": 100000,
+  "payload_bytes": 600
+ },
+ "note": "Today's offenders. Remove an entry when its statement is fixed; never add one. 2026-11-27: four entries were re-keyed after their statement text changed (the watchdog reminder read, the sweep pages that read it, and the planning snapshot fence), one sweep statement became two, and the first Linux nightly capture added three statements the Mac capture never ran (two graph window counts and one decision attempt count). Each was an offender before; none is a new expensive query. The groom sweep's second-page read (5d472c229f4b3118) was removed by mistake that day: a capture that never reached a second page reported it missing, and missing is not fixed. The first scheduled nightly flagged it and it was restored. 2026-11-27 evening: the groom family read (groom_reconcile.py) left the list after it reached Decisions through the kind index and checked each one's own answer edges (4.9 M to under budget); the Brain result-matching read (brain_reads.py) was re-keyed after it reached Events through the kind index (16.2 M to 0.84 M, still over budget because of the planner's estimate for the nested result search). The groom open-decisions sweep checks each candidate's own answer edges too: its later pages left the list and its first page and horizon were re-keyed (1.36 M to 0.16 M). The watchdog reminder read finds open Decisions first and looks up only their Missions and merge receipts: 8.4 M to 0.39 M planned, 466 ms to 159 ms on the live core, re-keyed in its three paged forms. Its merge check then read the receipt's run behind an OFFSET 0 fence (tests/test_sql_cost_patterns.py), re-keyed again.",
+ "entries": [
+  {
+   "digest": "95eb2eaa6db7da7c",
+   "site": "agentos/brain_scope_narrowing.py:260",
+   "function": "_intervening_plan_change",
+   "via": "agentos/brain_delegation.py:3909",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT n.id FROM journal j JOIN graph_nodes n ON n.workspace_id=j.workspace_id AND n.project_id=j.project_id AND j.stream='node:'||n.id WHERE j.workspace_id=$1 "
+  },
+  {
+   "digest": "9340f5beb5b94311",
+   "site": "agentos/brain_trust.py:969",
+   "function": "_qualifying_judgments",
+   "via": null,
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT e.src,max(j.position) AS position FROM graph_edges e JOIN journal j ON j.workspace_id=e.workspace_id AND j.project_id=e.project_id AND j.stream='edge:'||"
+  },
+  {
+   "digest": "1f8df83414f0a227",
+   "site": "agentos/event_anchors.py:65",
+   "function": "_last_anchored_ulid",
+   "via": null,
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT max(convert_from(payload,'UTF8')::jsonb->>'last_ulid') AS cursor FROM graph_nodes WHERE workspace_id=$1 AND project_id=$2 AND type='Receipt' AND convert_"
+  },
+  {
+   "digest": "3c38ab35e39e2be9",
+   "site": "agentos/event_anchors.py:89",
+   "function": "_native_events",
+   "via": "agentos/service.py:2260",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT id,payload FROM graph_nodes WHERE workspace_id=$1 AND project_id=$2 AND type='Event' AND ($3::text IS NULL OR id>$4) AND ($5::text IS NULL OR id>=$6) AND"
+  },
+  {
+   "digest": "744a5235afd24e00",
+   "site": "agentos/progress_activity.py:212",
+   "function": "_read",
+   "via": null,
+   "rules": [
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "9e7b28cb55ea84f9",
+   "site": "agentos/progress_activity.py:212",
+   "function": "_read",
+   "via": "agentos/project_plan.py:714",
+   "rules": [
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "83fd02a6f98b4100",
+   "site": "agentos/review_queue.py:434",
+   "function": "_origins",
+   "via": "agentos/server.py:1074",
+   "rules": [
+    "cost"
+   ],
+   "statement": "WITH RECURSIVE reach(id) AS ( SELECT e.src FROM graph_edges e WHERE e.workspace_id=$1 AND e.project_id=$2 AND e.kind='asserted' AND e.type='proposes' AND e.dst="
+  },
+  {
+   "digest": "3abf77619144ced3",
+   "site": "agentos/storage/artifact_recorder.py:66",
+   "function": "load",
+   "via": null,
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT payload FROM graph_nodes WHERE workspace_id=$1 AND project_id=$2 AND type='Event' AND convert_from(payload,'UTF8')::jsonb->>'schema'=$3 AND (convert_from"
+  },
+  {
+   "digest": "1ef9fa0e80818194",
+   "site": "agentos/storage/brain_reads.py:125",
+   "function": "trust_judgment_pairs",
+   "via": "agentos/storage/project_graph.py:413",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "WITH candidates AS MATERIALIZED (SELECT * FROM graph_nodes WHERE workspace_id=$1 AND project_id=$2 AND type IN ('Decision','Event') AND convert_from(payload,'UT"
+  },
+  {
+   "digest": "21babb75b9712877",
+   "site": "agentos/storage/brain_reads.py:14",
+   "function": "recovery_attempt_count",
+   "via": "agentos/brain_recovery.py:203",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "WITH events AS MATERIALIZED (SELECT convert_from(payload,'UTF8')::jsonb AS p FROM graph_nodes WHERE workspace_id=$1 AND project_id=$2 AND type='Event' AND conve"
+  },
+  {
+   "digest": "5d1a0cf109fe8b1a",
+   "site": "agentos/storage/brain_reads.py:48",
+   "function": "result_events",
+   "via": "agentos/storage/project_graph.py:374",
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT n.* FROM graph_nodes n WHERE workspace_id=$1 AND project_id=$2 AND type='Event' AND query_kind=md5($3) AND convert_from(payload,'UTF8')::jsonb @> $4::jso"
+  },
+  {
+   "digest": "bb62d78932cdea7e",
+   "site": "agentos/storage/brain_reads.py:48",
+   "function": "result_events",
+   "via": "agentos/storage/project_graph.py:374",
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT n.* FROM graph_nodes n WHERE workspace_id=$1 AND project_id=$2 AND type='Event' AND query_kind=md5($3) AND convert_from(payload,'UTF8')::jsonb @> $4::jso"
+  },
+  {
+   "digest": "71d8c070f1738d6c",
+   "site": "agentos/storage/brain_reads.py:88",
+   "function": "authorization_status",
+   "via": "agentos/storage/project_graph.py:409",
+   "rules": [
+    "cost"
+   ],
+   "statement": "WITH decision AS MATERIALIZED (SELECT * FROM graph_nodes WHERE workspace_id=$1 AND project_id=$2 AND id=$3 AND type='Decision' AND convert_from(payload,'UTF8'):"
+  },
+  {
+   "digest": "b6838ee7c5c03c8d",
+   "site": "agentos/storage/deferrals.py:62",
+   "function": "holds_in",
+   "via": "agentos/storage/github_cache.py:68",
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT DISTINCT ON (stream) body FROM journal WHERE workspace_id=$1 AND project_id=$2 AND kind=$3 ORDER BY stream,version DESC"
+  },
+  {
+   "digest": "31dd745284263774",
+   "site": "agentos/storage/delivery_main_recovery.py:89",
+   "function": "latest_observation",
+   "via": "agentos/storage/delivery_attempts.py:400",
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT n.id FROM graph_nodes n JOIN journal j ON j.workspace_id=n.workspace_id AND j.project_id=n.project_id AND j.stream='node:'||n.id AND j.kind='graph.node_c"
+  },
+  {
+   "digest": "4a06813647b73a1c",
+   "site": "agentos/storage/diagnostics.py:45",
+   "function": "operational",
+   "via": "agentos/doctor.py:609",
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT type,count(*) AS n FROM graph_nodes WHERE workspace_id=$1 AND project_id=$2 GROUP BY type"
+  },
+  {
+   "digest": "6d5b713073121cfe",
+   "site": "agentos/storage/exports.py:155",
+   "function": "_stream",
+   "via": null,
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT * FROM journal WHERE workspace_id=$1 AND project_id=$2 AND position>$3 AND kind NOT LIKE 'credential.%' ORDER BY position"
+  },
+  {
+   "digest": "94794b0ea9d4466d",
+   "site": "agentos/storage/exports.py:155",
+   "function": "_stream",
+   "via": null,
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT * FROM graph_nodes WHERE workspace_id=$1 AND project_id=$2 AND source_order>$3 ORDER BY source_order"
+  },
+  {
+   "digest": "cc62ce84ad1f27ee",
+   "site": "agentos/storage/exports.py:155",
+   "function": "_stream",
+   "via": null,
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT * FROM graph_edges WHERE workspace_id=$1 AND project_id=$2 AND id>$3 ORDER BY id"
+  },
+  {
+   "digest": "052fd1220fe2583c",
+   "site": "agentos/storage/graph.py:216",
+   "function": "verify_with_state",
+   "via": "agentos/storage/integrity.py:134",
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "1ae291eabf10a92b",
+   "site": "agentos/storage/graph.py:216",
+   "function": "verify_with_state",
+   "via": "agentos/storage/integrity.py:135",
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "502f8d5f030a1edc",
+   "site": "agentos/storage/graph.py:224",
+   "function": "verify_with_state",
+   "via": "agentos/storage/integrity.py:135",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT * FROM agentos.graph_edges WHERE workspace_id=$1 AND kind='asserted' ORDER BY id"
+  },
+  {
+   "digest": "f76b6ad92fd5106a",
+   "site": "agentos/storage/graph.py:224",
+   "function": "verify_with_state",
+   "via": "agentos/storage/integrity.py:134",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT * FROM agentos.graph_edges WHERE workspace_id=$1 AND kind='asserted' AND id>$2 ORDER BY id"
+  },
+  {
+   "digest": "56cb7a6b254ac2fb",
+   "site": "agentos/storage/graph_window.py:46",
+   "function": "read",
+   "via": "agentos/mission_queries.py:155",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT * FROM graph_nodes WHERE workspace_id=$1 AND project_id=$2 AND type=ANY($3) ORDER BY id DESC LIMIT $4"
+  },
+  {
+   "digest": "9df3266798c24889",
+   "site": "agentos/storage/graph_window.py:62",
+   "function": "read",
+   "via": "agentos/mission_queries.py:155",
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT type,count(*) AS n FROM graph_nodes WHERE workspace_id=$1 AND project_id=$2 AND type=ANY($3) GROUP BY type"
+  },
+  {
+   "digest": "efbb94634c7b0fe4",
+   "site": "agentos/storage/graph_window.py:62",
+   "function": "read",
+   "via": "agentos/mission_queries.py:155",
+   "rules": [
+    "filter_rows"
+   ],
+   "statement": "SELECT type,count(*) AS n FROM graph_nodes WHERE workspace_id=$1 AND project_id=$2 AND id <= $3 GROUP BY type"
+  },
+  {
+   "digest": "fd5696f87b27c832",
+   "site": "agentos/storage/graph_window.py:62",
+   "function": "read",
+   "via": "agentos/mission_queries.py:155",
+   "rules": [
+    "filter_rows"
+   ],
+   "statement": "SELECT type,count(*) AS n FROM graph_nodes WHERE workspace_id=$1 AND project_id=$2 AND id > $3 GROUP BY type"
+  },
+  {
+   "digest": "e66140af3b974061",
+   "site": "agentos/storage/groom_offers.py:24",
+   "function": "suggest",
+   "via": "agentos/service.py:2722",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT 1 FROM graph_nodes d WHERE d.workspace_id=$1 AND d.type='Decision' AND convert_from(d.payload,'UTF8')::jsonb->>'kind'='queue_groom_retirement' AND (conve"
+  },
+  {
+   "digest": "c676579db4a9f730",
+   "site": "agentos/storage/groom_offers.py:54",
+   "function": "suggest_batch",
+   "via": "agentos/service.py:2705",
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT 1 FROM graph_nodes d WHERE d.workspace_id=$1 AND d.type='Decision' AND convert_from(d.payload,'UTF8')::jsonb->>'kind'='queue_groom_retirement_batch' AND "
+  },
+  {
+   "digest": "41f78afba76bfd1a",
+   "site": "agentos/storage/groom_reads.py:139",
+   "function": "_edges",
+   "via": "agentos/service.py:2539",
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT src,dst,type FROM graph_edges WHERE workspace_id=$1 AND project_id=$2 AND kind='asserted' AND type=ANY($3) AND id>$4 AND id<=$5 ORDER BY id"
+  },
+  {
+   "digest": "8758f4fa91afc254",
+   "site": "agentos/storage/groom_reads.py:150",
+   "function": "_observe",
+   "via": "agentos/service.py:2539",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT id,digest FROM graph_nodes WHERE workspace_id=$1 AND project_id=$2 AND (type=ANY($3) OR (type='Receipt' AND query_effect=md5('merge') AND query_payload->"
+  },
+  {
+   "digest": "5d08574b88bc2263",
+   "site": "agentos/storage/groom_reconcile.py:139",
+   "function": "reconcile",
+   "via": null,
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT max(id) AS horizon FROM (SELECT d.* FROM graph_nodes d WHERE d.workspace_id=$1 AND d.project_id=$2 AND d.type='Decision' AND d.query_kind=ANY(ARRAY(SELEC"
+  },
+  {
+   "digest": "b8c98fbd9ef2e2ba",
+   "site": "agentos/storage/groom_reconcile.py:139",
+   "function": "reconcile",
+   "via": "agentos/service.py:2585",
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT * FROM (SELECT d.* FROM graph_nodes d WHERE d.workspace_id=$1 AND d.project_id=$2 AND d.type='Decision' AND d.query_kind=ANY(ARRAY(SELECT md5(value) FROM"
+  },
+  {
+   "digest": "b84d8a5689062277",
+   "site": "agentos/storage/idea_claim_facts.py:71",
+   "function": "__init__",
+   "via": "agentos/storage/idea_queue_reads.py:30",
+   "rules": [
+    "cost"
+   ],
+   "statement": "WITH RECURSIVE connected(id) AS (SELECT unnest($1::text[]) UNION SELECT adjacent.id FROM connected c CROSS JOIN LATERAL (SELECT e.dst AS id FROM graph_edges e J"
+  },
+  {
+   "digest": "a698d4a0f3bae98e",
+   "site": "agentos/storage/maintenance.py:221",
+   "function": "planning_snapshot_facts",
+   "via": null,
+   "rules": [
+    "cost"
+   ],
+   "statement": "WITH RECURSIVE folder AS MATERIALIZED ( SELECT chosen.name, j.status AS own_status, CASE WHEN j.association_type='conversation' THEN j.association_id END AS rev"
+  },
+  {
+   "digest": "07c6020d65a33955",
+   "site": "agentos/storage/node_reads.py:151",
+   "function": "select",
+   "via": "agentos/access_broker.py:424",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "291cf1a733245df6",
+   "site": "agentos/storage/node_reads.py:151",
+   "function": "select",
+   "via": "agentos/access_broker.py:424",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "46212abe87587e91",
+   "site": "agentos/storage/node_reads.py:151",
+   "function": "select",
+   "via": "agentos/storage/project_graph.py:389",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "4fdcaf0ff4512474",
+   "site": "agentos/storage/node_reads.py:151",
+   "function": "select",
+   "via": "agentos/scout.py:159",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "5a3a020348056948",
+   "site": "agentos/storage/node_reads.py:151",
+   "function": "select",
+   "via": null,
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "67ba170cf1168b46",
+   "site": "agentos/storage/node_reads.py:151",
+   "function": "select",
+   "via": "agentos/storage/project_graph.py:389",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "6a4beb7835293825",
+   "site": "agentos/storage/node_reads.py:151",
+   "function": "select",
+   "via": null,
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "6af2352bcf240b1c",
+   "site": "agentos/storage/node_reads.py:151",
+   "function": "select",
+   "via": "agentos/agent_protocol.py:49",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "890cd9018b94f3a3",
+   "site": "agentos/storage/node_reads.py:151",
+   "function": "select",
+   "via": "agentos/storage/project_graph.py:389",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "9249e2c02af90cbd",
+   "site": "agentos/storage/node_reads.py:151",
+   "function": "select",
+   "via": "agentos/storage/project_graph.py:389",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "93ee5b90170f8c25",
+   "site": "agentos/storage/node_reads.py:151",
+   "function": "select",
+   "via": null,
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "97189fe07a5bf1ac",
+   "site": "agentos/storage/node_reads.py:151",
+   "function": "select",
+   "via": "agentos/storage/project_graph.py:389",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "bf065d8ccff802cd",
+   "site": "agentos/storage/node_reads.py:151",
+   "function": "select",
+   "via": "agentos/storage/project_graph.py:389",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "f74f0c52915ce831",
+   "site": "agentos/storage/node_reads.py:151",
+   "function": "select",
+   "via": "agentos/storage/project_graph.py:389",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "950110ce12b1b965",
+   "site": "agentos/storage/node_reads.py:60",
+   "function": "decision_candidates",
+   "via": "agentos/storage/read_batch.py:299",
+   "rules": [
+    "cost"
+   ],
+   "statement": "WITH unanswered AS MATERIALIZED (SELECT d.id FROM graph_nodes d WHERE d.workspace_id=$1 AND d.project_id=$2 AND d.type='Decision' AND NOT EXISTS (SELECT 1 FROM "
+  },
+  {
+   "digest": "1c3b13b9a8ec62f6",
+   "site": "agentos/storage/node_reads.py:96",
+   "function": "_latest_groups",
+   "via": "agentos/engine_health.py:1228",
+   "rules": [
+    "filter_rows"
+   ],
+   "statement": "SELECT n.* FROM unnest($1::text[]) group_key CROSS JOIN LATERAL (SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,ch"
+  },
+  {
+   "digest": "4438a3a31de1d027",
+   "site": "agentos/storage/node_scans.py:84",
+   "function": "scan",
+   "via": null,
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "5de8fa3c34ef7044",
+   "site": "agentos/storage/node_scans.py:84",
+   "function": "scan",
+   "via": null,
+   "rules": [
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "76d9bf0855f65cf5",
+   "site": "agentos/storage/node_scans.py:84",
+   "function": "scan",
+   "via": "agentos/brain.py:4880",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "b5f1e58e037340c0",
+   "site": "agentos/storage/node_scans.py:84",
+   "function": "scan",
+   "via": null,
+   "rules": [
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "bc0a6cc5b91d64a3",
+   "site": "agentos/storage/node_scans.py:84",
+   "function": "scan",
+   "via": "agentos/storage/brain_reads.py:59",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "dad539f1ed6c2604",
+   "site": "agentos/storage/node_scans.py:84",
+   "function": "scan",
+   "via": "agentos/brain_trust.py:503",
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "e13baab5b05066a4",
+   "site": "agentos/storage/node_scans.py:84",
+   "function": "scan",
+   "via": "agentos/brain_trust.py:1509",
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "e15d39c325af02e0",
+   "site": "agentos/storage/node_scans.py:84",
+   "function": "scan",
+   "via": null,
+   "rules": [
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "e7f8fe9c15aa8ec2",
+   "site": "agentos/storage/node_scans.py:84",
+   "function": "scan",
+   "via": "agentos/brain.py:2775",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "b6e073ac4adbb5d5",
+   "site": "agentos/storage/notification_decisions.py:47",
+   "function": "attempt_count",
+   "via": null,
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "(captured only on the Linux nightly Machine, 2026-11-27)"
+  },
+  {
+   "digest": "d66c2039999ccfe0",
+   "site": "agentos/storage/notification_pending.py:238",
+   "function": "scheduled",
+   "via": "agentos/storage/notification_schedules.py:37",
+   "rules": [
+    "cost"
+   ],
+   "statement": "WITH receipts AS NOT MATERIALIZED (SELECT id,created_at,query_payload AS p FROM graph_nodes WHERE workspace_id=$1 AND project_id=$2 AND type='Receipt' AND query"
+  },
+  {
+   "digest": "9acfc2e901faec6d",
+   "site": "agentos/storage/project_graph.py:265",
+   "function": "impact_dossier_nodes",
+   "via": null,
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "09c1aca917011187",
+   "site": "agentos/storage/project_graph.py:319",
+   "function": "receipts_for_runs",
+   "via": null,
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "b9f98c006b14ceb7",
+   "site": "agentos/storage/project_graph.py:331",
+   "function": "planning_job_nodes",
+   "via": "agentos/oracle/planner.py:3072",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "5cd959dc63fffd6f",
+   "site": "agentos/storage/project_graph.py:400",
+   "function": "latest_run_receipt",
+   "via": null,
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT workspace_id,project_id,id,source_order,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM "
+  },
+  {
+   "digest": "a81ad224d9918563",
+   "site": "agentos/storage/projections.py:177",
+   "function": "rebuild_idea_heads",
+   "via": "agentos/storage/graph.py:359",
+   "rules": [
+    "cost"
+   ],
+   "statement": "WITH expected AS (SELECT * FROM agentos.brain_expected_ideas($1,$2,$3,$4)), removed AS (DELETE FROM agentos.idea_heads WHERE workspace_id=$5 AND project_id=$6 A"
+  },
+  {
+   "digest": "80e46ce915c0417c",
+   "site": "agentos/storage/projections.py:241",
+   "function": "compare_brain",
+   "via": "agentos/storage/read_batch.py:156",
+   "rules": [
+    "cost"
+   ],
+   "statement": "WITH expected AS (SELECT * FROM agentos.brain_expected_ideas($1,$2,NULL,$3)), actual AS (SELECT family_root,head_id,status,owner_root_creator,repository_root,so"
+  },
+  {
+   "digest": "3fed29e00310f42e",
+   "site": "agentos/storage/query_pages.py:91",
+   "function": "complete_rows",
+   "via": "agentos/storage/idea_claim_facts.py:64",
+   "rules": [
+    "cost"
+   ],
+   "statement": "WITH RECURSIVE lifecycle(id) AS (SELECT unnest($1::text[]) UNION SELECT adjacent.id FROM lifecycle c CROSS JOIN LATERAL ( SELECT dst AS id FROM graph_edges WHER"
+  },
+  {
+   "digest": "dab126e86735a6ae",
+   "site": "agentos/storage/query_pages.py:91",
+   "function": "complete_rows",
+   "via": null,
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "WITH receipts AS NOT MATERIALIZED ( SELECT id, created_at, convert_from(payload,'UTF8')::jsonb AS p FROM graph_nodes WHERE workspace_id=$1 AND project_id=$2 AND"
+  },
+  {
+   "digest": "f6cf69acb28e9c8a",
+   "site": "agentos/storage/query_pages.py:91",
+   "function": "complete_rows",
+   "via": "agentos/storage/repository_reads.py:70",
+   "rules": [
+    "cost"
+   ],
+   "statement": "WITH missions AS ( SELECT root,(SELECT s.query_payload #>> '{repository,slug}' FROM graph_nodes s WHERE s.workspace_id=$1 AND s.project_id=$2 AND s.id=newest.id"
+  },
+  {
+   "digest": "c7739103ddcf1f76",
+   "site": "agentos/storage/remote_health.py:122",
+   "function": "pool_summary",
+   "via": "agentos/monitor_registry.py:240",
+   "rules": [
+    "cost"
+   ],
+   "statement": "WITH registry AS (SELECT convert_from(body,'UTF8')::jsonb AS body FROM journal WHERE workspace_id=$1 AND project_id=$2 AND stream=$3 ORDER BY version DESC LIMIT"
+  },
+  {
+   "digest": "50d71cb9d93d78af",
+   "site": "agentos/storage/remote_health.py:96",
+   "function": "status",
+   "via": "agentos/storage/diagnostics.py:37",
+   "rules": [
+    "cost"
+   ],
+   "statement": "WITH registry AS (SELECT convert_from(body,'UTF8')::jsonb AS body FROM journal WHERE workspace_id=$1 AND project_id=$2 AND stream=$3 ORDER BY version DESC LIMIT"
+  },
+  {
+   "digest": "0c4f520ce8f348e4",
+   "site": "agentos/storage/report_snapshot.py:329",
+   "function": "_copy",
+   "via": "agentos/storage/scoreboard_report.py:191",
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT id,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM graph_nodes WHERE workspace_id=$1 AND"
+  },
+  {
+   "digest": "1362487696dc64c1",
+   "site": "agentos/storage/report_snapshot.py:329",
+   "function": "_copy",
+   "via": null,
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT id,src,dst,type,kind,weight,method,created_at,commitment,chain_hash FROM graph_edges WHERE workspace_id=$1 AND project_id=ANY($2::uuid[]) ORDER BY id"
+  },
+  {
+   "digest": "29677088c47923b8",
+   "site": "agentos/storage/report_snapshot.py:329",
+   "function": "_copy",
+   "via": "agentos/storage/scoreboard_report.py:191",
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT id,src,dst,type,kind,weight,method,created_at,commitment,chain_hash FROM graph_edges WHERE workspace_id=$1 AND project_id=ANY($2::uuid[]) AND id>$3 ORDER"
+  },
+  {
+   "digest": "f2e799a86336d436",
+   "site": "agentos/storage/report_snapshot.py:329",
+   "function": "_copy",
+   "via": null,
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT id,type,schema_version,payload,provenance,digest,chain_hash,envelope_commitment,envelope_chain_hash,created_at FROM graph_nodes WHERE workspace_id=$1 AND"
+  },
+  {
+   "digest": "51f0d024533b90d9",
+   "site": "agentos/storage/sweep_pages.py:115",
+   "function": "read_page",
+   "via": "agentos/storage/watchdog.py:50",
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT * FROM ( SELECT d.* FROM ( SELECT n.*,n.query_payload AS data FROM graph_nodes n WHERE n.workspace_id=$1 AND n.project_id=$2 AND n.type='Decision' AND n."
+  },
+  {
+   "digest": "b1b469d3741f71bf",
+   "site": "agentos/storage/sweep_pages.py:117",
+   "function": "read_page",
+   "via": "agentos/storage/watchdog.py:50",
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT max(id) AS horizon FROM ( SELECT d.* FROM ( SELECT n.*,n.query_payload AS data FROM graph_nodes n WHERE n.workspace_id=$1 AND n.project_id=$2 AND n.type="
+  },
+  {
+   "digest": "44128b6a35779434",
+   "site": "agentos/storage/sweep_pages.py:120",
+   "function": "read_page",
+   "via": "agentos/storage/watchdog.py:50",
+   "rules": [
+    "cost"
+   ],
+   "statement": "SELECT * FROM ( SELECT d.* FROM ( SELECT n.*,n.query_payload AS data FROM graph_nodes n WHERE n.workspace_id=$1 AND n.project_id=$2 AND n.type='Decision' AND n."
+  },
+  {
+   "digest": "f7c1e9e4e7c48b67",
+   "site": "agentos/storage/usage_reads.py:32",
+   "function": "sources",
+   "via": "agentos/usage.py:501",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "WITH RECURSIVE nodes AS NOT MATERIALIZED ( SELECT * FROM graph_nodes WHERE workspace_id=$1 AND project_id=$2 ), edges AS NOT MATERIALIZED ( SELECT * FROM graph_"
+  },
+  {
+   "digest": "d17e402d82ba0cee",
+   "site": "agentos/visual_history.py:677",
+   "function": "_version_ids",
+   "via": "agentos/visual_capture.py:637",
+   "rules": [
+    "cost",
+    "filter_rows"
+   ],
+   "statement": "SELECT count(*) AS n FROM graph_nodes WHERE workspace_id=$1 AND project_id=$2 AND type='Evidence' AND convert_from(payload,'UTF8')::jsonb->>'kind'='visual_versi"
+  }
+ ]
+}

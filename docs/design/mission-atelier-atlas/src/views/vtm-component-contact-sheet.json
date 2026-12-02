@@ -1,0 +1,20 @@
+{
+  "id": "view-vtm-component-contact-sheet",
+  "kind": "view",
+  "name": "Visual history · Component contact sheet",
+  "band": "views",
+  "order": -300,
+  "description": "Nine native Figma component sets for Versions, comparison, attribution, protected qualities, and recovery.",
+  "variants": ["Future feature design authority"],
+  "surfaces": ["shared"],
+  "states": ["neutral"],
+  "dimensions": "1440 × 2079",
+  "figma_node": "156:2",
+  "runtime_status": "Design authority for later implementation · not promoted into official product pages",
+  "preview": {
+    "type": "reference-image",
+    "src": "../visual-time-machine-agent-blame/figma-proof/component-contact-sheet.png",
+    "alt": "Visual history and Agent Blame component contact sheet"
+  },
+  "related": ["visual-version-card", "agent-blame-attribution", "visual-recovery-consequence"]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "view-vtm-candidates",
+  "kind": "view",
+  "name": "Canvas · Multi-candidate directions",
+  "band": "views",
+  "order": -293,
+  "description": "Product-named directions with normalized captures, observed evidence, limitations, and secondary engine provenance.",
+  "variants": ["Three candidate directions"],
+  "surfaces": ["web"],
+  "states": ["ready"],
+  "dimensions": "1440 × 1024",
+  "figma_node": "164:205",
+  "runtime_status": "Future implementation design authority",
+  "preview": {
+    "type": "reference-image",
+    "src": "../visual-time-machine-agent-blame/figma-proof/multi-candidate-gallery.png",
+    "alt": "Three visual candidate directions under one normalized comparison protocol"
+  },
+  "related": ["visual-version-card", "visual-compare-identity", "flow-vtm-candidate-selection"]
+}

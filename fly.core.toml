@@ -1,0 +1,89 @@
+# Agent OS Linux core: one Fly Machine, one durable volume, reachable over the
+# tailnet only. Plan: corpus/plans/2026-09-24-persistent-linux-core.md.
+#
+#   fly deploy --config fly.core.toml --app agentos-core
+#
+# There is deliberately no [http_service] and no [[services]] block: Fly
+# allocates no public address and opens no port. The API is published by the
+# Machine's own tailscaled (`tailscale serve` -> 127.0.0.1:4747), exactly as
+# jammy publishes it today. Secrets (TS_AUTHKEY, AGENTOS_AGENT_TOKEN) are set
+# with `fly secrets set`, never here.
+
+app = "agentos-core"
+primary_region = "lax"
+kill_signal = "SIGTERM"
+# The supervisor stops worker, serve, then PostgreSQL in order; give it time.
+kill_timeout = "90s"
+# Headroom for serve's observed 2-3 GB growth before the leak fix lands.
+swap_size_mb = 2048
+
+[build]
+  dockerfile = "containers/core/Dockerfile"
+
+[env]
+  AGENTOS_VOLUME = "/data"
+  AGENTOS_STATE_ROOT = "/data/agentos"
+  # First boot restores from this directory when it exists beside an
+  # i-am-the-only-writer file; otherwise an empty root refuses to start.
+  AGENTOS_CORE_CHECKPOINT = "/data/restore/checkpoint"
+  AGENTOS_CORE_REQUIRE_CHECKPOINT = "1"
+  # Guarded verification runs on a disposable, credential-free Machine in
+  # this app (agentos/runner/fly_verify.py); the core runs no candidate code.
+  AGENTOS_FLY_CHECK_APP = "agentos-check-cell"
+  AGENTOS_FLY_CHECK_IMAGE = "registry.fly.io/agentos-exec-claude:worker-9b7402f79334@sha256:67de12f1a9101055b0407de604484827aa04ec3d76a4a89f709bc12b78d1f576"
+  # The merge gate runs its shards on Fly gate Machines, never on the core
+  # (the core holds the database and credentials). The per-candidate gate
+  # image is built by Fly's remote builder (flyctl); no local fallback.
+  AGENTOS_FLY_GATE_APP = "agentos-stage1-probe"
+  AGENTOS_FLY_GATE_IMAGE = "registry.fly.io/agentos-stage1-probe"
+  AGENTOS_FLY_GATE_REGION = "lax"
+  AGENTOS_FLY_GATE_REQUIRED = "1"
+  # The core's own deploy driver clones this repository to gate and release
+  # origin/main (agentos/core_release.py), only while the policy key
+  # deploy.core_auto_release is on.
+  AGENTOS_CORE_RELEASE_REPOSITORY = "btmerr/agent-os-v1"
+  AGENTOS_CORE_TAILSCALE = "1"
+  # The node key lives beside the state root, so emptying the root for the
+  # cutover restore keeps the tailnet identity (agentos/core_supervisor.py).
+  AGENTOS_TAILSCALE_STATE = "/data/tailscale"
+  AGENTOS_TS_HOSTNAME = "agentos-core"
+  AGENTOS_TS_IDENTITY = "owner@example.com"
+  AGENTOS_PUBLIC_URL = "https://agentos-core.example.ts.net"
+  # Fixed shared-buffer allocation; assess it against the configured VM size.
+  AGENTOS_POSTGRES_SHARED_BUFFERS = "2GB"
+  # Serve posture (tools/deploy_posture.env). The rehearsal overrides
+  # AGENTOS_DISABLED_ENGINES with every engine so nothing can dispatch.
+  AGENTOS_DISABLED_ENGINES = "hermes"
+  AGENTOS_REPO_SLOTS = "default=5"
+
+[[mounts]]
+  source = "agentos_core_data"
+  destination = "/data"
+  initial_size = "40gb"
+
+# performance-8x with 16 GB (owner decision 2026-11-14): PostgreSQL and the
+# serve, worker, Brain and watchdog processes shared 4 CPUs, load ran 5-6 at
+# steady state and above 40 under memory pressure, and statement timeouts
+# followed the load. Dedicated CPUs since 2026-10-11 (owner decision): on
+# shared-cpu-8x the core spent its CPU credits under its own background
+# reports, ran at 75% steal and about 1/30 of a Mac's speed.
+[[vm]]
+  size = "performance-8x"
+  memory = "16gb"
+
+[[restart]]
+  policy = "always"
+
+# The supervisor answers this on the Machine's private address from a cache
+# of serve's /api/v1/readiness, probed over loopback every 5 s with a 2 s
+# timeout; ready means a 200 at most 45 s old (agentos/core_supervisor.py
+# ReadinessRelay). Serve itself binds 127.0.0.1 only.
+[checks]
+  [checks.readiness]
+    type = "http"
+    port = 4748
+    path = "/api/v1/readiness"
+    method = "GET"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "300s"

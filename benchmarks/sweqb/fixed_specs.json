@@ -1,0 +1,350 @@
+{
+ "0xERR0R__blocky-2016": {
+  "delivery": {
+   "title": "Fix 0xERR0R__blocky-2016"
+  },
+  "excluded_scope": [
+   "unrelated refactors",
+   "dependency upgrades",
+   "test deletions or weakening",
+   "changes outside the issue's behavior",
+   "gating completion on the repository's full test suite: it carries Linux-specific assertions (network error strings) that fail on this macOS host regardless of the change; run the declared verification_commands and the tests the change touches \u2014 canonical full-suite verification happens downstream in the task's own Linux container"
+  ],
+  "goal": "Fix the reported defect in 0xERR0R/blocky: clientGroupsBlock group references not validated",
+  "included_scope": [
+   "Fix exactly the defect the issue describes in 0xERR0R/blocky"
+  ],
+  "instructions": "Use repository evidence; do not ask questions. Work only from this specification and the checked-out repository. PLATFORM NOTE: this repository's full test suite carries Linux-specific assertions that fail on this macOS host regardless of your change (network error-string tests and similar). Do not gate completion on the full suite: run the declared verification_commands and the specific tests your change touches; canonical full-suite verification happens downstream in the task's own Linux container.",
+  "issue": "clientGroupsBlock group references not validated\nFirst of all, thanks for the great project!\n\nHowever, today I noticed I renamed a block group in `denylists`, but forgot to update the reference in `clientGroupsBlock`:\n```yaml\nblocking:\n  blockType: zeroIP\n  denylists:\n    base:\n      - https://...\n    extra:\n      - https://...\n\n  clientGroupsBlock:\n    default:\n      - base\n      - nonexisting\n```\n\nUnfortunately, it seems Blocky isn't validating the list references in `clientGroupsBlock` do actually exist as allowlist/denylist\n\nUnless it's by design, can a validation be added? I would be happy raise a PR if you prefer (I have Golang experience, but not with this project).\n\n## Copilot suggestion\n\nIn case it would help, Copilot's 2 cents:\n\nTo validate the referenced block groups in [clientGroupsBlock](vscode-file://vscode-app/usr/share/code/resources/app/out/vs/code/electron-browser/workbench/workbench.html), you need to check that all groups referenced in [ClientGroupsBlock](vscode-file://vscode-app/usr/share/code/resources/app/out/vs/code/electron-browser/workbench/workbench.html) actually exist in either [Denylists](vscode-file://vscode-app/usr/share/code/resources/app/out/vs/code/electron-browser/workbench/workbench.html) or [Allowlists](vscode-file://vscode-app/usr/share/code/resources/app/out/vs/code/electron-browser/workbench/workbench.html). Based on the codebase, here's what needs to be changed:\n\n### Add Validation in the Configuration\n\nThe validation should be added in the [NewBlockingResolver](vscode-file://vscode-app/usr/share/code/resources/app/out/vs/code/electron-browser/workbench/workbench.html) function or in the configuration validation. Here's the recommended approach:\n\n```golang\n// ...existing code...\nfunc NewBlockingResolver(ctx context.Context,\n    cfg config.Blocking,\n    redis *redis.Client,\n    bootstrap *Bootstrap,\n) (r *BlockingResolver, err error) {\n    blockHandler, err := createBlockHandler(cfg)\n    if err != nil {\n        return nil, fmt.Errorf(\"failed to create block handler: %w\", err)\n    }\n\n    // Validate that all groups referenced in ClientGroupsBlock exist\n    if err := validateClientGroupsBlock(cfg); err != nil {\n        return nil, err\n    }\n\n    downloader := lists.NewDownloader(cfg.Loading.Downloads, bootstrap.NewHTTPTransport())\n    // ...existing code...\n}\n\nfunc validateClientGroupsBlock(cfg config.Blocking) error {\n    // Collect all defined groups\n    definedGroups := make(map[string]bool)\n    for group := range cfg.Denylists {\n        definedGroups[group] = true\n    }\n    for group := range cfg.Allowlists {\n        definedGroups[group] = true\n    }\n\n    // Check all referenced groups\n    for clientIdentifier, groups := range cfg.ClientGroupsBlock {\n        for _, group := range groups {\n            if !definedGroups[group] {\n                return fmt.Errorf(\"clientGroupsBlock references unknown group '%s' for client '%s'. Available groups: %v\",\n                    group, clientIdentifier, maps.Keys(definedGroups))\n            }\n        }\n    }\n\n    return nil\n}\n// ...existing code...\n```\n\n### Alternative: Add to Config Validation\n\nYou could also add this validation to the [Blocking](vscode-file://vscode-app/usr/share/code/resources/app/out/vs/code/electron-browser/workbench/workbench.html) configuration struct:\n\n```golang\n// ...existing code...\n\n// Validate checks that all referenced groups exist\nfunc (c *Blocking) Validate() error {\n    definedGroups := make(map[string]bool)\n    for group := range c.Denylists {\n        definedGroups[group] = true\n    }\n    for group := range c.Allowlists {\n        definedGroups[group] = true\n    }\n\n    for clientIdentifier, groups := range c.ClientGroupsBlock {\n        for _, group := range groups {\n            if !definedGroups[group] {\n                return fmt.Errorf(\"clientGroupsBlock references unknown group '%s' for client '%s'\",\n                    group, clientIdentifier)\n            }\n        }\n    }\n\n    return nil\n}\n// ...existing code...\n```\n\nThe validation ensures that every group name listed in [ClientGroupsBlock](vscode-file://vscode-app/usr/share/code/resources/app/out/vs/code/electron-browser/workbench/workbench.html) (like \"gr1\", \"defaultGroup\", \"ads\", etc.) must have a corresponding entry in either the [Denylists](vscode-file://vscode-app/usr/share/code/resources/app/out/vs/code/electron-browser/workbench/workbench.html) or [Allowlists](vscode-file://vscode-app/usr/share/code/resources/app/out/vs/code/electron-browser/workbench/workbench.html) maps. This prevents runtime errors when trying to match domains against non-existent groups.",
+  "limits": {
+   "max_diff_lines": 1200,
+   "max_files": 12,
+   "timeout_seconds": 1800
+  },
+  "network": true,
+  "outcome": "The defect the issue describes no longer occurs, and the official public test command passes for the fixed behavior without regressing the rest of the suite.",
+  "success_criteria": [
+   "The behavior the issue describes (clientGroupsBlock group references not validated) is fixed",
+   "The official public test command exits successfully",
+   "No existing passing behavior regresses"
+  ],
+  "verification_commands": [
+   [
+    "go",
+    "build",
+    "./..."
+   ],
+   [
+    "git",
+    "diff",
+    "--check"
+   ]
+  ],
+  "why": "Software Quality Bench cell: 0xERR0R__blocky-2016",
+  "writable_paths": [
+   "."
+  ]
+ },
+ "Automattic__harper-2962": {
+  "delivery": {
+   "title": "Fix Automattic__harper-2962"
+  },
+  "excluded_scope": [
+   "unrelated refactors",
+   "dependency upgrades",
+   "test deletions or weakening",
+   "changes outside the issue's behavior",
+   "gating completion on the repository's full test suite: it carries Linux-specific assertions (network error strings) that fail on this macOS host regardless of the change; run the declared verification_commands and the tests the change touches \u2014 canonical full-suite verification happens downstream in the task's own Linux container"
+  ],
+  "goal": "Fix the reported defect in Automattic/harper: Flag mixing up \"flaunt\" and \"flout\"",
+  "included_scope": [
+   "Fix exactly the defect the issue describes in Automattic/harper"
+  ],
+  "instructions": "Use repository evidence; do not ask questions. Work only from this specification and the checked-out repository. PLATFORM NOTE: this repository's full test suite carries Linux-specific assertions that fail on this macOS host regardless of your change (network error-string tests and similar). Do not gate completion on the full suite: run the declared verification_commands and the specific tests your change touches; canonical full-suite verification happens downstream in the task's own Linux container.",
+  "issue": "Flag mixing up \"flaunt\" and \"flout\"\n**\"Flaunt\"** means to show off / be ostentatious. **\"Flout\"** means to openly ignore rules.\n\nThis doesn't seem to be common on GitHub but on the wider internet \"flaunt\" is a very common mistake where \"flout\" is obviously meant. (The reverse is nowhere near as common.)\n\n- He **flaunted** US bankruptcy laws for personal gain.\n- It's got a Kirk-esque captain who **flaunts** the rules in favour of 'getting her done' and who is fiercely loyal to his people.\n- That's what deranged scientists **flaunting** the laws of God and Man are for\n- While a lot of users have genuine trouble writing questions up in English, some seem to **flaunt** the basic rules of punctuation and grammar.",
+  "limits": {
+   "max_diff_lines": 1200,
+   "max_files": 12,
+   "timeout_seconds": 1800
+  },
+  "network": true,
+  "outcome": "The defect the issue describes no longer occurs, and the official public test command passes for the fixed behavior without regressing the rest of the suite.",
+  "success_criteria": [
+   "The behavior the issue describes (Flag mixing up \"flaunt\" and \"flout\") is fixed",
+   "The official public test command exits successfully",
+   "No existing passing behavior regresses"
+  ],
+  "verification_commands": [
+   [
+    "cargo",
+    "check",
+    "--quiet"
+   ],
+   [
+    "git",
+    "diff",
+    "--check"
+   ]
+  ],
+  "why": "Software Quality Bench cell: Automattic__harper-2962",
+  "writable_paths": [
+   "."
+  ]
+ },
+ "Automattic__harper-2973": {
+  "delivery": {
+   "title": "Fix Automattic__harper-2973"
+  },
+  "excluded_scope": [
+   "unrelated refactors",
+   "dependency upgrades",
+   "test deletions or weakening",
+   "changes outside the issue's behavior",
+   "gating completion on the repository's full test suite: it carries Linux-specific assertions (network error strings) that fail on this macOS host regardless of the change; run the declared verification_commands and the tests the change touches \u2014 canonical full-suite verification happens downstream in the task's own Linux container"
+  ],
+  "goal": "Fix the reported defect in Automattic/harper: Need to flag \"verse\" used as a verb related to \"versus\"",
+  "included_scope": [
+   "Fix exactly the defect the issue describes in Automattic/harper"
+  ],
+  "instructions": "Use repository evidence; do not ask questions. Work only from this specification and the checked-out repository. PLATFORM NOTE: this repository's full test suite carries Linux-specific assertions that fail on this macOS host regardless of your change (network error-string tests and similar). Do not gate completion on the full suite: run the declared verification_commands and the specific tests your change touches; canonical full-suite verification happens downstream in the task's own Linux container.",
+  "issue": "Need to flag \"verse\" used as a verb related to \"versus\"\nThe English word **versus** is a preposition, meaning it can come before nouns and noun phrases.\n\nBut some younger and/or foreign speakers of English treat it as a verb:\n- We were having that discussion last night about train ride **verse** plane ride.\n- A game of Morra, with 3 different AI you can **verse** against.\n- This will make you switch to Smite and Fanatisim if you are **versing** a particular boss.\n- Welcome to rock, paper, scissors, where you will **verse** a computer, and the first one to win 3 rounds, wins\n- In my last 5 games as a solo I have **versed** both duos and trios in every game.\n- Newer players never **versed** Torch in his OP state so its really funny cos they dont even know what his kit does fully, since they never **vs** him.\n- I want the function to take input from the user who will type in the name of 2 teams they want to **verse** each other\n- I'm making my first ever project which is a dice game in pygame where you press the y key to roll a dice and you **verse** the computer\n- I'm writing a code where I am **versing** the computer.\n- The player is **versing** a PC and the results of the game are based on the 2 values.\n- Is there any disadvantages to it **verses** the standard pipeline or the semantic proposal?\n- Utilizing this method you can see how many adoptable dogs are house trained in the U.S. **verses** those that are not.\n- Balancing the amount of work on it **verses** other work, but should now be able to make progress.\n- That 10% could ruin that extension even though there might be 100k actually using it **verses** only 4k from the 80% of 5k extension.\n- Teams in Group1 does NOT **verse** teams in Group3\n- Teams in Group1 **verses** every other team in Group 1 twice (Eg. 1v2, 2v1, 1v3, 3v1, 1v4, 4v1, 1v5, 5v1.....)\n- This same rule applies to teams in Group3 as they **verse** other teams in Group3\n- Teams in Group2 **verse** every other team once.\n- I also added Lichess api functionality so that you can **verse** the bot online.\n- This is a Tic Tac Toe bot, where you can **verse** it either starting or going second.\n- If you want to manually test improvement, you can **verse** your current bot against an older version and see who comes out on top.\n- A web game where you **verse** your friends and test your reflexes.\n- You will be **versing** the computer, Good luck!\n- ... the team they are **versing**.\n\nWhen misused this way it is spelled **\"verses\"** in the third-person singular present, which is a different English word, a plural noun, so doesn't invoke spellcheck.\n- **\"versed\"** also passes spellcheck because it's also a different word, most commonly seen in the phrase \"well-versed\".\n- **\"verse\"**, used as the lemma is of course also a word, a singular noun.\n- **\"versing\"** is archaic. We can probably remove it from the dictionary.\n- **\"verses\"** may be used as a verb form and as a misspelling for the preposition.\n\nBecause most of the inflections are already English words, context will be essential to disambiguate whether it's an error or legitimate use.\n\nSuggested replacements could be: **face**, **challenge**, **play against**, **compete against**.",
+  "limits": {
+   "max_diff_lines": 1200,
+   "max_files": 12,
+   "timeout_seconds": 1800
+  },
+  "network": true,
+  "outcome": "The defect the issue describes no longer occurs, and the official public test command passes for the fixed behavior without regressing the rest of the suite.",
+  "success_criteria": [
+   "The behavior the issue describes (Need to flag \"verse\" used as a verb related to \"versus\") is fixed",
+   "The official public test command exits successfully",
+   "No existing passing behavior regresses"
+  ],
+  "verification_commands": [
+   [
+    "cargo",
+    "check",
+    "--quiet"
+   ],
+   [
+    "git",
+    "diff",
+    "--check"
+   ]
+  ],
+  "why": "Software Quality Bench cell: Automattic__harper-2973",
+  "writable_paths": [
+   "."
+  ]
+ },
+ "Automattic__mongoose-15534": {
+  "delivery": {
+   "title": "Fix Automattic__mongoose-15534"
+  },
+  "excluded_scope": [
+   "unrelated refactors",
+   "dependency upgrades",
+   "test deletions or weakening",
+   "changes outside the issue's behavior",
+   "gating completion on the repository's full test suite: it carries Linux-specific assertions (network error strings) that fail on this macOS host regardless of the change; run the declared verification_commands and the tests the change touches \u2014 canonical full-suite verification happens downstream in the task's own Linux container"
+  ],
+  "goal": "Fix the reported defect in Automattic/mongoose: Mongoose connection is getting force closed unintentionally",
+  "included_scope": [
+   "Fix exactly the defect the issue describes in Automattic/mongoose"
+  ],
+  "instructions": "Use repository evidence; do not ask questions. Work only from this specification and the checked-out repository. PLATFORM NOTE: this repository's full test suite carries Linux-specific assertions that fail on this macOS host regardless of your change (network error-string tests and similar). Do not gate completion on the full suite: run the declared verification_commands and the specific tests your change touches; canonical full-suite verification happens downstream in the task's own Linux container.",
+  "issue": "Mongoose connection is getting force closed unintentionally\n### Prerequisites\n\n- [x] I have written a descriptive issue title\n- [x] I have searched existing issues to ensure the bug has not already been reported\n\n\n### Mongoose version\n\n8.16.3\n\n### Node.js version\n\n20.x\n\n### MongoDB server version\n\n7.0.15\n\n### Typescript version (if applicable)\n\n_No response_\n\n### Description\n\nCalling `mongoose.disconnect()` or `mongoose.connection.close()` when there's another connection created via `useDb()` causes the current mongoose instance to be marked as force closed and then becomes completely unusable.\n\n### Steps to Reproduce\n\nConsider the following code:\n\n```js\nimport mongoose from 'mongoose';\n\nconst schema = new mongoose.Schema({\n  name: String,\n  age: Number,\n});\nconst User = mongoose.model('User', schema);\n\nmongoose.connect('mongodb://localhost:27017/mydatabase');\nconst anotherConnection = mongoose.connection.useDb('anotherDatabase');\n\nconsole.log(await User.create({ name: 'Alice', age: 30 }));\n\nawait mongoose.connection.close()\nawait mongoose.connect('mongodb://localhost:27017/mydatabase');\n\nconsole.log(await User.findOne({ name: 'Alice', age: 30 }));\n```\n\nThe last call to `findOne()` errors with the following:\n\n```js\n/private/tmp/mongoose-force-connection/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:115\n      const error = new MongooseError('Connection was force closed');\n                    ^\n\nMongooseError: Connection was force closed\n    at NativeCollection.<computed> [as findOne] (/private/tmp/mongoose-force-connection/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:115:21)\n    at model.Query._findOne (/private/tmp/mongoose-force-connection/node_modules/mongoose/lib/query.js:2687:45)\n    at model.Query.exec (/private/tmp/mongoose-force-connection/node_modules/mongoose/lib/query.js:4604:80)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async <anonymous> (/private/tmp/mongoose-force-connection/index.ts:17:13)\n\nNode.js v20.19.0\n```\n\nThe issue is also present when using `mongoose.disconnect()` instead of `mongoose.connection.close()`.\n\n---------\n\nI spent some time on Friday following the code through and I've figured out why this is happening: it is related to `useDb()` and the internal creation of the `otherDbs` storage. To help with debugging this, I've added the following console.log statement [here](https://github.com/Automattic/mongoose/blob/0a6a199d3f26e8095bb0a9145788a935b7657032/lib/connection.js#L1326) in the code:\n\n```js\nconsole.log('this.otherDbs', this.otherDbs.map(db => db.name));\n```\n\n1. When we call connection.close(), it hits this code path:\n\nhttps://github.com/Automattic/mongoose/blob/0a6a199d3f26e8095bb0a9145788a935b7657032/lib/connection.js#L1203-L1226\n\n2. This internally calls `this._close()`:\n\nhttps://github.com/Automattic/mongoose/blob/0a6a199d3f26e8095bb0a9145788a935b7657032/lib/connection.js#L1236\n\nIf you are already connected (which we are), that comes through into here and calls `this.onClose()`:\n\nhttps://github.com/Automattic/mongoose/blob/0a6a199d3f26e8095bb0a9145788a935b7657032/lib/connection.js#L1264\n\n3. Then `onClose` interates through `this.otherDbs` and calls close again:\n\nhttps://github.com/Automattic/mongoose/blob/0a6a199d3f26e8095bb0a9145788a935b7657032/lib/connection.js#L1328\n\nThis time with the following arguments:\n\n```js\ndb.close({ force: force, skipCloseClient: true })\n```\n\nLog output is this, showing `otherDbs` as the second connection:\n\n```js\nthis.otherDbs [ 'second-database' ]\n```\n\nThis loops us back around to step 1 again, then when we get to step 3, we get this log output:\n\n```js\nthis.otherDbs [ 'first-database' ]\n```\n\n--------\nI believe this to be the source of the bug. connection.close() is getting called 3 times in total, the 3rd and final time is being marked as a force close. The calls to close look like this:\n\n```js\n// This is the only one from my code\nmongoose.connection.close()\n\n// The first time `onClose`, force: undefined because it wasn't passed to `close()` originally\n// The `db` instance here is the `second-database` connection\ndb.close({ force: undefined, skipCloseClient: true })\n\n// The second time `onClose`, force value is nested due to the previous call\n// The `db` instance here is the `first-database` connection again\ndb.close({ force: { force: undefined, skipCloseClient: true }, skipCloseClient: true })\n```\n\nYou can see the `force` property from the 2nd call is getting passed through and nested on the 3rd. It's this final call that is causing this conditional to be true:\n\nhttps://github.com/Automattic/mongoose/blob/0a6a199d3f26e8095bb0a9145788a935b7657032/lib/connection.js#L1208-L1210\n\nWhich finally sets `this.$wasForceClosed = true`. Any subsequent attempt to use mongoose methods then hit this line in the driver saying that \"Connection was force closed\":\n\nhttps://github.com/Automattic/mongoose/blob/0a6a199d3f26e8095bb0a9145788a935b7657032/lib/drivers/node-mongodb-native/collection.js#L115\n\n### Expected Behavior\n\nThe above code should work as expected, `$wasForceClosed` should not be getting set to `true` when it is not provided to `mongoose.connection.close()`.\n\nI have found a workaround which is to provide `noListener: true` as an option to the `useDb()` call:\n\n```js\nconst anotherConnection = mongoose.connection.useDb('second-database', { noListener: true });\n```\n\nThis in effect just means the second database connection never gets saved into `otherDbs` at all:\n\nhttps://github.com/Automattic/mongoose/blob/0a6a199d3f26e8095bb0a9145788a935b7657032/lib/drivers/node-mongodb-native/connection.js#L121-L124\n\nThis works for my case, but this seems like a bug in mongoose.",
+  "limits": {
+   "max_diff_lines": 1200,
+   "max_files": 12,
+   "timeout_seconds": 1800
+  },
+  "network": true,
+  "outcome": "The defect the issue describes no longer occurs, and the official public test command passes for the fixed behavior without regressing the rest of the suite.",
+  "success_criteria": [
+   "The behavior the issue describes (Mongoose connection is getting force closed unintentionally) is fixed",
+   "The official public test command exits successfully",
+   "No existing passing behavior regresses"
+  ],
+  "verification_commands": [
+   [
+    "git",
+    "diff",
+    "--check"
+   ]
+  ],
+  "why": "Software Quality Bench cell: Automattic__mongoose-15534",
+  "writable_paths": [
+   "."
+  ]
+ },
+ "Milkdown__milkdown-2041": {
+  "delivery": {
+   "title": "Fix Milkdown__milkdown-2041"
+  },
+  "excluded_scope": [
+   "unrelated refactors",
+   "dependency upgrades",
+   "test deletions or weakening",
+   "changes outside the issue's behavior",
+   "gating completion on the repository's full test suite: it carries Linux-specific assertions (network error strings) that fail on this macOS host regardless of the change; run the declared verification_commands and the tests the change touches \u2014 canonical full-suite verification happens downstream in the task's own Linux container"
+  ],
+  "goal": "Fix the reported defect in Milkdown/milkdown: [Bug] MD files containing HTML tags cannot be fully rendered",
+  "included_scope": [
+   "Fix exactly the defect the issue describes in Milkdown/milkdown"
+  ],
+  "instructions": "Use repository evidence; do not ask questions. Work only from this specification and the checked-out repository. PLATFORM NOTE: this repository's full test suite carries Linux-specific assertions that fail on this macOS host regardless of your change (network error-string tests and similar). Do not gate completion on the full suite: run the declared verification_commands and the specific tests your change touches; canonical full-suite verification happens downstream in the task's own Linux container.",
+  "issue": "[Bug] MD files containing HTML tags cannot be fully rendered\n### Initial checklist\n\n- [x] I agree to follow the [code of conduct](https://github.com/Saul-Mirone/milkdown/blob/main/CODE_OF_CONDUCT.md)\n- [x] I searched [issues](hhttps://github.com/Saul-Mirone/milkdown/issues) and [discussions](https://github.com/Saul-Mirone/milkdown/discussions) and couldn\u2019t find anything (or linked relevant results below)\n\n### Affected packages and versions\n\n^7.15.1\n\n### Link to runnable example\n\n_No response_\n\n### Steps to reproduce\n\nWhen opening certain files containing HTML tags, some content cannot be displayed. This issue has been reported by users in our milkdown based desktop software\n\nhttps://github.com/Auto-Plugin/milkup/issues/5\n\n### Expected behavior\n\n- Should be rendered in HTML tag style\n- Or render directly as a string\n- Or render in the form of code blocks\n\n### Actual behavior\n\nRender as blank\n\n### Runtime\n\nElectron\n\n### OS\n\nWindows\n\n### Build and bundle tools\n\nVite",
+  "limits": {
+   "max_diff_lines": 1200,
+   "max_files": 12,
+   "timeout_seconds": 1800
+  },
+  "network": true,
+  "outcome": "The defect the issue describes no longer occurs, and the official public test command passes for the fixed behavior without regressing the rest of the suite.",
+  "success_criteria": [
+   "The behavior the issue describes ([Bug] MD files containing HTML tags cannot be fully rendered) is fixed",
+   "The official public test command exits successfully",
+   "No existing passing behavior regresses"
+  ],
+  "verification_commands": [
+   [
+    "git",
+    "diff",
+    "--check"
+   ]
+  ],
+  "why": "Software Quality Bench cell: Milkdown__milkdown-2041",
+  "writable_paths": [
+   "."
+  ]
+ },
+ "MultiQC__MultiQC-3242": {
+  "delivery": {
+   "title": "Fix MultiQC__MultiQC-3242"
+  },
+  "excluded_scope": [
+   "unrelated refactors",
+   "dependency upgrades",
+   "test deletions or weakening",
+   "changes outside the issue's behavior",
+   "gating completion on the repository's full test suite: it carries Linux-specific assertions (network error strings) that fail on this macOS host regardless of the change; run the declared verification_commands and the tests the change touches \u2014 canonical full-suite verification happens downstream in the task's own Linux container"
+  ],
+  "goal": "Fix the reported defect in MultiQC/MultiQC: Custom content description missing when grouping sections",
+  "included_scope": [
+   "Fix exactly the defect the issue describes in MultiQC/MultiQC"
+  ],
+  "instructions": "Use repository evidence; do not ask questions. Work only from this specification and the checked-out repository. PLATFORM NOTE: this repository's full test suite carries Linux-specific assertions that fail on this macOS host regardless of your change (network error-string tests and similar). Do not gate completion on the full suite: run the declared verification_commands and the specific tests your change touches; canonical full-suite verification happens downstream in the task's own Linux container.",
+  "issue": "Custom content description missing when grouping sections\n### Description of bug\n\nWhen using custom content, the \"description\" of the child section is missing when a parent is specified. (To be exact, this  happens when `parent_name` is set, even if no `parent_id` or `parent_description` are specified).\n\nThe documentation for this feature: https://docs.seqera.io/multiqc/custom_content#grouping-sections-and-subsections\n\n### File that triggers the error\n\n[minimal example.zip](https://github.com/user-attachments/files/20345024/minimal.example.zip)\n\n### MultiQC Error log\n\n```console\nmultiqc -f .\n\n/// MultiQC \ud83d\udd0d v1.28\n\n       file_search | Search path: ~/tmp/multiqc-bug/with-parent\n         searching | \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 100% 2/2  \n    custom_content | mqc_expression_unstranded: Found 1 samples (PlotType.TABLE)\n     write_results | Data        : multiqc_data   (overwritten)\n     write_results | Report      : multiqc_report.html   (overwritten)\n           multiqc | MultiQC complete\n```\n\n### Before submitting\n\n- [x] I have read the [troubleshooting documentation](https://docs.seqera.io/multiqc/usage/troubleshooting/).\n- [x] I am using the latest release of MultiQC.\n- [x] I have included a full MultiQC log, not truncated.\n- [x] I have attached an input file (**.zip** if necessary) that triggers the error.",
+  "limits": {
+   "max_diff_lines": 1200,
+   "max_files": 12,
+   "timeout_seconds": 1800
+  },
+  "network": true,
+  "outcome": "The defect the issue describes no longer occurs, and the official public test command passes for the fixed behavior without regressing the rest of the suite.",
+  "success_criteria": [
+   "The behavior the issue describes (Custom content description missing when grouping sections) is fixed",
+   "The official public test command exits successfully",
+   "No existing passing behavior regresses"
+  ],
+  "verification_commands": [
+   [
+    "git",
+    "diff",
+    "--check"
+   ]
+  ],
+  "why": "Software Quality Bench cell: MultiQC__MultiQC-3242",
+  "writable_paths": [
+   "."
+  ]
+ },
+ "NVIDIA__NemoClaw-330": {
+  "delivery": {
+   "title": "Fix NVIDIA__NemoClaw-330"
+  },
+  "excluded_scope": [
+   "unrelated refactors",
+   "dependency upgrades",
+   "test deletions or weakening",
+   "changes outside the issue's behavior",
+   "gating completion on the repository's full test suite: it carries Linux-specific assertions (network error strings) that fail on this macOS host regardless of the change; run the declared verification_commands and the tests the change touches \u2014 canonical full-suite verification happens downstream in the task's own Linux container"
+  ],
+  "goal": "Fix the reported defect in NVIDIA/NemoClaw: [Security] NVIDIA API key exposed in process list when creating inference provider",
+  "included_scope": [
+   "Fix exactly the defect the issue describes in NVIDIA/NemoClaw"
+  ],
+  "instructions": "Use repository evidence; do not ask questions. Work only from this specification and the checked-out repository. PLATFORM NOTE: this repository's full test suite carries Linux-specific assertions that fail on this macOS host regardless of your change (network error-string tests and similar). Do not gate completion on the full suite: run the declared verification_commands and the specific tests your change touches; canonical full-suite verification happens downstream in the task's own Linux container.",
+  "issue": "[Security] NVIDIA API key exposed in process list when creating inference provider\nDuring onboarding, `openshell provider create` is called with the API key interpolated directly into the shell command:\n\n```\nopenshell provider create --name nvidia-nim --type openai \\\n  --credential \"NVIDIA_API_KEY=${process.env.NVIDIA_API_KEY}\" ...\n```\n\nWhile this command is running, any user on the machine can see the full API key via `ps aux`. On shared systems (e.g., DGX Spark), this is a real credential exposure risk.\n\n**Expected:** Pass the credential via stdin, environment variable, or a temporary file with restricted permissions \u2014 not as a command-line argument.\n\nRelated PRs that partially address this:\n- #148 \u2014 replace shell string interpolation with argv arrays\n- #191 \u2014 use provider-specific credential environment variable",
+  "limits": {
+   "max_diff_lines": 1200,
+   "max_files": 12,
+   "timeout_seconds": 1800
+  },
+  "network": true,
+  "outcome": "The defect the issue describes no longer occurs, and the official public test command passes for the fixed behavior without regressing the rest of the suite.",
+  "success_criteria": [
+   "The behavior the issue describes ([Security] NVIDIA API key exposed in process list when creating inference provider) is fixed",
+   "The official public test command exits successfully",
+   "No existing passing behavior regresses"
+  ],
+  "verification_commands": [
+   [
+    "git",
+    "diff",
+    "--check"
+   ]
+  ],
+  "why": "Software Quality Bench cell: NVIDIA__NemoClaw-330",
+  "writable_paths": [
+   "."
+  ]
+ },
+ "NVIDIA__gpu-operator-2258": {
+  "delivery": {
+   "title": "Fix NVIDIA__gpu-operator-2258"
+  },
+  "excluded_scope": [
+   "unrelated refactors",
+   "dependency upgrades",
+   "test deletions or weakening",
+   "changes outside the issue's behavior",
+   "gating completion on the repository's full test suite: it carries Linux-specific assertions (network error strings) that fail on this macOS host regardless of the change; run the declared verification_commands and the tests the change touches \u2014 canonical full-suite verification happens downstream in the task's own Linux container"
+  ],
+  "goal": "Fix the reported defect in NVIDIA/gpu-operator: [Bug]: NVIDIADriver CRs remain stuck after deleting conflicting default CR due to missing requeue of peer NVIDIADriver r",
+  "included_scope": [
+   "Fix exactly the defect the issue describes in NVIDIA/gpu-operator"
+  ],
+  "instructions": "Use repository evidence; do not ask questions. Work only from this specification and the checked-out repository. PLATFORM NOTE: this repository's full test suite carries Linux-specific assertions that fail on this macOS host regardless of your change (network error-string tests and similar). Do not gate completion on the full suite: run the declared verification_commands and the specific tests your change touches; canonical full-suite verification happens downstream in the task's own Linux container.",
+  "issue": "[Bug]: NVIDIADriver CRs remain stuck after deleting conflicting default CR due to missing requeue of peer NVIDIADriver resources\n_**Important Note:  NVIDIA AI Enterprise customers can get support from NVIDIA Enterprise support. Please open a case [here](https://enterprise-support.nvidia.com/s/create-case)**._\n\n**Describe the bug**\nWhen multiple NVIDIADriver CRs are present, conflict validation is evaluated globally across all CR node selectors. If the default NVIDIADriver (no explicit selector) overlaps with custom CRs, custom CRs fail validation and exit reconcile without requeue.\nAfter deleting the default/conflicting CR, the previously blocked CRs do not automatically reconcile, so they remain stuck until a separate unrelated event triggers them.\n\n**To Reproduce**\nDeploy GPU Operator with default NVIDIADriver CR.\nCreate 2+ custom NVIDIADriver CRs with unique [nodeSelector](vscode-file://vscode-app/Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/code/electron-browser/workbench/workbench.html) labels.\nLabel nodes to match custom CR selectors.\nObserve custom CRs are blocked due to conflict with default CR.\nDelete the default NVIDIADriver CR.\nObserve blocked custom CRs do not progress automatically.\n\n**Expected behavior**\nDeleting/updating a NVIDIADriver CR that changes global conflict state should trigger reconciliation of other NVIDIADriver CRs so they revalidate and proceed.\n\n**Environment (please provide the following information):**\n - GPU Operator Version: v26.3.0\n - OS: ubuntu24.04, ubuntu22.04\n - Kubernetes Distro and Version: kubeadm 1.34\n\nCollecting full debug bundle (optional):\n\n```\ncurl -o must-gather.sh -L https://raw.githubusercontent.com/NVIDIA/gpu-operator/main/hack/must-gather.sh\nchmod +x must-gather.sh\n./must-gather.sh\n```\n**NOTE**: please refer to the [must-gather](https://raw.githubusercontent.com/NVIDIA/gpu-operator/main/hack/must-gather.sh) script for debug data collected.\n\nThis bundle can be submitted to us via email: **operator_feedback@nvidia.com**",
+  "limits": {
+   "max_diff_lines": 1200,
+   "max_files": 12,
+   "timeout_seconds": 1800
+  },
+  "network": true,
+  "outcome": "The defect the issue describes no longer occurs, and the official public test command passes for the fixed behavior without regressing the rest of the suite.",
+  "success_criteria": [
+   "The behavior the issue describes ([Bug]: NVIDIADriver CRs remain stuck after deleting conflicting default CR due to missing requeue of peer NVIDIADriver r) is fixed",
+   "The official public test command exits successfully",
+   "No existing passing behavior regresses"
+  ],
+  "verification_commands": [
+   [
+    "go",
+    "build",
+    "./..."
+   ],
+   [
+    "git",
+    "diff",
+    "--check"
+   ]
+  ],
+  "why": "Software Quality Bench cell: NVIDIA__gpu-operator-2258",
+  "writable_paths": [
+   "."
+  ]
+ }
+}

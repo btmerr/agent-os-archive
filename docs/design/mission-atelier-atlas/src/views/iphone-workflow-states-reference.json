@@ -1,0 +1,29 @@
+{
+  "id": "view-iphone-workflow-states-reference",
+  "kind": "view",
+  "name": "iPhone · Workflow states",
+  "band": "views",
+  "order": -213,
+  "description": "Native Work home, Building, Needs you, Ready to review, and Library Visuals states.",
+  "variants": ["Five-screen storyboard"],
+  "surfaces": ["ios"],
+  "states": ["running", "ready"],
+  "dimensions": "1795 × 876",
+  "figma_node": "94:127",
+  "figma_nodes": [
+    { "label": "Building", "node": "94:127" },
+    { "label": "Needs you", "node": "94:148" },
+    { "label": "Ready to review", "node": "94:169" },
+    { "label": "Finished", "node": "94:190" },
+    { "label": "Couldn’t finish", "node": "94:211" },
+    { "label": "Stopped", "node": "94:232" }
+  ],
+  "implementation_path": "apps/ios/",
+  "runtime_status": "Published design reference. Web and native surfaces have scoped retained proof in docs/design/work-web-proof/ and docs/design/ios-proof/current/manifest.json. These captures do not establish complete design parity or current live behavior.",
+  "preview": {
+    "type": "reference-image",
+    "src": "../work-canvas-builds/references/iphone-workflow-states.png",
+    "alt": "Five native iPhone workflow screens"
+  },
+  "related": ["view-desktop-product-surfaces-reference", "view-desktop-workflow-states-reference"]
+}

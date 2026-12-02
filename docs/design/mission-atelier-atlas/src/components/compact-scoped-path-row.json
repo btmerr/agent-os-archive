@@ -1,0 +1,1 @@
+{"id":"compact-scoped-path-row","kind":"component","name":"Compact Scoped Path Row","band":"mission","figma_node":"26:55","description":"One-column path disclosure for small screens.","variants":["Default","Expanded"],"surfaces":["mobile-web","ios"],"states":["ready","running","recovery"],"related":["scoped-path-row"]}

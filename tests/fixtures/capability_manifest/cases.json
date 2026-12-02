@@ -1,0 +1,132 @@
+{
+  "base_envelope": {
+    "writable_data": {
+      "granted": ["agentos/capability_manifest.py"],
+      "enforced": true,
+      "rationale": "approved writable roots"
+    },
+    "readable_data": {
+      "granted": ["agentos", "tests"],
+      "enforced": false,
+      "rationale": "approved readable roots"
+    },
+    "network_destinations": {
+      "granted": {"allowed": []},
+      "enforced": true,
+      "rationale": "no external network"
+    },
+    "package_channels": {
+      "granted": [],
+      "enforced": false,
+      "rationale": "no package installation"
+    },
+    "credentials_identity": {
+      "granted": {"references": []},
+      "enforced": false,
+      "rationale": "no credentials"
+    },
+    "external_mutations": {
+      "granted": [],
+      "enforced": false,
+      "rationale": "no external mutation"
+    },
+    "data_flows": {
+      "granted": [],
+      "enforced": false,
+      "rationale": "no labeled data flow"
+    },
+    "irreversible_consequences": {
+      "granted": [],
+      "enforced": false,
+      "rationale": "no irreversible action"
+    }
+  },
+  "resource_profile": {
+    "timeout_seconds": 600,
+    "memory_bytes": 1073741824,
+    "max_processes": 32
+  },
+  "cases": [
+    {
+      "id": "seatbelt_no_network",
+      "placement": "macos_seatbelt_local",
+      "network": false,
+      "expect": {"dimension": "network_destinations", "enforcement_class": "mechanical", "verdict": "admitted", "mechanism_contains": "Seatbelt"}
+    },
+    {
+      "id": "seatbelt_hostname",
+      "placement": "macos_seatbelt_local",
+      "network": true,
+      "authority": {
+        "network_destinations": {"granted": {"allowed": ["packages.example.com:443"]}, "enforced": false, "rationale": "approved package host"},
+        "package_channels": {"granted": ["https://packages.example.com/simple"], "enforced": false, "rationale": "approved Python package source"}
+      },
+      "expect": {"dimension": "network_destinations", "enforcement_class": "advisory", "verdict": "admitted", "advisory": "network_destinations"}
+    },
+    {
+      "id": "fly_hostname_package_install",
+      "placement": "fly_linux_machine",
+      "network": true,
+      "authority": {
+        "network_destinations": {"granted": {"allowed": ["registry.npmjs.org:443"]}, "enforced": false, "rationale": "approved registry host"},
+        "package_channels": {"granted": ["npm:https://registry.npmjs.org"], "enforced": false, "rationale": "approved npm source"}
+      },
+      "expect": {"dimension": "package_channels", "enforcement_class": "advisory", "verdict": "admitted", "advisory": "package_channels"}
+    },
+    {
+      "id": "owned_linux_hostname",
+      "placement": "owned_linux_host",
+      "network": true,
+      "authority": {
+        "network_destinations": {"granted": {"allowed": ["api.example.test"]}, "enforced": false, "rationale": "approved API host"}
+      },
+      "expect": {"dimension": "network_destinations", "enforcement_class": "advisory", "verdict": "admitted", "advisory": "network_destinations"}
+    },
+    {
+      "id": "xcode_hostname",
+      "placement": "owned_macos_xcode_host",
+      "network": true,
+      "authority": {
+        "network_destinations": {"granted": {"allowed": ["developer.apple.com:443"]}, "enforced": false, "rationale": "approved developer host"}
+      },
+      "expect": {"dimension": "network_destinations", "enforcement_class": "advisory", "verdict": "admitted", "advisory": "network_destinations"}
+    },
+    {
+      "id": "owned_linux_explicit_credentials",
+      "placement": "owned_linux_host",
+      "network": false,
+      "authority": {
+        "credentials_identity": {"granted": {"references": ["systemd-credential:github-app-key"]}, "enforced": true, "rationale": "approved credential reference"}
+      },
+      "expect": {"dimension": "credentials_identity", "enforcement_class": "mechanical", "verdict": "admitted", "mechanism_contains": "LoadCredential"}
+    },
+    {
+      "id": "fly_external_mutation",
+      "placement": "fly_linux_machine",
+      "network": true,
+      "authority": {
+        "network_destinations": {"granted": {"allowed": ["192.0.2.12:443"]}, "enforced": true, "rationale": "approved literal API address"},
+        "external_mutations": {"granted": ["github:create_pull_request"], "enforced": false, "rationale": "approved external operation"}
+      },
+      "expect": {"dimension": "external_mutations", "enforcement_class": "advisory", "verdict": "admitted", "advisory": "external_mutations"}
+    },
+    {
+      "id": "ambient_identity_refused",
+      "placement": "macos_seatbelt_local",
+      "network": false,
+      "authority": {
+        "credentials_identity": {"granted": "acting as the ambient execution identity", "enforced": false, "rationale": "ambient identity"}
+      },
+      "expect": {"dimension": "credentials_identity", "enforcement_class": "unsupported", "verdict": "refused", "refusal": "credentials_identity"}
+    },
+    {
+      "id": "xcode_hard_read_scope_refused",
+      "placement": "owned_macos_xcode_host",
+      "network": false,
+      "authority": {
+        "readable_data": {"granted": ["Sources", "Tests"], "enforced": true, "rationale": "hard readable roots"}
+      },
+      "expect": {"dimension": "readable_data", "enforcement_class": "advisory", "verdict": "refused", "refusal": "readable_data"}
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "agentos.control-evidence.v1",
+  "period": {"from": "2026-10-01T00:00:00+00:00", "to": "2026-11-01T00:00:00+00:00"},
+  "scope": {
+    "period": {"from": "2026-10-01T00:00:00+00:00", "to": "2026-11-01T00:00:00+00:00"},
+    "repository_root": "/synthetic/repository",
+    "builds": [
+      {"mission_id": "m-good", "pack_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+      {"mission_id": "m-self-review", "pack_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}
+    ],
+    "truncated": false
+  },
+  "builds_in_period": 2,
+  "controls": [
+    {
+      "id": "C1", "title": "Approved before run", "rule": "approved_before_run", "status": "met",
+      "evidence": [{"mission_id": "m-good", "nodes": ["node-approval", "node-answer"]}],
+      "omissions": []
+    },
+    {
+      "id": "C2", "title": "Independent review", "rule": "independently_reviewed", "status": "omissions",
+      "evidence": [{"mission_id": "m-good", "nodes": ["node-run", "node-review"]}],
+      "omissions": [{"mission_id": "m-self-review", "reason": "delivered without a review by a different engine"}]
+    },
+    {
+      "id": "C3", "title": "No open blocking findings", "rule": "no_open_blocking_findings", "status": "met",
+      "evidence": [{"finding": "ffffffffffffffffffffffff", "status": "fixed", "severity": "high"}],
+      "omissions": []
+    }
+  ],
+  "met": 2,
+  "not_met": ["C2"]
+}

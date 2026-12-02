@@ -1,0 +1,25 @@
+# Boolean-return ladder → return expr.
+# if cond: return True else: return False → return bool(cond)
+# if cond: return False else: return True → return not (cond)
+# Both forms evaluate $COND exactly once and always yield a bool, even when
+# $COND is not itself a comparison (e.g. an int, container, or an object
+# with custom __bool__/__eq__).
+id: boolean-return-ladder
+language: python
+rule:
+  pattern: |
+    if $COND:
+        return True
+    else:
+        return False
+fix: 'return bool($COND)'
+---
+id: boolean-return-ladder
+language: python
+rule:
+  pattern: |
+    if $COND:
+        return False
+    else:
+        return True
+fix: 'return not ($COND)'

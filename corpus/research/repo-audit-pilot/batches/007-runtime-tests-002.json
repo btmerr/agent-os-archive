@@ -1,0 +1,286 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "a107f1d6af1a493eb01e59f67cd8278fd26aa1ca",
+  "scope_note": "Supplementary source-purpose review with per-file AST and excerpt limits. No test or live proof is claimed.",
+  "records": [
+    {
+      "path": "agentos/brain_senses.py",
+      "kind": "module",
+      "lifecycle": "Read-only Brain inspection adapter.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Expose fixed bounded filesystem/Git/graph inspection senses while keeping model-supplied results separate from action authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_gate.py",
+          "note": "Uses redact_diagnostics before paging graph observations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/brain_senses.py",
+          "symbol": "BrainSenses.describe; observe; _sense_read_file",
+          "note": "AST inventory and excerpts; ranges [[195, 281]]. Expose fixed bounded filesystem/Git/graph inspection senses while keeping model-supplied results separate from action authority."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[195, 281]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "367c93440d1786f3b3e0c218693486b8b67e2a01b0e90a4b4a55bb6bc3c8dc31",
+        "meaning_sha256": "33e644fb2a9b34cd4ef1d7f1f2f44bf49df8182dd262a86fefe599810e8f0246",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/brain_tools.py",
+      "kind": "module",
+      "lifecycle": "Brain investigation and role handoff orchestration.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Share bounded investigations, explicit native reconciliation and suggestion-only Assistant-to-Operator handoffs.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_investigation.py",
+          "note": "Runs the durable bounded investigation loop for Goal-bound turns."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/brain_tools.py",
+          "symbol": "run_background; run_conversation_with_senses; reconcile_planning; handoff",
+          "note": "AST inventory and excerpts; ranges [[194, 249], [285, 347]]. Share bounded investigations, explicit native reconciliation and suggestion-only Assistant-to-Operator handoffs."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[194, 249], [285, 347]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "175a3f7c613d7c1d816ad1dec50b5b24b700669a81de1a709a7ef48d19f46f09",
+        "meaning_sha256": "6087bebbae7982dee21867e1a8d3e28d7974714767a43c72dfb29e3b68999932",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/browser_http.py",
+      "kind": "module",
+      "lifecycle": "Internal serving-handler browser authorization transport.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Recheck Goal/project/principal/build binding on browser requests and admit POST effects through exact native intent and replay evidence.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_delegation.py",
+          "note": "Validates the exact active Goal under current Brain epoch."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/browser_http.py",
+          "symbol": "BrowserHTTPBroker.current_binding; request_authorizer",
+          "note": "AST inventory and excerpts; ranges [[105, 143], [342, 391]]. Recheck Goal/project/principal/build binding on browser requests and admit POST effects through exact native intent and replay evidence."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[105, 143], [342, 391]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "a5fe59cf5191ad4c85e3aec80a6c6754ff851dee0a2ba6f4ef64b1194c29f338",
+        "meaning_sha256": "b771b4e75f4702ee79da4060dfe50b7339e16fe6dac17bc40913dcbb8b96ead8",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/browser_sessions.py",
+      "kind": "module",
+      "lifecycle": "Contained persistent browser session host.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Launch private contained browser workers and bind each gesture to a fresh observation while retaining duplicate/uncertain action state.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/verify.py",
+          "note": "Reuses qualified runtime dependency, environment and containment helpers."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/browser_sessions.py",
+          "symbol": "_launch; BrowserSessions.open; BrowserSessions.act",
+          "note": "AST inventory and excerpts; ranges [[110, 164], [192, 222], [250, 299]]. Launch private contained browser workers and bind each gesture to a fresh observation while retaining duplicate/uncertain action state."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[110, 164], [192, 222], [250, 299]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "d7e97a0e99ce1f880d60ba3e9de99edae6c6c9ed9c8016f2678b74dfc2bd37af",
+        "meaning_sha256": "9f18577cbe5f7b0a91256ca87b5b55b7834a78bd40463f4ccb2b9b01e1fb11d7",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/candidate_pipeline.py",
+      "kind": "module",
+      "lifecycle": "Completed-run candidate verification pipeline.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Own candidate envelope admission, commit/manifest binding and verification flow while returning typed dispositions for the service reducer.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/overseer.py",
+          "note": "Uses check_live and assess_envelope before admitting candidate verification."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/candidate_pipeline.py",
+          "symbol": "CandidatePipeline.admit; CandidatePipeline.verify",
+          "note": "AST inventory and excerpts; ranges [[194, 261]]. Own candidate envelope admission, commit/manifest binding and verification flow while returning typed dispositions for the service reducer."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[194, 261]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "8d863ca81945dc0cfb7e700348b35cc838a275f573377e2841d9bd89ef9753a7",
+        "meaning_sha256": "a9a244175f4015b7916aab434941c7e56aa2f5cced4b89675890cde580fbd023",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/core_release.py",
+      "kind": "module",
+      "lifecycle": "Hosted core self-release and watcher orchestration.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Gate and build exact core candidates, verify the owner copy through existing protected runners, record the initial advisory bootstrap and persistent first-pass enforcement, then coordinate watcher activation and rollback.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/worker_release.py",
+          "note": "Checks optional worker image refresh before building the core candidate."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/core_release.py",
+          "symbol": "watch; CoreReleaser.observe; CoreReleaser._release_fly_core",
+          "note": "AST inventory and excerpts; ranges [[259, 303], [408, 434], [603, 649]]. Gate and stage hosted-core image releases, smoke the image and hand Machine replacement/rollback observation to an independent watcher."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or runtime services were invoked.",
+        "Read scope: AST inventory and excerpts [[259, 303], [408, 434], [603, 649]]. Unselected implementation bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "64fb42198bf5352426e2cf8654ea4679e49c68784b5df5b1dda2d9a4f68ee08b",
+        "meaning_sha256": "52828f3ac816dfab667574489e6129f6c97e25ae4971b73c3347574b8f39cdf9",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/core_supervisor.py",
+      "kind": "module",
+      "lifecycle": "Portable core process supervisor.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Own ordered core child startup/readiness, deploy lifecycle holds and crash/shutdown handling under validated state-root paths.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/paths.py",
+          "note": "Uses the established private state-root path contract when validating the plan."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/core_supervisor.py",
+          "symbol": "make_plan; validate_plan; Supervisor.start_all; Supervisor.run",
+          "note": "AST inventory and excerpts; ranges [[89, 131], [526, 588]]. Own ordered core child startup/readiness, deploy lifecycle holds and crash/shutdown handling under validated state-root paths."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or runtime services were invoked.",
+        "Read scope: AST inventory and excerpts [[89, 131], [526, 588]]. Unselected implementation bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "5cffd4610ad0688ab6583b738349b6d8a80d44a3fbe0259ded58db385ce5852a",
+        "meaning_sha256": "d10c0d52d9b429b8c8ed8eec51296cfa88805384bfff8f5b84fcdb9c8ba2ffe5",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/delivery.py",
+      "kind": "module",
+      "lifecycle": "GitHub delivery observation and recovery coordination.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Retain exact reviewed PR observations and explicit quota/delivery recovery choices instead of automatically replaying provider work.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/delivery_settlement.py",
+          "note": "Native PR observation recording delegates to the scoped settlement adapter."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/delivery.py",
+          "symbol": "DeliveryCoordinator.drive_github_deferrals; _record_pull_request_observation; _delivery_recovery_decision",
+          "note": "AST inventory and excerpts; ranges [[256, 285], [318, 375], [391, 422]]. Retain exact reviewed PR observations and explicit quota/delivery recovery choices instead of automatically replaying provider work."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests, provider calls, probes or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[256, 285], [318, 375], [391, 422]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "27dbf5530eb14c4e6389060abee54ea0241d8c0dd9f35d6f79b834ca68e7b482",
+        "meaning_sha256": "aa74df1948fe8c6544fe823659b9c2a0ff52226854af3bc4ce78297b7a63f66c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/deploy.py",
+      "kind": "module",
+      "lifecycle": "Canonical deploy gate and release coordinator.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Reject nonpassing exact-candidate gates and coordinate target-specific release/rollback lifecycle and evidence timing.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/deploy_state.py",
+          "note": "Native deployment drain, migration and receipt helpers support the release path."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/deploy.py",
+          "symbol": "Deployer.gate_candidate; Deployer.observe",
+          "note": "AST inventory and excerpts; ranges [[1062, 1076], [2864, 2901]]. Reject nonpassing exact-candidate gates and coordinate target-specific release/rollback lifecycle and evidence timing."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests, provider calls, probes or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[1062, 1076], [2864, 2901]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "766deed22da7127f43e7211c59012cfb2751e0f33ea4239e979d546bacbc2c9f",
+        "meaning_sha256": "b32f875de9517951342b39a26b2dc1941dd5005e946f7eabbf93147acbc08110",
+        "evidence_sha256": {}
+      }
+    }
+  ]
+}

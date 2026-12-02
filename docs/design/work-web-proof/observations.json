@@ -1,0 +1,1642 @@
+{
+  "production_assets": "/Users/owner/agent-os-v1/agentos/web",
+  "observations": [
+    {
+      "viewport": "desktop",
+      "size": [
+        1440,
+        900
+      ],
+      "home": {
+        "layout": {
+          "overflow": false,
+          "metaCopy": "skip to work\nagent os\nwork\nbuilds\nlibrary\nwork\nnew work\ncontinue\nresearch/backfill quality mode\nanother repository\nedited 12 min ago\nshow older work\n1 work records loaded.",
+          "brand": {
+            "top": 18.5,
+            "bottom": 62.5,
+            "width": 102.984375,
+            "height": 44,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1
+          },
+          "fakeIconCount": 0,
+          "compactActive": {
+            "visible": false,
+            "boxShadow": "none"
+          },
+          "controls": [
+            {
+              "name": "Agent OS Work home",
+              "width": 103,
+              "height": 44
+            },
+            {
+              "name": "Work",
+              "width": 84,
+              "height": 81
+            },
+            {
+              "name": "Builds",
+              "width": 84,
+              "height": 81
+            },
+            {
+              "name": "Library",
+              "width": 84,
+              "height": 81
+            },
+            {
+              "name": "New Work",
+              "width": 96,
+              "height": 44
+            },
+            {
+              "name": "Research/backfill quality modeANOTHER-REPOSITORY\n        edited 12 min ago",
+              "width": 818,
+              "height": 72
+            },
+            {
+              "name": "Load older Work",
+              "width": 139,
+              "height": 44
+            }
+          ]
+        },
+        "failures": []
+      },
+      "home_composer": {
+        "initial_hidden": true,
+        "initial_expanded": true,
+        "opened": true,
+        "closed": true,
+        "draft_preserved": true,
+        "failures": [],
+        "passed": true
+      },
+      "note": {
+        "layout": {
+          "overflow": false,
+          "metaCopy": "skip to work\nagent os\nwork\nbuilds\nlibrary\nback to work\n/\nanother repository\n/\nresearch/backfill quality mode\nnote\ncanvas\nresearch/backfill quality mode\nwhat must stay true\nall live-quality checks still run.\nresearch mode remains explicit.\nhow we\u2019ll know\n\nbackfill runs keep the same live-quality checks and report research mode explicitly.\n\nkeep the research exception narrow and preserve live quality.\n\nthis matches the recorded constraint for backfill processing.\n\nask\nuse\nready when you are\n\ni\u2019ll start a build in another repository and bring the result back here.\n\nhandle it\nkeep working\nrevision 1\nsave\n1 work records loaded.",
+          "brand": {
+            "top": 18.5,
+            "bottom": 62.5,
+            "width": 102.984375,
+            "height": 44,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1
+          },
+          "fakeIconCount": 0,
+          "compactActive": {
+            "visible": false,
+            "boxShadow": "none"
+          },
+          "controls": [
+            {
+              "name": "Agent OS Work home",
+              "width": 103,
+              "height": 44
+            },
+            {
+              "name": "Work",
+              "width": 84,
+              "height": 81
+            },
+            {
+              "name": "Builds",
+              "width": 84,
+              "height": 81
+            },
+            {
+              "name": "Library",
+              "width": 84,
+              "height": 81
+            },
+            {
+              "name": "Back to Work",
+              "width": 86,
+              "height": 44
+            },
+            {
+              "name": "Note",
+              "width": 72,
+              "height": 44
+            },
+            {
+              "name": "Canvas",
+              "width": 72,
+              "height": 44
+            },
+            {
+              "name": "Ask",
+              "width": 238,
+              "height": 44
+            },
+            {
+              "name": "Use",
+              "width": 238,
+              "height": 44
+            },
+            {
+              "name": "Handle it",
+              "width": 108,
+              "height": 48
+            },
+            {
+              "name": "Keep working",
+              "width": 137,
+              "height": 48
+            },
+            {
+              "name": "Save context to this Work",
+              "width": 72,
+              "height": 44
+            }
+          ]
+        },
+        "failures": []
+      },
+      "canvas": {
+        "layout": {
+          "overflow": false,
+          "metaCopy": "skip to work\nagent os\nwork\nbuilds\nlibrary\nback to work\n/\nanother repository\n/\nresearch/backfill quality mode\nnote\ncanvas\n\ncanvas\n\nresearch/backfill quality mode\nrevision 2\nwhat must stay true\n\nall live-quality checks still run.\nresearch mode remains explicit.\n\nhow we\u2019ll know\n\nbackfill runs keep the same live-quality checks and report research mode explicitly.\n\nselect an item and use the arrow keys to arrange it. hold shift for larger steps.\n\nvisual time machine\n\nvisual history\n\nrecognize a good version, understand why it changed, and recover without losing later work.\n\nhistory unavailable\nvisual history could not be loaded\n\nthe canvas is still usable. reload to try this evidence view again.\n\ncanvas view saved with this work.",
+          "brand": {
+            "top": 18.5,
+            "bottom": 62.5,
+            "width": 102.984375,
+            "height": 44,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1
+          },
+          "fakeIconCount": 0,
+          "compactActive": {
+            "visible": false,
+            "boxShadow": "none"
+          },
+          "controls": [
+            {
+              "name": "Agent OS Work home",
+              "width": 103,
+              "height": 44
+            },
+            {
+              "name": "Work",
+              "width": 84,
+              "height": 81
+            },
+            {
+              "name": "Builds",
+              "width": 84,
+              "height": 81
+            },
+            {
+              "name": "Library",
+              "width": 84,
+              "height": 81
+            },
+            {
+              "name": "Back to Work",
+              "width": 86,
+              "height": 44
+            },
+            {
+              "name": "Note",
+              "width": 72,
+              "height": 44
+            },
+            {
+              "name": "Canvas",
+              "width": 72,
+              "height": 44
+            }
+          ]
+        },
+        "failures": []
+      },
+      "interaction": {
+        "draft_reloaded": true,
+        "overview_deduplicated": true,
+        "canvas_readable": true,
+        "note_keep_working": true,
+        "suggestion_used": true,
+        "suggestion_undone": true,
+        "revision_copy_bound": true,
+        "handle_digest_bound": true,
+        "queued_rendered": true,
+        "running_rendered": true,
+        "question_rendered": true,
+        "question_layout": {
+          "overflow": 0,
+          "send_height": 44
+        },
+        "conversation_reloaded": true,
+        "reply_failure_preserved": true,
+        "reply_bound": true,
+        "proof_visible": true,
+        "approval_visible": true,
+        "revision_direction_before_decision": true,
+        "partial_failure_truthful": true,
+        "recovery_layout": {
+          "overflow": 0,
+          "retry_height": 44
+        },
+        "start_only_recovery": true,
+        "request_counts": {
+          "planning_job_reads": 4,
+          "reply_job_reads": 3,
+          "conversation_reads": 2,
+          "decision_answers": 1,
+          "start_requests": 2
+        },
+        "passed": true,
+        "planning_routed": true
+      },
+      "passed": true,
+      "builds": {
+        "layout": {
+          "overflow": false,
+          "metaCopy": "skip to work\nagent os\nwork\nbuilds\nlibrary\nbuilds\n\nchanges agent os is carrying forward from your work.\n\nship the work product\nanother repository\nneeds you\n6d\nshow older builds\n1 builds loaded.",
+          "brand": {
+            "top": 18.5,
+            "bottom": 62.5,
+            "width": 102.984375,
+            "height": 44,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1
+          },
+          "fakeIconCount": 0,
+          "compactActive": {
+            "visible": false,
+            "boxShadow": "none"
+          },
+          "controls": [
+            {
+              "name": "Agent OS Work home",
+              "width": 103,
+              "height": 44
+            },
+            {
+              "name": "Work",
+              "width": 84,
+              "height": 81
+            },
+            {
+              "name": "Builds",
+              "width": 84,
+              "height": 81
+            },
+            {
+              "name": "Library",
+              "width": 84,
+              "height": 81
+            },
+            {
+              "name": "Ship the Work productANOTHER-REPOSITORY\n      Needs you6d",
+              "width": 818,
+              "height": 72
+            },
+            {
+              "name": "Load older Builds",
+              "width": 145,
+              "height": 44
+            }
+          ]
+        },
+        "failures": []
+      },
+      "build_detail": {
+        "layout": {
+          "overflow": false,
+          "metaCopy": "skip to work\nagent os\nwork\nbuilds\nlibrary\nback to builds\n/\nship the work product\n\nneeds you\n\nship the work product\n\nthe exact specification needs your approval.\n\nneeds you\n\nreview the build specification\n\ndeliver the complete digest-bound build specification without shortening a single owner-approved detail.\n\nreview the exact specification before approving. approval records your decision, then execution starts immediately.\n\nreview exact specification\nscope, success criteria, paths, checks, limits, and approval binding\napprove and start build\nrecord approval, then start this exact specification\nchoose\nrequest changes\nreturns the specification for revision.\nchoose\ndiscard build\nstops this build.\nchoose\nthe change\nrepository\nanother repository\nsource work\nresearch/backfill quality mode\nrequested change\n\nintent \u2192 evidence\n\nintent trace\n\nincomplete \u00b7 1 acceptance criterion\n\ninterpretation changed from the recorded source. missing links remain missing; activity is not treated as proof.\n\nrecorded interpretation\ncriterion 1\n\na deliberately long criterion remains completely reachable and wraps safely at desktop and compact widths.\n\nmission-level evidence only\n\nonly mission-level evidence is linked; this does not prove the criterion by itself.\n\nverification\nconfirmed\nreview\nnot recorded\noutcome\nnot recorded\naffected files\nmissing links\ntrace gaps\nproof\nrequested outcome\n\nstatus: confirmed\n\ndeliver the complete digest-bound build specification without shortening a single owner-approved detail.\n\nbuild specification\n\nstatus: not recorded yet\n\nawaiting approval for this digest-bound specification.\n\nexact build specification\nverification\n\nstatus: confirmed\n\nchecks passed for exact revision 3607ebc0a4cb4bcedf459492dec3c97530c91beb.\n\nindependent review\n\nstatus: not recorded yet\n\ndelivery\n\nstatus: not recorded yet\n\nmerge\n\nstatus: not recorded yet\n\ndeploy\n\nstatus: not recorded yet\n\nunresolved risk\n\nstatus: not recorded yet\n\nresidual risk: independent review and deployment evidence are not recorded.\n\nmissing evidence: independent review is not recorded yet.\n\nmissing evidence: merge is not recorded yet.\n\nmissing evidence: deploy is not recorded yet.\n\nopen operator diagnostics\n\n1 builds loaded.",
+          "brand": {
+            "top": 18.5,
+            "bottom": 62.5,
+            "width": 102.984375,
+            "height": 44,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1
+          },
+          "fakeIconCount": 0,
+          "compactActive": {
+            "visible": false,
+            "boxShadow": "none"
+          },
+          "controls": [
+            {
+              "name": "Agent OS Work home",
+              "width": 103,
+              "height": 44
+            },
+            {
+              "name": "Work",
+              "width": 84,
+              "height": 81
+            },
+            {
+              "name": "Builds",
+              "width": 84,
+              "height": 81
+            },
+            {
+              "name": "Library",
+              "width": 84,
+              "height": 81
+            },
+            {
+              "name": "Back to Builds",
+              "width": 92,
+              "height": 44
+            },
+            {
+              "name": "Approve and start BuildRecord approval, then start this exact specificationChoose",
+              "width": 774,
+              "height": 65
+            },
+            {
+              "name": "Request changesReturns the specification for revision.Choose",
+              "width": 774,
+              "height": 65
+            },
+            {
+              "name": "Discard BuildStops this Build.Choose",
+              "width": 774,
+              "height": 65
+            },
+            {
+              "name": "Source Work",
+              "width": 83,
+              "height": 44
+            },
+            {
+              "name": "Open Operator diagnostics",
+              "width": 174,
+              "height": 44
+            }
+          ]
+        },
+        "failures": [],
+        "approval_specification": {
+          "failures": [],
+          "passed": true
+        },
+        "intent_trace": {
+          "failures": [],
+          "passed": true
+        },
+        "proof_spine": {
+          "titles": [
+            "Requested outcome",
+            "Build specification",
+            "Verification",
+            "Independent review",
+            "Delivery",
+            "Merge",
+            "Deploy",
+            "Unresolved risk"
+          ],
+          "overflow": 0,
+          "failures": []
+        }
+      },
+      "proof_variants": {
+        "M-WORK-PARTIAL": {
+          "layout": {
+            "overflow": false,
+            "metaCopy": "skip to work\nagent os\nwork\nbuilds\nlibrary\nback to builds\n/\nrepair the partial result\n\ncouldn\u2019t finish\n\nrepair the partial result\n\nthe build stopped with retained work and recorded blockers.\n\nthe change\nrepository\nanother repository\nsource work\nresearch/backfill quality mode\nrequested change\n\nintent \u2192 evidence\n\nintent trace\n\nincomplete \u00b7 1 acceptance criterion\n\ninterpretation changed from the recorded source. missing links remain missing; activity is not treated as proof.\n\nrecorded interpretation\ncriterion 1\n\na deliberately long criterion remains completely reachable and wraps safely at desktop and compact widths.\n\nmission-level evidence only\n\nonly mission-level evidence is linked; this does not prove the criterion by itself.\n\nverification\nconfirmed\nreview\nnot recorded\noutcome\nnot recorded\naffected files\nmissing links\ntrace gaps\nproof\nrequested outcome\n\nstatus: confirmed\n\ndeliver the complete digest-bound build specification without shortening a single owner-approved detail.\n\nbuild specification\n\nstatus: not recorded yet\n\nawaiting approval for this digest-bound specification.\n\nexact build specification\nverification\n\nstatus: failed\n\nchecks failed.\n\nindependent review\n\nstatus: failed\n\nchanges requested.\n\ndelivery\n\nstatus: confirmed\n\nopen delivered change\n\nmerge\n\nstatus: not recorded yet\n\ndeploy\n\nstatus: not applicable\n\nunresolved risk\n\nstatus: failed\n\nunresolved work: repair the failing browser assertion.\n\nresidual risk: the independent review was not approved.\n\nmissing evidence: merge is not recorded yet.\n\nopen operator diagnostics\n\n1 builds loaded.",
+            "brand": {
+              "top": 18.5,
+              "bottom": 62.5,
+              "width": 102.984375,
+              "height": 44,
+              "display": "flex",
+              "visibility": "visible",
+              "opacity": 1
+            },
+            "fakeIconCount": 0,
+            "compactActive": {
+              "visible": false,
+              "boxShadow": "none"
+            },
+            "controls": [
+              {
+                "name": "Agent OS Work home",
+                "width": 103,
+                "height": 44
+              },
+              {
+                "name": "Work",
+                "width": 84,
+                "height": 81
+              },
+              {
+                "name": "Builds",
+                "width": 84,
+                "height": 81
+              },
+              {
+                "name": "Library",
+                "width": 84,
+                "height": 81
+              },
+              {
+                "name": "Back to Builds",
+                "width": 92,
+                "height": 44
+              },
+              {
+                "name": "Source Work",
+                "width": 83,
+                "height": 44
+              },
+              {
+                "name": "Open delivered change",
+                "width": 149,
+                "height": 44
+              },
+              {
+                "name": "Open Operator diagnostics",
+                "width": 174,
+                "height": 44
+              }
+            ]
+          },
+          "failures": [],
+          "proof_spine": {
+            "titles": [
+              "Requested outcome",
+              "Build specification",
+              "Verification",
+              "Independent review",
+              "Delivery",
+              "Merge",
+              "Deploy",
+              "Unresolved risk"
+            ],
+            "overflow": 0,
+            "failures": []
+          }
+        },
+        "M-WORK-MISSING": {
+          "layout": {
+            "overflow": false,
+            "metaCopy": "skip to work\nagent os\nwork\nbuilds\nlibrary\nback to builds\n/\nbuild with missing evidence\n\nready to review\n\nbuild with missing evidence\n\na result exists, but required proof is not recorded yet.\n\nthe change\nrepository\nanother repository\nsource work\nresearch/backfill quality mode\nrequested change\n\nintent \u2192 evidence\n\nintent trace\n\nincomplete \u00b7 1 acceptance criterion\n\ninterpretation changed from the recorded source. missing links remain missing; activity is not treated as proof.\n\nrecorded interpretation\ncriterion 1\n\na deliberately long criterion remains completely reachable and wraps safely at desktop and compact widths.\n\nmission-level evidence only\n\nonly mission-level evidence is linked; this does not prove the criterion by itself.\n\nverification\nconfirmed\nreview\nnot recorded\noutcome\nnot recorded\naffected files\nmissing links\ntrace gaps\nproof\nrequested outcome\n\nstatus: confirmed\n\ndeliver the complete digest-bound build specification without shortening a single owner-approved detail.\n\nbuild specification\n\nstatus: not recorded yet\n\nawaiting approval for this digest-bound specification.\n\nexact build specification\nverification\n\nstatus: not recorded yet\n\nindependent review\n\nstatus: not recorded yet\n\ndelivery\n\nstatus: not recorded yet\n\nmerge\n\nstatus: not recorded yet\n\ndeploy\n\nstatus: not recorded yet\n\nunresolved risk\n\nstatus: not recorded yet\n\nmissing evidence: verification is not recorded yet.\n\nmissing evidence: independent review is not recorded yet.\n\nmissing evidence: merge is not recorded yet.\n\nmissing evidence: deploy is not recorded yet.\n\nopen operator diagnostics\n\n1 builds loaded.",
+            "brand": {
+              "top": 18.5,
+              "bottom": 62.5,
+              "width": 102.984375,
+              "height": 44,
+              "display": "flex",
+              "visibility": "visible",
+              "opacity": 1
+            },
+            "fakeIconCount": 0,
+            "compactActive": {
+              "visible": false,
+              "boxShadow": "none"
+            },
+            "controls": [
+              {
+                "name": "Agent OS Work home",
+                "width": 103,
+                "height": 44
+              },
+              {
+                "name": "Work",
+                "width": 84,
+                "height": 81
+              },
+              {
+                "name": "Builds",
+                "width": 84,
+                "height": 81
+              },
+              {
+                "name": "Library",
+                "width": 84,
+                "height": 81
+              },
+              {
+                "name": "Back to Builds",
+                "width": 92,
+                "height": 44
+              },
+              {
+                "name": "Source Work",
+                "width": 83,
+                "height": 44
+              },
+              {
+                "name": "Open Operator diagnostics",
+                "width": 174,
+                "height": 44
+              }
+            ]
+          },
+          "failures": [],
+          "proof_spine": {
+            "titles": [
+              "Requested outcome",
+              "Build specification",
+              "Verification",
+              "Independent review",
+              "Delivery",
+              "Merge",
+              "Deploy",
+              "Unresolved risk"
+            ],
+            "overflow": 0,
+            "failures": []
+          }
+        },
+        "M-WORK-READY": {
+          "layout": {
+            "overflow": false,
+            "metaCopy": "skip to work\nagent os\nwork\nbuilds\nlibrary\nback to builds\n/\nreview the delivered change\n\nready to review\n\nreview the delivered change\n\na delivered change is ready to review.\n\nopen delivered change\n\nthe change\nrepository\nanother repository\nsource work\nresearch/backfill quality mode\nrequested change\n\nintent \u2192 evidence\n\nintent trace\n\nincomplete \u00b7 1 acceptance criterion\n\ninterpretation changed from the recorded source. missing links remain missing; activity is not treated as proof.\n\nrecorded interpretation\ncriterion 1\n\na deliberately long criterion remains completely reachable and wraps safely at desktop and compact widths.\n\nmission-level evidence only\n\nonly mission-level evidence is linked; this does not prove the criterion by itself.\n\nverification\nconfirmed\nreview\nnot recorded\noutcome\nnot recorded\naffected files\nmissing links\ntrace gaps\nproof\nrequested outcome\n\nstatus: confirmed\n\ndeliver the complete digest-bound build specification without shortening a single owner-approved detail.\n\nbuild specification\n\nstatus: not recorded yet\n\nawaiting approval for this digest-bound specification.\n\nexact build specification\nverification\n\nstatus: confirmed\n\nchecks passed.\n\nindependent review\n\nstatus: confirmed\n\napproved.\n\ndelivery\n\nstatus: confirmed\n\na delivered change is recorded.\n\nopen delivered change\n\nmerge\n\nstatus: not recorded yet\n\ndeploy\n\nstatus: not recorded yet\n\nunresolved risk\n\nstatus: confirmed\n\nno unresolved issue is recorded for this build.\n\nopen operator diagnostics\n\n1 builds loaded.",
+            "brand": {
+              "top": 18.5,
+              "bottom": 62.5,
+              "width": 102.984375,
+              "height": 44,
+              "display": "flex",
+              "visibility": "visible",
+              "opacity": 1
+            },
+            "fakeIconCount": 0,
+            "compactActive": {
+              "visible": false,
+              "boxShadow": "none"
+            },
+            "controls": [
+              {
+                "name": "Agent OS Work home",
+                "width": 103,
+                "height": 44
+              },
+              {
+                "name": "Work",
+                "width": 84,
+                "height": 81
+              },
+              {
+                "name": "Builds",
+                "width": 84,
+                "height": 81
+              },
+              {
+                "name": "Library",
+                "width": 84,
+                "height": 81
+              },
+              {
+                "name": "Back to Builds",
+                "width": 92,
+                "height": 44
+              },
+              {
+                "name": "Open delivered change",
+                "width": 192,
+                "height": 44
+              },
+              {
+                "name": "Source Work",
+                "width": 83,
+                "height": 44
+              },
+              {
+                "name": "Open delivered change",
+                "width": 149,
+                "height": 44
+              },
+              {
+                "name": "Open Operator diagnostics",
+                "width": 174,
+                "height": 44
+              }
+            ]
+          },
+          "failures": [],
+          "proof_spine": {
+            "titles": [
+              "Requested outcome",
+              "Build specification",
+              "Verification",
+              "Independent review",
+              "Delivery",
+              "Merge",
+              "Deploy",
+              "Unresolved risk"
+            ],
+            "overflow": 0,
+            "failures": []
+          }
+        },
+        "M-WORK-INCOMPLETE": {
+          "layout": {
+            "overflow": false,
+            "metaCopy": "skip to work\nagent os\nwork\nbuilds\nlibrary\nback to builds\n/\nbuild with an incomplete specification\n\nbuilding\n\nbuild with an incomplete specification\n\nchecking the approved change.\n\nneeds you\n\nreview the build specification\n\nrepair the incomplete specification.\n\nreview the exact specification before approving. approval records your decision, then execution starts immediately.\n\nreview exact specification\nscope, success criteria, paths, checks, limits, and approval binding\nexact specification unavailable\n\napproval is disabled because network, limits.timeout_seconds could not be verified. revise or discard this build.\n\noutcome\nrepair the incomplete specification.\nincluded scope\nnot recorded\nexcluded scope\nnot recorded\nsuccess criteria\nnot recorded\nwritable paths\nnot recorded\nchecks that must pass\nnot recorded\nnetwork access\nnot recorded\ntimeout\nnot recorded\nmaximum files\nnot recorded\nmaximum diff lines\nnot recorded\nmission digest \u00b7 approval digest\nnot recorded\nplanned base commit\nnot recorded\nobserved base commit\nabc123browserproof\napproval unavailable\nrevise or discard this incomplete specification\nchoose\nrequest changes\nreturns the specification for revision.\nchoose\ndiscard build\nstops this build.\nchoose\nthe change\nrepository\nanother repository\nsource work\nresearch/backfill quality mode\nrequested change\n\nintent \u2192 evidence\n\nintent trace\n\nincomplete \u00b7 1 acceptance criterion\n\ninterpretation changed from the recorded source. missing links remain missing; activity is not treated as proof.\n\nrecorded interpretation\ncriterion 1\n\na deliberately long criterion remains completely reachable and wraps safely at desktop and compact widths.\n\nmission-level evidence only\n\nonly mission-level evidence is linked; this does not prove the criterion by itself.\n\nverification\nconfirmed\nreview\nnot recorded\noutcome\nnot recorded\naffected files\nmissing links\ntrace gaps\nproof\nrequested outcome\n\nstatus: confirmed\n\ndeliver the complete digest-bound build specification without shortening a single owner-approved detail.\n\nbuild specification\n\nstatus: not recorded yet\n\nawaiting approval for this digest-bound specification.\n\nexact build specification\nverification\n\nstatus: confirmed\n\nchecks passed for exact revision 3607ebc0a4cb4bcedf459492dec3c97530c91beb.\n\nindependent review\n\nstatus: not recorded yet\n\ndelivery\n\nstatus: not recorded yet\n\nmerge\n\nstatus: not recorded yet\n\ndeploy\n\nstatus: not recorded yet\n\nunresolved risk\n\nstatus: not recorded yet\n\nresidual risk: independent review and deployment evidence are not recorded.\n\nmissing evidence: independent review is not recorded yet.\n\nmissing evidence: merge is not recorded yet.\n\nmissing evidence: deploy is not recorded yet.\n\nopen operator diagnostics\n\n1 builds loaded.",
+            "brand": {
+              "top": 18.5,
+              "bottom": 62.5,
+              "width": 102.984375,
+              "height": 44,
+              "display": "flex",
+              "visibility": "visible",
+              "opacity": 1
+            },
+            "fakeIconCount": 0,
+            "compactActive": {
+              "visible": false,
+              "boxShadow": "none"
+            },
+            "controls": [
+              {
+                "name": "Agent OS Work home",
+                "width": 103,
+                "height": 44
+              },
+              {
+                "name": "Work",
+                "width": 84,
+                "height": 81
+              },
+              {
+                "name": "Builds",
+                "width": 84,
+                "height": 81
+              },
+              {
+                "name": "Library",
+                "width": 84,
+                "height": 81
+              },
+              {
+                "name": "Back to Builds",
+                "width": 92,
+                "height": 44
+              },
+              {
+                "name": "Approval unavailableRevise or discard this incomplete specificationChoose",
+                "width": 774,
+                "height": 65
+              },
+              {
+                "name": "Request changesReturns the specification for revision.Choose",
+                "width": 774,
+                "height": 65
+              },
+              {
+                "name": "Discard BuildStops this Build.Choose",
+                "width": 774,
+                "height": 65
+              },
+              {
+                "name": "Source Work",
+                "width": 83,
+                "height": 44
+              },
+              {
+                "name": "Open Operator diagnostics",
+                "width": 174,
+                "height": 44
+              }
+            ]
+          },
+          "failures": [],
+          "proof_spine": {
+            "titles": [
+              "Requested outcome",
+              "Build specification",
+              "Verification",
+              "Independent review",
+              "Delivery",
+              "Merge",
+              "Deploy",
+              "Unresolved risk"
+            ],
+            "overflow": 0,
+            "failures": []
+          }
+        }
+      },
+      "library": {
+        "layout": {
+          "overflow": false,
+          "metaCopy": "skip to work\nagent os\nwork\nbuilds\nlibrary\nlibrary\n\naccepted visuals and durable knowledge, with their sources intact.\n\nvisuals\naccepted results\naccepted\njul 29, 2026, 1:30 pm\ncalm work review direction\na focused mobile direction that keeps the owner\u2019s next decision ahead of technical evidence.\nview details\nknowledge\ndurable records\nconstraint\nagent os\nrecorded 6 days ago\ndeploys need a green release gate\n\nthe exact merged revision must pass the canonical gate.\n\noriginal record\nprovenance\nshowing the 1 most recent knowledge record. load older knowledge\n1 builds loaded.",
+          "brand": {
+            "top": 18.5,
+            "bottom": 62.5,
+            "width": 102.984375,
+            "height": 44,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1
+          },
+          "fakeIconCount": 0,
+          "compactActive": {
+            "visible": false,
+            "boxShadow": "none"
+          },
+          "controls": [
+            {
+              "name": "Agent OS Work home",
+              "width": 103,
+              "height": 44
+            },
+            {
+              "name": "Work",
+              "width": 84,
+              "height": 81
+            },
+            {
+              "name": "Builds",
+              "width": 84,
+              "height": 81
+            },
+            {
+              "name": "Library",
+              "width": 84,
+              "height": 81
+            },
+            {
+              "name": "Research/backfill quality mode",
+              "width": 210,
+              "height": 44
+            },
+            {
+              "name": "Ship the Work product",
+              "width": 153,
+              "height": 44
+            },
+            {
+              "name": "View source Build",
+              "width": 114,
+              "height": 44
+            },
+            {
+              "name": "Load older Knowledge",
+              "width": 174,
+              "height": 44
+            }
+          ]
+        },
+        "failures": [],
+        "visuals_collapsed": true,
+        "visual_summary_height": 181.5,
+        "older_failure_recovery": true
+      },
+      "state_matrix": {
+        "failures": [],
+        "passed": true
+      },
+      "work_statuses": {
+        "failures": [],
+        "passed": true
+      }
+    },
+    {
+      "viewport": "mobile",
+      "size": [
+        390,
+        844
+      ],
+      "home": {
+        "layout": {
+          "overflow": false,
+          "metaCopy": "skip to work\nagent os\nwork\nnew work\ncontinue\nresearch/backfill quality mode\nanother repository\nedited 12 min ago\nshow older work\nwork\nbuilds\nlibrary\n1 work records loaded.",
+          "brand": {
+            "top": 11.5,
+            "bottom": 55.5,
+            "width": 94.40625,
+            "height": 44,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1
+          },
+          "fakeIconCount": 0,
+          "compactActive": {
+            "visible": true,
+            "boxShadow": "rgb(58, 45, 124) 0px 2px 0px 0px inset"
+          },
+          "controls": [
+            {
+              "name": "Agent OS Work home",
+              "width": 94,
+              "height": 44
+            },
+            {
+              "name": "New Work",
+              "width": 96,
+              "height": 44
+            },
+            {
+              "name": "Research/backfill quality modeANOTHER-REPOSITORY\n        edited 12 min ago",
+              "width": 352,
+              "height": 89
+            },
+            {
+              "name": "Load older Work",
+              "width": 139,
+              "height": 44
+            },
+            {
+              "name": "Work",
+              "width": 130,
+              "height": 63
+            },
+            {
+              "name": "Builds",
+              "width": 130,
+              "height": 63
+            },
+            {
+              "name": "Library",
+              "width": 130,
+              "height": 63
+            }
+          ]
+        },
+        "failures": []
+      },
+      "home_composer": {
+        "initial_hidden": true,
+        "initial_expanded": true,
+        "opened": true,
+        "closed": true,
+        "draft_preserved": true,
+        "failures": [],
+        "passed": true
+      },
+      "note": {
+        "layout": {
+          "overflow": false,
+          "metaCopy": "skip to work\nagent os\nback to work\n/\nanother repository\nnote\ncanvas\nresearch/backfill quality mode\nwhat must stay true\nall live-quality checks still run.\nresearch mode remains explicit.\nhow we\u2019ll know\n\nbackfill runs keep the same live-quality checks and report research mode explicitly.\n\nkeep the research exception narrow and preserve live quality.\n\nthis matches the recorded constraint for backfill processing.\n\nask\nuse\nready when you are\n\ni\u2019ll start a build in another repository and bring the result back here.\n\nhandle it\nkeep working\nsave\nwork\nbuilds\nlibrary\n1 work records loaded.",
+          "brand": {
+            "top": 11.5,
+            "bottom": 55.5,
+            "width": 94.40625,
+            "height": 44,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1
+          },
+          "fakeIconCount": 0,
+          "compactActive": {
+            "visible": true,
+            "boxShadow": "rgb(58, 45, 124) 0px 2px 0px 0px inset"
+          },
+          "controls": [
+            {
+              "name": "Agent OS Work home",
+              "width": 94,
+              "height": 44
+            },
+            {
+              "name": "Back to Work",
+              "width": 86,
+              "height": 44
+            },
+            {
+              "name": "Note",
+              "width": 72,
+              "height": 44
+            },
+            {
+              "name": "Canvas",
+              "width": 72,
+              "height": 44
+            },
+            {
+              "name": "Ask",
+              "width": 158,
+              "height": 44
+            },
+            {
+              "name": "Use",
+              "width": 158,
+              "height": 44
+            },
+            {
+              "name": "Handle it",
+              "width": 316,
+              "height": 48
+            },
+            {
+              "name": "Keep working",
+              "width": 316,
+              "height": 48
+            },
+            {
+              "name": "Save context to this Work",
+              "width": 72,
+              "height": 44
+            },
+            {
+              "name": "Work",
+              "width": 130,
+              "height": 63
+            },
+            {
+              "name": "Builds",
+              "width": 130,
+              "height": 63
+            },
+            {
+              "name": "Library",
+              "width": 130,
+              "height": 63
+            }
+          ]
+        },
+        "failures": []
+      },
+      "canvas": {
+        "layout": {
+          "overflow": false,
+          "metaCopy": "skip to work\nagent os\nback to work\n/\nanother repository\nnote\ncanvas\n\ncanvas\n\nresearch/backfill quality mode\nrevision 2\nwhat must stay true\n\nall live-quality checks still run.\nresearch mode remains explicit.\n\nhow we\u2019ll know\n\nbackfill runs keep the same live-quality checks and report research mode explicitly.\n\ncards are shown in reading order. arrange this canvas on a larger screen.\n\nvisual time machine\n\nvisual history\n\nrecognize a good version, understand why it changed, and recover without losing later work.\n\nhistory unavailable\nvisual history could not be loaded\n\nthe canvas is still usable. reload to try this evidence view again.\n\nwork\nbuilds\nlibrary\ncanvas view saved with this work.",
+          "brand": {
+            "top": 11.5,
+            "bottom": 55.5,
+            "width": 94.40625,
+            "height": 44,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1
+          },
+          "fakeIconCount": 0,
+          "compactActive": {
+            "visible": true,
+            "boxShadow": "rgb(58, 45, 124) 0px 2px 0px 0px inset"
+          },
+          "controls": [
+            {
+              "name": "Agent OS Work home",
+              "width": 94,
+              "height": 44
+            },
+            {
+              "name": "Back to Work",
+              "width": 86,
+              "height": 44
+            },
+            {
+              "name": "Note",
+              "width": 72,
+              "height": 44
+            },
+            {
+              "name": "Canvas",
+              "width": 72,
+              "height": 44
+            },
+            {
+              "name": "Work",
+              "width": 130,
+              "height": 63
+            },
+            {
+              "name": "Builds",
+              "width": 130,
+              "height": 63
+            },
+            {
+              "name": "Library",
+              "width": 130,
+              "height": 63
+            }
+          ]
+        },
+        "failures": []
+      },
+      "interaction": {
+        "draft_reloaded": true,
+        "overview_deduplicated": true,
+        "canvas_readable": true,
+        "note_keep_working": true,
+        "suggestion_used": true,
+        "suggestion_undone": true,
+        "revision_copy_bound": true,
+        "handle_digest_bound": true,
+        "queued_rendered": true,
+        "running_rendered": true,
+        "question_rendered": true,
+        "question_layout": {
+          "overflow": 0,
+          "send_height": 44
+        },
+        "conversation_reloaded": true,
+        "reply_failure_preserved": true,
+        "reply_bound": true,
+        "proof_visible": true,
+        "approval_visible": true,
+        "revision_direction_before_decision": true,
+        "partial_failure_truthful": true,
+        "recovery_layout": {
+          "overflow": 0,
+          "retry_height": 44
+        },
+        "start_only_recovery": true,
+        "request_counts": {
+          "planning_job_reads": 4,
+          "reply_job_reads": 3,
+          "conversation_reads": 2,
+          "decision_answers": 1,
+          "start_requests": 2
+        },
+        "passed": true,
+        "planning_routed": true
+      },
+      "passed": true,
+      "builds": {
+        "layout": {
+          "overflow": false,
+          "metaCopy": "skip to work\nagent os\nbuilds\n\nchanges agent os is carrying forward from your work.\n\nship the work product\nanother repository\nneeds you\n6d\nshow older builds\nwork\nbuilds\nlibrary\n1 builds loaded.",
+          "brand": {
+            "top": 11.5,
+            "bottom": 55.5,
+            "width": 94.40625,
+            "height": 44,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1
+          },
+          "fakeIconCount": 0,
+          "compactActive": {
+            "visible": true,
+            "boxShadow": "rgb(58, 45, 124) 0px 2px 0px 0px inset"
+          },
+          "controls": [
+            {
+              "name": "Agent OS Work home",
+              "width": 94,
+              "height": 44
+            },
+            {
+              "name": "Ship the Work productANOTHER-REPOSITORY\n      Needs you6d",
+              "width": 352,
+              "height": 99
+            },
+            {
+              "name": "Load older Builds",
+              "width": 145,
+              "height": 44
+            },
+            {
+              "name": "Work",
+              "width": 130,
+              "height": 63
+            },
+            {
+              "name": "Builds",
+              "width": 130,
+              "height": 63
+            },
+            {
+              "name": "Library",
+              "width": 130,
+              "height": 63
+            }
+          ]
+        },
+        "failures": []
+      },
+      "build_detail": {
+        "layout": {
+          "overflow": false,
+          "metaCopy": "skip to work\nagent os\nback to builds\nship the work product\n\nneeds you\n\nreview the build specification\n\ndeliver the complete digest-bound build specification without shortening a single owner-approved detail.\n\nreview the exact specification before approving. approval records your decision, then execution starts immediately.\n\nreview exact specification\nscope, success criteria, paths, checks, limits, and approval binding\napprove and start build\nrecord approval, then start this exact specification\nchoose\nrequest changes\nreturns the specification for revision.\nchoose\ndiscard build\nstops this build.\nchoose\nthe change\nrepository\nanother repository\nsource work\nresearch/backfill quality mode\nrequested change\n\nintent \u2192 evidence\n\nintent trace\n\nincomplete \u00b7 1 acceptance criterion\n\ninterpretation changed from the recorded source. missing links remain missing; activity is not treated as proof.\n\nrecorded interpretation\ncriterion 1\n\na deliberately long criterion remains completely reachable and wraps safely at desktop and compact widths.\n\nmission-level evidence only\n\nonly mission-level evidence is linked; this does not prove the criterion by itself.\n\nverification\nconfirmed\nreview\nnot recorded\noutcome\nnot recorded\naffected files\nmissing links\ntrace gaps\nproof\nrequested outcome\n\nstatus: confirmed\n\ndeliver the complete digest-bound build specification without shortening a single owner-approved detail.\n\nbuild specification\n\nstatus: not recorded yet\n\nawaiting approval for this digest-bound specification.\n\nexact build specification\nverification\n\nstatus: confirmed\n\nchecks passed for exact revision 3607ebc0a4cb4bcedf459492dec3c97530c91beb.\n\nindependent review\n\nstatus: not recorded yet\n\ndelivery\n\nstatus: not recorded yet\n\nmerge\n\nstatus: not recorded yet\n\ndeploy\n\nstatus: not recorded yet\n\nunresolved risk\n\nstatus: not recorded yet\n\nresidual risk: independent review and deployment evidence are not recorded.\n\nmissing evidence: independent review is not recorded yet.\n\nmissing evidence: merge is not recorded yet.\n\nmissing evidence: deploy is not recorded yet.\n\nopen operator diagnostics\n\nwork\nbuilds\nlibrary\n1 builds loaded.",
+          "brand": {
+            "top": 11.5,
+            "bottom": 55.5,
+            "width": 94.40625,
+            "height": 44,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1
+          },
+          "fakeIconCount": 0,
+          "compactActive": {
+            "visible": true,
+            "boxShadow": "rgb(58, 45, 124) 0px 2px 0px 0px inset"
+          },
+          "controls": [
+            {
+              "name": "Agent OS Work home",
+              "width": 94,
+              "height": 44
+            },
+            {
+              "name": "Back to Builds",
+              "width": 100,
+              "height": 44
+            },
+            {
+              "name": "Approve and start BuildRecord approval, then start this exact specificationChoose",
+              "width": 316,
+              "height": 82
+            },
+            {
+              "name": "Request changesReturns the specification for revision.Choose",
+              "width": 316,
+              "height": 65
+            },
+            {
+              "name": "Discard BuildStops this Build.Choose",
+              "width": 316,
+              "height": 65
+            },
+            {
+              "name": "Source Work",
+              "width": 83,
+              "height": 44
+            },
+            {
+              "name": "Open Operator diagnostics",
+              "width": 174,
+              "height": 44
+            },
+            {
+              "name": "Work",
+              "width": 130,
+              "height": 63
+            },
+            {
+              "name": "Builds",
+              "width": 130,
+              "height": 63
+            },
+            {
+              "name": "Library",
+              "width": 130,
+              "height": 63
+            }
+          ]
+        },
+        "failures": [],
+        "approval_specification": {
+          "failures": [],
+          "passed": true
+        },
+        "intent_trace": {
+          "failures": [],
+          "passed": true
+        },
+        "proof_spine": {
+          "titles": [
+            "Requested outcome",
+            "Build specification",
+            "Verification",
+            "Independent review",
+            "Delivery",
+            "Merge",
+            "Deploy",
+            "Unresolved risk"
+          ],
+          "overflow": 0,
+          "failures": []
+        }
+      },
+      "proof_variants": {
+        "M-WORK-PARTIAL": {
+          "layout": {
+            "overflow": false,
+            "metaCopy": "skip to work\nagent os\nback to builds\n\ncouldn\u2019t finish\n\nrepair the partial result\n\nthe build stopped with retained work and recorded blockers.\n\nthe change\nrepository\nanother repository\nsource work\nresearch/backfill quality mode\nrequested change\n\nintent \u2192 evidence\n\nintent trace\n\nincomplete \u00b7 1 acceptance criterion\n\ninterpretation changed from the recorded source. missing links remain missing; activity is not treated as proof.\n\nrecorded interpretation\ncriterion 1\n\na deliberately long criterion remains completely reachable and wraps safely at desktop and compact widths.\n\nmission-level evidence only\n\nonly mission-level evidence is linked; this does not prove the criterion by itself.\n\nverification\nconfirmed\nreview\nnot recorded\noutcome\nnot recorded\naffected files\nmissing links\ntrace gaps\nproof\nrequested outcome\n\nstatus: confirmed\n\ndeliver the complete digest-bound build specification without shortening a single owner-approved detail.\n\nbuild specification\n\nstatus: not recorded yet\n\nawaiting approval for this digest-bound specification.\n\nexact build specification\nverification\n\nstatus: failed\n\nchecks failed.\n\nindependent review\n\nstatus: failed\n\nchanges requested.\n\ndelivery\n\nstatus: confirmed\n\nopen delivered change\n\nmerge\n\nstatus: not recorded yet\n\ndeploy\n\nstatus: not applicable\n\nunresolved risk\n\nstatus: failed\n\nunresolved work: repair the failing browser assertion.\n\nresidual risk: the independent review was not approved.\n\nmissing evidence: merge is not recorded yet.\n\nopen operator diagnostics\n\nwork\nbuilds\nlibrary\n1 builds loaded.",
+            "brand": {
+              "top": 11.5,
+              "bottom": 55.5,
+              "width": 94.40625,
+              "height": 44,
+              "display": "flex",
+              "visibility": "visible",
+              "opacity": 1
+            },
+            "fakeIconCount": 0,
+            "compactActive": {
+              "visible": true,
+              "boxShadow": "rgb(58, 45, 124) 0px 2px 0px 0px inset"
+            },
+            "controls": [
+              {
+                "name": "Agent OS Work home",
+                "width": 94,
+                "height": 44
+              },
+              {
+                "name": "Back to Builds",
+                "width": 100,
+                "height": 44
+              },
+              {
+                "name": "Source Work",
+                "width": 83,
+                "height": 44
+              },
+              {
+                "name": "Open delivered change",
+                "width": 149,
+                "height": 44
+              },
+              {
+                "name": "Open Operator diagnostics",
+                "width": 174,
+                "height": 44
+              },
+              {
+                "name": "Work",
+                "width": 130,
+                "height": 63
+              },
+              {
+                "name": "Builds",
+                "width": 130,
+                "height": 63
+              },
+              {
+                "name": "Library",
+                "width": 130,
+                "height": 63
+              }
+            ]
+          },
+          "failures": [],
+          "proof_spine": {
+            "titles": [
+              "Requested outcome",
+              "Build specification",
+              "Verification",
+              "Independent review",
+              "Delivery",
+              "Merge",
+              "Deploy",
+              "Unresolved risk"
+            ],
+            "overflow": 0,
+            "failures": []
+          }
+        },
+        "M-WORK-MISSING": {
+          "layout": {
+            "overflow": false,
+            "metaCopy": "skip to work\nagent os\nback to builds\n\nready to review\n\nbuild with missing evidence\n\na result exists, but required proof is not recorded yet.\n\nthe change\nrepository\nanother repository\nsource work\nresearch/backfill quality mode\nrequested change\n\nintent \u2192 evidence\n\nintent trace\n\nincomplete \u00b7 1 acceptance criterion\n\ninterpretation changed from the recorded source. missing links remain missing; activity is not treated as proof.\n\nrecorded interpretation\ncriterion 1\n\na deliberately long criterion remains completely reachable and wraps safely at desktop and compact widths.\n\nmission-level evidence only\n\nonly mission-level evidence is linked; this does not prove the criterion by itself.\n\nverification\nconfirmed\nreview\nnot recorded\noutcome\nnot recorded\naffected files\nmissing links\ntrace gaps\nproof\nrequested outcome\n\nstatus: confirmed\n\ndeliver the complete digest-bound build specification without shortening a single owner-approved detail.\n\nbuild specification\n\nstatus: not recorded yet\n\nawaiting approval for this digest-bound specification.\n\nexact build specification\nverification\n\nstatus: not recorded yet\n\nindependent review\n\nstatus: not recorded yet\n\ndelivery\n\nstatus: not recorded yet\n\nmerge\n\nstatus: not recorded yet\n\ndeploy\n\nstatus: not recorded yet\n\nunresolved risk\n\nstatus: not recorded yet\n\nmissing evidence: verification is not recorded yet.\n\nmissing evidence: independent review is not recorded yet.\n\nmissing evidence: merge is not recorded yet.\n\nmissing evidence: deploy is not recorded yet.\n\nopen operator diagnostics\n\nwork\nbuilds\nlibrary\n1 builds loaded.",
+            "brand": {
+              "top": 11.5,
+              "bottom": 55.5,
+              "width": 94.40625,
+              "height": 44,
+              "display": "flex",
+              "visibility": "visible",
+              "opacity": 1
+            },
+            "fakeIconCount": 0,
+            "compactActive": {
+              "visible": true,
+              "boxShadow": "rgb(58, 45, 124) 0px 2px 0px 0px inset"
+            },
+            "controls": [
+              {
+                "name": "Agent OS Work home",
+                "width": 94,
+                "height": 44
+              },
+              {
+                "name": "Back to Builds",
+                "width": 100,
+                "height": 44
+              },
+              {
+                "name": "Source Work",
+                "width": 83,
+                "height": 44
+              },
+              {
+                "name": "Open Operator diagnostics",
+                "width": 174,
+                "height": 44
+              },
+              {
+                "name": "Work",
+                "width": 130,
+                "height": 63
+              },
+              {
+                "name": "Builds",
+                "width": 130,
+                "height": 63
+              },
+              {
+                "name": "Library",
+                "width": 130,
+                "height": 63
+              }
+            ]
+          },
+          "failures": [],
+          "proof_spine": {
+            "titles": [
+              "Requested outcome",
+              "Build specification",
+              "Verification",
+              "Independent review",
+              "Delivery",
+              "Merge",
+              "Deploy",
+              "Unresolved risk"
+            ],
+            "overflow": 0,
+            "failures": []
+          }
+        },
+        "M-WORK-READY": {
+          "layout": {
+            "overflow": false,
+            "metaCopy": "skip to work\nagent os\nback to builds\n\nready to review\n\nreview the delivered change\n\na delivered change is ready to review.\n\nopen delivered change\n\nthe change\nrepository\nanother repository\nsource work\nresearch/backfill quality mode\nrequested change\n\nintent \u2192 evidence\n\nintent trace\n\nincomplete \u00b7 1 acceptance criterion\n\ninterpretation changed from the recorded source. missing links remain missing; activity is not treated as proof.\n\nrecorded interpretation\ncriterion 1\n\na deliberately long criterion remains completely reachable and wraps safely at desktop and compact widths.\n\nmission-level evidence only\n\nonly mission-level evidence is linked; this does not prove the criterion by itself.\n\nverification\nconfirmed\nreview\nnot recorded\noutcome\nnot recorded\naffected files\nmissing links\ntrace gaps\nproof\nrequested outcome\n\nstatus: confirmed\n\ndeliver the complete digest-bound build specification without shortening a single owner-approved detail.\n\nbuild specification\n\nstatus: not recorded yet\n\nawaiting approval for this digest-bound specification.\n\nexact build specification\nverification\n\nstatus: confirmed\n\nchecks passed.\n\nindependent review\n\nstatus: confirmed\n\napproved.\n\ndelivery\n\nstatus: confirmed\n\na delivered change is recorded.\n\nopen delivered change\n\nmerge\n\nstatus: not recorded yet\n\ndeploy\n\nstatus: not recorded yet\n\nunresolved risk\n\nstatus: confirmed\n\nno unresolved issue is recorded for this build.\n\nopen operator diagnostics\n\nwork\nbuilds\nlibrary\n1 builds loaded.",
+            "brand": {
+              "top": 11.5,
+              "bottom": 55.5,
+              "width": 94.40625,
+              "height": 44,
+              "display": "flex",
+              "visibility": "visible",
+              "opacity": 1
+            },
+            "fakeIconCount": 0,
+            "compactActive": {
+              "visible": true,
+              "boxShadow": "rgb(58, 45, 124) 0px 2px 0px 0px inset"
+            },
+            "controls": [
+              {
+                "name": "Agent OS Work home",
+                "width": 94,
+                "height": 44
+              },
+              {
+                "name": "Back to Builds",
+                "width": 100,
+                "height": 44
+              },
+              {
+                "name": "Open delivered change",
+                "width": 192,
+                "height": 44
+              },
+              {
+                "name": "Source Work",
+                "width": 83,
+                "height": 44
+              },
+              {
+                "name": "Open delivered change",
+                "width": 149,
+                "height": 44
+              },
+              {
+                "name": "Open Operator diagnostics",
+                "width": 174,
+                "height": 44
+              },
+              {
+                "name": "Work",
+                "width": 130,
+                "height": 63
+              },
+              {
+                "name": "Builds",
+                "width": 130,
+                "height": 63
+              },
+              {
+                "name": "Library",
+                "width": 130,
+                "height": 63
+              }
+            ]
+          },
+          "failures": [],
+          "proof_spine": {
+            "titles": [
+              "Requested outcome",
+              "Build specification",
+              "Verification",
+              "Independent review",
+              "Delivery",
+              "Merge",
+              "Deploy",
+              "Unresolved risk"
+            ],
+            "overflow": 0,
+            "failures": []
+          }
+        },
+        "M-WORK-INCOMPLETE": {
+          "layout": {
+            "overflow": false,
+            "metaCopy": "skip to work\nagent os\nback to builds\nbuild with an incomplete specification\n\nneeds you\n\nreview the build specification\n\nrepair the incomplete specification.\n\nreview the exact specification before approving. approval records your decision, then execution starts immediately.\n\nreview exact specification\nscope, success criteria, paths, checks, limits, and approval binding\nexact specification unavailable\n\napproval is disabled because network, limits.timeout_seconds could not be verified. revise or discard this build.\n\noutcome\nrepair the incomplete specification.\nincluded scope\nnot recorded\nexcluded scope\nnot recorded\nsuccess criteria\nnot recorded\nwritable paths\nnot recorded\nchecks that must pass\nnot recorded\nnetwork access\nnot recorded\ntimeout\nnot recorded\nmaximum files\nnot recorded\nmaximum diff lines\nnot recorded\nmission digest \u00b7 approval digest\nnot recorded\nplanned base commit\nnot recorded\nobserved base commit\nabc123browserproof\napproval unavailable\nrevise or discard this incomplete specification\nchoose\nrequest changes\nreturns the specification for revision.\nchoose\ndiscard build\nstops this build.\nchoose\nthe change\nrepository\nanother repository\nsource work\nresearch/backfill quality mode\nrequested change\n\nintent \u2192 evidence\n\nintent trace\n\nincomplete \u00b7 1 acceptance criterion\n\ninterpretation changed from the recorded source. missing links remain missing; activity is not treated as proof.\n\nrecorded interpretation\ncriterion 1\n\na deliberately long criterion remains completely reachable and wraps safely at desktop and compact widths.\n\nmission-level evidence only\n\nonly mission-level evidence is linked; this does not prove the criterion by itself.\n\nverification\nconfirmed\nreview\nnot recorded\noutcome\nnot recorded\naffected files\nmissing links\ntrace gaps\nproof\nrequested outcome\n\nstatus: confirmed\n\ndeliver the complete digest-bound build specification without shortening a single owner-approved detail.\n\nbuild specification\n\nstatus: not recorded yet\n\nawaiting approval for this digest-bound specification.\n\nexact build specification\nverification\n\nstatus: confirmed\n\nchecks passed for exact revision 3607ebc0a4cb4bcedf459492dec3c97530c91beb.\n\nindependent review\n\nstatus: not recorded yet\n\ndelivery\n\nstatus: not recorded yet\n\nmerge\n\nstatus: not recorded yet\n\ndeploy\n\nstatus: not recorded yet\n\nunresolved risk\n\nstatus: not recorded yet\n\nresidual risk: independent review and deployment evidence are not recorded.\n\nmissing evidence: independent review is not recorded yet.\n\nmissing evidence: merge is not recorded yet.\n\nmissing evidence: deploy is not recorded yet.\n\nopen operator diagnostics\n\nwork\nbuilds\nlibrary\n1 builds loaded.",
+            "brand": {
+              "top": 11.5,
+              "bottom": 55.5,
+              "width": 94.40625,
+              "height": 44,
+              "display": "flex",
+              "visibility": "visible",
+              "opacity": 1
+            },
+            "fakeIconCount": 0,
+            "compactActive": {
+              "visible": true,
+              "boxShadow": "rgb(58, 45, 124) 0px 2px 0px 0px inset"
+            },
+            "controls": [
+              {
+                "name": "Agent OS Work home",
+                "width": 94,
+                "height": 44
+              },
+              {
+                "name": "Back to Builds",
+                "width": 100,
+                "height": 44
+              },
+              {
+                "name": "Approval unavailableRevise or discard this incomplete specificationChoose",
+                "width": 316,
+                "height": 82
+              },
+              {
+                "name": "Request changesReturns the specification for revision.Choose",
+                "width": 316,
+                "height": 65
+              },
+              {
+                "name": "Discard BuildStops this Build.Choose",
+                "width": 316,
+                "height": 65
+              },
+              {
+                "name": "Source Work",
+                "width": 83,
+                "height": 44
+              },
+              {
+                "name": "Open Operator diagnostics",
+                "width": 174,
+                "height": 44
+              },
+              {
+                "name": "Work",
+                "width": 130,
+                "height": 63
+              },
+              {
+                "name": "Builds",
+                "width": 130,
+                "height": 63
+              },
+              {
+                "name": "Library",
+                "width": 130,
+                "height": 63
+              }
+            ]
+          },
+          "failures": [],
+          "proof_spine": {
+            "titles": [
+              "Requested outcome",
+              "Build specification",
+              "Verification",
+              "Independent review",
+              "Delivery",
+              "Merge",
+              "Deploy",
+              "Unresolved risk"
+            ],
+            "overflow": 0,
+            "failures": []
+          }
+        }
+      },
+      "library": {
+        "layout": {
+          "overflow": false,
+          "metaCopy": "skip to work\nagent os\nlibrary\n\naccepted visuals and durable knowledge, with their sources intact.\n\nvisuals\naccepted results\naccepted\njul 29, 2026, 1:30 pm\ncalm work review direction\na focused mobile direction that keeps the owner\u2019s next decision ahead of technical evidence.\nview details\nknowledge\ndurable records\nconstraint\nagent os\nrecorded 6 days ago\ndeploys need a green release gate\n\nthe exact merged revision must pass the canonical gate.\n\noriginal record\nprovenance\nshowing the 1 most recent knowledge record. load older knowledge\nwork\nbuilds\nlibrary\n1 builds loaded.",
+          "brand": {
+            "top": 11.5,
+            "bottom": 55.5,
+            "width": 94.40625,
+            "height": 44,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1
+          },
+          "fakeIconCount": 0,
+          "compactActive": {
+            "visible": true,
+            "boxShadow": "rgb(58, 45, 124) 0px 2px 0px 0px inset"
+          },
+          "controls": [
+            {
+              "name": "Agent OS Work home",
+              "width": 94,
+              "height": 44
+            },
+            {
+              "name": "Research/backfill quality mode",
+              "width": 210,
+              "height": 44
+            },
+            {
+              "name": "Ship the Work product",
+              "width": 153,
+              "height": 44
+            },
+            {
+              "name": "View source Build",
+              "width": 114,
+              "height": 44
+            },
+            {
+              "name": "Load older Knowledge",
+              "width": 174,
+              "height": 44
+            },
+            {
+              "name": "Work",
+              "width": 130,
+              "height": 63
+            },
+            {
+              "name": "Builds",
+              "width": 130,
+              "height": 63
+            },
+            {
+              "name": "Library",
+              "width": 130,
+              "height": 63
+            }
+          ]
+        },
+        "failures": [],
+        "visuals_collapsed": true,
+        "visual_summary_height": 177.5,
+        "older_failure_recovery": true
+      },
+      "state_matrix": {
+        "failures": [],
+        "passed": true
+      },
+      "work_statuses": {
+        "failures": [],
+        "passed": true
+      }
+    }
+  ],
+  "edge_contracts": {
+    "conversation_resume": true,
+    "ambiguous_reply_reconciled": true,
+    "answered_stale_safe": true,
+    "stale_route_safe": true,
+    "note_to_builds_stale_success_safe": true,
+    "note_to_home_stale_error_safe": true,
+    "cached_note_to_home_stale_error_safe": true,
+    "library_to_note_stale_success_safe": true,
+    "library_to_note_stale_error_safe": true,
+    "long_planning_completed": true,
+    "over_ceiling_paused": true,
+    "over_ceiling_check_again": true,
+    "queued_start_truth": true,
+    "recovery_response_truth": true,
+    "non_retryable_error": true,
+    "passed": true
+  },
+  "long_content_overflow": {
+    "viewports": [
+      {
+        "width": 390,
+        "pageOverflow": 0,
+        "goalOverflow": 0,
+        "proofOverflow": 0,
+        "goalContainsRevision": true,
+        "proofContainsRevision": true
+      },
+      {
+        "width": 320,
+        "pageOverflow": 0,
+        "goalOverflow": 0,
+        "proofOverflow": 0,
+        "goalContainsRevision": true,
+        "proofContainsRevision": true
+      }
+    ],
+    "failures": [],
+    "passed": true
+  },
+  "work_statuses_compact": {
+    "failures": [],
+    "passed": true
+  },
+  "passed": true
+}

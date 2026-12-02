@@ -1,0 +1,119 @@
+diff --git a/agentos/deploy.py b/agentos/deploy.py
+index 87b13ba3..99186470 100644
+--- a/agentos/deploy.py
++++ b/agentos/deploy.py
+@@ -628,6 +628,13 @@ class Deployer:
+             raise error
+         return receipt
+ 
++    @staticmethod
++    def _fly_gate_fallback(reason: str) -> tuple[list[str], str]:
++        # Closed-set reasons only: subprocess output can contain credentials.
++        print(f"deploy: Fly offload unavailable ({reason}); running complete local gate",
++              file=sys.stderr, flush=True)
++        return [], ""
++
+     def _prepare_fly_gate(
+         self, candidate: str, worktree: Path,
+     ) -> tuple[list[str], str]:
+@@ -644,14 +651,14 @@ class Deployer:
+         region = os.environ.get(FLY_GATE_REGION_VAR, "").strip()
+         if (not all((repository, app, region))
+                 or repository != f"registry.fly.io/{app}"):
+-            return [], ""
++            return self._fly_gate_fallback("configuration_incomplete_or_mismatched")
+         try:
+             token = self.config.fly_api_token_file.read_text(
+                 encoding="utf-8").strip()
+         except OSError:
+-            return [], ""
++            return self._fly_gate_fallback("token_unreadable")
+         if not token:
+-            return [], ""
++            return self._fly_gate_fallback("token_empty")
+ 
+         image = f"{repository}:gate-{candidate[:12]}"
+         metadata_path = self.config.state_root / "fly-gate-build-metadata.json"
+@@ -664,7 +671,7 @@ class Deployer:
+                 capture_output=True, check=False, env=subprocess_env,
+             )
+             if authenticated.returncode != 0:
+-                return [], ""
++                return self._fly_gate_fallback("registry_login_failed")
+             built = self._run(
+                 [
+                     "docker", "buildx", "build",
+@@ -679,17 +686,20 @@ class Deployer:
+                 check=False, env=subprocess_env,
+             )
+         except (OSError, subprocess.SubprocessError):
+-            return [], ""
++            return self._fly_gate_fallback("build_tool_unavailable")
+         if built.returncode != 0:
+-            return [], ""
++            detail = (built.stderr or "") + (built.stdout or "")
++            return self._fly_gate_fallback(
++                "docker_storage_full" if "no space left on device" in detail.lower()
++                else "image_build_failed")
+         # The runner refuses tag references: bind the exact pushed bytes.
+         try:
+             metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+             digest = str(metadata["containerimage.digest"])
+         except (OSError, ValueError, KeyError):
+-            return [], ""
++            return self._fly_gate_fallback("image_digest_unavailable")
+         if not digest.startswith("sha256:"):
+-            return [], ""
++            return self._fly_gate_fallback("image_digest_invalid")
+         image = f"{repository}@{digest}"
+         return ([
+             "--fly-candidate", candidate,
+diff --git a/tests/test_continuous_deploy.py b/tests/test_continuous_deploy.py
+index 0a6430be..6d4e0832 100644
+--- a/tests/test_continuous_deploy.py
++++ b/tests/test_continuous_deploy.py
+@@ -2,7 +2,7 @@
+ 
+ from __future__ import annotations
+ 
+-from contextlib import closing, redirect_stdout
++from contextlib import closing, redirect_stderr, redirect_stdout
+ import fcntl
+ import importlib.util
+ import io
+@@ -568,7 +568,11 @@ class ContinuousDeployTests(unittest.TestCase):
+             FLY_GATE_REGION_VAR: "sjc",
+         }
+ 
+-        for failure in ("authentication", "build", "missing-docker"):
++        reasons = {"authentication": "registry_login_failed",
++                   "build": "image_build_failed",
++                   "missing-docker": "build_tool_unavailable",
++                   "disk-full": "docker_storage_full"}
++        for failure, reason in reasons.items():
+             with self.subTest(failure=failure):
+                 calls = []
+ 
+@@ -582,15 +586,20 @@ class ContinuousDeployTests(unittest.TestCase):
+                             stdout=token, stderr=token)
+                     if argv[:3] == ["docker", "buildx", "build"]:
+                         return subprocess.CompletedProcess(
+-                            argv, 1, stdout=token, stderr=token)
++                            argv, 1, stdout=token, stderr=token + (
++                                " no space left on device" if failure == "disk-full" else ""))
+                     self._write_green_gate_verdict(argv)
+                     return subprocess.CompletedProcess(argv, 0, "green", "")
+ 
+                 deployer = Deployer(self.config, run=run)
+                 self._stub_candidate_worktree(deployer, candidate)
+-                with mock.patch.dict(os.environ, settings):
++                stderr = io.StringIO()
++                with mock.patch.dict(os.environ, settings), redirect_stderr(stderr):
+                     receipt = deployer.gate_candidate(candidate)
+ 
++                self.assertIn(reason, stderr.getvalue())
++                self.assertNotIn(token, stderr.getvalue())
++
+                 gate_argv, gate_kwargs = calls[-1]
+                 self.assertEqual(gate_argv[:3], [
+                     str(self.python), "-B", *GATE])

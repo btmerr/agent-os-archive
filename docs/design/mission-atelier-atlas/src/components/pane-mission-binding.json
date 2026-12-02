@@ -1,0 +1,1 @@
+{"id":"pane-mission-binding","kind":"component","name":"Pane Mission Binding","band":"mission","figma_node":"48:82","description":"Medium-width binding receipt for iPad and Mac panes.","variants":["Ready","Running","Recovery","Settled"],"surfaces":["ipados","macos"],"states":["ready","running","recovery","settled"],"related":["view-ipad-recovery","view-mac-recovery"]}

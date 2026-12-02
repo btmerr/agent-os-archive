@@ -1,0 +1,1 @@
+{"id":"mission-outline-row","kind":"component","name":"Mission Outline Row","band":"orientation","figma_node":"16:8","description":"Wide mission navigation with independent selection, hover, and focus meaning.","variants":["Selected true/false × Default/Hover/Focus"],"surfaces":["web","ipados","macos"],"states":["neutral"],"related":["compact-mission-tab"]}

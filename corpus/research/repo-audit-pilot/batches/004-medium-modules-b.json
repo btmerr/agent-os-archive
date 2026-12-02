@@ -1,0 +1,1053 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "4359ddac0430b3767538f55b5f435b4c4d75ce9f",
+  "scope_note": "Optional source-purpose review of 30 assigned medium modules, all 5055 source lines read. These 29 records accept existing canonical declarations, covering 4825 lines. One declaration remains deferred in 004-medium-modules-b-review.md. Purpose, owner and proof names resolve from architecture_modules.json without duplication. Limits qualify nominal or caller-dependent behavior. Direct relationships follow source imports or selected caller excerpts. No behavior tests, source repairs, runtime actions or network calls were performed. Matching hashes are version bindings, not proof of behavior. This batch adds no blocking rule or automatic freshness requirement. The named published source base contains identical reviewed module and evidence bytes; the workspace also had an audit-data-only commit.",
+  "records": [
+    {
+      "path": "agentos/library_comparison.py",
+      "kind": "module",
+      "lifecycle": "Library existing-work comparison and linking helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Checks destination access and immutable record digests, renders Idea, Work and Build details, and saves review-bound links instead of promoting duplicate work.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/library_drafts.py",
+          "note": "link_instead requires the latest DraftStore revision before retaining a link to existing work."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/library_comparison.py",
+          "symbol": "project_graph; record; selected_records; selected_views; review_links; link_instead",
+          "note": "Complete assigned source read. Checks destination access and immutable record digests, renders Idea, Work and Build details, and saves review-bound links instead of promoting duplicate work."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed.",
+        "Related target records may be Ideas, Conversations or Missions; links do not prove completion or mutate the matched work payload."
+      ],
+      "review": {
+        "content_sha256": "5110514f0162c01dcb43f94983be343960d384a6975b1daa0ad9cf2de635a112",
+        "meaning_sha256": "c28f00f8c3563f2047e2f83ec4017d9093af1779e5640092e42bc8a04a5b706a",
+        "evidence_sha256": {
+          "agentos/library_comparison.py": "5110514f0162c01dcb43f94983be343960d384a6975b1daa0ad9cf2de635a112"
+        }
+      }
+    },
+    {
+      "path": "agentos/library_drafts.py",
+      "kind": "module",
+      "lifecycle": "Library Idea preparation store",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Retains versioned, owner-saved preparation fields tied to a reviewed source and destination project without creating an Idea or execution authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/library_reviews.py",
+          "note": "Uses ReviewStore and REVIEW_KIND to require a matching worth-pursuing review and expose review drift."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/library_drafts.py",
+          "symbol": "destinations; DraftStore.latest; revision; view; proposal; save",
+          "note": "Complete assigned source read. Retains versioned, owner-saved preparation fields tied to a reviewed source and destination project without creating an Idea or execution authority."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed."
+      ],
+      "review": {
+        "content_sha256": "0055b253dd386bea161bc5c53bcc896b872f646d6dbeda4e47a1389d46ed1e20",
+        "meaning_sha256": "2618212f922754c09ef8b79b4ec54f84706b9d339d2d186e6685919d3202dcca",
+        "evidence_sha256": {
+          "agentos/library_drafts.py": "0055b253dd386bea161bc5c53bcc896b872f646d6dbeda4e47a1389d46ed1e20"
+        }
+      }
+    },
+    {
+      "path": "agentos/library_imports.py",
+      "kind": "module",
+      "lifecycle": "Private resumable Library import adapter",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Binds an upload to actor and source, retains bounded exact-byte chunks, verifies the complete digest and captures the finished material with append-only receipts.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/library_archive.py",
+          "note": "complete uses LibraryArchive.capture after assembling and verifying all expected chunks."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/library_imports.py",
+          "symbol": "LibraryImports.begin; chunk; complete; cancel; status",
+          "note": "Complete assigned source read. Binds an upload to actor and source, retains bounded exact-byte chunks, verifies the complete digest and captures the finished material with append-only receipts."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed."
+      ],
+      "review": {
+        "content_sha256": "9f38f94266b7a45ae24e7816ee802cede0f3134aa655945fd314af273a07ed5e",
+        "meaning_sha256": "4c1baf7a7db81311a15910184122d2c12f724c5892ed1efc66ceafa29cd05404",
+        "evidence_sha256": {
+          "agentos/library_imports.py": "9f38f94266b7a45ae24e7816ee802cede0f3134aa655945fd314af273a07ed5e"
+        }
+      }
+    },
+    {
+      "path": "agentos/library_promotion.py",
+      "kind": "module",
+      "lifecycle": "Owner-confirmed Library promotion adapter",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Rechecks draft, review, source, destination and preview digest, then atomically queues one Idea family and records origin and idempotency receipts.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/idea_queue.py",
+          "note": "promote calls IdeaQueue.queue with reviewed text, repository and work revision."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/library_promotion.py",
+          "symbol": "idea_text; work_document; PromotionStore.preview; promote",
+          "note": "Complete assigned source read. Rechecks draft, review, source, destination and preview digest, then atomically queues one Idea family and records origin and idempotency receipts."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed."
+      ],
+      "review": {
+        "content_sha256": "b2c68cec2e5f5ec4c0b7db08935847774aa253f68498ad10e540dc2d459f0637",
+        "meaning_sha256": "d310041adfcbe9624e583f8924459c6f36657cd346aefff7c1419cef530321d2",
+        "evidence_sha256": {
+          "agentos/library_promotion.py": "b2c68cec2e5f5ec4c0b7db08935847774aa253f68498ad10e540dc2d459f0637"
+        }
+      }
+    },
+    {
+      "path": "agentos/library_review_evidence.py",
+      "kind": "module",
+      "lifecycle": "Bounded Library review evidence collector",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Retains the chosen source scope, a lexical sample of committed repository files and limited related-work matches with explicit omissions and provenance.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/library_links.py",
+          "note": "capture calls search for up to three keywords and retains at most eight distinct related-work matches."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/library_review_evidence.py",
+          "symbol": "git; terms; capture",
+          "note": "Complete assigned source read. Retains the chosen source scope, a lexical sample of committed repository files and limited related-work matches with explicit omissions and provenance."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed."
+      ],
+      "review": {
+        "content_sha256": "0444935cbd7be5db772a0c35920a8100535a020003012125853aae3c0ca11bfb",
+        "meaning_sha256": "95687382122e6106cc62d2999e50e14bc8221b470b35439277e4d1d90d3755e4",
+        "evidence_sha256": {
+          "agentos/library_review_evidence.py": "0444935cbd7be5db772a0c35920a8100535a020003012125853aae3c0ca11bfb"
+        }
+      }
+    },
+    {
+      "path": "agentos/library_review_http.py",
+      "kind": "module",
+      "lifecycle": "Library browser review HTTP adapter",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Reads source-scoped review history and saves owner reviews through the browser route, preserving source freshness and retained source capture.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "called_by",
+          "path": "agentos/server.py",
+          "note": "The POST route uses _AUTH_BROWSER and passes through the existing CSRF rejection path before post_review."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/library_review_http.py",
+          "symbol": "current_document; get_reviews; post_review",
+          "note": "Complete assigned source read. Reads source-scoped review history and saves owner reviews through the browser route, preserving source freshness and retained source capture."
+        },
+        {
+          "path": "agentos/server.py",
+          "symbol": "POST review route registration; browser POST CSRF branch",
+          "note": "Read the browser review route and the existing CSRF rejection branch."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed."
+      ],
+      "review": {
+        "content_sha256": "ac7dfbf265bb7f8e52af4d89d201f87b2fb164a7cc4a56ac209071706e5514ff",
+        "meaning_sha256": "d78debae65edcda56e7a716402e210d0ebae73355486ccb81579faa947f909bc",
+        "evidence_sha256": {
+          "agentos/library_review_http.py": "ac7dfbf265bb7f8e52af4d89d201f87b2fb164a7cc4a56ac209071706e5514ff",
+          "agentos/server.py": "cd9cc0595bd92a7233d4d207a5ca67a272bcc75136f67719cdd7ecbbca239a8b"
+        }
+      }
+    },
+    {
+      "path": "agentos/library_sections.py",
+      "kind": "module",
+      "lifecycle": "Library section search and attachment helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Builds provenance-bearing sections using corpus rules, searches them in an in-memory index and attaches exact text and digests to existing Work with stale-copy status.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/corpus.py",
+          "note": "Reuses frontmatter, status and bounded-section helpers for section metadata and text boundaries."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/library_sections.py",
+          "symbol": "_document_sections; all_sections; search; read; attach; attached",
+          "note": "Complete assigned source read. Builds provenance-bearing sections using corpus rules, searches them in an in-memory index and attaches exact text and digests to existing Work with stale-copy status."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed."
+      ],
+      "review": {
+        "content_sha256": "f2ed4d75da37560d0c106d5442e1d2d8d13a242e1eac447310fc2d7fc678301b",
+        "meaning_sha256": "d7cff9deeb70559a319b3f5f86aa2af44b21b00b4c55b93e48753f79c927c3d8",
+        "evidence_sha256": {
+          "agentos/library_sections.py": "f2ed4d75da37560d0c106d5442e1d2d8d13a242e1eac447310fc2d7fc678301b"
+        }
+      }
+    },
+    {
+      "path": "agentos/library_source_adapters.py",
+      "kind": "module",
+      "lifecycle": "Library file and pinned-Git source adapters",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Enumerates configured source entries, refuses unsafe file forms, bounds original and preview bytes and reports partial extraction and scan coverage explicitly.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/git_inspection.py",
+          "note": "Uses the read-only Git binary, configuration and environment for ls-tree, ls-files and cat-file calls."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/library_source_adapters.py",
+          "symbol": "source_key; document_from_bytes; read_file; entries; scan_source",
+          "note": "Complete assigned source read. Enumerates configured source entries, refuses unsafe file forms, bounds original and preview bytes and reports partial extraction and scan coverage explicitly."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed."
+      ],
+      "review": {
+        "content_sha256": "9ec1196da83f1e4806942b3bf2da4f896a151d5a544432b6ec863c2a2c415975",
+        "meaning_sha256": "f0f434b717f4690acd0da308978f8c2d0027838485df7934b356fc8b41681936",
+        "evidence_sha256": {
+          "agentos/library_source_adapters.py": "9ec1196da83f1e4806942b3bf2da4f896a151d5a544432b6ec863c2a2c415975"
+        }
+      }
+    },
+    {
+      "path": "agentos/library_source_http.py",
+      "kind": "module",
+      "lifecycle": "Authenticated Library source HTTP adapter",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Registers browser and Agent API reads and owner mutations for source capture, imports and section attachments, serving originals only as downloads.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/library_imports.py",
+          "note": "source_route dispatches begin, chunk, complete, cancel and status to LibraryImports."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/library_source_http.py",
+          "symbol": "catalog_for; routes; source_route; capture_record",
+          "note": "Complete assigned source read. Registers browser and Agent API reads and owner mutations for source capture, imports and section attachments, serving originals only as downloads."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed."
+      ],
+      "review": {
+        "content_sha256": "91bb0e8008df36c01f84cc1c8d047e6f6c0a51aaeda67076f6735438df853635",
+        "meaning_sha256": "5b800366eda1d01f1c6e3f4a8819e5693d5105eb9ee0bfbeffa1183d3b671873",
+        "evidence_sha256": {
+          "agentos/library_source_http.py": "91bb0e8008df36c01f84cc1c8d047e6f6c0a51aaeda67076f6735438df853635"
+        }
+      }
+    },
+    {
+      "path": "agentos/limit_inventory.py",
+      "kind": "module",
+      "lifecycle": "Repository bound inventory and census utility",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Inspects Python syntax for named numeric bounds and graph-page violations and optionally lowers the existing Mission-get baseline without permitting growth.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tests/test_mission_contract.py",
+          "note": "Descriptive updates link; normalized to uses without inferring a stronger contract. lower_mission_ceiling reads and may reduce the MISSION_GET_CEILING assignment in this existing test file."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/limit_inventory.py",
+          "symbol": "mission_census; lower_mission_ceiling; inspect_source; inventory; main",
+          "note": "Complete assigned source read. Inspects Python syntax for named numeric bounds and graph-page violations and optionally lowers the existing Mission-get baseline without permitting growth."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed."
+      ],
+      "review": {
+        "content_sha256": "15ec4510fe1487d86b7719af72a1091143832669f01013cae93fae2e6bf6300f",
+        "meaning_sha256": "91dc16e133fa5629ffabedb2eb8d7b7362936fadb7577f8cb8bdb9015697fdb8",
+        "evidence_sha256": {
+          "agentos/limit_inventory.py": "15ec4510fe1487d86b7719af72a1091143832669f01013cae93fae2e6bf6300f"
+        }
+      }
+    },
+    {
+      "path": "agentos/main_reverts.py",
+      "kind": "module",
+      "lifecycle": "Binding-review removed-line detector",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Finds removed candidate lines whose blamed commits postdate applicable named source bases and returns bounded findings for mechanical review rejection.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "called_by",
+          "path": "agentos/overseer.py",
+          "note": "The binding review invokes findings and returns GateVerdict.mechanical_blocked when removals are reported."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/main_reverts.py",
+          "symbol": "_source_commits; _source_bases; _removed_hunks; _blame; findings",
+          "note": "Complete assigned source read. Finds removed candidate lines whose blamed commits postdate applicable named source bases and returns bounded findings for mechanical review rejection."
+        },
+        {
+          "path": "agentos/overseer.py",
+          "symbol": "binding review main_reverts.findings branch",
+          "note": "Read the caller that turns findings or Git inspection failure into a blocked verdict before invoking a reviewer."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed."
+      ],
+      "review": {
+        "content_sha256": "089d04058b7c09aca53ae69b3d254bf38ad97b123d6315bcecc3c0c38e98b4f9",
+        "meaning_sha256": "c773827df58ea3546a50dad3bc30bd82e465ec3ab4349b2ed749e7c6b192b795",
+        "evidence_sha256": {
+          "agentos/main_reverts.py": "089d04058b7c09aca53ae69b3d254bf38ad97b123d6315bcecc3c0c38e98b4f9",
+          "agentos/overseer.py": "212a64e870063e4821430920c2cdc6e5d09d3e1b7572bc3ba02a93ce9ab7e0dd"
+        }
+      }
+    },
+    {
+      "path": "agentos/maintenance_ci.py",
+      "kind": "module",
+      "lifecycle": "Read-only CI opportunity and failure analyzer",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Ranks hypothetical savings from supplied complete-run observations without double counting overlap and groups comparable failure records into explicitly tentative classifications.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "called_by",
+          "path": "agentos/maintenance_models.py",
+          "note": "The model economics module imports _number, _text and _total to reuse input and numeric validation."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/maintenance_ci.py",
+          "symbol": "rank_ci_opportunities; _timings; classify_test_failures; _failure_class; _repair_plan",
+          "note": "Complete assigned source read. Ranks hypothetical savings from supplied complete-run observations without double counting overlap and groups comparable failure records into explicitly tentative classifications."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed.",
+        "Caller-provided savings fractions and failure causes remain hypotheses. No CI execution or repair is performed by this module."
+      ],
+      "review": {
+        "content_sha256": "9815bea105b1a53ad55d2ecb8abc72d251d1b28168443712077c10e4867af080",
+        "meaning_sha256": "24b0a6a3ec5f1ca603200884d3c88ae2dc5c00c4d289b1824b5f93f6acca0682",
+        "evidence_sha256": {
+          "agentos/maintenance_ci.py": "9815bea105b1a53ad55d2ecb8abc72d251d1b28168443712077c10e4867af080"
+        }
+      }
+    },
+    {
+      "path": "agentos/maintenance_models.py",
+      "kind": "module",
+      "lifecycle": "Read-only model and effort cost analyzer",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Groups task-class observations by model and effort, requires all cost phases and preserves unknown costs, sample thinness and observed-versus-estimated distinctions.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/maintenance_ci.py",
+          "note": "Reuses _number, _text and _total for shared validation and finite totals."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/maintenance_models.py",
+          "symbol": "compare_model_effort; _components; _summarize; _phase_costs; _usage",
+          "note": "Complete assigned source read. Groups task-class observations by model and effort, requires all cost phases and preserves unknown costs, sample thinness and observed-versus-estimated distinctions."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed."
+      ],
+      "review": {
+        "content_sha256": "786955d425d558465870f7826c55368eecab587e53f04fc7a226dd46c3315451",
+        "meaning_sha256": "823e9082fdae4199c38cbd127efd6026905d748ecaa5ec08a418edd926bc6712",
+        "evidence_sha256": {
+          "agentos/maintenance_models.py": "786955d425d558465870f7826c55368eecab587e53f04fc7a226dd46c3315451"
+        }
+      }
+    },
+    {
+      "path": "agentos/maintenance_retirement.py",
+      "kind": "module",
+      "lifecycle": "Advisory code retirement dossier checker",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Screens supplied ownership, purpose, references and runtime observations for retirement review while preserving protected purposes and never authorizing deletion.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/ids.py",
+          "note": "Uses content_digest to bind each screened candidate dossier."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/maintenance_retirement.py",
+          "symbol": "_runtime_reasons; _candidate; retirement_report",
+          "note": "Complete assigned source read. Screens supplied ownership, purpose, references and runtime observations for retirement review while preserving protected purposes and never authorizing deletion."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed."
+      ],
+      "review": {
+        "content_sha256": "742412c1b7cd8366cc8f0538d00f795f11a622a0faecab2d09fe6271f3b220b6",
+        "meaning_sha256": "72bb9cf7b1c4cfed63088dd9258c5676318568190dbd7b4ac5e6b6566e81c1b8",
+        "evidence_sha256": {
+          "agentos/maintenance_retirement.py": "742412c1b7cd8366cc8f0538d00f795f11a622a0faecab2d09fe6271f3b220b6"
+        }
+      }
+    },
+    {
+      "path": "agentos/merge_attestation.py",
+      "kind": "module",
+      "lifecycle": "Best-effort delivery attestation helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Builds an unsigned graph-fact statement for the reviewed head and adds squash trailers only when the embedded statement digest verifies; failures preserve ordinary delivery.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/bundles.py",
+          "note": "Uses collect_mission_bundle, approval_decision, is_binding_review and verification_evidence to select recorded evidence references."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/merge_attestation.py",
+          "symbol": "build_statement; render_section; pr_section; parse_section; _trailers; squash_body",
+          "note": "Complete assigned source read. Builds an unsigned graph-fact statement for the reviewed head and adds squash trailers only when the embedded statement digest verifies; failures preserve ordinary delivery."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed.",
+        "Attestation is unsigned and best effort. pr_section returns an empty string on build failure; squash_body preserves the ordinary body when statement parsing or verification fails."
+      ],
+      "review": {
+        "content_sha256": "56af24555f9ec125ff4fef0765a15ac2506e32f9ae0b931ea25ae5b50c88b8d8",
+        "meaning_sha256": "dc017079967dc32297b9ef2159a50e4f01fa4d9ee8882358e497c2f5df94ff48",
+        "evidence_sha256": {
+          "agentos/merge_attestation.py": "56af24555f9ec125ff4fef0765a15ac2506e32f9ae0b931ea25ae5b50c88b8d8"
+        }
+      }
+    },
+    {
+      "path": "agentos/notification_decision.py",
+      "kind": "module",
+      "lifecycle": "Shared Decision notification scheduling and payload helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Computes timezone-aware quiet-window boundaries and constructs scheduling or routine-digest receipt payloads, preserving owner-required bypass behavior.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/policy.py",
+          "note": "configured_quiet_hours reads notify.quiet_hours and notify.quiet_hours_timezone."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/notification_decision.py",
+          "symbol": "parse_quiet_hours; quiet_hours_status; digest_release_at; decision_fire_time; scheduled; queued",
+          "note": "Complete assigned source read. Computes timezone-aware quiet-window boundaries and constructs scheduling or routine-digest receipt payloads, preserving owner-required bypass behavior."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed."
+      ],
+      "review": {
+        "content_sha256": "f1cc5976540e64bf8841a3e43508e7b7a016a120be04645236d902102c99d203",
+        "meaning_sha256": "d63d92a7563b321e42343a6ac3669b4d77e8eaa8b849e2cbe7d086cdd5254c8d",
+        "evidence_sha256": {
+          "agentos/notification_decision.py": "f1cc5976540e64bf8841a3e43508e7b7a016a120be04645236d902102c99d203"
+        }
+      }
+    },
+    {
+      "path": "agentos/oracle/verification_dry_run.py",
+      "kind": "module",
+      "lifecycle": "Planning-time contained verification observer",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Runs eligible canonical verification in a clean planning checkout through Seatbelt with a timeout, recording pass, fail or explicit unknown and a bounded output tail.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "called_by",
+          "path": "agentos/oracle/planner.py",
+          "note": "The planning path obtains a bound or observed repository checkout, calls verification_dry_run and records its event before generating the plan."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/oracle/verification_dry_run.py",
+          "symbol": "verification_dry_run; infrastructure_failure; dry_run_context; event_payload",
+          "note": "Complete assigned source read. Runs eligible canonical verification in a clean planning checkout through Seatbelt with a timeout, recording pass, fail or explicit unknown and a bounded output tail."
+        },
+        {
+          "path": "agentos/oracle/planner.py",
+          "symbol": "planning snapshot selection and verification_dry_run call",
+          "note": "Read the selected planning checkout path, dry-run call and event recording before plan generation."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed.",
+        "The planner supplies the repository snapshot. Missing containment, hosted check-cell paths, skipped repositories, timeouts and infrastructure failures produce unknown, not a passing base verdict."
+      ],
+      "review": {
+        "content_sha256": "481d6a023a202a34f6f5cf653b74f9f18132f8ea932bb62bc195114dcc73b869",
+        "meaning_sha256": "d75a130a5a4ab3222bc5bc995a8d44550ba18af2e68a6bac73d2adebf5b24c58",
+        "evidence_sha256": {
+          "agentos/oracle/planner.py": "f3944ed6612d2bf93a44c550cd91232dddb020e2f2bd082343bd91491ebdba8c",
+          "agentos/oracle/verification_dry_run.py": "481d6a023a202a34f6f5cf653b74f9f18132f8ea932bb62bc195114dcc73b869"
+        }
+      }
+    },
+    {
+      "path": "agentos/owner_effort.py",
+      "kind": "module",
+      "lifecycle": "Owner effort recording and projection helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Appends explicit whole-minute effort entries by Mission and category and exposes shared totals through HTTP and CLI, leaving unrecorded totals null.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/ids.py",
+          "note": "record uses utc_now for the appended owner.effort Event timestamp."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/owner_effort.py",
+          "symbol": "record; read; http_get; http_post; add_cli; cli",
+          "note": "Complete assigned source read. Appends explicit whole-minute effort entries by Mission and category and exposes shared totals through HTTP and CLI, leaving unrecorded totals null."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed."
+      ],
+      "review": {
+        "content_sha256": "3833794ee6028e3451ecee22fbd042a580acd3a6268c11a70c7093e699251764",
+        "meaning_sha256": "318d78963d53837b4bf6f1731d71c1ca3ac07a4a66f383c25fbabb227926ad69",
+        "evidence_sha256": {
+          "agentos/owner_effort.py": "3833794ee6028e3451ecee22fbd042a580acd3a6268c11a70c7093e699251764"
+        }
+      }
+    },
+    {
+      "path": "agentos/payment_routes.py",
+      "kind": "module",
+      "lifecycle": "Payment route classification and approval-card projection helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Distinguishes provider allowance, per-use charges and unknown payment routes, separates consent-sensitive engines and labels price estimates and observed usage honestly.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/routing_ledger.py",
+          "note": "Uses load_rate_card and project_run_cost for API-equivalent token price estimates."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/payment_routes.py",
+          "symbol": "engine_route; route_needs_consent; split_by_consent; card_payment_view; mission_payment_view",
+          "note": "Complete assigned source read. Distinguishes provider allowance, per-use charges and unknown payment routes, separates consent-sensitive engines and labels price estimates and observed usage honestly."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed."
+      ],
+      "review": {
+        "content_sha256": "5c93905f7a539ce84740951892334e44c9a596d050b0a372ebc08505ad5f3b38",
+        "meaning_sha256": "f1cb5c3237b29501170c04c551b84efc3ada42b87f8d6350169e5fc577e3b087",
+        "evidence_sha256": {
+          "agentos/payment_routes.py": "5c93905f7a539ce84740951892334e44c9a596d050b0a372ebc08505ad5f3b38"
+        }
+      }
+    },
+    {
+      "path": "agentos/planning_scope_narrowing.py",
+      "kind": "module",
+      "lifecycle": "Mechanical draft scope reduction checker",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Requires a strict path or limit reduction while retaining exclusions, permission-bearing fields and proof obligations in the canonical result.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/planning_amendments.py",
+          "note": "Uses SCOPE_FIELDS and validate_request before evaluating a proposed reduction."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/planning_scope_narrowing.py",
+          "symbol": "is_scope_narrowing; _scope_snapshot; _preserved; preserves_contract",
+          "note": "Complete assigned source read. Requires a strict path or limit reduction while retaining exclusions, permission-bearing fields and proof obligations in the canonical result."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed."
+      ],
+      "review": {
+        "content_sha256": "951e7988f01281974ab14cafbfd7f8f472364c2ed6103f1c7a65677d3f6bb132",
+        "meaning_sha256": "b066b748fca833d41b1d85f8590efc92cddc5911b2c284ee950513ccd842e35a",
+        "evidence_sha256": {
+          "agentos/planning_scope_narrowing.py": "951e7988f01281974ab14cafbfd7f8f472364c2ed6103f1c7a65677d3f6bb132"
+        }
+      }
+    },
+    {
+      "path": "agentos/postgres_import.py",
+      "kind": "module",
+      "lifecycle": "Closed-snapshot PostgreSQL graph transfer rehearsal",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Copies and verifies exact graph rows into a new private PostgreSQL schema, preserving source bytes without importing operational execution state.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/graph.py",
+          "note": "Uses Graph.open_readonly for the source and private SQLite copy and verifies source integrity before transfer."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/postgres_import.py",
+          "symbol": "_private_snapshot; _source_rows; _copy_table; import_graph; main",
+          "note": "Complete assigned source read. Copies and verifies exact graph rows into a new private PostgreSQL schema, preserving source bytes without importing operational execution state."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed."
+      ],
+      "review": {
+        "content_sha256": "386bedf1f1ed07b4da975b5b07cd6028947ba606f28a630d5fa45222272e8d07",
+        "meaning_sha256": "f323361ad77f004567beca5ce9512f24ad5cea7df87da89eae5b0eb25da96847",
+        "evidence_sha256": {
+          "agentos/postgres_import.py": "386bedf1f1ed07b4da975b5b07cd6028947ba606f28a630d5fa45222272e8d07"
+        }
+      }
+    },
+    {
+      "path": "agentos/program_admission.py",
+      "kind": "module",
+      "lifecycle": "Program child launch admission adapter",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Reads current verified Program revisions and canonical child state, returns dependency or dispatch wait reasons and exposes Program record/status CLI operations.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/program_dispatch.py",
+          "note": "launch_blocker delegates each revision to child_blocker with canonical state, launch time, dossier and history readers."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/program_admission.py",
+          "symbol": "current_revisions; mission_state; mission_history; project; launch_blocker; cli",
+          "note": "Complete assigned source read. Reads current verified Program revisions and canonical child state, returns dependency or dispatch wait reasons and exposes Program record/status CLI operations."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed."
+      ],
+      "review": {
+        "content_sha256": "df31db379754dde82f62a367c1f5c417d2c64fcc4c2604d05577b32f22371f4f",
+        "meaning_sha256": "07a17a09ed87808438d933c448328fc891c2a943df164d43e243c3d70d09e79a",
+        "evidence_sha256": {
+          "agentos/program_admission.py": "df31db379754dde82f62a367c1f5c417d2c64fcc4c2604d05577b32f22371f4f"
+        }
+      }
+    },
+    {
+      "path": "agentos/program_dispatch.py",
+      "kind": "module",
+      "lifecycle": "Read-only Program dispatch selector",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Combines reducer readiness, active and recent-launch budgets and sibling conflicts to admit ready children in integration order with named wait reasons.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/program_conflicts.py",
+          "note": "conflict_reasons calls classify_program_conflicts and reports proven overlaps, protected scopes and empty writable scopes."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/program_dispatch.py",
+          "symbol": "reducer_input; ready_set; conflict_reasons; child_blocker",
+          "note": "Complete assigned source read. Combines reducer readiness, active and recent-launch budgets and sibling conflicts to admit ready children in integration order with named wait reasons."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed."
+      ],
+      "review": {
+        "content_sha256": "8b62eb3012aeb1c25f7f3c1aef50e1658da664355ed3aa5dc230ab0ce5c681bc",
+        "meaning_sha256": "5d1a94791e4e8b409f8029a8c0ebabbf55c6f3939c434b7cba804c0983f6fd3d",
+        "evidence_sha256": {
+          "agentos/program_dispatch.py": "8b62eb3012aeb1c25f7f3c1aef50e1658da664355ed3aa5dc230ab0ce5c681bc"
+        }
+      }
+    },
+    {
+      "path": "agentos/proof_stages.py",
+      "kind": "module",
+      "lifecycle": "Criterion proof placement and routing helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Validates compatible proof stages and environments, routes supported host checks and keeps later deployed or owner obligations visible without claiming they passed.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/fly_gate.py",
+          "note": "landing_capabilities imports MACOS_PINNED_MODULES as one source of host-placement restrictions."
+        },
+        {
+          "type": "reads",
+          "path": "agentos/runner/fly_gate.py",
+          "note": "Derives Mac-only module routing from MACOS_PINNED_MODULES instead of copying that list."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/mission_contract.py",
+          "note": "Reads canonical success criteria to exclude explicitly later-stage criteria from candidate review."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/host_proof.py",
+          "note": "Supplies authored findings, exact command names, requirements and host_route."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/mission.py",
+          "note": "criterion_enforcement supplies evidence shapes in the executable obligation contract."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/spec_gate.py",
+          "note": "Places and validates required host proofs while closing planning mechanics."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/overseer.py",
+          "note": "review_payload hides later criteria from candidate verdicts while preserving mandatory later evidence."
+        },
+        {
+          "type": "read_by",
+          "path": "tools/release_gate.py",
+          "note": "Uses CONTAINED_VERIFICATION_CHECKS in gate placement."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/proof_stages.py",
+          "symbol": "landing_capabilities; host_route; authored_findings; requirements; candidate_criteria; review_payload",
+          "note": "Complete assigned source read. Validates compatible proof stages and environments, routes supported host checks and keeps later deployed or owner obligations visible without claiming they passed."
+        },
+        {
+          "path": "agentos/proof_stages.py",
+          "symbol": "STAGES",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/proof_stages.py",
+          "symbol": "landing_capabilities",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/proof_stages.py",
+          "symbol": "host_route",
+          "note": "Routes checks using declared platform capabilities, not a live availability probe."
+        },
+        {
+          "path": "agentos/proof_stages.py",
+          "symbol": "review_payload",
+          "note": "Keeps required later proof visible without asking candidate review to claim it passed."
+        },
+        {
+          "path": "tests/test_proof_stages.py",
+          "symbol": "ProofStageTest",
+          "note": "Unsupported commands, host availability, receipt bindings, missing proof, and Mac/Fly routing. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tests/test_overseer.py",
+          "symbol": "GateSiteMappingTests.test_host_proof_is_deferred_without_inventing_review_confirmation",
+          "note": "Existing declared integration proof; consumes the shared proof-stage fixture. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/host_proof.py",
+          "symbol": "module declarations",
+          "note": "Supplies authored findings, exact command names, requirements and host_route."
+        },
+        {
+          "path": "agentos/architecture_modules.json",
+          "symbol": "modules[path='agentos/proof_stages.py']",
+          "note": "Canonical purpose, domain owner and focused proof references, bound by the resolved meaning digest rather than the whole registry."
+        },
+        {
+          "path": "agentos/proof_stages.py",
+          "symbol": "node_test_modules",
+          "note": "Detects Node-launching test modules from source and adds Mac/Fly placement limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed.",
+        "This module checks placement and command syntax. host_proof owns execution-time registration and receipt validation.",
+        "Placement uses in-memory Mission rows and capability declarations; host_proof owns persisted receipt validation.",
+        "host_contains_verification uses sys.platform, not a live host capability probe.",
+        "Proof route declarations and tests do not establish current Mac/Fly availability.",
+        "Node-dependent test placement is detected from bounded source patterns and cached; it is not a runtime Node capability probe."
+      ],
+      "review": {
+        "content_sha256": "e0c04dc68adc9b3686e7e1cca8b9d1d9a024604287d72195f546c99b95ec65a2",
+        "meaning_sha256": "b5efb773f8bfbec78b319b3404c939b1d25ee5549978cec17157bb0a066d908b",
+        "evidence_sha256": {
+          "agentos/host_proof.py": "f5aa3c0d26c88d46be4f1fdcb9c5a60889655bcca5aeb4cbda8afdaed1237d25",
+          "agentos/proof_stages.py": "e0c04dc68adc9b3686e7e1cca8b9d1d9a024604287d72195f546c99b95ec65a2",
+          "tests/test_overseer.py": "55e83a8d556b464bb0d2901f3d331b4a261fe144df45eef5b441e141acd00230",
+          "tests/test_proof_stages.py": "6735150705657277f73efc97566412f48fde0b9ff07c920f7fb76d329a6177ad"
+        }
+      }
+    },
+    {
+      "path": "agentos/questions.py",
+      "kind": "module",
+      "lifecycle": "Unified owner-question projection",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Combines open Decision cards and waiting planner question batches, sorts by tier and age and returns answer permissions with a default 50-item page and complete total.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "called_by",
+          "path": "agentos/server.py",
+          "note": "_get_questions passes viewer channel and write authority to listing without overriding its 50-item default."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/questions.py",
+          "symbol": "answer_refusal; listing; decision_items; planning_items; _waiting_batch",
+          "note": "Complete assigned source read. Combines open Decision cards and waiting planner question batches, sorts by tier and age and returns answer permissions with a default 50-item page and complete total."
+        },
+        {
+          "path": "agentos/server.py",
+          "symbol": "_get_questions",
+          "note": "Read the HTTP caller using listing with its default limit and viewer authority."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed.",
+        "50 is the HTTP/default page size, not an enforced maximum for direct Python callers; listing accepts an explicit limit argument."
+      ],
+      "review": {
+        "content_sha256": "5bc0ce252379f14594f6330567dee9b03de3e66b302daf3f54cb9a6a319c9f0c",
+        "meaning_sha256": "3ab26f37052a07d082ed11e66b0b08046d6277a62074a82ac77ce5326a3ec3b9",
+        "evidence_sha256": {
+          "agentos/questions.py": "5bc0ce252379f14594f6330567dee9b03de3e66b302daf3f54cb9a6a319c9f0c",
+          "agentos/server.py": "cd9cc0595bd92a7233d4d207a5ca67a272bcc75136f67719cdd7ecbbca239a8b"
+        }
+      }
+    },
+    {
+      "path": "agentos/queue_history.py",
+      "kind": "module",
+      "lifecycle": "Queue lifecycle history and migration helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Commits queue interval changes with graph facts, validates replay continuity and adds explicit baselines only for uncovered legacy rows without resetting waits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/graph.py",
+          "note": "Uses GraphError for invalid lifecycle facts and delegates public enter and leave to graph queue methods."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/queue_history.py",
+          "symbol": "enter; _sqlite_enter; leave; _sqlite_leave; apply_fact; comparison; baseline",
+          "note": "Complete assigned source read. Commits queue interval changes with graph facts, validates replay continuity and adds explicit baselines only for uncovered legacy rows without resetting waits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed."
+      ],
+      "review": {
+        "content_sha256": "eab9775e73e65a0fb4b35d7060f34837169a92f1ce0037311eb522c04167662e",
+        "meaning_sha256": "339d83db1bad87c91ade3a00b4e520479bf813f3c59d95e78157dd6cc5f8bf71",
+        "evidence_sha256": {
+          "agentos/queue_history.py": "eab9775e73e65a0fb4b35d7060f34837169a92f1ce0037311eb522c04167662e"
+        }
+      }
+    },
+    {
+      "path": "agentos/recompose_recovery.py",
+      "kind": "module",
+      "lifecycle": "Manual blocked-composition recovery helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Checks retained candidate identity and review evidence, permits one explicit fresh composition attempt and returns cancellation or retry guidance without replaying verification.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/delivery_execution.py",
+          "note": "Native retry delegates to resume with ManualComposition, whose non-green gate raises GateBlocked."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/recompose_recovery.py",
+          "symbol": "recovery_eligibility; candidate_identity_eligibility; retry_blocked; retry_native_composition; route_manual; fresh_gate_block",
+          "note": "Complete assigned source read. Checks retained candidate identity and review evidence, permits one explicit fresh composition attempt and returns cancellation or retry guidance without replaying verification."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed."
+      ],
+      "review": {
+        "content_sha256": "bc0cbc7ccbc14476d672c6feead26f98c9f5993820d07c907ee4988b223cce1b",
+        "meaning_sha256": "6dcc3974583538b6f3be6292138420ea17c829f7732ac1e7d0e0401ea69ed3a1",
+        "evidence_sha256": {
+          "agentos/recompose_recovery.py": "bc0cbc7ccbc14476d672c6feead26f98c9f5993820d07c907ee4988b223cce1b"
+        }
+      }
+    },
+    {
+      "path": "agentos/recovery_drill.py",
+      "kind": "module",
+      "lifecycle": "Checkpoint restore drill and evidence recorder",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Measures recovery age and duration, device separation, withheld credentials, inactive fencing, uncertain effects and restored audit evidence, then appends attempt history.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/recovery_restore.py",
+          "note": "_measure reads RECEIPT from the ordinary restore path supplied by restore_fn."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/recovery_drill.py",
+          "symbol": "drill; _measure; _append_history; _audit_evidence",
+          "note": "Complete assigned source read. Measures recovery age and duration, device separation, withheld credentials, inactive fencing, uncertain effects and restored audit evidence, then appends attempt history."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed.",
+        "Device separation uses st_dev and does not independently prove physical fault isolation. The history append still depends on filesystem availability; no drill was run."
+      ],
+      "review": {
+        "content_sha256": "59d1675b341eeacd4b023fbb8978bf80f300e5ce0129cb1aacff9018410767ef",
+        "meaning_sha256": "64c3ffb805c00c97dff2e1d6441282e7a4092ff7a49885c120758877050f5d4f",
+        "evidence_sha256": {
+          "agentos/recovery_drill.py": "59d1675b341eeacd4b023fbb8978bf80f300e5ce0129cb1aacff9018410767ef"
+        }
+      }
+    },
+    {
+      "path": "agentos/recovery_effects.py",
+      "kind": "module",
+      "lifecycle": "Restored uncertain-effect inspection and settlement helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Lists issued delivery attempts and unresolved workflow effects and settles only an exact-current-attempt merge observed through a read-only provider callback.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/delivery_settlement.py",
+          "note": "_settle rechecks the latest attempt under the graph transaction before record_completion publishes the merge observation."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/recovery_effects.py",
+          "symbol": "_uncertain; _record; _settle; inspect; recover",
+          "note": "Complete assigned source read. Lists issued delivery attempts and unresolved workflow effects and settles only an exact-current-attempt merge observed through a read-only provider callback."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained without executing tests or claiming complete coverage. No runtime, deployment or live behavior was observed."
+      ],
+      "review": {
+        "content_sha256": "86146d50272d3bab5b622043184a1d7d425580a9d2ca7c62247f50a557542900",
+        "meaning_sha256": "3ec0c078bc109744304853e52454664e172e9e0653b6faef5dc3c16d50724ff3",
+        "evidence_sha256": {
+          "agentos/recovery_effects.py": "86146d50272d3bab5b622043184a1d7d425580a9d2ca7c62247f50a557542900"
+        }
+      }
+    }
+  ]
+}

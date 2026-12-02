@@ -1,0 +1,71 @@
+{
+  "schema": "agentos.decision-packet.v1",
+  "decision_id": "D-PROOF-APPROVAL",
+  "kind": "mission_approval",
+  "risk": {
+    "tier": "high",
+    "source": "mission_scope"
+  },
+  "action": {
+    "mission_id": "M-WORK-1",
+    "mission_digest": "sha256:browser-proof",
+    "base_commit": "abc123browserproof"
+  },
+  "affected": {
+    "repository": "ANOTHER-REPOSITORY",
+    "writable_paths": [
+      "agentos/deploy.py",
+      "deploy/signing.pem"
+    ],
+    "network": false,
+    "engine": "codex",
+    "limits": {
+      "max_files": 6,
+      "max_diff_lines": 1200
+    }
+  },
+  "rule": {
+    "lane": "guarded",
+    "guarded_paths_matched": [
+      "agentos/deploy.py"
+    ]
+  },
+  "consequence": {
+    "options": {
+      "approve": "Authorizes this mission exactly as scoped and lets the run start.",
+      "revise": "Sends the proposal back to the oracle for another pass; nothing runs.",
+      "discard": "Drops this proposal for good; no run starts and nothing is built."
+    },
+    "if_ignored": "Nothing runs until you answer."
+  },
+  "evidence": {
+    "spec_readiness": {
+      "status": "ready",
+      "ready": true,
+      "blocking_count": 0,
+      "corrective_reply": null,
+      "checks": [
+        {
+          "id": "criteria_test_coverage",
+          "status": "passed"
+        },
+        {
+          "id": "hermetic_verification",
+          "status": "passed"
+        }
+      ]
+    }
+  },
+  "expiry": {
+    "expires_at": "2026-12-31T18:00:00Z",
+    "answerable": true
+  },
+  "recovery": "Cancel the Build, or reply to its planning conversation for a revised spec; a revision is a new mission with a new digest and a new approval.",
+  "risk_flags": [
+    {
+      "flag": "credential_path",
+      "path": "deploy/signing.pem",
+      "why": "a credential-shaped file is writable"
+    }
+  ]
+}

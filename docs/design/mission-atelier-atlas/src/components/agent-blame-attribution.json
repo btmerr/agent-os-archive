@@ -1,0 +1,14 @@
+{
+  "id": "agent-blame-attribution",
+  "kind": "component",
+  "name": "Agent Blame attribution summary",
+  "band": "visual-memory",
+  "order": -95,
+  "figma_node": "155:101",
+  "description": "Selected visual target with Exact, Associated, Possible causes, or Unknown evidence basis.",
+  "variants": ["Exact", "Associated", "Possible causes", "Unknown"],
+  "surfaces": ["shared", "web", "mobile-web", "ios", "ipados"],
+  "states": ["ready", "recovery"],
+  "preview": {"type": "agent-blame-attribution"},
+  "related": ["agent-blame-causal-step", "view-vtm-agent-blame", "flow-vtm-ask-why"]
+}

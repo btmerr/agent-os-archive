@@ -1,0 +1,353 @@
+diff --git a/agentos/live_proof.py b/agentos/live_proof.py
+index e0db9eea..65fe8348 100644
+--- a/agentos/live_proof.py
++++ b/agentos/live_proof.py
+@@ -9,6 +9,7 @@ from urllib.parse import unquote, urlsplit
+ from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
+ 
+ from .ids import content_digest, utc_now
++from .mission_contract import mission_contract
+ from .projections import canonical_mission_rows
+ from .repo_identity import resolve_repository_identity
+ from .runner.worktrees import WorktreeManager
+@@ -153,7 +154,41 @@ def _changed_event(graph, kind, payload, *, mission_id=None, criterion=None):
+     return event
+ 
+ 
+-def check_registered(graph, *, fetcher=fetch, repository_root=None, tick=None):
++def _notify_regression(graph, notifier, mission, criterion, commit, result):
++    """Notify once per open regression episode; silent without a prior pass.
++
++    Episode identity is the id of the most recently recorded passing
++    observation for this exact mission+criterion: stable across repeated
++    failures — even when diagnostic text or the observed commit changes —
++    and distinct again once a fresh pass is recorded before the next
++    failure. A probe that has never recorded a pass opens no episode.
++    """
++    if result.get("http_status") in (401, 403):
++        return  # Missing access is not evidence of a feature regression.
++    last_pass = _latest(graph, "live.probe", mission_id=mission.id,
++                        criterion=criterion, signal="passed")
++    if last_pass is None:
++        return
++    goal = mission_contract(mission.payload).goal.strip() or mission.id
++    detail = (f"HTTP {result['http_status']}" if result.get("http_status") is not None
++              else "assertion failed")
++    notification = {
++        "title": f"Live regression: {criterion}"[:70],
++        "body": (f"Mission {mission.id} ({goal}) no longer passes its live probe "
++                f"for \"{criterion}\" on commit {commit} ({detail})."),
++        # No workflow state: the Mission stays MERGED for the life of this
++        # episode, so pinning to a real lifecycle state would make
++        # notify_state's staleness check (state must match the Mission's
++        # current row state) discard this member before it ever delivers.
++        "state": None,
++        "transition": f"{criterion}:{last_pass.id}",
++        "event_class": "live_regression",
++    }
++    with graph.lock:
++        notifier.notify_state(mission, notification)
++
++
++def check_registered(graph, *, fetcher=fetch, repository_root=None, tick=None, notifier=None):
+     """Retain changed results only; never alter Mission state or release gates."""
+     from .goal_acceptance import _binding
+     probes = []
+@@ -176,6 +211,9 @@ def check_registered(graph, *, fetcher=fetch, repository_root=None, tick=None):
+         probes.extend((mission, obligation) for obligation in obligations)
+     if not probes:
+         return {"checked": 0, "results": []}
++    if notifier is None:
++        from .attention import Notifier
++        notifier = Notifier(graph)
+     # At most eight requests per tick; rotate across retained checks without jobs.
+     page = int(time.time() // 120 if tick is None else tick) % ((len(probes) + 7) // 8)
+     probes = sorted(probes, key=lambda item: (item[0].id, str(item[1].get("criterion"))))[page * 8:page * 8 + 8]
+@@ -204,18 +242,26 @@ def check_registered(graph, *, fetcher=fetch, repository_root=None, tick=None):
+         event = _changed_event(graph, "live.probe", payload,
+                                mission_id=mission.id, criterion=obligation.get("criterion"))
+         results.append({"event_id": event.id, **payload})
++        if result["signal"] == "failed":
++            _notify_regression(graph, notifier, mission, obligation.get("criterion"),
++                               commit, result)
+     return {"checked": len(results), "results": results}
+ 
+ 
+ def check_state(state_root, repository_root):
+     """Watchdog entry: existing graph only; no credentials or lifecycle effects."""
+     from .graph import Graph
++    from .attention import Notifier
+     path = Path(state_root) / "graph.sqlite3"
+     if not path.is_file():
+         return {"checked": 0, "reason": "graph_missing"}
+     graph = Graph(path)
+     try:
+-        return check_registered(graph, repository_root=repository_root)
++        notifier = Notifier(graph, operational_path=Path(state_root) / "operational.db")
++        try:
++            return check_registered(graph, repository_root=repository_root, notifier=notifier)
++        finally:
++            notifier.close()
+     finally:
+         graph.close()
+ 
+diff --git a/tests/test_live_proof.py b/tests/test_live_proof.py
+index 115f244a..b26f9fb1 100644
+--- a/tests/test_live_proof.py
++++ b/tests/test_live_proof.py
+@@ -5,7 +5,9 @@ from contextlib import ExitStack
+ from unittest import mock
+ 
+ from agentos import live_proof as proof
++from agentos.attention import Notifier
+ from agentos.bundles import collect_mission_bundle
++from agentos.graph import Graph
+ from agentos.ids import utc_now
+ from agentos.outcome import completion_certificate
+ from tests.factories import GraphCase, make_service
+@@ -154,3 +156,190 @@ class LiveProofTest(GraphCase):
+             self.assertEqual(observed["live_outcomes"]["basis"],
+                              "latest recorded commit-bound observations, not continuous uptime")
+         self.assertIsNone(proof.summarize([])["verified_rate"])
++
++
++class _FakeNotificationChannel:
++    """Disposable transport: records deliveries, makes no network call."""
++
++    channel_id = "fake"
++
++    def __init__(self):
++        self.deliveries = []
++
++    def deliver_notification(self, notification):
++        self.deliveries.append(notification)
++        return {"ok": True}
++
++
++class LiveProofRegressionNotificationTest(LiveProofTest):
++    """Covers the production observation-to-attention seam in check_registered."""
++
++    def setUp(self):
++        super().setUp()
++        self.channel = _FakeNotificationChannel()
++        self.clock = 1000.0
++        self.notifier = Notifier(self.graph, channels=[self.channel], now=lambda: self.clock)
++
++    def _regression_receipts(self):
++        return [node for node in self.graph.nodes_of_type("Receipt", limit=1000, newest_first=False)
++                if node.payload.get("effect") == "state_notification"
++                and node.payload.get("event_class") == "live_regression"]
++
++    def _redeploy(self):
++        git(self.repo, "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
++            "commit", "--allow-empty", "-m", "redeploy")
++        self.commit = git(self.repo, "rev-parse", "HEAD")
++
++    def _flush(self):
++        self.notifier.flush_due_digests(now=self.clock + 700)
++
++    def test_pass_to_fail_sends_one_actionable_notification(self):
++        proof.check_registered(self.graph, fetcher=self.fetch, notifier=self.notifier)
++        self.assertEqual(self._regression_receipts(), [])
++        self.feature = False
++        proof.check_registered(self.graph, fetcher=self.fetch, notifier=self.notifier)
++        receipts = self._regression_receipts()
++        self.assertEqual(len(receipts), 1)
++        payload = receipts[0].payload
++        self.assertEqual(payload["mission"], self.mission.id)
++        self.assertIn(self.commit, payload["body"])
++        self.assertIn("feature works", payload["body"])
++        semantic = payload["notification_payload"]
++        self.assertEqual(semantic["mission"], self.mission.id)
++        self.assertIn("feature works", semantic["reason"])
++        self._flush()
++        self.assertEqual(len(self.channel.deliveries), 1)
++
++    def test_repeated_failures_stay_quiet_across_diagnostics_commit_and_restart(self):
++        proof.check_registered(self.graph, fetcher=self.fetch, notifier=self.notifier)
++        self.feature = False
++        proof.check_registered(self.graph, fetcher=self.fetch, notifier=self.notifier)
++        self.assertEqual(len(self._regression_receipts()), 1)
++        # Same failure observed again: no new receipt.
++        proof.check_registered(self.graph, fetcher=self.fetch, notifier=self.notifier)
++        self.assertEqual(len(self._regression_receipts()), 1)
++        # A redeploy changes the observed commit; the failure continues.
++        self._redeploy()
++        proof.check_registered(self.graph, fetcher=self.fetch, notifier=self.notifier)
++        self.assertEqual(len(self._regression_receipts()), 1)
++        # A fresh observer reopening the same durable graph stays quiet too.
++        reopened = Graph(self.root / "graph.sqlite3")
++        try:
++            fresh_notifier = Notifier(reopened, channels=[self.channel], now=lambda: self.clock)
++            proof.check_registered(reopened, fetcher=self.fetch, notifier=fresh_notifier)
++        finally:
++            reopened.close()
++        self.assertEqual(len(self._regression_receipts()), 1)
++        self._flush()
++        self.assertEqual(len(self.channel.deliveries), 1)
++
++    def test_unavailable_neither_notifies_nor_resets_the_episode(self):
++        down = mock.Mock(side_effect=OSError("transport down"))
++        proof.check_registered(self.graph, fetcher=self.fetch, notifier=self.notifier)
++        proof.check_registered(self.graph, fetcher=down, notifier=self.notifier)
++        self.assertEqual(self._regression_receipts(), [])
++        self.feature = False
++        proof.check_registered(self.graph, fetcher=self.fetch, notifier=self.notifier)
++        self.assertEqual(len(self._regression_receipts()), 1)
++        proof.check_registered(self.graph, fetcher=down, notifier=self.notifier)
++        self.assertEqual(len(self._regression_receipts()), 1)
++        proof.check_registered(self.graph, fetcher=self.fetch, notifier=self.notifier)
++        self.assertEqual(len(self._regression_receipts()), 1)
++
++    def test_initial_failure_without_a_recorded_pass_sends_nothing(self):
++        self.feature = False
++        proof.check_registered(self.graph, fetcher=self.fetch, notifier=self.notifier)
++        self.assertEqual(self._regression_receipts(), [])
++
++    def test_auth_unavailability_neither_notifies_nor_resets_the_episode(self):
++        proof.check_registered(self.graph, fetcher=self.fetch, notifier=self.notifier)
++
++        def unavailable(path):
++            if path.endswith("readiness"):
++                return self.fetch(path)
++            return status, {proof.COMMIT_HEADER: self.commit}, json.dumps({"error": "access denied"})
++
++        for status in (401, 403):
++            with self.subTest(status=status):
++                proof.check_registered(self.graph, fetcher=unavailable, notifier=self.notifier)
++                self.assertEqual(self._regression_receipts(), [])
++        self.feature = False
++        proof.check_registered(self.graph, fetcher=self.fetch, notifier=self.notifier)
++        self._flush()
++        self.assertEqual(len(self._regression_receipts()), 1)
++        self.assertEqual(len(self.channel.deliveries), 1)
++        for status in (401, 403):
++            with self.subTest(continued_episode_status=status):
++                proof.check_registered(self.graph, fetcher=unavailable, notifier=self.notifier)
++                proof.check_registered(self.graph, fetcher=self.fetch, notifier=self.notifier)
++                self._flush()
++                self.assertEqual(len(self._regression_receipts()), 1)
++                self.assertEqual(len(self.channel.deliveries), 1)
++
++    def test_recovery_then_new_failure_opens_a_distinct_episode(self):
++        self.feature = False
++        proof.check_registered(self.graph, fetcher=self.fetch, notifier=self.notifier)
++        self.assertEqual(self._regression_receipts(), [])
++        self.feature = True
++        proof.check_registered(self.graph, fetcher=self.fetch, notifier=self.notifier)
++        self.feature = False
++        proof.check_registered(self.graph, fetcher=self.fetch, notifier=self.notifier)
++        first = self._regression_receipts()
++        self.assertEqual(len(first), 1)
++        self._flush()
++        self.feature = True
++        proof.check_registered(self.graph, fetcher=self.fetch, notifier=self.notifier)
++        self.feature = False
++        self.clock += 1000
++        proof.check_registered(self.graph, fetcher=self.fetch, notifier=self.notifier)
++        second = self._regression_receipts()
++        self.assertEqual(len(second), 2)
++        self.assertNotEqual(first[0].payload["transition"], second[1].payload["transition"])
++        self._flush()
++        self.assertEqual(len(self.channel.deliveries), 2)
++
++    def test_separate_criteria_on_one_mission_have_independent_episodes(self):
++        probe_a = {**PROBE, "path": "/api/v1/mission2a"}
++        probe_b = {**PROBE, "path": "/api/v1/mission2b"}
++        obligation_a = {"criterion": "feature a", "required_proof_type": "live",
++                        "required": True, "probe": probe_a}
++        obligation_b = {"criterion": "feature b", "required_proof_type": "live",
++                        "required": True, "probe": probe_b}
++        mission2 = self.graph.put_node("Mission", {
++            "repository": {"root": str(self.repo)}, "success_criteria": ["feature a", "feature b"],
++            "criterion_obligations": [obligation_a, obligation_b]}, {"creator": "test"})
++        run = self.graph.put_node("Run", {}, {"creator": "test"})
++        self.graph.put_edge(mission2.id, run.id, "executed_as")
++        self.graph.put_node(
++            "Receipt", {"effect": "merge", "run": run.id, "sha": self.commit}, {"creator": "agentos"})
++        with self.graph.lock, self.graph.operational() as db:
++            db.execute("INSERT INTO missions(mission_id,state,run_id,updated_at) VALUES(?,?,?,?)",
++                       (mission2.id, "MERGED", run.id, utc_now()))
++        self.feature_a = True
++        self.feature_b = True
++
++        def fetch(path):
++            if path.endswith("readiness"):
++                document = {"status": "ready", "build": {"exact": True, "commit": self.commit}}
++            elif path.endswith("mission2b"):
++                document = {"feature": self.feature_b}
++            elif path.endswith("mission2a"):
++                document = {"feature": self.feature_a}
++            else:
++                document = {"feature": self.feature}
++            return 200, {proof.COMMIT_HEADER: self.commit}, json.dumps(document)
++
++        proof.check_registered(self.graph, fetcher=fetch, notifier=self.notifier)
++        self.feature_a = False
++        proof.check_registered(self.graph, fetcher=fetch, notifier=self.notifier)
++        receipts = self._regression_receipts()
++        self.assertEqual(len(receipts), 1)
++        self.assertIn("feature a", receipts[0].payload["body"])
++        self.feature_b = False
++        proof.check_registered(self.graph, fetcher=fetch, notifier=self.notifier)
++        receipts = self._regression_receipts()
++        self.assertEqual(len(receipts), 2)
++        transitions = {r.payload["transition"] for r in receipts}
++        self.assertEqual(len(transitions), 2)
++        missions = {r.payload["mission"] for r in receipts}
++        self.assertEqual(missions, {mission2.id})
+diff --git a/tools/slopcheck_baselines.json b/tools/slopcheck_baselines.json
+index 02d74947..41eed8d2 100644
+--- a/tools/slopcheck_baselines.json
++++ b/tools/slopcheck_baselines.json
+@@ -8,28 +8,28 @@
+    },
+    "agentos/brain.py": {
+     "high_cc_functions": 33,
+-    "high_cc_mass": 6516.5746,
+-    "loc": 4467
++    "high_cc_mass": 6493.0343,
++    "loc": 4462
+    },
+    "agentos/runner/verify.py": {
+     "high_cc_functions": 17,
+     "high_cc_mass": 6383.4339,
+-    "loc": 3585
++    "loc": 3583
+    },
+    "agentos/scoreboard.py": {
+-    "high_cc_functions": 18,
+-    "high_cc_mass": 2280.473,
+-    "loc": 2049
++    "high_cc_functions": 15,
++    "high_cc_mass": 1866.0387,
++    "loc": 1835
+    },
+    "agentos/server.py": {
+     "high_cc_functions": 15,
+     "high_cc_mass": 2081.7199,
+-    "loc": 3525
++    "loc": 3520
+    },
+    "agentos/service.py": {
+-    "high_cc_functions": 102,
+-    "high_cc_mass": 22853.9515,
+-    "loc": 13649
++    "high_cc_functions": 96,
++    "high_cc_mass": 21205.5921,
++    "loc": 12786
+    },
+    "agentos/web/app.js": {
+     "high_cc_functions": 0,
+@@ -38,9 +38,9 @@
+    }
+   },
+   "mission_service_forwarding_methods": 25,
+-  "near_clone_lines": 9262,
++  "near_clone_lines": 9251,
+   "required_dependency_getattr_fallbacks": 43,
+-  "unknown_architecture_module_fields": 1404
++  "unknown_architecture_module_fields": 1395
+  },
+  "slopcheck_version": "1.1.0",
+  "update_rule": "Reductions pass without re-recording. Explicit updates lower ceilings; increases require a matching owner-decision authorization in tools/slopcheck_debt_ledger.json."

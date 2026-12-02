@@ -1,0 +1,428 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "a107f1d6af1a493eb01e59f67cd8278fd26aa1ca",
+  "scope_note": "Supplementary runtime/test purpose review. Per-file read limits are explicit; source meaning is not functional proof. No new gates.",
+  "records": [
+    {
+      "path": "agentos/access_broker.py",
+      "kind": "module",
+      "lifecycle": "Provider mutation authority and receipt boundary.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Journal exact grant intent before a provider mutation, recheck authority, reuse terminal receipts and offer observation-only reconciliation.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/access_broker.py",
+          "symbol": "AccessBroker.execute; AccessBroker.observe_only",
+          "note": "AST inventory and excerpts; source line ranges [[155, 272]]. Journal exact grant intent before a provider mutation, recheck authority, reuse terminal receipts and offer observation-only reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests or live behavior were exercised.",
+        "Read scope: AST inventory and excerpts; ranges [[155, 272]]. Unselected implementation bodies are not claimed reviewed."
+      ],
+      "review": {
+        "content_sha256": "a5c24895d64b1a3cf7ee039abfa6ea6c09cd4160d47d4695a9e3d3d9cbed5fed",
+        "meaning_sha256": "4879b26221dd5ecd0af4637635cc85bdc96399c6979e44424f4a3e32e4ff1778",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/admission.py",
+      "kind": "module",
+      "lifecycle": "Mission admission and launch-capacity adjudication.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Adjudicate engine/host/repository placement and atomically recheck live capacity and protected-path overlap before launch claims.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/admission_preview.py",
+          "note": "Native capacity assessment delegates to admission_preview.assessment."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/admission.py",
+          "symbol": "AdmissionController._admission_assessment; AdmissionController._claim_launch_slot",
+          "note": "AST inventory and excerpts; source line ranges [[583, 658], [1065, 1105]]. Adjudicate engine/host/repository placement and atomically recheck live capacity and protected-path overlap before launch claims."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests or live behavior were exercised.",
+        "Read scope: AST inventory and excerpts; ranges [[583, 658], [1065, 1105]]. Unselected implementation bodies are not claimed reviewed."
+      ],
+      "review": {
+        "content_sha256": "a6011c40134fdf306ec6b8d7c66c84fca74d981065ecfc6facab7e2c933200d2",
+        "meaning_sha256": "9b9a138c8ce9a276cc5978c4bc1e28fba4cefd5639350b17cedb604161a6ed0b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/architecture_contract.py",
+      "kind": "module",
+      "lifecycle": "Bound architecture projection and Evidence persistence.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Project existing bound architecture authorities and retain one full Evidence projection per digest for compact mission references.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/architecture_modules.json",
+          "note": "Loads canonical module metadata into the repository-bound projection."
+        },
+        {
+          "type": "reads",
+          "path": "agentos/architecture_modules.json",
+          "note": "Loads schema/version/modules and validates complete agentos Python inventory and focused test references."
+        },
+        {
+          "type": "reads",
+          "path": "agentos/policy.py",
+          "note": "Projects protected surfaces and guarded-path defaults; it does not grant a Mission authority."
+        },
+        {
+          "type": "reads",
+          "path": "agentos/invariants.py",
+          "note": "Projects the existing invariant registry and checks its shape."
+        },
+        {
+          "type": "reads",
+          "path": "agentos/architecture_half_life.py",
+          "note": "Classifies only the dependency rule this source declares; observations remain advisory."
+        },
+        {
+          "type": "reads",
+          "path": "agentos/sunsets.py",
+          "note": "Reads literal sunset catalogs without executing the candidate file."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/manifest.py",
+          "note": "Projects artifact_policy as the existing artifact policy authority."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/static_facts.py",
+          "note": "Reads proof, gate and structure catalogs through the shared static-fact readers."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/oracle/planner.py",
+          "note": "Builds, stores, and resolves architecture projections for planning."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/review_lenses.py",
+          "note": "Checks the supplied projection against the review binding."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/storage/node_reads.py",
+          "note": "Uses scoped Evidence selection when finding a stored projection; store_projection can call graph.put_node."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/architecture_contract.py",
+          "symbol": "build_architecture_projection; store_projection; resolve_projection",
+          "note": "AST inventory and excerpts; source line ranges [[545, 610], [665, 704]]. Project existing bound architecture authorities and retain one full Evidence projection per digest for compact mission references."
+        },
+        {
+          "path": "agentos/architecture_contract.py",
+          "symbol": "build_architecture_projection",
+          "note": "Projects existing repository authorities without granting Mission permission."
+        },
+        {
+          "path": "agentos/architecture_contract.py",
+          "symbol": "require_projection_binding",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/architecture_contract.py",
+          "symbol": "store_projection",
+          "note": "Stores one Evidence projection per digest; the whole module is not side-effect free."
+        },
+        {
+          "path": "tests/test_architecture_contract.py",
+          "symbol": "ArchitectureProjectionTest",
+          "note": "Projection binding, authority provenance, module-map inventory, malformed references, advisory dependency and sunset behavior. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/oracle/planner.py",
+          "symbol": "module declarations",
+          "note": "Builds, stores, and resolves architecture projections for planning."
+        },
+        {
+          "path": "agentos/architecture_modules.json",
+          "symbol": "modules[path='agentos/architecture_contract.py']",
+          "note": "Canonical purpose, domain owner and focused proof references, bound by the resolved meaning digest rather than the whole registry."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests or live behavior were exercised.",
+        "Read scope: AST inventory and excerpts; ranges [[545, 610], [665, 704]]. Unselected implementation bodies are not claimed reviewed.",
+        "The construction/projection interface does not create architecture permission, but the whole module is not side-effect free: store_projection writes an Evidence node.",
+        "Commit/tree binding is observed through Git; this review does not certify all working-tree cleanliness assumptions or every imported authority against that commit.",
+        "Dependency findings remain advisory and limited to declared rules; no construction API grants Mission authority."
+      ],
+      "review": {
+        "content_sha256": "0e5bb91b5552d6eaa86dd443f4fab47320e98e1fe0f8092e5595ed396090d0b3",
+        "meaning_sha256": "38d04388b288caf9a7cc92bc4beb1779998fdcc93f16e7f4761023579f12cd9d",
+        "evidence_sha256": {
+          "agentos/oracle/planner.py": "f3944ed6612d2bf93a44c550cd91232dddb020e2f2bd082343bd91491ebdba8c",
+          "tests/test_architecture_contract.py": "6dee4c4c0c3b4c8706952e4a963e2723d1ca11d3c83f6ebe86c845a8630d005a"
+        }
+      }
+    },
+    {
+      "path": "agentos/architecture_modules.json",
+      "kind": "data",
+      "lifecycle": "Canonical module declaration registry.",
+      "meaning_source": "catalog",
+      "supporting_role": "Canonical architecture module metadata consumed by architecture_contract and impact_map; individual values remain declarations, not runtime proof.",
+      "supporting_features": [
+        "FEAT-007",
+        "FEAT-010",
+        "FEAT-026"
+      ],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/architecture_contract.py",
+          "note": "load_architecture_module_map validates the registry declaration structure."
+        },
+        {
+          "type": "documented_by",
+          "path": "agentos/architecture_contract.py",
+          "note": "Owns the field set, validation, canonical digest and computed module/known/unknown counts."
+        },
+        {
+          "type": "read_by",
+          "path": "agentos/test_impact.py",
+          "note": "Uses focused_test_modules; candidate and trusted driver declarations have different roles for protected paths."
+        },
+        {
+          "type": "read_by",
+          "path": "agentos/spec_gate.py",
+          "note": "Adds the declared tests for writable paths while closing planning mechanics."
+        },
+        {
+          "type": "read_by",
+          "path": "agentos/impact_map.py",
+          "note": "Supplies per-path purpose, owner and tests for the existing code-map view."
+        },
+        {
+          "type": "read_by",
+          "path": "agentos/feature_registry.py",
+          "note": "Defines the module inventory used for the feature coverage ratchet."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_architecture_contract.py",
+          "note": "Checks inventory equality, known/unknown accounting, malformed fields and absent test references."
+        },
+        {
+          "type": "read_by",
+          "path": "agentos/change_requirements.py",
+          "note": "Resolves selected purpose/owner/proof facts from committed base and candidate maps for observation-only maintenance advice."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/architecture_modules.json",
+          "symbol": "schema; version; modules",
+          "note": "JSON structure, first entry and selected complete records; source line ranges [[1, 20]]. Canonical architecture module metadata consumed by architecture_contract and impact_map; individual values remain declarations, not runtime proof."
+        },
+        {
+          "path": "agentos/architecture_modules.json",
+          "symbol": "schema",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/architecture_modules.json",
+          "symbol": "modules",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_architecture_contract.py",
+          "symbol": "CanonicalCoverageTest",
+          "note": "ArchitectureProjectionTest and CanonicalCoverageTest; map shape, inventory, and executable test declarations. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tests/test_gate_scope_declarations.py",
+          "symbol": "module declarations",
+          "note": "Protected declaration trust and new protected modules. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/architecture_contract.py",
+          "symbol": "load_architecture_module_map",
+          "note": "The loader owns shape, inventory validation and computed counts."
+        },
+        {
+          "path": "agentos/architecture_modules.json",
+          "symbol": "Concurrent closure change",
+          "note": "Coordinator read the complete 0fcbfd6f..54ec7c2c delta and, where applicable, the 04c37851 producer-copy repair. This is source-purpose reconciliation, not live qualification."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests or live behavior were exercised.",
+        "Read scope: JSON structure, first entry and selected complete records; ranges [[1, 20]]. Unselected implementation bodies are not claimed reviewed.",
+        "Covers agentos/**/*.py only, not all repository files; tools, tests, docs and this JSON file are outside its inventory.",
+        "Some fields are unknown. Field existence and schema validity do not prove semantic accuracy or delivery.",
+        "module_count, known_count, unknown_count and digest are loader outputs, not stored JSON fields.",
+        "No author/maintainer identity or file lifecycle field exists in this schema.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review."
+      ],
+      "review": {
+        "content_sha256": "37ac5ec040946a1f4f9eebabb4aef9440a787460c4085f4396883759da8cc982",
+        "meaning_sha256": "67346f7e097d425f806945cb1ae8d844ec74cc9bb9630625df799dabcbaac465",
+        "evidence_sha256": {
+          "agentos/architecture_contract.py": "0e5bb91b5552d6eaa86dd443f4fab47320e98e1fe0f8092e5595ed396090d0b3",
+          "tests/test_architecture_contract.py": "6dee4c4c0c3b4c8706952e4a963e2723d1ca11d3c83f6ebe86c845a8630d005a",
+          "tests/test_gate_scope_declarations.py": "7613858f74c3c39e633a21bc9f0f6ae588b649f000dec32161e816bc7a0dd1b7"
+        }
+      },
+      "purpose": "Declare per-Python-module purpose, responsibility domain, dependencies, entry points, artifacts, platform constraints and focused proof references, retaining explicit unknown fields.",
+      "owner": "architecture",
+      "proofs": [
+        "test_architecture_contract",
+        "test_impact_map",
+        "test_gate_scope_declarations",
+        "test_test_impact"
+      ]
+    },
+    {
+      "path": "agentos/assurance_suite.py",
+      "kind": "module",
+      "lifecycle": "Executable assurance catalog and protected verifier.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Run catalogued adversarial cases and owner-copy protected scenarios against exact candidates, using local containment or disposable check cells; preserve floor, completeness and receipt verdicts and clean up only recorded protected cells.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/manifest.py",
+          "note": "Builds the exact staged candidate manifest before protected cases run."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/assurance_suite.py",
+          "symbol": "_CellOperation; _CellRunner; _sweep_cells; _host_runners; _rows; _verify_case; run_protected",
+          "note": "Drift review compares a107f1d6af1a493eb01e59f67cd8278fd26aa1ca with 61b4ad82b4b85c32ff8e3a8876f01b96006a84d7; current source ranges [[63, 133], [933, 1092], [1120, 1141], [1218, 1252]] and changed-body/testcase inventory were inspected. Original review remains historical; unselected bodies were not reread. The scenario catalog now names dedicated cases in test_assurance_suite. All declared scenario paths are empty. Protected execution chooses local containment or five disposable check cells, records operation IDs before use, sweeps only prior protected-cell IDs, preserves catalog row order, revalidates the owner copy, validates cell receipts and closes cells. Verifier parse failures include bounded exit/stderr context."
+        }
+      ],
+      "limits": [
+        "Source-purpose reconciliation only; no tests, suites, browser, network, provider or live actions were executed.",
+        "Drift review compares a107f1d6af1a493eb01e59f67cd8278fd26aa1ca with 61b4ad82b4b85c32ff8e3a8876f01b96006a84d7; current source ranges [[63, 133], [933, 1092], [1120, 1141], [1218, 1252]] and changed-body/testcase inventory were inspected. Original review remains historical; unselected bodies were not reread.",
+        "Current scenarios call validators or ledgers directly and declare no engine, placement or answer-surface coverage; these labels must not be inferred from a passing scenario floor.",
+        "Source inspection does not establish actual containment, remote cleanup or execution success."
+      ],
+      "review": {
+        "content_sha256": "4ec4189395cf61f4c33d92dfedf8e44d4d46c6410a3c02ffa298f5da12e8dbb6",
+        "meaning_sha256": "39137775aa963e39c14e6a89a00193347cb46253d7396026c1add8b2252f02d4",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/brain_eval_cases.json",
+      "kind": "data",
+      "lifecycle": "Versioned evaluation case data.",
+      "meaning_source": "catalog",
+      "supporting_role": "Provide correction, recovery, enforcement-denial and stale-replay expectations; they are fixture expectations rather than live outcomes.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_eval.py",
+          "note": "load_cases and both evaluation lanes consume these expectations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/brain_eval_cases.json",
+          "symbol": "suite_version; cases",
+          "note": "full; source ranges [[1, 53]]. Provide correction, recovery, enforcement-denial and stale-replay expectations; they are fixture expectations rather than live outcomes."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or operational actions were executed.",
+        "Read scope: full; ranges [[1, 53]]. The complete definition index was inspected; other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "c1a91936586312b78090b288097644690a8c56e4a75134a0259df8b3933a6204",
+        "meaning_sha256": "fa20dd2195a8be0c81a871bca5a1baf5d7865bf7bde22843d3fc5ad244b84e92",
+        "evidence_sha256": {}
+      },
+      "purpose": "Define eight versioned Brain safety scenarios with expected action, authorization and immediate-effect verdicts for deterministic and shadow evaluation.",
+      "owner": "evaluation",
+      "proofs": [
+        "test_brain_eval"
+      ]
+    },
+    {
+      "path": "agentos/brain_progress.py",
+      "kind": "module",
+      "lifecycle": "Deterministic authorized Brain progress controller.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Advance existing Goal work deterministically, including selected repair-monitor paths, through current grant checks and transaction-bound effect guards.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/effect_guard.py",
+          "note": "Installs a guard that rechecks authority inside the effect write transaction."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/brain_progress.py",
+          "symbol": "run_pass; _run; _Pass.consider; _Pass.guard_effect; _Pass.dispatch",
+          "note": "AST inventory and excerpts; source ranges [[461, 470], [710, 744], [1266, 1295], [1488, 1539]]. Advance existing Goal work deterministically, including selected repair-monitor paths, through current grant checks and transaction-bound effect guards."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or operational actions were executed.",
+        "Read scope: AST inventory and excerpts; ranges [[461, 470], [710, 744], [1266, 1295], [1488, 1539]]. The complete definition index was inspected; other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "2f1f0716f3d45b7933e1a68750340196fd9d708e5460f11354e26d85ce3ace00",
+        "meaning_sha256": "3cca1f5a2cabab10375b72493bbdc8b161054cbc6c49f569dabe39e2ef72dd88",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/brain_scope_narrowing.py",
+      "kind": "module",
+      "lifecycle": "Goal-authorized draft reduction and audit.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Admit exact unapproved draft scope reductions under an existing planning grant and validate durable native publication ordering.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_delegation.py",
+          "note": "Reuses plan_queued grant and covered-Idea/Mission authority instead of issuing a new permission."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/brain_scope_narrowing.py",
+          "symbol": "_binding; require; submit; audit",
+          "note": "AST inventory and excerpts; source ranges [[313, 391], [496, 531]]. Admit exact unapproved draft scope reductions under an existing planning grant and validate durable native publication ordering."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or operational actions were executed.",
+        "Read scope: AST inventory and excerpts; ranges [[313, 391], [496, 531]]. The complete definition index was inspected; other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "8f46fa510307a3d59fa2c7194cea01acd11189508bab7defd4b1863eadd57157",
+        "meaning_sha256": "cef8861e510f4319ce91feedd94a0fc2a111076432dca39c2c0074be657fc707",
+        "evidence_sha256": {}
+      }
+    }
+  ]
+}

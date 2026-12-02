@@ -1,0 +1,3455 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "a107f1d6af1a493eb01e59f67cd8278fd26aa1ca",
+  "scope_note": "Knowledge shard 003: 94 Markdown records, three retired HTML directions and three visually inspected renderings. Large histories received explicit scoped reads of status, structure and relevant content; no full-read or claim-verification assertion. Retired plans, stopped trials, owner deferrals and active task records keep distinct lifecycles. Stale operational passages are reported for coordinator correction. Optional descriptive metadata only.",
+  "records": [
+    {
+      "path": "corpus/design/retired/north-stars/direction-a-instrument-rail.html",
+      "kind": "reference",
+      "lifecycle": "Retired illustrative design direction, not current product or implementation authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the retired Instrument Rail HTML composition with navigation, attention list and selected Decision detail using illustrative data.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the retired Instrument Rail HTML composition with navigation, attention list and selected Decision detail using illustrative data.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/north-stars/direction-a-instrument-rail.html",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Read HTML title, fixture-data comment, layout/token structure and closing presentation markup."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "594f57722cf88ee06c463e137bf5a5951e33ba54c6296f2f75626053cbd2f78f",
+        "meaning_sha256": "a1660b6619953f97dc0a1cc6ed1a2a0f0d508b7a3a26ad33601b837cabb6c74f",
+        "evidence_sha256": {
+          "corpus/design/retired/north-stars/direction-a-instrument-rail.html": "594f57722cf88ee06c463e137bf5a5951e33ba54c6296f2f75626053cbd2f78f"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/north-stars/direction-b-command-log.html",
+      "kind": "reference",
+      "lifecycle": "Retired illustrative design direction, not current product or implementation authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the retired Command Log HTML composition that organizes mission activity as a chronological action stream.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the retired Command Log HTML composition that organizes mission activity as a chronological action stream.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/north-stars/direction-b-command-log.html",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Read HTML title, fixture-data comment, layout/token structure and closing presentation markup."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "d0f52fc4ad34a2d4add6b127fc9ae1797f2f7ad5d4205418d74a6fab6b7076c7",
+        "meaning_sha256": "a40dfc986f38c5eddeafdb1124197e985a0f7b72dcc38948c2067e63a150b6cd",
+        "evidence_sha256": {
+          "corpus/design/retired/north-stars/direction-b-command-log.html": "d0f52fc4ad34a2d4add6b127fc9ae1797f2f7ad5d4205418d74a6fab6b7076c7"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/north-stars/direction-c-spec-sheet.html",
+      "kind": "reference",
+      "lifecycle": "Retired illustrative design direction, not current product or implementation authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the retired Spec Sheet HTML composition with light, ruled Mission cards and compact action controls.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the retired Spec Sheet HTML composition with light, ruled Mission cards and compact action controls.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/north-stars/direction-c-spec-sheet.html",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Read HTML title, fixture-data comment, layout/token structure and closing presentation markup."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "6657c302528eda9f8e5688f54696c479a5183d58218d739fb2dbfedbd526a576",
+        "meaning_sha256": "80f5143ebe010725fc9adaea14b5b2413cf08ff7461c668d21e3052a260a9cbb",
+        "evidence_sha256": {
+          "corpus/design/retired/north-stars/direction-c-spec-sheet.html": "6657c302528eda9f8e5688f54696c479a5183d58218d739fb2dbfedbd526a576"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/north-stars/shot-a-desktop.png",
+      "kind": "asset",
+      "lifecycle": "Retired illustrative design direction, not current product or implementation authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the rendered Instrument Rail desktop reference showing an attention list beside the selected blocked-merge Decision.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the rendered Instrument Rail desktop reference showing an attention list beside the selected blocked-merge Decision.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/design/retired/north-stars/direction-a-instrument-rail.html",
+          "note": "Descriptive render_of link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/north-stars/shot-a-desktop.png",
+          "symbol": "rendered composition and format metadata",
+          "note": "PNG signature and 109654 bytes checked; decoded image visually inspected against its corresponding HTML direction."
+        },
+        {
+          "path": "corpus/design/retired/north-stars/direction-a-instrument-rail.html",
+          "symbol": "HTML title, fixture marker and composition structure",
+          "note": "Corresponding retained HTML direction read to identify this rendering."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "9c85efe7d12358fdbbc03853ad1aeed88fd0885a7e213098521d9f5b68cf8e6b",
+        "meaning_sha256": "9081a0105786e6832bc0fa50e991cdb2282e16718035ee1fea66cf9439527374",
+        "evidence_sha256": {
+          "corpus/design/retired/north-stars/direction-a-instrument-rail.html": "594f57722cf88ee06c463e137bf5a5951e33ba54c6296f2f75626053cbd2f78f",
+          "corpus/design/retired/north-stars/shot-a-desktop.png": "9c85efe7d12358fdbbc03853ad1aeed88fd0885a7e213098521d9f5b68cf8e6b"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/north-stars/shot-b-desktop.png",
+      "kind": "asset",
+      "lifecycle": "Retired illustrative design direction, not current product or implementation authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the rendered Command Log desktop reference showing chronological states and inline actions.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the rendered Command Log desktop reference showing chronological states and inline actions.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/design/retired/north-stars/direction-b-command-log.html",
+          "note": "Descriptive render_of link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/north-stars/shot-b-desktop.png",
+          "symbol": "rendered composition and format metadata",
+          "note": "PNG signature and 88303 bytes checked; decoded image visually inspected against its corresponding HTML direction."
+        },
+        {
+          "path": "corpus/design/retired/north-stars/direction-b-command-log.html",
+          "symbol": "HTML title, fixture marker and composition structure",
+          "note": "Corresponding retained HTML direction read to identify this rendering."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "e6eb09689be1f3515256919f035055ab4946dcc0f308018530c69a8324f4e4d7",
+        "meaning_sha256": "5b6dea96fa26e25c6dc908aab8535bb2a08d0bd48aa58f63c31716076e1ddf8d",
+        "evidence_sha256": {
+          "corpus/design/retired/north-stars/direction-b-command-log.html": "d0f52fc4ad34a2d4add6b127fc9ae1797f2f7ad5d4205418d74a6fab6b7076c7",
+          "corpus/design/retired/north-stars/shot-b-desktop.png": "e6eb09689be1f3515256919f035055ab4946dcc0f308018530c69a8324f4e4d7"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/north-stars/shot-c-desktop.png",
+      "kind": "asset",
+      "lifecycle": "Retired illustrative design direction, not current product or implementation authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the rendered Spec Sheet desktop reference showing attention, running, recovery and queued cards.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the rendered Spec Sheet desktop reference showing attention, running, recovery and queued cards.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/design/retired/north-stars/direction-c-spec-sheet.html",
+          "note": "Descriptive render_of link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/north-stars/shot-c-desktop.png",
+          "symbol": "rendered composition and format metadata",
+          "note": "PNG signature and 74179 bytes checked; decoded image visually inspected against its corresponding HTML direction."
+        },
+        {
+          "path": "corpus/design/retired/north-stars/direction-c-spec-sheet.html",
+          "symbol": "HTML title, fixture marker and composition structure",
+          "note": "Corresponding retained HTML direction read to identify this rendering."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "c7ec7e1f1bc9ef4ca9feb44717c98b7cb3c9885e9fd825d550b199f8f5795afe",
+        "meaning_sha256": "bc4bfa54a4facb444baadb79057ce8dc4aa23318004d2a1e35932d644c29d417",
+        "evidence_sha256": {
+          "corpus/design/retired/north-stars/direction-c-spec-sheet.html": "6657c302528eda9f8e5688f54696c479a5183d58218d739fb2dbfedbd526a576",
+          "corpus/design/retired/north-stars/shot-c-desktop.png": "c7ec7e1f1bc9ef4ca9feb44717c98b7cb3c9885e9fd825d550b199f8f5795afe"
+        }
+      }
+    },
+    {
+      "path": "corpus/harness/README.md",
+      "kind": "reference",
+      "lifecycle": "Maintained distilled research with dated citations and explicit re-verification limits.",
+      "meaning_source": "catalog",
+      "purpose": "Index the maintained harness-research wing and its four source-linked evidence themes.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Index the maintained harness-research wing and its four source-linked evidence themes.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/harness/README.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "206b7e8820d9eb1ad859cecbbe5b492730f88fe5b85ea9d769467f2769cbcab4",
+        "meaning_sha256": "f099bdcec1b6be9efc550f04ec672cc708a9fa0dfda41794a93b7a92b384e1b4",
+        "evidence_sha256": {
+          "corpus/harness/README.md": "206b7e8820d9eb1ad859cecbbe5b492730f88fe5b85ea9d769467f2769cbcab4"
+        }
+      }
+    },
+    {
+      "path": "corpus/harness/context-governance-and-injection.md",
+      "kind": "reference",
+      "lifecycle": "Maintained distilled research with dated citations and explicit re-verification limits.",
+      "meaning_source": "catalog",
+      "purpose": "Distill dated research on compaction, instruction files, MCP metadata, prompt injection and isolation side channels with invalidation limits.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Distill dated research on compaction, instruction files, MCP metadata, prompt injection and isolation side channels with invalidation limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/execution_contract.py",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/harness/context-governance-and-injection.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "ef3eebad23093951c4e4b2e3412942d0c5c030eea9a89dee9451708e72bf7f4c",
+        "meaning_sha256": "c9b849744ec3f17d6ed2fee6a024c65db556bbc5423680b49a4842a3afa1d2df",
+        "evidence_sha256": {
+          "corpus/harness/context-governance-and-injection.md": "ef3eebad23093951c4e4b2e3412942d0c5c030eea9a89dee9451708e72bf7f4c"
+        }
+      }
+    },
+    {
+      "path": "corpus/harness/review-load-and-forge-gates.md",
+      "kind": "reference",
+      "lifecycle": "Maintained distilled research with dated citations and explicit re-verification limits.",
+      "meaning_source": "catalog",
+      "purpose": "Distill dated review-load, merge-conflict and forge-gate evidence and separate vendor claims from Agent OS implications.",
+      "owner": "review",
+      "proofs": [],
+      "supporting_role": "Distill dated review-load, merge-conflict and forge-gate evidence and separate vendor claims from Agent OS implications.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/delivery.py",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/harness/review-load-and-forge-gates.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "c8c8f8dea721ff2adc7bef15d65e53d308385b24ef971e8cc278eac051bb8ee3",
+        "meaning_sha256": "dde89c47e89b56d203213ed2a413db9b2a0844b93f59b50bc32e62516c1a7af8",
+        "evidence_sha256": {
+          "corpus/harness/review-load-and-forge-gates.md": "c8c8f8dea721ff2adc7bef15d65e53d308385b24ef971e8cc278eac051bb8ee3"
+        }
+      }
+    },
+    {
+      "path": "corpus/harness/routing-quotas-and-sandboxes.md",
+      "kind": "reference",
+      "lifecycle": "Maintained distilled research with dated citations and explicit re-verification limits.",
+      "meaning_source": "catalog",
+      "purpose": "Distill dated routing, subscription quota, sandbox and cost evidence with explicit unverified sources and refresh limits.",
+      "owner": "routing",
+      "proofs": [],
+      "supporting_role": "Distill dated routing, subscription quota, sandbox and cost evidence with explicit unverified sources and refresh limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/routing.py",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/harness/routing-quotas-and-sandboxes.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "7c0cac57fe0971dceb22ae089b1e4e135490b23363cb64246576217fae50aef5",
+        "meaning_sha256": "5f4d290f2fe2117ff734cb517e558dc349d5cdb1207a13a9d198c55deeab3827",
+        "evidence_sha256": {
+          "corpus/harness/routing-quotas-and-sandboxes.md": "7c0cac57fe0971dceb22ae089b1e4e135490b23363cb64246576217fae50aef5"
+        }
+      }
+    },
+    {
+      "path": "corpus/harness/verification-and-reward-hacking.md",
+      "kind": "reference",
+      "lifecycle": "Maintained distilled research with dated citations and explicit re-verification limits.",
+      "meaning_source": "catalog",
+      "purpose": "Distill dated verification, reward-hacking, benchmark and reviewer evidence while distinguishing functional passes from acceptance.",
+      "owner": "evaluation",
+      "proofs": [],
+      "supporting_role": "Distill dated verification, reward-hacking, benchmark and reviewer evidence while distinguishing functional passes from acceptance.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/overseer.py",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/harness/verification-and-reward-hacking.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "cab0e635c02f4ea8e1041dbabeaa509f3d19c19339f0331d8e95bf30d3555e01",
+        "meaning_sha256": "2374d7efd29ec1ead55a2598de4a658ac4a87aa9425e78ba1db3a1c33df5e94a",
+        "evidence_sha256": {
+          "corpus/harness/verification-and-reward-hacking.md": "cab0e635c02f4ea8e1041dbabeaa509f3d19c19339f0331d8e95bf30d3555e01"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-07-21-inbox-stall-recovery.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the July inbox-stall recovery checkpoint, causes, interventions, quota failures and contemporaneous operating directives.",
+      "owner": "operations",
+      "proofs": [],
+      "supporting_role": "Preserve the July inbox-stall recovery checkpoint, causes, interventions, quota failures and contemporaneous operating directives.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-07-21-inbox-stall-recovery.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "65f6c35bddad2593f6db508c46de56cee1e1783d94042148cf07d567958e19c9",
+        "meaning_sha256": "a79fca020cdc1260035ea6840a6239b9f44afce4cd1e96421ab2d480391ee55c",
+        "evidence_sha256": {
+          "corpus/notes/2026-07-21-inbox-stall-recovery.md": "65f6c35bddad2593f6db508c46de56cee1e1783d94042148cf07d567958e19c9"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-07-27-backlog-routing-guideline.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the owner-approved July multi-model backlog routing rationale and its precedence rules, not a fresh policy-state measurement.",
+      "owner": "routing",
+      "proofs": [],
+      "supporting_role": "Preserve the owner-approved July multi-model backlog routing rationale and its precedence rules, not a fresh policy-state measurement.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-07-27-backlog-routing-guideline.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "45e7255289ea65f281a18e79e1e16074a55a1941adc62dabb7a8f53c9ff24e6e",
+        "meaning_sha256": "acd7a59829c90c5e4dad86b3b5bd11ca901ac0b28ec3878789656ce85efb7904",
+        "evidence_sha256": {
+          "corpus/notes/2026-07-27-backlog-routing-guideline.md": "45e7255289ea65f281a18e79e1e16074a55a1941adc62dabb7a8f53c9ff24e6e"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-07-29-agent-os-shared-memory-recommendation.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly historical, retired or deprecated record; preserve reasoning and receipts without replaying old instructions.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the retired graph-native shared-memory recommendation, tradeoffs, evidence and staged evaluation proposal.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the retired graph-native shared-memory recommendation, tradeoffs, evidence and staged evaluation proposal.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-07-29-agent-os-shared-memory-recommendation.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "bd73f494b6b3fe37a1cfd8c4cd758d947927980e0bf24a2479354690ca796a8b",
+        "meaning_sha256": "d821697403b78b6bbd9fd057bd4c1cf64709db3c73495f2acbb41e945ea07b39",
+        "evidence_sha256": {
+          "corpus/notes/2026-07-29-agent-os-shared-memory-recommendation.md": "bd73f494b6b3fe37a1cfd8c4cd758d947927980e0bf24a2479354690ca796a8b"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-07-29-orchbench-recommendations.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly historical, retired or deprecated record; preserve reasoning and receipts without replaying old instructions.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the retired OrchBench-to-Agent-OS recommendations on orchestration forecasts, handoff retention and measured parallelism.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the retired OrchBench-to-Agent-OS recommendations on orchestration forecasts, handoff retention and measured parallelism.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-07-29-orchbench-recommendations.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "4015906a76fb0a4650e758c7fe6d6ec042208b57f4807abb69ce4503d960046a",
+        "meaning_sha256": "7b8328bcad30b8bad1c623f6c080a28cfe52b9c5388847abdca3280d839ab49a",
+        "evidence_sha256": {
+          "corpus/notes/2026-07-29-orchbench-recommendations.md": "4015906a76fb0a4650e758c7fe6d6ec042208b57f4807abb69ce4503d960046a"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-07-29-shared-memory-oneshot-prompt.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly historical, retired or deprecated record; preserve reasoning and receipts without replaying old instructions.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the retired shared-memory execution prompt and its pre-execution review constraints without authorizing replay.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the retired shared-memory execution prompt and its pre-execution review constraints without authorizing replay.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/notes/2026-07-29-agent-os-shared-memory-recommendation.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-07-29-shared-memory-oneshot-prompt.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "e8f8aeaa23987ac01c0669dd6f40b8486530c9f25bcd1421e241293bfbca31eb",
+        "meaning_sha256": "39df274a723723a6221c03f981e1888f3a24b6e11261b3c265a4a000ff360369",
+        "evidence_sha256": {
+          "corpus/notes/2026-07-29-shared-memory-oneshot-prompt.md": "e8f8aeaa23987ac01c0669dd6f40b8486530c9f25bcd1421e241293bfbca31eb"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-07-30-codex-performance-reliability-plan.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly historical, retired or deprecated record; preserve reasoning and receipts without replaying old instructions.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the retired Codex performance/reliability plan for truthful usage, compact tools, completion coverage and continuation.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the retired Codex performance/reliability plan for truthful usage, compact tools, completion coverage and continuation.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-07-30-codex-performance-reliability-plan.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "4aae66f071314943805e3ebd67cfef4e5c8c05aaa6aa8b9bcd262df3c65f8acb",
+        "meaning_sha256": "43ac0b00ef897e97786e7b7d36ede4b9fc95394e78a669ac63d8df3afeea23d2",
+        "evidence_sha256": {
+          "corpus/notes/2026-07-30-codex-performance-reliability-plan.md": "4aae66f071314943805e3ebd67cfef4e5c8c05aaa6aa8b9bcd262df3c65f8acb"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-07-30-deslop-mission-queue.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly historical, retired or deprecated record; preserve reasoning and receipts without replaying old instructions.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the retired deslop mission texts and their original unsent queueing context without recreating backlog entries.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the retired deslop mission texts and their original unsent queueing context without recreating backlog entries.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-07-30-deslop-mission-queue.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "2cb602bc797a0c17c38a0421222ed0cd353eaaca075e773c6218b699a611d6c4",
+        "meaning_sha256": "944f8bae0967a0946c88d28218ad6ad38533d95df4ff68d3e0e60a4f34602c51",
+        "evidence_sha256": {
+          "corpus/notes/2026-07-30-deslop-mission-queue.md": "2cb602bc797a0c17c38a0421222ed0cd353eaaca075e773c6218b699a611d6c4"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-07-30-event-anchor-decision.md",
+      "kind": "reference",
+      "lifecycle": "Recorded owner decision proposal or deferral with its stated prerequisites; not fresh execution authority.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the dated owner decision brief comparing event-batch Merkle anchor representations within the existing taxonomy.",
+      "owner": "storage",
+      "proofs": [],
+      "supporting_role": "Preserve the dated owner decision brief comparing event-batch Merkle anchor representations within the existing taxonomy.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-07-30-event-anchor-decision.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "4b4fe0d854b0f80e950ba4c013b8faae52da3ba4d77251949265d9a9555d30db",
+        "meaning_sha256": "83ddb84345015f5af0ae6f50f82956b55716f7c8de26cb0098bf7c2073ae4df6",
+        "evidence_sha256": {
+          "corpus/notes/2026-07-30-event-anchor-decision.md": "4b4fe0d854b0f80e950ba4c013b8faae52da3ba4d77251949265d9a9555d30db"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-07-30-graph-bench-before.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the measured July graph read-path baseline and proposed performance thresholds with snapshot and timing limits.",
+      "owner": "storage",
+      "proofs": [],
+      "supporting_role": "Preserve the measured July graph read-path baseline and proposed performance thresholds with snapshot and timing limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-07-30-graph-bench-before.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "9396e8431eb67035c9e9451ae1967d6097ddc67c2cb313f89255d80aee7389ef",
+        "meaning_sha256": "6ed9b2e522ef9805a2f701d10075b6a10e5df06c360071d518c455fdc1f72a25",
+        "evidence_sha256": {
+          "corpus/notes/2026-07-30-graph-bench-before.md": "9396e8431eb67035c9e9451ae1967d6097ddc67c2cb313f89255d80aee7389ef"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-07-30-litestream-setup.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the dated Litestream replication proposal and owner credential prerequisites, not current backup activation authority.",
+      "owner": "storage",
+      "proofs": [],
+      "supporting_role": "Preserve the dated Litestream replication proposal and owner credential prerequisites, not current backup activation authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-07-30-litestream-setup.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "49f21ed7f27c5dc676313e3276299321ecc6499dc625774c81ffcc6b14b86406",
+        "meaning_sha256": "722816bb4b61c3b164ecd3d07e033f640a7e36ea257efa4b9a419ce2d08c235a",
+        "evidence_sha256": {
+          "corpus/notes/2026-07-30-litestream-setup.md": "49f21ed7f27c5dc676313e3276299321ecc6499dc625774c81ffcc6b14b86406"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-07-30-nooa-paper-agent-os-recommendations.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Record selected NOOA interface recommendations while rejecting an in-process runtime replacement for Agent OS.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Record selected NOOA interface recommendations while rejecting an in-process runtime replacement for Agent OS.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-07-30-nooa-paper-agent-os-recommendations.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "dc73dafb27edb64e754a60a3180acf0a8b5733b40df5aa419054640e18dd7335",
+        "meaning_sha256": "ec65dceebbd946443410cc8309948912a3b4640b94fc0a80c481bd74d6c648cd",
+        "evidence_sha256": {
+          "corpus/notes/2026-07-30-nooa-paper-agent-os-recommendations.md": "dc73dafb27edb64e754a60a3180acf0a8b5733b40df5aa419054640e18dd7335"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-07-31-agent-os-backlog-commercial-review.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly historical, retired or deprecated record; preserve reasoning and receipts without replaying old instructions.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the retired commercial/backend backlog assessment and its keep/reshape/defer reasoning as point-in-time evidence.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the retired commercial/backend backlog assessment and its keep/reshape/defer reasoning as point-in-time evidence.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-07-31-agent-os-backlog-commercial-review.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "6ce7fc6b15de823f3712664421abaabcb0e064105549f42fc1322710ae69a30b",
+        "meaning_sha256": "d45255a72ed7a7085911ecb56f47b35d23f3bbf6325a9c422b5b22066ca9789c",
+        "evidence_sha256": {
+          "corpus/notes/2026-07-31-agent-os-backlog-commercial-review.md": "6ce7fc6b15de823f3712664421abaabcb0e064105549f42fc1322710ae69a30b"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-07-31-visual-time-machine-agent-blame.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the Visual Time Machine and Agent Blame product direction, proposed provenance substrate and explicit implementation authority limits.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Preserve the Visual Time Machine and Agent Blame product direction, proposed provenance substrate and explicit implementation authority limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-07-31-visual-time-machine-agent-blame.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "5ee489230f654cd7e5a86089102bac8eb67019714788f39ed8a7827e81b54225",
+        "meaning_sha256": "a1ce13d65692ba6bd16e5d2ad86c2bc718d78871c446b6e356cd081e338e5fed",
+        "evidence_sha256": {
+          "corpus/notes/2026-07-31-visual-time-machine-agent-blame.md": "5ee489230f654cd7e5a86089102bac8eb67019714788f39ed8a7827e81b54225"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-08-03-silent-except-inventory.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the classified inventory of silent exception handlers and distinguish load-bearing silence from lost error signals.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the classified inventory of silent exception handlers and distinguish load-bearing silence from lost error signals.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-08-03-silent-except-inventory.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "639de421e14ec11905c1f6c2589d3d7a99b5533af3010b4ea3ba6af5690ad8f7",
+        "meaning_sha256": "939bd6caf92cdaf676840e8d230bb6c5939f03bf724730848a21c3e94e1c2731",
+        "evidence_sha256": {
+          "corpus/notes/2026-08-03-silent-except-inventory.md": "639de421e14ec11905c1f6c2589d3d7a99b5533af3010b4ea3ba6af5690ad8f7"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-08-06-gate-outage-postmortem.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the August deploy-gate outage timeline, hidden regressions, recovery changes and historical lessons.",
+      "owner": "operations",
+      "proofs": [],
+      "supporting_role": "Preserve the August deploy-gate outage timeline, hidden regressions, recovery changes and historical lessons.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/test_gate.py",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-08-06-gate-outage-postmortem.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "e8ba282c98412bc300595bf580f333b13917022c0557c425b6ecca2e788b411b",
+        "meaning_sha256": "03ca7e903d629df0f2191d30aed6b99daee24cea3c8e4e55568621cf9c0fb882",
+        "evidence_sha256": {
+          "corpus/notes/2026-08-06-gate-outage-postmortem.md": "e8ba282c98412bc300595bf580f333b13917022c0557c425b6ecca2e788b411b"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-08-06-mcp-conformance-audit.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the dated MCP conformance divergence audit and sequenced upgrade proposals against the cited protocol snapshot.",
+      "owner": "review",
+      "proofs": [],
+      "supporting_role": "Preserve the dated MCP conformance divergence audit and sequenced upgrade proposals against the cited protocol snapshot.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-08-06-mcp-conformance-audit.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "b3d4b56c5ba9bb36af8f0e04865c6820001f35f0792f014b4b8923261a16f75f",
+        "meaning_sha256": "d5a84c2acd7df001129bf498d12c2a91022c23835afb8e056b28c0ec2f503bf8",
+        "evidence_sha256": {
+          "corpus/notes/2026-08-06-mcp-conformance-audit.md": "b3d4b56c5ba9bb36af8f0e04865c6820001f35f0792f014b4b8923261a16f75f"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-08-07-agent-instruction-guarded-paths.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Record why agent-instruction paths joined guarded verification and review, with the separate serialization question left explicit.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Record why agent-instruction paths joined guarded verification and review, with the separate serialization question left explicit.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-08-07-agent-instruction-guarded-paths.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "b4fd60945b682ab43146b76a92e863333ff593b5d06d61850cc1855d51875675",
+        "meaning_sha256": "80ea39af0a360fdb03be89fa3f19a3467d06f10cc0eb13d240c8a7e6dc972a27",
+        "evidence_sha256": {
+          "corpus/notes/2026-08-07-agent-instruction-guarded-paths.md": "b4fd60945b682ab43146b76a92e863333ff593b5d06d61850cc1855d51875675"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-08-07-graph-insights-ideas.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve graph analytics and visualization ideas about flow, attention, model economics and knowledge value with missing-fact caveats.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve graph analytics and visualization ideas about flow, attention, model economics and knowledge value with missing-fact caveats.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-08-07-graph-insights-ideas.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "9587075df39b8d6637b0626bbd27c9e804ac89d161f2af2b74239377ddc7b1c1",
+        "meaning_sha256": "ad4b65d3e087f25f196a870660f1ac683cafd63a57749ef9af0ae0af9a2b42cc",
+        "evidence_sha256": {
+          "corpus/notes/2026-08-07-graph-insights-ideas.md": "9587075df39b8d6637b0626bbd27c9e804ac89d161f2af2b74239377ddc7b1c1"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-08-07-skill-improvement-tranche-deferred.md",
+      "kind": "reference",
+      "lifecycle": "Recorded owner decision proposal or deferral with its stated prerequisites; not fresh execution authority.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the owner's skill-improvement deferral and the evidence required before proposing a bounded successor tranche.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the owner's skill-improvement deferral and the evidence required before proposing a bounded successor tranche.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-08-07-skill-improvement-tranche-deferred.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "29f473b42cb7522543b16e8e9b025c1af6aa27f292d5ea1cd3777ffc2e92989f",
+        "meaning_sha256": "fa2aee1f13e38c9fc886e1e8ac8add6154c407a97480beda9cc14197b8421054",
+        "evidence_sha256": {
+          "corpus/notes/2026-08-07-skill-improvement-tranche-deferred.md": "29f473b42cb7522543b16e8e9b025c1af6aa27f292d5ea1cd3777ffc2e92989f"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-08-08-jamburgr-operations-runbook.md",
+      "kind": "reference",
+      "lifecycle": "Operational or onboarding reference with a specifically reported stale present-tense passage.",
+      "meaning_source": "catalog",
+      "purpose": "Document jamburgr macOS reboot, connectivity and recovery observations; current-primary topology wording requires correction.",
+      "owner": "operations",
+      "proofs": [],
+      "supporting_role": "Document jamburgr macOS reboot, connectivity and recovery observations; current-primary topology wording requires correction.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "docs/OPERATIONS.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-08-08-jamburgr-operations-runbook.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "2d15e64f0d243f4b4a69157d919c7f03c012eba29629260ca5f4f745917d2fd6",
+        "meaning_sha256": "d45eae3d1f49bee070b0677ecad11dbff3d054ff23d60431ec89eaf2ab44fa91",
+        "evidence_sha256": {
+          "corpus/notes/2026-08-08-jamburgr-operations-runbook.md": "2d15e64f0d243f4b4a69157d919c7f03c012eba29629260ca5f4f745917d2fd6"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-08-08-remote-host-tier-decision.md",
+      "kind": "reference",
+      "lifecycle": "Operational or onboarding reference with a specifically reported stale present-tense passage.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the interim remote isolation-tier decision and successor rationale while reporting obsolete calendar-gate wording.",
+      "owner": "operations",
+      "proofs": [],
+      "supporting_role": "Preserve the interim remote isolation-tier decision and successor rationale while reporting obsolete calendar-gate wording.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/sunsets.py",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-08-08-remote-host-tier-decision.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "85099598980ba07b7ebefef8ed2c22c0ff6ad9dae4c89c693f0b7e9b76aff92e",
+        "meaning_sha256": "565ec9f2089a70ca8a22d6a7587d36ba3c5c9120a0a1dc5088d9fd622102c717",
+        "evidence_sha256": {
+          "corpus/notes/2026-08-08-remote-host-tier-decision.md": "85099598980ba07b7ebefef8ed2c22c0ff6ad9dae4c89c693f0b7e9b76aff92e"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-08-10-flake-park-deadlock.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the observed deploy-flake deadlock, manual recovery and proposed structural remedy without replaying the intervention.",
+      "owner": "operations",
+      "proofs": [],
+      "supporting_role": "Preserve the observed deploy-flake deadlock, manual recovery and proposed structural remedy without replaying the intervention.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-08-10-flake-park-deadlock.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "3201f04d1947a7d5618dab101c1dbc4b99d84889f1c9f3bf5c4421f0b3efe847",
+        "meaning_sha256": "cd60f5672e8f10d4d1c30a17c9a886bba19b5663bdeb85444c9c3a9607e81c54",
+        "evidence_sha256": {
+          "corpus/notes/2026-08-10-flake-park-deadlock.md": "3201f04d1947a7d5618dab101c1dbc4b99d84889f1c9f3bf5c4421f0b3efe847"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-08-11-corpus-retrieval-evaluation.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the JIT corpus retrieval offline evaluation and its then-open automatic-injection promotion boundary.",
+      "owner": "evaluation",
+      "proofs": [],
+      "supporting_role": "Preserve the JIT corpus retrieval offline evaluation and its then-open automatic-injection promotion boundary.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-08-11-corpus-retrieval-evaluation.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "916ddf6370fba02d7fcc50b93e89f239844ae64bf9053dabbe0e66327aabebda",
+        "meaning_sha256": "d51ee3404ace4aa9aab037063427e628959dfc4adf8b1620c3cd8ad601ad89a0",
+        "evidence_sha256": {
+          "corpus/notes/2026-08-11-corpus-retrieval-evaluation.md": "916ddf6370fba02d7fcc50b93e89f239844ae64bf9053dabbe0e66327aabebda"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-08-11-gate-red-ledger.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the August 11 gate-red classification ledger separating true catches, flakes and infrastructure wedges.",
+      "owner": "operations",
+      "proofs": [],
+      "supporting_role": "Preserve the August 11 gate-red classification ledger separating true catches, flakes and infrastructure wedges.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-08-11-gate-red-ledger.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "d6f2e6bd307642977d49e40344b773e145a4423c863599af3783743d2eb4d774",
+        "meaning_sha256": "98e03750a91dcffd797dcee68fef7b2bba2786549819fe366ca706d728c5612f",
+        "evidence_sha256": {
+          "corpus/notes/2026-08-11-gate-red-ledger.md": "d6f2e6bd307642977d49e40344b773e145a4423c863599af3783743d2eb4d774"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-08-13-software-quality-bench-plan.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the software-quality benchmark design, task qualification, paired arms and evidence requirements.",
+      "owner": "evaluation",
+      "proofs": [],
+      "supporting_role": "Preserve the software-quality benchmark design, task qualification, paired arms and evidence requirements.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-08-13-software-quality-bench-plan.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "eae4c7cfdeb40dc3828490101a23b898f49a993c938df664cfbc51da1db11396",
+        "meaning_sha256": "eaddd09c44ec7828d6b16e37f7a3d7657e1d6700f1475dc1d0eac89790be1a63",
+        "evidence_sha256": {
+          "corpus/notes/2026-08-13-software-quality-bench-plan.md": "eae4c7cfdeb40dc3828490101a23b898f49a993c938df664cfbc51da1db11396"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-08-15-post-graduation-change-log.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the immutable post-graduation pushed-change inventory used to review the rollback boundary.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the immutable post-graduation pushed-change inventory used to review the rollback boundary.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-08-15-post-graduation-change-log.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "2ebe81354e6d15bb971c871735678044a8b3e903519efae198be8aa882f3e63d",
+        "meaning_sha256": "4345cc4dbe31e473f1781e45b13cd8321b78cec3ed199d78955b3252033f27dc",
+        "evidence_sha256": {
+          "corpus/notes/2026-08-15-post-graduation-change-log.md": "2ebe81354e6d15bb971c871735678044a8b3e903519efae198be8aa882f3e63d"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-08-15-post-graduation-failure-postmortem.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the post-graduation failure postmortem about scope expansion, recursive review, authority drift and outcome accounting.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the post-graduation failure postmortem about scope expansion, recursive review, authority drift and outcome accounting.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-08-15-post-graduation-failure-postmortem.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "d284ed53b1f1cc6699613b9b9edb3313b8f93c5bfcad4c0ff221034bedf4c576",
+        "meaning_sha256": "b9236833d33baf4eab6b3c79d2bba516daf8eb9d3697b7cab06477187be8903e",
+        "evidence_sha256": {
+          "corpus/notes/2026-08-15-post-graduation-failure-postmortem.md": "d284ed53b1f1cc6699613b9b9edb3313b8f93c5bfcad4c0ff221034bedf4c576"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-08-19-operator-handoff.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly historical, retired or deprecated record; preserve reasoning and receipts without replaying old instructions.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the retired August operator handoff, observed state and traps without treating its commands as current operations.",
+      "owner": "operations",
+      "proofs": [],
+      "supporting_role": "Preserve the retired August operator handoff, observed state and traps without treating its commands as current operations.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-08-19-operator-handoff.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "213e944a054c067225918eaa54f486794d63f485c2fe31ca083a686b1c4d8819",
+        "meaning_sha256": "fd66a7eb8caadac3e9c56b3c1f6566d014c0ec48dfbad1bfcd0346466282dca8",
+        "evidence_sha256": {
+          "corpus/notes/2026-08-19-operator-handoff.md": "213e944a054c067225918eaa54f486794d63f485c2fe31ca083a686b1c4d8819"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-08-31-program-continuity-observability-plan.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the Program continuity and observability proposal spanning graph facts, telemetry and owner-facing progress.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Preserve the Program continuity and observability proposal spanning graph facts, telemetry and owner-facing progress.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-08-31-program-continuity-observability-plan.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "3cf13f909ffbec4dbaf8d2fa4f8f09f8a606d7e641d14dd83d37b5288459c57d",
+        "meaning_sha256": "29d65516798d05502c1d43ae0f70e4b55348e895e024048ce76f04afbfc56b98",
+        "evidence_sha256": {
+          "corpus/notes/2026-08-31-program-continuity-observability-plan.md": "3cf13f909ffbec4dbaf8d2fa4f8f09f8a606d7e641d14dd83d37b5288459c57d"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-09-01-review-adjudication-study.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the review-adjudication study protocol, artifact recovery mechanics, sampling, verdict rules and stop conditions.",
+      "owner": "review",
+      "proofs": [],
+      "supporting_role": "Preserve the review-adjudication study protocol, artifact recovery mechanics, sampling, verdict rules and stop conditions.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-09-01-review-adjudication-study.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "878512110a760670ea37ec8ebd362784a37f19580e882aa8ca687f74b64dfc03",
+        "meaning_sha256": "35568025c81bee23e2cd3bf5dc98123479c131a5b9ee14a61174a1c26fa0cf9e",
+        "evidence_sha256": {
+          "corpus/notes/2026-09-01-review-adjudication-study.md": "878512110a760670ea37ec8ebd362784a37f19580e882aa8ca687f74b64dfc03"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-09-03-zero-touch-brain-run.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the foreign-repository zero-touch Brain trial result and the repairs and evidence behind its third-attempt pass.",
+      "owner": "brain",
+      "proofs": [],
+      "supporting_role": "Preserve the foreign-repository zero-touch Brain trial result and the repairs and evidence behind its third-attempt pass.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-09-03-zero-touch-brain-run.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "de4875d7c30ae7e222e036678aee7bb3df7f892519f29e16ab3f1b4eb2a72037",
+        "meaning_sha256": "a647fd0dea8044bc4338a0d1996660b2d772518e761b12f8a97b123ab6bd7afe",
+        "evidence_sha256": {
+          "corpus/notes/2026-09-03-zero-touch-brain-run.md": "de4875d7c30ae7e222e036678aee7bb3df7f892519f29e16ab3f1b4eb2a72037"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-09-05-astra-autonomy-workstream.md",
+      "kind": "reference",
+      "lifecycle": "Retained stopped-trial record or frozen contract; further trials require current explicit authorization.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the Astra autonomy workstream's accepted non-trial scope, stopped trials, ownership and retained implementation evidence.",
+      "owner": "evaluation",
+      "proofs": [],
+      "supporting_role": "Preserve the Astra autonomy workstream's accepted non-trial scope, stopped trials, ownership and retained implementation evidence.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/notes/2026-09-05-astra-trial-results.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-09-05-astra-autonomy-workstream.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "b0a88047a9c8745a3f7ce4963e478f8b711f297aa88de8724cb75df17dbfbbdf",
+        "meaning_sha256": "c1275e37bf694486f3c40cf3261d96cb77dd3ab358b342c895d1189670e9713c",
+        "evidence_sha256": {
+          "corpus/notes/2026-09-05-astra-autonomy-workstream.md": "b0a88047a9c8745a3f7ce4963e478f8b711f297aa88de8724cb75df17dbfbbdf"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-09-05-astra-trial-results.md",
+      "kind": "reference",
+      "lifecycle": "Retained stopped-trial record or frozen contract; further trials require current explicit authorization.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve partial Astra trial results and explicit stopping boundaries without implying a harness superiority conclusion.",
+      "owner": "evaluation",
+      "proofs": [],
+      "supporting_role": "Preserve partial Astra trial results and explicit stopping boundaries without implying a harness superiority conclusion.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/notes/2026-09-05-astra-autonomy-workstream.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-09-05-astra-trial-results.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "b2deebcac09dd506defdf9f9726c8907f5b8c68f71afa0e554bde9fdc8ccf864",
+        "meaning_sha256": "00940f1ca27c4f54c8eb09615b8fc9956c47ffc334248a5d4f0425da020f0616",
+        "evidence_sha256": {
+          "corpus/notes/2026-09-05-astra-trial-results.md": "b2deebcac09dd506defdf9f9726c8907f5b8c68f71afa0e554bde9fdc8ccf864"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-09-05-cost-trial-spec.md",
+      "kind": "reference",
+      "lifecycle": "Retained stopped-trial record or frozen contract; further trials require current explicit authorization.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the frozen mission-cost CLI trial contract and independent acceptance requirements.",
+      "owner": "evaluation",
+      "proofs": [],
+      "supporting_role": "Preserve the frozen mission-cost CLI trial contract and independent acceptance requirements.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/notes/2026-09-05-astra-trial-results.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-09-05-cost-trial-spec.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "36d819b17be1132092fffe8b496e9543c1e5cc6a910478a3c8b417c0c905d74b",
+        "meaning_sha256": "abb81e35df1dd09813e2a93fae64709a2f975031edfe9e8ff46c4a27b825b55a",
+        "evidence_sha256": {
+          "corpus/notes/2026-09-05-cost-trial-spec.md": "36d819b17be1132092fffe8b496e9543c1e5cc6a910478a3c8b417c0c905d74b"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-09-05-timeline-trial-spec.md",
+      "kind": "reference",
+      "lifecycle": "Retained stopped-trial record or frozen contract; further trials require current explicit authorization.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the frozen timeline CLI trial output contract, lineage rules and baseline acceptance evidence.",
+      "owner": "evaluation",
+      "proofs": [],
+      "supporting_role": "Preserve the frozen timeline CLI trial output contract, lineage rules and baseline acceptance evidence.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/notes/2026-09-05-astra-trial-results.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-09-05-timeline-trial-spec.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "d0944a1c6f8b075655e221cb000c5bea8c5cd94ea7ca07c42ad4ddf267b29f9f",
+        "meaning_sha256": "f54547e7d62d0929a1e536f60f908bfbb2865fd0a909f85f07bfa3e978326a3a",
+        "evidence_sha256": {
+          "corpus/notes/2026-09-05-timeline-trial-spec.md": "d0944a1c6f8b075655e221cb000c5bea8c5cd94ea7ca07c42ad4ddf267b29f9f"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-09-07-database-and-graph-migration.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the extensive PostgreSQL migration task history, accepted scope corrections, domain preservation contracts and cutover evidence.",
+      "owner": "storage",
+      "proofs": [],
+      "supporting_role": "Preserve the extensive PostgreSQL migration task history, accepted scope corrections, domain preservation contracts and cutover evidence.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-09-07-database-and-graph-migration.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "8383fc35d9053574f1618fbfe32f167f49f4c97ce9527975014cbb6b290c9f25",
+        "meaning_sha256": "3fe8d7ec5259387573c9b9495bc154e18726740445f95c2c85a617d1b01ebcac",
+        "evidence_sha256": {
+          "corpus/notes/2026-09-07-database-and-graph-migration.md": "8383fc35d9053574f1618fbfe32f167f49f4c97ce9527975014cbb6b290c9f25"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-09-07-dependency-chain-test.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the dependency-chain autopilot test protocol and appended observed results without treating the initial prepared status as current.",
+      "owner": "evaluation",
+      "proofs": [],
+      "supporting_role": "Preserve the dependency-chain autopilot test protocol and appended observed results without treating the initial prepared status as current.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-09-07-dependency-chain-test.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "88f2c2d792772e13ed18454a41a24b29df40203375ce43fdcf895116aeefebd3",
+        "meaning_sha256": "b10812f5f0a7473b63b93962fa80e806a38824496d10914f1f7d1b859731e326",
+        "evidence_sha256": {
+          "corpus/notes/2026-09-07-dependency-chain-test.md": "88f2c2d792772e13ed18454a41a24b29df40203375ce43fdcf895116aeefebd3"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-09-07-refusal-and-recovery-tests.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the refusal/broken-main/retry test protocol and appended results for the claude-recall autopilot.",
+      "owner": "evaluation",
+      "proofs": [],
+      "supporting_role": "Preserve the refusal/broken-main/retry test protocol and appended results for the claude-recall autopilot.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-09-07-refusal-and-recovery-tests.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "45b1172493ce5e6680555869203fabc96cfe3286d866cfd621ef6216fbcfa8e9",
+        "meaning_sha256": "89826a36257514e9dea213e4b5be5a6469ef909b5d9bf4099c94a1686c65892a",
+        "evidence_sha256": {
+          "corpus/notes/2026-09-07-refusal-and-recovery-tests.md": "45b1172493ce5e6680555869203fabc96cfe3286d866cfd621ef6216fbcfa8e9"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-09-07-test3-dark-mode.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the dark-mode autopilot test result, touch-accounting qualifications and harness repairs made during the attempt.",
+      "owner": "evaluation",
+      "proofs": [],
+      "supporting_role": "Preserve the dark-mode autopilot test result, touch-accounting qualifications and harness repairs made during the attempt.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-09-07-test3-dark-mode.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "d5f0c060b5c5787b7e338027e05355c71b362bbf0e1a3c7d473e687f285cb057",
+        "meaning_sha256": "c6191c63bb6cc0a305c2f93fac0b1d5b6e9316cd0790d69b1c129a238c776301",
+        "evidence_sha256": {
+          "corpus/notes/2026-09-07-test3-dark-mode.md": "d5f0c060b5c5787b7e338027e05355c71b362bbf0e1a3c7d473e687f285cb057"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-09-10-software-quality-bench-restart.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the software benchmark restart checkpoint, required decisions, stopped smoke state and operational caveats.",
+      "owner": "evaluation",
+      "proofs": [],
+      "supporting_role": "Preserve the software benchmark restart checkpoint, required decisions, stopped smoke state and operational caveats.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-09-10-software-quality-bench-restart.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "69e266a19f4c3060a513beb5c5fd036fdd52f197cc26733cb905b190b180bbb8",
+        "meaning_sha256": "e51edf65ba4781d379191905ec2aba1d914a3f098d5f53d9de0d3a98db1f3613",
+        "evidence_sha256": {
+          "corpus/notes/2026-09-10-software-quality-bench-restart.md": "69e266a19f4c3060a513beb5c5fd036fdd52f197cc26733cb905b190b180bbb8"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-09-11-database-performance-plan.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Record the independently reviewed database-performance diagnostics plan and its bounded local-operator scope.",
+      "owner": "storage",
+      "proofs": [],
+      "supporting_role": "Record the independently reviewed database-performance diagnostics plan and its bounded local-operator scope.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-09-11-database-performance-plan.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "51eb92e817e3e2391a9f49e77527c894f75456573e1815785004477567657a8f",
+        "meaning_sha256": "c8a2d037f724546cdd0a6577514b341a5bd0340b4fb9899d8a98079f758a30b5",
+        "evidence_sha256": {
+          "corpus/notes/2026-09-11-database-performance-plan.md": "51eb92e817e3e2391a9f49e77527c894f75456573e1815785004477567657a8f"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-09-11-database-performance-review.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the independent diagnostics-plan approval and corrections without implying implementation or release approval.",
+      "owner": "storage",
+      "proofs": [],
+      "supporting_role": "Preserve the independent diagnostics-plan approval and corrections without implying implementation or release approval.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/notes/2026-09-11-database-performance-plan.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-09-11-database-performance-review.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "1a4028f143aad30a15d45d6c3652d1a6278b30e8ebf66b9cfe5f23671a467d33",
+        "meaning_sha256": "fa03174c8b27b7d498098a81664abf93bbe9460d1c0c7b85adbf0a1e3752aac4",
+        "evidence_sha256": {
+          "corpus/notes/2026-09-11-database-performance-review.md": "1a4028f143aad30a15d45d6c3652d1a6278b30e8ebf66b9cfe5f23671a467d33"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-09-11-database-performance-semantics.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Define the recorded meaning, scope and availability of local database performance metrics and their focused proof mapping.",
+      "owner": "storage",
+      "proofs": [],
+      "supporting_role": "Define the recorded meaning, scope and availability of local database performance metrics and their focused proof mapping.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/notes/2026-09-11-database-performance-plan.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-09-11-database-performance-semantics.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "34c89aa6958b28781b3f75d8228a94e9712522835b48ba5cca798185e3a2b77f",
+        "meaning_sha256": "4b0ed636d6631f12fe93e45f21b63d32bf6ba7b1a7ee8efe526ec0e47955cf66",
+        "evidence_sha256": {
+          "corpus/notes/2026-09-11-database-performance-semantics.md": "34c89aa6958b28781b3f75d8228a94e9712522835b48ba5cca798185e3a2b77f"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-09-11-query-performance-research.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve database-query research and concrete native projection repairs with local rehearsal measurements and limits.",
+      "owner": "storage",
+      "proofs": [],
+      "supporting_role": "Preserve database-query research and concrete native projection repairs with local rehearsal measurements and limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-09-11-query-performance-research.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "c0c44b4e31c1e438ab6b19a885e032e074bb658ca16e449918f457d3817956e5",
+        "meaning_sha256": "fbc44cb3d30722b3485c59bd92362c31812c1a6358fc3718eb0fc3c8732e6141",
+        "evidence_sha256": {
+          "corpus/notes/2026-09-11-query-performance-research.md": "c0c44b4e31c1e438ab6b19a885e032e074bb658ca16e449918f457d3817956e5"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-09-14-harness-value-trials.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the preregistered harness-value trials, subsequent rounds, measured results and comparison limitations.",
+      "owner": "evaluation",
+      "proofs": [],
+      "supporting_role": "Preserve the preregistered harness-value trials, subsequent rounds, measured results and comparison limitations.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-09-14-harness-value-trials.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "99525ff303aa97a4382d56368e4e04816c206778ecce6d97d43e5217c834c552",
+        "meaning_sha256": "a79af9e121dd51dde791d5e814522a487374cd4d7ae13896e17d0a7278f2d66e",
+        "evidence_sha256": {
+          "corpus/notes/2026-09-14-harness-value-trials.md": "99525ff303aa97a4382d56368e4e04816c206778ecce6d97d43e5217c834c552"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-09-16-reviewer-calibration-harvest.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the first reviewer-calibration harvest report and the missing adjudication evidence needed for promotion assessment.",
+      "owner": "review",
+      "proofs": [],
+      "supporting_role": "Preserve the first reviewer-calibration harvest report and the missing adjudication evidence needed for promotion assessment.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/calibration.py",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-09-16-reviewer-calibration-harvest.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "b54840a778e47199951a792654eb182e7ffcfe522b44651f4089350ba7027170",
+        "meaning_sha256": "a5ba9d093d956ece9d4d0a8971cc662adcf39d307765c8efda800a1712567294",
+        "evidence_sha256": {
+          "corpus/notes/2026-09-16-reviewer-calibration-harvest.md": "b54840a778e47199951a792654eb182e7ffcfe522b44651f4089350ba7027170"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-09-18-completion-evidence-audit.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the fixed-cohort completion-evidence audit, missing criteria, presentation discrepancies and reproduction references.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the fixed-cohort completion-evidence audit, missing criteria, presentation discrepancies and reproduction references.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-09-18-completion-evidence-audit.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "b5416b4c79931db22874a9f1d13233b0313a393cb3b9e6f00eb71b38297c8e27",
+        "meaning_sha256": "6ad498721bedf1ab5ef528d76041fcfa6e8d96003a49ae8c37ddc22fdb8cb57d",
+        "evidence_sha256": {
+          "corpus/notes/2026-09-18-completion-evidence-audit.md": "b5416b4c79931db22874a9f1d13233b0313a393cb3b9e6f00eb71b38297c8e27"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-10-12-agentic-interface-corpus-review.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the agentic-interface corpus comparison and ranked Agent OS improvement proposals from the October snapshot.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the agentic-interface corpus comparison and ranked Agent OS improvement proposals from the October snapshot.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-10-12-agentic-interface-corpus-review.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "e9443a3ba981b42a5ac004482b5ea991892228c2bc9b55e65a22c4a93dc361e8",
+        "meaning_sha256": "89d32d0b5d65352320ea80b469888a50ec418e7ea09f718f8039339ef1ec1289",
+        "evidence_sha256": {
+          "corpus/notes/2026-10-12-agentic-interface-corpus-review.md": "e9443a3ba981b42a5ac004482b5ea991892228c2bc9b55e65a22c4a93dc361e8"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-10-15-maintenance-learning.md",
+      "kind": "procedure",
+      "lifecycle": "Maintained advisory maintenance workflow; resulting changes still require their existing authority.",
+      "meaning_source": "catalog",
+      "purpose": "Describe advisory maintenance analysis and instruction experiments using scoped observations without granting deletion, routing or policy authority.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Describe advisory maintenance analysis and instruction experiments using scoped observations without granting deletion, routing or policy authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/maintenance.py",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-10-15-maintenance-learning.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "a85dc74e016bf5d68b5e1ae08d85fa8bfdec32fc0ab4802830cebfb544159902",
+        "meaning_sha256": "7a020287c7a5f72dfae1fde6dacac0bda4aaf22fae20bc23f562d2fbe9b65329",
+        "evidence_sha256": {
+          "corpus/notes/2026-10-15-maintenance-learning.md": "a85dc74e016bf5d68b5e1ae08d85fa8bfdec32fc0ab4802830cebfb544159902"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/2026-10-29-issue-tracker-connector-deferred.md",
+      "kind": "reference",
+      "lifecycle": "Recorded owner decision proposal or deferral with its stated prerequisites; not fresh execution authority.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the evidence-based decision to defer a Linear/Jira connector until a real customer workflow justifies one.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the evidence-based decision to defer a Linear/Jira connector until a real customer workflow justifies one.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/2026-10-29-issue-tracker-connector-deferred.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "aec8660d9e84c763c0bf47ae246a56bb84b3df2b91ccdb76edac35adb1e8be45",
+        "meaning_sha256": "aa5c6244105941274f834c8cac4575de7ad56cfd57909ac2fc2501e705502178",
+        "evidence_sha256": {
+          "corpus/notes/2026-10-29-issue-tracker-connector-deferred.md": "aec8660d9e84c763c0bf47ae246a56bb84b3df2b91ccdb76edac35adb1e8be45"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/CUTOVER_REPORT.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly historical, retired or deprecated record; preserve reasoning and receipts without replaying old instructions.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the Epoch-1 cutover acceptance figures and operating lessons as archive-reproducible historical evidence.",
+      "owner": "operations",
+      "proofs": [],
+      "supporting_role": "Preserve the Epoch-1 cutover acceptance figures and operating lessons as archive-reproducible historical evidence.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/CUTOVER_REPORT.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "0d198267e4956870956f722c89ec4df96e7045c0152fd523e349295924fb12a3",
+        "meaning_sha256": "64021a596417f5edab47b597eec6804d4fadc9b45f1509c29c39a0dc198b2bbc",
+        "evidence_sha256": {
+          "corpus/notes/CUTOVER_REPORT.md": "0d198267e4956870956f722c89ec4df96e7045c0152fd523e349295924fb12a3"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/OPENCLAW_ADAPTER_DECISION.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly historical, retired or deprecated record; preserve reasoning and receipts without replaying old instructions.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the bounded historical decision against an OpenClaw EngineAdapter, including missing evidence and conditions for reopening.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the bounded historical decision against an OpenClaw EngineAdapter, including missing evidence and conditions for reopening.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/adapter.py",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/OPENCLAW_ADAPTER_DECISION.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "7bd9067e9d2960848f1f7ac307c5b3746a657b8a856f6ec9f122dafc00c7dee6",
+        "meaning_sha256": "7ce5926d3372e3daef8f186c834fcb6ed7aec704063726f486fd4dd054878e23",
+        "evidence_sha256": {
+          "corpus/notes/OPENCLAW_ADAPTER_DECISION.md": "7bd9067e9d2960848f1f7ac307c5b3746a657b8a856f6ec9f122dafc00c7dee6"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/OPERATING_CONTEXT.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly historical, retired or deprecated record; preserve reasoning and receipts without replaying old instructions.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the former AGENTS system map as historical reference, with current code and operations taking precedence.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the former AGENTS system map as historical reference, with current code and operations taking precedence.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/OPERATING_CONTEXT.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "2356f8f484be0ee43616d5f30d175be207b19bee195437bbc536bf02b2af5cf5",
+        "meaning_sha256": "5bdd02f026ffc7fd40e3f7e07981d0222c6840857c3108783fd6f55ccffdc635",
+        "evidence_sha256": {
+          "corpus/notes/OPERATING_CONTEXT.md": "2356f8f484be0ee43616d5f30d175be207b19bee195437bbc536bf02b2af5cf5"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/OPERATOR_SESSIONS.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly historical, retired or deprecated record; preserve reasoning and receipts without replaying old instructions.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the retired session-coordination ledger without using it to claim or control current work.",
+      "owner": "operations",
+      "proofs": [],
+      "supporting_role": "Preserve the retired session-coordination ledger without using it to claim or control current work.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/OPERATOR_SESSIONS.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "2d35f5d49fc112bdab8593fc2df36ebbf307fde8ec1595abeeed35988dc37b64",
+        "meaning_sha256": "c3e28df42d113fb0dd517c749c5a75f003bfaaf64d75af3c0613d42fe337baef",
+        "evidence_sha256": {
+          "corpus/notes/OPERATOR_SESSIONS.md": "2d35f5d49fc112bdab8593fc2df36ebbf307fde8ec1595abeeed35988dc37b64"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/arch-fix-workstream.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly historical, retired or deprecated record; preserve reasoning and receipts without replaying old instructions.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the completed ARCH-1 repair workstream, thirteen-Mission map and recorded autonomy acceptance evidence.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the completed ARCH-1 repair workstream, thirteen-Mission map and recorded autonomy acceptance evidence.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/arch-fix-workstream.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "2a003d8a4d9d465e95dc6cee8b6f1b994a6786c7a67018b2393071ef9c6f8c87",
+        "meaning_sha256": "ddaf5a2a1849cf20dfb1f6c058b1d5a09489a7e293ebead807527c6114c6f81c",
+        "evidence_sha256": {
+          "corpus/notes/arch-fix-workstream.md": "2a003d8a4d9d465e95dc6cee8b6f1b994a6786c7a67018b2393071ef9c6f8c87"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/assessment-2026-07-21.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the July keep-or-fold assessment of shipped value, intervention cost and alternative product choices.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the July keep-or-fold assessment of shipped value, intervention cost and alternative product choices.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/assessment-2026-07-21.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "57f7bbf33892145e288d5c0da6ec1639146a8d5ce1834af6ada6a171772c9d9d",
+        "meaning_sha256": "15b03426eb7c7f1f1a2e0a0ed6446a8b6327ec671398394a4c8c6aca64965121",
+        "evidence_sha256": {
+          "corpus/notes/assessment-2026-07-21.md": "57f7bbf33892145e288d5c0da6ec1639146a8d5ce1834af6ada6a171772c9d9d"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/backlog-close-campaign.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly historical, retired or deprecated record; preserve reasoning and receipts without replaying old instructions.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the retired backlog-close campaign, freeze checkpoint and later queue without reopening its historical Ideas.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the retired backlog-close campaign, freeze checkpoint and later queue without reopening its historical Ideas.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/backlog-close-campaign.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "588283179e0b30269583a93cfb8065e0de95f479c0675b47c14d305315cc2fb5",
+        "meaning_sha256": "f52abc82696afee182039d1040869e09a7b2a51fb282d17e06e2a3b59c6039f6",
+        "evidence_sha256": {
+          "corpus/notes/backlog-close-campaign.md": "588283179e0b30269583a93cfb8065e0de95f479c0675b47c14d305315cc2fb5"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/memory-artifact.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Explain the admission of Memory to the node taxonomy, supported writers, retrieval and deliberately excluded scope.",
+      "owner": "storage",
+      "proofs": [],
+      "supporting_role": "Explain the admission of Memory to the node taxonomy, supported writers, retrieval and deliberately excluded scope.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/memory-artifact.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "fa3b4defc531c5e2e39472826df29cd30bf53277f18e6f45caf284d4cbef0007",
+        "meaning_sha256": "f2b00356d5a2ddf2afee543b62045b0ab2d44d205c75093765ec772b9ce54ef3",
+        "evidence_sha256": {
+          "corpus/notes/memory-artifact.md": "fa3b4defc531c5e2e39472826df29cd30bf53277f18e6f45caf284d4cbef0007"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/model-routing-proposal.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the outcome-aware model/effort routing proposal and its distinction between measured routing and unsupported intelligence claims.",
+      "owner": "routing",
+      "proofs": [],
+      "supporting_role": "Preserve the outcome-aware model/effort routing proposal and its distinction between measured routing and unsupported intelligence claims.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/model-routing-proposal.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "638e48864b8f9f569f32f8b4e145a56929e5441494fb1783c047f61ae74a0755",
+        "meaning_sha256": "d87f324c3d3ebadeae0eb52c8bde70d05a9f0353a3030556a84580486d5cae7a",
+        "evidence_sha256": {
+          "corpus/notes/model-routing-proposal.md": "638e48864b8f9f569f32f8b4e145a56929e5441494fb1783c047f61ae74a0755"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/muse-engine-onboarding.md",
+      "kind": "reference",
+      "lifecycle": "Operational or onboarding reference with a specifically reported stale present-tense passage.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve Muse's five-stage engine onboarding record and containment posture, with its initial model pin distinguished from current defaults.",
+      "owner": "execution",
+      "proofs": [],
+      "supporting_role": "Preserve Muse's five-stage engine onboarding record and containment posture, with its initial model pin distinguished from current defaults.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/muse.py",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/muse-engine-onboarding.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "57a577f02300605cf80518eb124fe23bf4210d5eab1bf3af0c5a947d7f327d73",
+        "meaning_sha256": "6a676c4ed855c6d35855b1c9e6fcbbb614b030c30b849e989b7ff9fc03cbad4b",
+        "evidence_sha256": {
+          "corpus/notes/muse-engine-onboarding.md": "57a577f02300605cf80518eb124fe23bf4210d5eab1bf3af0c5a947d7f327d73"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/opencode-onboarding.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Document the recorded OpenCode model pin, explicit execution arguments, health ladder and executor-only onboarding posture.",
+      "owner": "execution",
+      "proofs": [],
+      "supporting_role": "Document the recorded OpenCode model pin, explicit execution arguments, health ladder and executor-only onboarding posture.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/opencode.py",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/opencode-onboarding.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "4743abacf7d85aa9cb1171cd947f044dc3be73ff3480116a26be0b1d5a97377f",
+        "meaning_sha256": "f1095e52f71dd2730591fa9d1b58c73315f383c6c48279c53e93477f68cfa3df",
+        "evidence_sha256": {
+          "corpus/notes/opencode-onboarding.md": "4743abacf7d85aa9cb1171cd947f044dc3be73ff3480116a26be0b1d5a97377f"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/operator-brain-plan.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly historical, retired or deprecated record; preserve reasoning and receipts without replaying old instructions.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the retired Operator Brain implementation plan and delivered-phase evidence without authorizing its historical remaining phases.",
+      "owner": "brain",
+      "proofs": [],
+      "supporting_role": "Preserve the retired Operator Brain implementation plan and delivered-phase evidence without authorizing its historical remaining phases.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/operator-brain-plan.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "0e829c064943abb1bd9b0c4f3473d1ff06f17849781c2d042b663234c577ebd2",
+        "meaning_sha256": "adc1bea6de16960ebb9575df1a624ff2624022534f1aecd66d723f8657a4b8c7",
+        "evidence_sha256": {
+          "corpus/notes/operator-brain-plan.md": "0e829c064943abb1bd9b0c4f3473d1ff06f17849781c2d042b663234c577ebd2"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/operator-brain-proof.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the July resident-Brain acceptance run and graph-node chain for recovering a stuck Mission.",
+      "owner": "brain",
+      "proofs": [],
+      "supporting_role": "Preserve the July resident-Brain acceptance run and graph-node chain for recovering a stuck Mission.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/notes/operator-brain-plan.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/operator-brain-proof.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "e61630b0e88e0b58193635ae40fee7f285a8919583a78b06f06b07111a750512",
+        "meaning_sha256": "06d0405017b1b8622bcc51f3e6496fa228401cd42d58372fe409da1e43945074",
+        "evidence_sha256": {
+          "corpus/notes/operator-brain-proof.md": "e61630b0e88e0b58193635ae40fee7f285a8919583a78b06f06b07111a750512"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/policy-registry-plan.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly historical, retired or deprecated record; preserve reasoning and receipts without replaying old instructions.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the retired policy-registry and Settings plan, configurable-mechanism rationale and safety-floor boundary.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the retired policy-registry and Settings plan, configurable-mechanism rationale and safety-floor boundary.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/policy-registry-plan.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "17cd69c12e4571f10512966239f9ecf806555abbadda1106e8d0b7102d6c0b6a",
+        "meaning_sha256": "cf718eccd9ecd929f1f4cd7ae965340b45684918fd0f172e68afc2dab0e85ff9",
+        "evidence_sha256": {
+          "corpus/notes/policy-registry-plan.md": "17cd69c12e4571f10512966239f9ecf806555abbadda1106e8d0b7102d6c0b6a"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/self-healing-acceptance.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly historical, retired or deprecated record; preserve reasoning and receipts without replaying old instructions.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the retired self-healing acceptance probe for automatic fix behavior the current system deliberately no longer performs.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the retired self-healing acceptance probe for automatic fix behavior the current system deliberately no longer performs.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/self-healing-acceptance.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "138241ff0fb6095624b3d3a34066982532aa8288d76597fb402717c58d7a4ae5",
+        "meaning_sha256": "8ce348ff05688ba46b0bd18d11ae409409ed5019d04534d2b6b912676373b063",
+        "evidence_sha256": {
+          "corpus/notes/self-healing-acceptance.md": "138241ff0fb6095624b3d3a34066982532aa8288d76597fb402717c58d7a4ae5"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/shepherd-2026-07-21.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the overnight shepherd ledger of landings, holds, interventions and handoff facts as a dated record.",
+      "owner": "operations",
+      "proofs": [],
+      "supporting_role": "Preserve the overnight shepherd ledger of landings, holds, interventions and handoff facts as a dated record.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/shepherd-2026-07-21.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "972d18513a2e9b932ace140c8bdae1bdc46257a0147850ecb28d52c15003b655",
+        "meaning_sha256": "07993918e9a1aa45eee62d2785909ddfe56fff54e5f1ad9fe284c9b5a4f93e41",
+        "evidence_sha256": {
+          "corpus/notes/shepherd-2026-07-21.md": "972d18513a2e9b932ace140c8bdae1bdc46257a0147850ecb28d52c15003b655"
+        }
+      }
+    },
+    {
+      "path": "corpus/notes/verification-preflight.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly historical, retired or deprecated record; preserve reasoning and receipts without replaying old instructions.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the retired verification-preflight implementation rationale and historical proof/override contract.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the retired verification-preflight implementation rationale and historical proof/override contract.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/notes/verification-preflight.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "8ebd9c18cbbac696bbaea49851cc9ef22f7e77ce8bfce5e5faf955d1212ac28f",
+        "meaning_sha256": "e24256155de542e67944ed9d6ba171fe666090aa499a127367e06969b24c0992",
+        "evidence_sha256": {
+          "corpus/notes/verification-preflight.md": "8ebd9c18cbbac696bbaea49851cc9ef22f7e77ce8bfce5e5faf955d1212ac28f"
+        }
+      }
+    },
+    {
+      "path": "corpus/plans/2026-09-08-deploy-gate-speed.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the deploy-gate speed plan separating measurement and lane balancing from conditional cross-commit proof reuse.",
+      "owner": "operations",
+      "proofs": [],
+      "supporting_role": "Preserve the deploy-gate speed plan separating measurement and lane balancing from conditional cross-commit proof reuse.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/plans/2026-09-08-deploy-gate-speed.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "ca1b4d84af4d0ab2d03cdb571fe28e67a7d98c90081037ce7d020e1ee417ea7c",
+        "meaning_sha256": "917bb115f3c15442ccca17e0edfe62663c1a6476805c7403e2c472598a12caf9",
+        "evidence_sha256": {
+          "corpus/plans/2026-09-08-deploy-gate-speed.md": "ca1b4d84af4d0ab2d03cdb571fe28e67a7d98c90081037ce7d020e1ee417ea7c"
+        }
+      }
+    },
+    {
+      "path": "corpus/plans/2026-09-15-post-trial-workstream.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the post-trial autonomy workstream, standing Goal, acceptance and dated progress evidence.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the post-trial autonomy workstream, standing Goal, acceptance and dated progress evidence.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/notes/2026-09-14-harness-value-trials.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/plans/2026-09-15-post-trial-workstream.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "8448f0c60d73606cbcb7527a82fa1de7f0d949b88ad8ddab257f0acfad94e349",
+        "meaning_sha256": "01e75de45f44b50504f73c4c88a0abba83e3484f64b703bf5c53ef281bcfe79f",
+        "evidence_sha256": {
+          "corpus/plans/2026-09-15-post-trial-workstream.md": "8448f0c60d73606cbcb7527a82fa1de7f0d949b88ad8ddab257f0acfad94e349"
+        }
+      }
+    },
+    {
+      "path": "corpus/plans/2026-09-16-hard-caps-redesign.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the hard-cap redesign inventory and reviewed rules distinguishing bounded pages, complete scans and caller budgets.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the hard-cap redesign inventory and reviewed rules distinguishing bounded pages, complete scans and caller budgets.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/plans/2026-09-16-hard-caps-redesign.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "f71d3b2a3f6a8b41a40fea2d8bd7478b5195e47a06da9a20dc556720130acc09",
+        "meaning_sha256": "99b41171f8eaaa1d02dd78ae9a7d0791935ef5cadce321a949648cc0c03a6d49",
+        "evidence_sha256": {
+          "corpus/plans/2026-09-16-hard-caps-redesign.md": "f71d3b2a3f6a8b41a40fea2d8bd7478b5195e47a06da9a20dc556720130acc09"
+        }
+      }
+    },
+    {
+      "path": "corpus/plans/2026-09-16-platform-hardening.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the platform-hardening plan and hosting amendments, including verification, landing, lock scope, recovery and throughput evidence.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the platform-hardening plan and hosting amendments, including verification, landing, lock scope, recovery and throughput evidence.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/plans/2026-09-16-platform-hardening.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "851d002565489c8490d18b3d062a24174c5f19b9e79234ae0a6c469c630b1a90",
+        "meaning_sha256": "782cbd6e2d8ad79545cff5fbf0317024fbfafba44d4c5d3b0d17250de86a0079",
+        "evidence_sha256": {
+          "corpus/plans/2026-09-16-platform-hardening.md": "851d002565489c8490d18b3d062a24174c5f19b9e79234ae0a6c469c630b1a90"
+        }
+      }
+    },
+    {
+      "path": "corpus/plans/2026-09-24-agent-os-backup-and-local-recovery.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly historical, retired or deprecated record; preserve reasoning and receipts without replaying old instructions.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the historical complete-backup/local-recovery requirements and independence/fencing design while directing operations to current runbooks.",
+      "owner": "storage",
+      "proofs": [],
+      "supporting_role": "Preserve the historical complete-backup/local-recovery requirements and independence/fencing design while directing operations to current runbooks.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "docs/OPERATIONS.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/plans/2026-09-24-agent-os-backup-and-local-recovery.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "2a1f08ecdc2be855d702d6c0e42342ff8ea545b59195d47250ea52c396802f57",
+        "meaning_sha256": "a1f6e796c2c441bc8992cdb06ed5712274223fb15e3fb909af4e61064a062b61",
+        "evidence_sha256": {
+          "corpus/plans/2026-09-24-agent-os-backup-and-local-recovery.md": "2a1f08ecdc2be855d702d6c0e42342ff8ea545b59195d47250ea52c396802f57"
+        }
+      }
+    },
+    {
+      "path": "corpus/plans/2026-09-24-persistent-linux-core.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly historical, retired or deprecated record; preserve reasoning and receipts without replaying old instructions.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the historical persistent-Linux-core topology, cutover decisions, recovery objectives and independent-backup choice.",
+      "owner": "storage",
+      "proofs": [],
+      "supporting_role": "Preserve the historical persistent-Linux-core topology, cutover decisions, recovery objectives and independent-backup choice.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "docs/OPERATIONS.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/plans/2026-09-24-persistent-linux-core.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "960e0c246ceca2ef28f3e7737f8a0f3b88ea09aeabc49db6890100aa3afe83ac",
+        "meaning_sha256": "944d3e12046d84b4109c09105521a58a09367fda7166cf5d81abd265b58d4401",
+        "evidence_sha256": {
+          "corpus/plans/2026-09-24-persistent-linux-core.md": "960e0c246ceca2ef28f3e7737f8a0f3b88ea09aeabc49db6890100aa3afe83ac"
+        }
+      }
+    },
+    {
+      "path": "corpus/plans/2026-09-24-reporting-and-harness-efficiency.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly historical, retired or deprecated record; preserve reasoning and receipts without replaying old instructions.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the historical reporting/context-efficiency plan and its outcome-accounting and controlled-comparison requirements.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the historical reporting/context-efficiency plan and its outcome-accounting and controlled-comparison requirements.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/plans/2026-09-24-reporting-and-harness-efficiency.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "8a3975868a4d158fda4371dbc536648ad89f66f1ffd06e159eac8a3825e9ee11",
+        "meaning_sha256": "adbb3c8914a4067b5057e3d5bc5b74f23de199cdf153ec07718d6ceae0bbd33f",
+        "evidence_sha256": {
+          "corpus/plans/2026-09-24-reporting-and-harness-efficiency.md": "8a3975868a4d158fda4371dbc536648ad89f66f1ffd06e159eac8a3825e9ee11"
+        }
+      }
+    },
+    {
+      "path": "corpus/plans/2026-10-06-stabilization-freeze-and-cloud-move.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly historical, retired or deprecated record; preserve reasoning and receipts without replaying old instructions.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the October stabilization/freeze owner decision without imposing a new freeze window or daily task.",
+      "owner": "operations",
+      "proofs": [],
+      "supporting_role": "Preserve the October stabilization/freeze owner decision without imposing a new freeze window or daily task.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "AGENTS.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/plans/2026-10-06-stabilization-freeze-and-cloud-move.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "02eb646e9de8480728de4e16382d9def3edbe0e651ad02d6f0e48365dfd77329",
+        "meaning_sha256": "3866425eeed59defe8c62ad68639590986eacddca972da757dc119797a68867c",
+        "evidence_sha256": {
+          "corpus/plans/2026-10-06-stabilization-freeze-and-cloud-move.md": "02eb646e9de8480728de4e16382d9def3edbe0e651ad02d6f0e48365dfd77329"
+        }
+      }
+    },
+    {
+      "path": "corpus/plans/2026-10-09-architecture-for-speed-and-autonomy.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the reviewed architecture proposal for write latency, read models, deterministic scheduling and proof reuse, including unresolved review differences.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the reviewed architecture proposal for write latency, read models, deterministic scheduling and proof reuse, including unresolved review differences.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/plans/2026-10-09-architecture-for-speed-and-autonomy.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "4c81cc644447ad036df4305baa1c3bc28e9d64f90fa08cd7429ac80c031f9746",
+        "meaning_sha256": "26a916f7484836223cc1847e481ff22a0da662bd1089c5be9bb92b614ea89f8e",
+        "evidence_sha256": {
+          "corpus/plans/2026-10-09-architecture-for-speed-and-autonomy.md": "4c81cc644447ad036df4305baa1c3bc28e9d64f90fa08cd7429ac80c031f9746"
+        }
+      }
+    },
+    {
+      "path": "corpus/plans/2026-10-12-core-autonomy-round-three.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the third core-autonomy round's owner sequencing, product proofs and dated open gaps.",
+      "owner": "operations",
+      "proofs": [],
+      "supporting_role": "Preserve the third core-autonomy round's owner sequencing, product proofs and dated open gaps.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/plans/2026-10-12-core-autonomy-round-three.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "98d8189c51a4724882c8622860e45ab7bf6a5c56edb52a1e756392d6a35370cd",
+        "meaning_sha256": "933e3ed68445990d1e400a93bfce15822cc5b9bc855ee4233c2240791a927868",
+        "evidence_sha256": {
+          "corpus/plans/2026-10-12-core-autonomy-round-three.md": "98d8189c51a4724882c8622860e45ab7bf6a5c56edb52a1e756392d6a35370cd"
+        }
+      }
+    },
+    {
+      "path": "corpus/plans/2026-10-12-core-autonomy-workstream.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the first core-autonomy workstream and zero-touch merge evidence with its recorded owner decisions.",
+      "owner": "operations",
+      "proofs": [],
+      "supporting_role": "Preserve the first core-autonomy workstream and zero-touch merge evidence with its recorded owner decisions.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/plans/2026-10-12-core-autonomy-workstream.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "e62105e68df53641e6b6cc7abe901ac932241abbed1f8c186b7fbfa369f82780",
+        "meaning_sha256": "6f06f901870dfa16ca0e411e2d904c30dcc9e10696fd26c348cb32926183bbf6",
+        "evidence_sha256": {
+          "corpus/plans/2026-10-12-core-autonomy-workstream.md": "e62105e68df53641e6b6cc7abe901ac932241abbed1f8c186b7fbfa369f82780"
+        }
+      }
+    },
+    {
+      "path": "corpus/plans/2026-10-12-core-self-release-workstream.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the core self-release workstream, nightly-gate and failure-visibility changes and dated live qualification results.",
+      "owner": "operations",
+      "proofs": [],
+      "supporting_role": "Preserve the core self-release workstream, nightly-gate and failure-visibility changes and dated live qualification results.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/plans/2026-10-12-core-self-release-workstream.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "fac1ec4a1f55cd60f0773fa6a6563bd861bddfeb7fb58b827798d90b9fa98ac3",
+        "meaning_sha256": "b93565bbcd6ad48d6727188d4b1bcb7c4f100450c1871d2c828d275da7db92a5",
+        "evidence_sha256": {
+          "corpus/plans/2026-10-12-core-self-release-workstream.md": "fac1ec4a1f55cd60f0773fa6a6563bd861bddfeb7fb58b827798d90b9fa98ac3"
+        }
+      }
+    },
+    {
+      "path": "corpus/plans/2026-10-12-interface-corpus-p2-p3-backlog.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve later interface-corpus P2/P3 task proposals without treating the prose list as the live backlog.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve later interface-corpus P2/P3 task proposals without treating the prose list as the live backlog.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/plans/2026-10-12-interface-corpus-p2-p3-backlog.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "8a0a024e110ab6481b3a94b6cf0d5b28269add5301c2d723cf2029eea9b42c7e",
+        "meaning_sha256": "fc05e3928d361a3de008143c8eabd84bced6eafadc06e3dc0c060c8b27ec626c",
+        "evidence_sha256": {
+          "corpus/plans/2026-10-12-interface-corpus-p2-p3-backlog.md": "8a0a024e110ab6481b3a94b6cf0d5b28269add5301c2d723cf2029eea9b42c7e"
+        }
+      }
+    },
+    {
+      "path": "corpus/plans/2026-10-13-autonomy-backlog-priorities.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the dated autonomy-first prioritization of 86 actionable Ideas and observed drain blockers.",
+      "owner": "brain",
+      "proofs": [],
+      "supporting_role": "Preserve the dated autonomy-first prioritization of 86 actionable Ideas and observed drain blockers.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/plans/2026-10-13-autonomy-backlog-priorities.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "a5bfa5ec9b32e41a1b941051f828b72de2d999c6e58306327fe03edeb5e9d85c",
+        "meaning_sha256": "19a2abe30f9c4db981621dee54f0f2bf612173d3a380333fb959fdc965adbc1b",
+        "evidence_sha256": {
+          "corpus/plans/2026-10-13-autonomy-backlog-priorities.md": "a5bfa5ec9b32e41a1b941051f828b72de2d999c6e58306327fe03edeb5e9d85c"
+        }
+      }
+    },
+    {
+      "path": "corpus/plans/2026-10-13-durable-follow-through.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the durable follow-through task contract and evidence, including its original PR-only and no-production boundaries.",
+      "owner": "brain",
+      "proofs": [],
+      "supporting_role": "Preserve the durable follow-through task contract and evidence, including its original PR-only and no-production boundaries.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/plans/2026-10-13-durable-follow-through.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "507b49746d001b15119b3bd81f191c7db104dc7b3ac2c41d45b6682e423f663c",
+        "meaning_sha256": "f6478d99495c394e5833e184bd34626d56b91352161e145e614af36b1d1df801",
+        "evidence_sha256": {
+          "corpus/plans/2026-10-13-durable-follow-through.md": "507b49746d001b15119b3bd81f191c7db104dc7b3ac2c41d45b6682e423f663c"
+        }
+      }
+    },
+    {
+      "path": "corpus/plans/2026-10-14-hot-restarts-on-the-fly-core.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the approved Fly hot-restart plan for reattaching remote planning/execution and reducing lost in-flight work.",
+      "owner": "operations",
+      "proofs": [],
+      "supporting_role": "Preserve the approved Fly hot-restart plan for reattaching remote planning/execution and reducing lost in-flight work.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/plans/2026-10-14-hot-restarts-on-the-fly-core.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "19e6fc40474df616c0df5aa6b24ad4c7c1bf4dab5d2f897f42d32c549781bd86",
+        "meaning_sha256": "8928c33441c28fc49e6953fff587a937534d69a41ec7fa4b0d953d2bcb176f31",
+        "evidence_sha256": {
+          "corpus/plans/2026-10-14-hot-restarts-on-the-fly-core.md": "19e6fc40474df616c0df5aa6b24ad4c7c1bf4dab5d2f897f42d32c549781bd86"
+        }
+      }
+    },
+    {
+      "path": "corpus/plans/2026-10-15-closed-loop-delivery.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the closed-loop qualification program, accepted budgets and protected-stage boundaries with evaluator and inactive-broker checkpoints.",
+      "owner": "architecture",
+      "proofs": [],
+      "supporting_role": "Preserve the closed-loop qualification program, accepted budgets and protected-stage boundaries with evaluator and inactive-broker checkpoints.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/plans/2026-10-15-closed-loop-delivery.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "54ad9154fb2ce4e767cb3ea5df5415db81fb05b86bf65d21989b4419af0da66b",
+        "meaning_sha256": "f46134491e77d57c2262999383e91c3a88709b8ed71e38f034a65ada0b1944ea",
+        "evidence_sha256": {
+          "corpus/plans/2026-10-15-closed-loop-delivery.md": "54ad9154fb2ce4e767cb3ea5df5415db81fb05b86bf65d21989b4419af0da66b"
+        }
+      }
+    },
+    {
+      "path": "corpus/plans/2026-10-18-agent-os-self-repair.md",
+      "kind": "reference",
+      "lifecycle": "Preserved dated research, decision or task record; current execution and completion require current repository and graph evidence.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the self-repair plan and disposable-fixture qualification while distinguishing implementation from live activation and autonomous acceptance.",
+      "owner": "brain",
+      "proofs": [],
+      "supporting_role": "Preserve the self-repair plan and disposable-fixture qualification while distinguishing implementation from live activation and autonomous acceptance.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/plans/2026-10-18-agent-os-self-repair.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "bf9edda2d39e68ae5a27f1e2a8a2b14e9d72838a5e877fed90d4a13263bde901",
+        "meaning_sha256": "cf4f3ed4506bdd78ae8b634ff43f1789b4ed80635af677b7e8d2dc330ad76cc4",
+        "evidence_sha256": {
+          "corpus/plans/2026-10-18-agent-os-self-repair.md": "bf9edda2d39e68ae5a27f1e2a8a2b14e9d72838a5e877fed90d4a13263bde901"
+        }
+      }
+    },
+    {
+      "path": "corpus/plans/2026-11-06-completion-program.md",
+      "kind": "reference",
+      "lifecycle": "Active completion-program task record at the frozen source snapshot; graph state is the live work authority.",
+      "meaning_source": "catalog",
+      "purpose": "Track the owner-requested completion program, staged work, decisions and measured autonomy-window limitations; graph state remains authoritative.",
+      "owner": "brain",
+      "proofs": [],
+      "supporting_role": "Track the owner-requested completion program, staged work, decisions and measured autonomy-window limitations; graph state remains authoritative.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/plans/2026-11-06-completion-program.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "e8432d5e9ca01bc62f14bf3ea202c056d834d99600c63870df9aef36fde332fb",
+        "meaning_sha256": "1bcc745a903de366ca7756455f829857b1729559174e85ab6dfb5a6b2a0878e1",
+        "evidence_sha256": {
+          "corpus/plans/2026-11-06-completion-program.md": "e8432d5e9ca01bc62f14bf3ea202c056d834d99600c63870df9aef36fde332fb"
+        }
+      }
+    },
+    {
+      "path": "corpus/plans/2026-11-06-operator-status-surface.md",
+      "kind": "reference",
+      "lifecycle": "Product proposal with appended owner decisions; implementation and queue status are not revalidated by this review.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the Progress operator-surface proposal and later accepted decisions for projects, Builds, questions and activity across web and native views.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Preserve the Progress operator-surface proposal and later accepted decisions for projects, Builds, questions and activity across web and native views.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "docs/design/DESIGN_SYSTEM.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-linked implementation, companion record or corpus organization context; not a current outcome claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/plans/2026-11-06-operator-status-surface.md",
+          "symbol": "title, status, section structure and selected content",
+          "note": "Scoped read of title, opening status/outcome, section structure and closing evidence or limitations; large histories were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. Historical measurements, execution instructions, external claims and live statuses were not rerun or treated as fresh authorization."
+      ],
+      "review": {
+        "content_sha256": "aec2ce214d8e7920d5d0b9aa14421e40cd034d1d495be0af4e2aad0d379a5867",
+        "meaning_sha256": "983d509723a36e5d4edae4bd0acfee82630c33cab290e1f73fe6007b5fca2047",
+        "evidence_sha256": {
+          "corpus/plans/2026-11-06-operator-status-surface.md": "aec2ce214d8e7920d5d0b9aa14421e40cd034d1d495be0af4e2aad0d379a5867"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "accessibility_captured": true,
+  "base_commit": "614ce37a8be9cc25b377b838217a993bb755bc4d",
+  "browser": "chromium",
+  "browser_version": "149.0.7827.55",
+  "console_captured": true,
+  "containment": {
+    "applied": true,
+    "network": "denied",
+    "profile_digest": "sha256:f9fd56b25cdc31924d3c6aba837d639337bb900024a3137c2d5904417940faef",
+    "provider": "seatbelt"
+  },
+  "contract_version": 1,
+  "dom_captured": true,
+  "head_commit": "b906c2f6cb43f7f14c2b4d85da8f5a5be10e9a58",
+  "manifest_digest": "sha256:7b1614bdb930a571c24b05b31cefa00072de38b1281d56a00b201e742bab8700",
+  "preview_bytes": 40831,
+  "preview_sha256": "sha256:5fe5e78ee1287e4c7cc59ffddfdae7e8ee328362810e228811218f8919bce3b2"
+}

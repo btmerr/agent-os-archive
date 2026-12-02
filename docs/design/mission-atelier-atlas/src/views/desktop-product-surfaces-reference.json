@@ -1,0 +1,26 @@
+{
+  "id": "view-desktop-product-surfaces-reference",
+  "kind": "view",
+  "name": "Desktop · Product surfaces",
+  "band": "views",
+  "order": -215,
+  "description": "Work home, Builds list, active Build detail, and Library Visuals in one coherent desktop storyboard.",
+  "variants": ["Four-screen storyboard"],
+  "surfaces": ["web"],
+  "states": ["running"],
+  "dimensions": "1536 × 1024",
+  "figma_node": "90:6",
+  "figma_nodes": [
+    { "label": "Desktop Work", "node": "90:6" },
+    { "label": "Desktop Builds", "node": "94:6" },
+    { "label": "Desktop Library Knowledge", "node": "95:6" }
+  ],
+  "implementation_path": "agentos/web/",
+  "runtime_status": "Published design reference. Web and native surfaces have scoped retained proof in docs/design/work-web-proof/ and docs/design/ios-proof/current/manifest.json. These captures do not establish complete design parity or current live behavior.",
+  "preview": {
+    "type": "reference-image",
+    "src": "../work-canvas-builds/references/desktop-product-surfaces.png",
+    "alt": "Desktop storyboard for Work, Builds, and Library Visuals"
+  },
+  "related": ["view-desktop-workflow-states-reference", "view-iphone-workflow-states-reference"]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "view-foreign-repository-console",
+  "kind": "view",
+  "name": "Foreign repository · Agent OS console proof",
+  "band": "views",
+  "order": -100,
+  "figma_node": "22:2",
+  "figma_file_url": "https://www.figma.com/design/FIGMA_FILE_KEY_3/Agent-OS-Foreign-Repository-Console",
+  "figma_nodes": [
+    {"label": "Component contact sheet", "node": "14:2"},
+    {"label": "Wide SPEC_READY", "node": "22:2"},
+    {"label": "Compact primary", "node": "25:41"},
+    {"label": "Recovery state", "node": "28:47"}
+  ],
+  "description": "Current page proof for operating Agent OS against btmerr/agent-os: read-only system Brain context, repository-scoped work, responsive lifecycle, exact actions, and fail-closed recovery.",
+  "variants": ["Wide SPEC_READY", "Compact primary", "Recovery"],
+  "surfaces": ["web", "mobile-web"],
+  "states": ["ready", "running", "recovery", "loading", "empty", "offline", "not-found", "permission"],
+  "dimensions": "1440 × 900 / 390 × 844",
+  "mission_id": "01KYA23YGDAGRFZ9F519HF0R0F",
+  "mission_title": "Deliver exact Agent OS v1 console with contained verifier proof",
+  "mission_state": "DRAFT_READY",
+  "implementation_path": "/Users/owner/agent-os/tools/agentos_v1_console/",
+  "brain_boundary": "Brain is visible as read-only, system-scoped context. It cannot write the foreign repository or initiate Agent OS legal actions from this surface.",
+  "runtime_status": "Draft PR #169 · exact head bc78ec1fb8565bc31f1c84b4a49dc811c8e543df · strict review approved · 23 contained checks plus all 24 operator tests · 21 responsive state checks at 1440/390/320 · zero browser errors · no merge, deployment, or restart.",
+  "live_proof_url": null,
+  "preview": {"type": "foreign-proof", "state": "ready"},
+  "related": [
+    "flow-mission-lifecycle",
+    "system-loading",
+    "system-empty",
+    "system-offline",
+    "system-not-found",
+    "system-permission"
+  ]
+}

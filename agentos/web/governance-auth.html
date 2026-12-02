@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Sign in · Agent OS</title>
+  <link rel="stylesheet" href="/auth/auth.css">
+  <link rel="icon" href="/auth/icon.png">
+  <script src="/auth/auth.js" defer></script>
+</head>
+<body>
+  <header><div class="brand"><span aria-hidden="true">▲</span> Agent OS</div><span class="header-label">Account access</span></header>
+  <main>
+    <ol id="steps" class="steps" aria-label="Account setup" hidden><li aria-current="step">1 · Passkey</li><li>2 · Recovery codes</li><li>3 · Ready</li></ol>
+    <section class="panel" aria-labelledby="title">
+      <div class="eyebrow" id="eyebrow">Your account</div>
+      <h1 id="title">Sign in with a passkey</h1>
+      <p id="description" class="description">Use your fingerprint, face, device PIN, or a security key.</p>
+      <p id="notice" class="notice" role="status" aria-live="polite">Connecting…</p>
+      <p id="error" class="error" role="alert" hidden></p>
+      <div id="actions" class="actions" hidden>
+        <button id="primary" class="primary" type="button">Sign in with a passkey <span aria-hidden="true">↗</span></button>
+        <a id="recovery-link" href="/auth/recover">Use a recovery code</a>
+      </div>
+      <form id="recovery-form" hidden>
+        <label for="recovery-code">Recovery code</label>
+        <input id="recovery-code" name="recovery-code" type="password" autocomplete="off" spellcheck="false" required>
+        <p class="hint">Use one of the codes you saved when setting up your passkey.</p>
+        <button class="primary" type="submit">Continue with this code</button>
+      </form>
+      <section id="codes" aria-labelledby="codes-title" hidden>
+        <h2 id="codes-title">Save your recovery codes</h2>
+        <p>Each code works once. Keep them offline so you can recover your account if you lose your passkey.</p>
+        <ol id="code-list" class="code-list"></ol>
+        <button id="download" type="button">Download codes</button>
+        <label class="saved"><input id="saved" type="checkbox"> I’ve saved these codes somewhere safe.</label>
+        <button id="done" class="primary" type="button" disabled>Continue</button>
+      </section>
+      <div id="ready" hidden>
+        <p class="access-note" id="access-note">Your passkey works. Workspace access through this sign-in is not enabled yet.</p>
+        <div id="account-actions" class="actions"><button id="add" type="button">Add another passkey</button><button id="logout" type="button">Sign out</button></div>
+      </div>
+      <footer><span class="foot-marker" aria-hidden="true">●</span> Passkeys stay on your device or in your passkey manager.</footer>
+    </section>
+    <p class="help">Lost every passkey and recovery code? The installation owner can use the offline recovery kit.</p>
+  </main>
+</body>
+</html>

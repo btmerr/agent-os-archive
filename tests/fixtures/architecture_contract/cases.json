@@ -1,0 +1,72 @@
+{
+  "dependencies": [
+    {
+      "id": "view_reads_artifact",
+      "source": "agentos.server",
+      "dependency": "agentos.graph",
+      "classification": "allowed"
+    },
+    {
+      "id": "artifact_reads_view",
+      "source": "agentos.graph",
+      "dependency": "agentos.server",
+      "classification": "forbidden"
+    },
+    {
+      "id": "undeclared_pair",
+      "source": "agentos.oracle.planner",
+      "dependency": "agentos.review_lenses",
+      "classification": "unknown"
+    }
+  ],
+  "sunsets": [
+    {
+      "id": "active",
+      "expires": "2026-09-01",
+      "today": "2026-09-01",
+      "present": true,
+      "status": "active",
+      "mechanical_result": "pending"
+    },
+    {
+      "id": "expired",
+      "expires": "2026-09-01",
+      "today": "2026-09-02",
+      "present": true,
+      "status": "expired",
+      "mechanical_result": "mechanical_expiry"
+    },
+    {
+      "id": "removed",
+      "expires": "2026-09-01",
+      "today": "2026-08-01",
+      "present": false,
+      "status": "removed",
+      "mechanical_result": "remove_entry"
+    }
+  ],
+  "authority_shape": {
+    "protected_surfaces": [
+      "admission.protected_prefixes",
+      "invariants.registry",
+      "policy.agent_instruction_paths",
+      "policy.floor_modules",
+      "policy.workflow_guarded_paths"
+    ],
+    "declared_categories": [
+      "dependency_rules",
+      "exception_mechanism",
+      "generated_source_policy",
+      "protected_surfaces",
+      "static_fact_catalogs"
+    ],
+    "unknown_categories": [
+      "approved_extension_points",
+      "data_and_migration_ownership",
+      "generated_sources",
+      "module_ownership",
+      "platform_boundaries",
+      "public_interfaces"
+    ]
+  }
+}

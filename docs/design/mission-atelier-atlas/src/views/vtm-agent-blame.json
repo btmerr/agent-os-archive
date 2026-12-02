@@ -1,0 +1,20 @@
+{
+  "id": "view-vtm-agent-blame",
+  "kind": "view",
+  "name": "Agent Blame · Why did this change?",
+  "band": "views",
+  "order": -297,
+  "description": "Selected visual target with Exact attribution, concise causal evidence, and before/after comparison action.",
+  "variants": ["Exact component attribution"],
+  "surfaces": ["web"],
+  "states": ["ready"],
+  "dimensions": "1440 × 1024",
+  "figma_node": "160:170",
+  "runtime_status": "Design reference for the implemented browser vertical slice; see docs/design/visual-time-machine-agent-blame/feature-manifest.json for scope and retained proof. Exact element attribution and native capture/reproduction remain future work; this record is not a live-status verdict.",
+  "preview": {
+    "type": "reference-image",
+    "src": "../visual-time-machine-agent-blame/figma-proof/agent-blame.png",
+    "alt": "Agent Blame inspector showing a selected mobile navigation target and causal chain"
+  },
+  "related": ["agent-blame-attribution", "agent-blame-causal-step", "flow-vtm-ask-why"]
+}

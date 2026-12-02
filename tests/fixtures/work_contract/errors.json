@@ -1,0 +1,120 @@
+[
+  {
+    "name": "work_not_found",
+    "method": "GET",
+    "route": "/api/agent/v1/work/missing",
+    "status": 404,
+    "body": {
+      "error": "work.not_found"
+    },
+    "scenario": "empty",
+    "tool": "show_work",
+    "arguments": {
+      "work_id": "missing"
+    },
+    "argv": [
+      "show",
+      "missing"
+    ]
+  },
+  {
+    "name": "work_limit_invalid",
+    "method": "GET",
+    "route": "/api/agent/v1/work?limit=0",
+    "status": 400,
+    "body": {
+      "error": "work.limit_invalid"
+    },
+    "scenario": "empty",
+    "tool": "list_work",
+    "arguments": {
+      "limit": "0"
+    },
+    "argv": [
+      "find",
+      "--limit",
+      "0"
+    ]
+  },
+  {
+    "name": "build_not_found",
+    "method": "GET",
+    "route": "/api/agent/v1/builds/missing",
+    "status": 404,
+    "body": {
+      "error": "build.not_found"
+    },
+    "scenario": "empty",
+    "tool": "show_build",
+    "arguments": {
+      "mission_id": "missing"
+    },
+    "argv": [
+      "result",
+      "missing"
+    ]
+  },
+  {
+    "name": "build_limit_invalid",
+    "method": "GET",
+    "route": "/api/agent/v1/builds?limit=0",
+    "status": 400,
+    "body": {
+      "error": "build.limit_invalid"
+    },
+    "scenario": "empty",
+    "tool": "list_builds",
+    "arguments": {
+      "limit": "0"
+    },
+    "argv": [
+      "builds",
+      "--limit",
+      "0"
+    ]
+  },
+  {
+    "name": "revision_conflict",
+    "method": "POST",
+    "route": "/api/agent/v1/work/idea-contract-work/revisions",
+    "status": 409,
+    "body": {
+      "error": "work.revision_conflict",
+      "service_code": "work.revision_conflict"
+    },
+    "scenario": "work",
+    "tool": "revise_work",
+    "arguments": {
+      "work_id": "idea-contract-work",
+      "base_revision_digest": "stale",
+      "content": {}
+    },
+    "argv": [
+      "revise",
+      "idea-contract-work",
+      "--revision",
+      "stale",
+      "--content",
+      "{}"
+    ],
+    "request": {
+      "base_revision_digest": "stale",
+      "content": {}
+    }
+  },
+  {
+    "name": "unauthenticated",
+    "method": "GET",
+    "route": "/api/agent/v1/work",
+    "status": 401,
+    "body": {
+      "error": "unauthorized"
+    },
+    "scenario": "empty",
+    "tool": "list_work",
+    "arguments": {},
+    "argv": [
+      "find"
+    ]
+  }
+]

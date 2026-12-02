@@ -1,0 +1,7 @@
+# Build-only configuration for the candidate gate image (tools/fly-gate/Dockerfile).
+# The deployer passes --app, --image-label and the CANDIDATE_COMMIT build argument;
+# the [build] section here is what selects the Dockerfile, because a config
+# section outranks the --dockerfile flag in flyctl deploy.
+
+[build]
+  dockerfile = "tools/fly-gate/Dockerfile"

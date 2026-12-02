@@ -1,0 +1,345 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "a107f1d6af1a493eb01e59f67cd8278fd26aa1ca",
+  "scope_note": "Individual source-purpose review with explicit read limits; no passing-test claim.",
+  "records": [
+    {
+      "path": "agentos/program_contract.py",
+      "kind": "module",
+      "lifecycle": "Declarative Program revision storage.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Bind already-approved child Missions in immutable Program revisions using existing Idea nodes and asserted relationships without launching children.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/graph.py",
+          "note": "Records Idea revisions with derived_from, proposes and supersedes edges in one transaction."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/program_contract.py",
+          "symbol": "record_program_revision",
+          "note": "AST inventory and excerpts; ranges [[405, 443]]. Bind already-approved child Missions in immutable Program revisions using existing Idea nodes and asserted relationships without launching children."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[405, 443]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "ca474eb154a1450b8f9047c6b1cc043fa6df03f1e341b990409d7d8a5e56b1a7",
+        "meaning_sha256": "9069546f793e4710e6c04609fb753c1b28553ce4ed13b2044c8cfdf6e9adc5f0",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/progress_activity.py",
+      "kind": "module",
+      "lifecycle": "Worker-maintained Progress activity projection.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Persist bounded incremental graph/watchdog activity rows and serve read-only cursor pages without creating absent stores.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/graph.py",
+          "note": "Tails ordered graph facts with overlap re-reads and stable source node identifiers."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/progress_activity.py",
+          "symbol": "ActivityTailer.tick; ActivityTailer._tick_graph; read_page",
+          "note": "AST inventory and excerpts; ranges [[646, 713], [744, 772]]. Persist bounded incremental graph/watchdog activity rows and serve read-only cursor pages without creating absent stores."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[646, 713], [744, 772]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "0dcc6e1e811c3fcc88249f1e3188e2e23dceb2c82ece7ab8340b3cd05421a8ad",
+        "meaning_sha256": "a5479a68a9a37b3b1dba4d00ead437b4436e6c5aca6a4d51b3bd7bc2182e7f67",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/project_plan.py",
+      "kind": "module",
+      "lifecycle": "Project plan lifecycle and stored read projection.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Materialize whole-scope requirement groups as dependent child Ideas and maintain project summaries and retirement from recorded child outcomes.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/progress_activity.py",
+          "note": "SummaryTailer reuses bounded graph reads to update touched project summaries."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/project_plan.py",
+          "symbol": "materialize; queue_project; SummaryTailer.tick; close_parent",
+          "note": "AST inventory and excerpts; ranges [[126, 175], [615, 656]]. Materialize whole-scope requirement groups as dependent child Ideas and maintain project summaries and retirement from recorded child outcomes."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[126, 175], [615, 656]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "0de3f264bf26dd61de7d57649e9d9dac7e671901609b7a6d222759ee534a2c75",
+        "meaning_sha256": "fd1f19a333fbe4b943c99882d7e3a3ed55c71ac86f3145c02b21e8215123bc87",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/release_checks.py",
+      "kind": "module",
+      "lifecycle": "Release proof selection and reusable landing receipts.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Bind focused release obligations and successful landing coverage to exact code, gate recipes and local proof environments.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/architecture_modules.json",
+          "note": "Canonical module mappings contribute to the environment identity and focused coverage contract."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/release_checks.py",
+          "symbol": "gate_contract_identity; record_landing_receipt; environment_identity",
+          "note": "AST inventory and excerpts; ranges [[407, 427], [455, 493], [625, 661]]. Bind focused release obligations and successful landing coverage to exact code, gate recipes and local proof environments."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[407, 427], [455, 493], [625, 661]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "58095616645412acd4814e766a6a50787ad5acbe651808e2cb2fb557c0bda85e",
+        "meaning_sha256": "2d22f1d9850329103c2af83b7e979459b6f1317880f644e1e67117e09b2e36ed",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/review_drift.py",
+      "kind": "module",
+      "lifecycle": "Candidate review context projection.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Derive advisory intent-versus-diff findings and per-file risk ordering while preserving exact candidate bindings beside binding review.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/mission_contract.py",
+          "note": "Reads typed Mission success criteria and verification commands when interpreting the candidate diff."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/review_drift.py",
+          "symbol": "compute",
+          "note": "AST inventory and excerpts; ranges [[424, 471]]. Derive advisory intent-versus-diff findings and per-file risk ordering while preserving exact candidate bindings beside binding review."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[424, 471]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "80f9c9dd82a5ed271fe54e09e85de38c323fd6c85a7d1db552ddd7ccb54c827e",
+        "meaning_sha256": "e4bd121c72442d6088af80752b6d08881c583d4efa2ef029c47134a3b67d30d4",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/rate_card.json",
+      "kind": "data",
+      "lifecycle": "Versioned historical cost-estimation data.",
+      "meaning_source": "catalog",
+      "purpose": "Store versioned API-equivalent model rates, historical engine defaults and aggregate-token assumptions for read-side cost comparison.",
+      "owner": "analytics",
+      "proofs": [
+        "test_routing_ledger"
+      ],
+      "supporting_role": "Preserve effective-date pricing versions for historical cost estimates; this data does not establish current market prices or subscription utilization.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "agentos/routing_ledger.py",
+          "note": "load_rate_card loads and validates this checked-in default rate card."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/rate_card.json",
+          "symbol": "schema_version; aggregate_token_blend; versions",
+          "note": "Read lines 1\u201374 and inspected all version identities, effective dates, engine defaults and model keys through JSON parsing."
+        },
+        {
+          "path": "agentos/routing_ledger.py",
+          "symbol": "load_rate_card",
+          "note": "Read lines 153\u2013163; the loader reads RATE_CARD_PATH and validates the parsed object."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no current provider price verification or functional tests.",
+        "Read all data structure keys and version/model identities; read numeric/source field excerpts at lines 1\u201374, not every historical model price."
+      ],
+      "review": {
+        "content_sha256": "83123c3a4c35570e274b3747589ceba4aaca57f390760f4494e6064e7224bc09",
+        "meaning_sha256": "c2a349ff0b6acd266750aa91f9ed65d85328169cb628594d4244b1924ac67fe5",
+        "evidence_sha256": {
+          "agentos/routing_ledger.py": "05268c2b721d19d8cb73a9fec6830267f5bd3df5e5223cff0ebe624bbab23c8d"
+        }
+      }
+    },
+    {
+      "path": "agentos/rule_registry.py",
+      "kind": "module",
+      "lifecycle": "Learned-rule registry and documentation/reporting.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Describe incident-derived rules and enforcement/proof references, then expose unresolved, late and uncounted rule gaps without making review dates release gates.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/invariants.py",
+          "note": "Reuses source reference resolvers for claims in rule entries."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/rule_registry.py",
+          "symbol": "Rule; verify_registry; backlog; overdue",
+          "note": "AST inventory and excerpts; ranges [[75, 100], [995, 1049]]. Describe incident-derived rules and enforcement/proof references, then expose unresolved, late and uncounted rule gaps without making review dates release gates."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[75, 100], [995, 1049]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "171fa2314b04e50c2ada5a9b849207592f9e677f91f1a20c37910c356f6321ca",
+        "meaning_sha256": "80771f3b0ae8c1a0067e52ee5e0e4bff3f8116293c1623cecee62d1a50bb0c4e",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/reviewer_calibration_cases.json",
+      "kind": "data",
+      "lifecycle": "Production calibration corpus container.",
+      "meaning_source": "catalog",
+      "purpose": "Hold production reviewer adjudication cases bound to immutable Mission, Run and Review evidence.",
+      "owner": "review",
+      "proofs": [
+        "test_work_calibration"
+      ],
+      "supporting_role": "The checked-in corpus contains zero cases, so its valid purpose does not imply reviewer calibration readiness.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "agentos/calibration.py",
+          "note": "load_production_corpus reads and checks the closed production-corpus shape."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/reviewer_calibration_cases.json",
+          "symbol": "version; calibration_version; cases",
+          "note": "full; ranges [[1, 7]]. The checked-in corpus contains zero cases, so its valid purpose does not imply reviewer calibration readiness."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no provider qualifications or tests were run.",
+        "Read scope: full [[1, 7]]. Historical routing notes outside these ranges were not fully read."
+      ],
+      "review": {
+        "content_sha256": "50e1a9cbda668f4cf730139de9f26d2905aedf5fe523b814abb8fd26e53465d3",
+        "meaning_sha256": "0aa0a16a9468e22745b176c9056be74c444b44b872f6a23bea8d4efacbdebfa8",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/role_presets.json",
+      "kind": "data",
+      "lifecycle": "Packaged execution and review instruction data.",
+      "meaning_source": "catalog",
+      "purpose": "Define versioned implementer, documentation, security, compliance and independent reviewer instruction presets.",
+      "owner": "planning",
+      "proofs": [
+        "test_roles"
+      ],
+      "supporting_role": "Provide four execution roles and one review role with explicit phase and version; instructions do not widen approved Mission scope.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "agentos/roles.py",
+          "note": "The role loader validates definitions and produces digest-bound snapshots."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/role_presets.json",
+          "symbol": "schema_version; presets",
+          "note": "full; ranges [[1, 45]]. Provide four execution roles and one review role with explicit phase and version; instructions do not widen approved Mission scope."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no provider qualifications or tests were run.",
+        "Read scope: full [[1, 45]]. Historical routing notes outside these ranges were not fully read."
+      ],
+      "review": {
+        "content_sha256": "831c884ae54e8ef7c1fe24e14a99c561e690ac8d5df827916cc4ccb64d1dc395",
+        "meaning_sha256": "bf63e52daf286bc5052a6a3ecd2253601584f974d7276f92513dce568e22c4d8",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/routing_policy.json",
+      "kind": "data",
+      "lifecycle": "Packaged routing policy data.",
+      "meaning_source": "catalog",
+      "purpose": "Declare versioned Mission-class engine/model/effort defaults, fallbacks and capability tiers with historical routing rationale.",
+      "owner": "routing",
+      "proofs": [
+        "test_routing_policy",
+        "test_routing_ledger"
+      ],
+      "supporting_role": "Supply class defaults and coarse doctrine tiers to the resolver; historical notes and retired review auditions are descriptive evidence, not runtime eligibility.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "agentos/routing_ledger.py",
+          "note": "load_routing_policy validates the exact class vocabulary and capability-tier structure before resolution."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/routing_policy.json",
+          "symbol": "version; classes; review; capability_tiers; notes",
+          "note": "JSON structure and excerpts; ranges [[1, 199], [208, 210]]. Supply class defaults and coarse doctrine tiers to the resolver; historical notes and retired review auditions are descriptive evidence, not runtime eligibility."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no provider qualifications or tests were run.",
+        "Read scope: JSON structure and excerpts [[1, 199], [208, 210]]. Historical routing notes outside these ranges were not fully read."
+      ],
+      "review": {
+        "content_sha256": "7172a176dc48c4e6271cb2c230475cf5de64493a074fd4b29eedf97cf9632aaa",
+        "meaning_sha256": "4158595230b577171933bd14d1af07a4ee8a0cb82d29bdf87e97d9d2d9c4d748",
+        "evidence_sha256": {}
+      }
+    }
+  ]
+}

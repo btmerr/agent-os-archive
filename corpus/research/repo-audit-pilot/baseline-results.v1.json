@@ -1,0 +1,124 @@
+{
+  "schema": "repo-audit-pilot-baseline-result.v1",
+  "base_commit": "d619c52ddd8f00c575aad34812a963a753e1110c",
+  "case_manifest_sha256": "3879a234b041c86667ffaa499aa4309f725efff2f150ed6c6cc7eb3a530c88a0",
+  "observed_at": "2026-11-07T20:50:00.928494+00:00",
+  "artifact_dir": "/Users/owner/.codex/artifacts/repo-audit-phase0-20261107-n5dri72t",
+  "cases": [
+    {
+      "case_id": "P1",
+      "exit_code": 0,
+      "real_child_exit": 0,
+      "passed": true,
+      "elapsed_seconds": 0.941,
+      "tests_run": 2,
+      "command": [
+        "python3",
+        "tools/operator.py",
+        "prove",
+        "/Users/owner/.codex-workspaces/worktrees/repo-audit-pilot-20261107",
+        "tests.test_spec_gate.UnconfirmableCriteriaTest.test_a_test_impact_plan_criterion_blocks",
+        "tests.test_spec_gate.UnconfirmableCriteriaTest.test_ordinary_criteria_pass"
+      ],
+      "proof_log": "/var/folders/xd/f42gj59x0l71nsgj4gzxhw8w0000gn/T/operator-prove-juf7rq1o/proof.log",
+      "output_sha256": "5a488b46c23bf970735b260225f6f672860192827686c9641b5eaf60bef5c686"
+    },
+    {
+      "case_id": "P2",
+      "exit_code": 0,
+      "real_child_exit": 0,
+      "passed": true,
+      "elapsed_seconds": 0.296,
+      "tests_run": 2,
+      "command": [
+        "python3",
+        "tools/operator.py",
+        "prove",
+        "/Users/owner/.codex-workspaces/worktrees/repo-audit-pilot-20261107",
+        "tests.test_proof_stages.LandingCapabilityTest.test_approval_accepts_each_known_case_on_the_core",
+        "tests.test_proof_stages.LandingCapabilityTest.test_approval_refuses_a_host_proof_no_landing_host_can_run_and_names_why"
+      ],
+      "proof_log": "/var/folders/xd/f42gj59x0l71nsgj4gzxhw8w0000gn/T/operator-prove-3e5ieviy/proof.log",
+      "output_sha256": "06ee30aa80e76fb130f19a9c3665816dea3796a43d02dfa703555f8755c81ea5"
+    },
+    {
+      "case_id": "L1",
+      "exit_code": 0,
+      "real_child_exit": 0,
+      "passed": true,
+      "elapsed_seconds": 0.418,
+      "tests_run": 3,
+      "command": [
+        "python3",
+        "tools/operator.py",
+        "prove",
+        "/Users/owner/.codex-workspaces/worktrees/repo-audit-pilot-20261107",
+        "tests.test_release_gate.FocusedScopeTest.test_candidate_cannot_replace_protected_driver_checks",
+        "tests.test_release_gate.FocusedScopeTest.test_candidate_may_declare_coverage_for_the_tool_it_touches",
+        "tests.test_release_gate.FocusedScopeTest.test_deleted_protected_module_keeps_bound_base_checks"
+      ],
+      "proof_log": "/var/folders/xd/f42gj59x0l71nsgj4gzxhw8w0000gn/T/operator-prove-nwsqbvae/proof.log",
+      "output_sha256": "6abfaea43166d9ef613976de93fd4d5f7929924d94167699aac92a8506575b17"
+    },
+    {
+      "case_id": "L2",
+      "exit_code": 0,
+      "real_child_exit": 0,
+      "passed": true,
+      "elapsed_seconds": 48.396,
+      "tests_run": 2,
+      "command": [
+        "python3",
+        "tools/operator.py",
+        "prove",
+        "/Users/owner/.codex-workspaces/worktrees/repo-audit-pilot-20261107",
+        "tests.test_remote_lifecycle.RemoteLifecycleServiceTests.test_retry_pipeline_resumes_from_the_collected_candidate_without_the_engine",
+        "tests.test_remote_lifecycle.RemoteLifecycleServiceTests.test_retry_pipeline_without_a_matching_collected_ref_keeps_todays_refusal"
+      ],
+      "proof_log": "/var/folders/xd/f42gj59x0l71nsgj4gzxhw8w0000gn/T/operator-prove-wn0r6wk5/proof.log",
+      "output_sha256": "c520c8414c65e27758e08a8825ca0cdc7b089a72bbc2c799386d09434870e216"
+    },
+    {
+      "case_id": "M1",
+      "exit_code": 0,
+      "real_child_exit": 0,
+      "passed": true,
+      "elapsed_seconds": 1.806,
+      "tests_run": 2,
+      "command": [
+        "python3",
+        "tools/operator.py",
+        "prove",
+        "/Users/owner/.codex-workspaces/worktrees/repo-audit-pilot-20261107",
+        "tests.test_report_walks.FactoryWalkTest.test_the_factory_report_is_a_daily_workspace_walk_retried_hourly",
+        "tests.test_report_walks.FactoryWalkTest.test_a_failure_retries_in_an_hour_and_a_success_waits_a_day_across_restarts"
+      ],
+      "proof_log": "/var/folders/xd/f42gj59x0l71nsgj4gzxhw8w0000gn/T/operator-prove-4h5qf5ul/proof.log",
+      "output_sha256": "45ac4e402426552de92f1c2af8f957d05899522eee3089b89a87b3e15853f695"
+    },
+    {
+      "case_id": "M2",
+      "exit_code": 0,
+      "real_child_exit": 0,
+      "passed": true,
+      "elapsed_seconds": 0.317,
+      "tests_run": 4,
+      "command": [
+        "python3",
+        "tools/operator.py",
+        "prove",
+        "/Users/owner/.codex-workspaces/worktrees/repo-audit-pilot-20261107",
+        "tests.test_pulse.PulseSnapshotTest.test_old_report_is_labeled_stale_without_losing_evidence",
+        "tests.test_pulse.PulseSnapshotTest.test_latest_report_is_projected_without_private_coverage_paths",
+        "tests.test_infra_watchdog.FactoryReportTest.test_a_fresh_report_is_quiet",
+        "tests.test_infra_watchdog.FactoryReportTest.test_a_report_past_36_hours_pages_with_its_age_and_runbook"
+      ],
+      "proof_log": "/var/folders/xd/f42gj59x0l71nsgj4gzxhw8w0000gn/T/operator-prove-e222dyxc/proof.log",
+      "output_sha256": "d7d7266f4e987bd973ae2917d5ac004a903bde22dd3503182ef089461fd1cd55"
+    }
+  ],
+  "passed_cases": 6,
+  "total_cases": 6,
+  "tests_run": 15,
+  "claim": "Current fixture-backed regression baseline only; no new catalog, model comparison, deployment or live scheduler claim."
+}

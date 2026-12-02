@@ -1,0 +1,1 @@
+{"id":"compact-mission-tab","kind":"component","name":"Compact Mission Tab","band":"orientation","figma_node":"16:13","description":"Scrollable peer-view navigation for compact work.","variants":["Selected true/false × Default/Hover/Focus"],"surfaces":["mobile-web","ios"],"states":["neutral"],"related":["mission-outline-row","view-compact-recovery","view-iphone-recovery"]}

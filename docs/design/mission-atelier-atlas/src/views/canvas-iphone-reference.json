@@ -1,0 +1,21 @@
+{
+  "id": "view-canvas-iphone-reference",
+  "kind": "view",
+  "name": "Work Canvas · iPhone authority",
+  "band": "views",
+  "order": -217,
+  "description": "One-direction-at-a-time native review with annotations, comparison, rejection, and selection.",
+  "variants": ["Canonical scrolling reference"],
+  "surfaces": ["ios"],
+  "states": ["ready"],
+  "dimensions": "852 × 1846",
+  "figma_node": "92:83",
+  "implementation_path": "apps/ios/",
+  "runtime_status": "Published design reference. Web and native surfaces have scoped retained proof in docs/design/work-web-proof/ and docs/design/ios-proof/current/manifest.json. These captures do not establish complete design parity or current live behavior.",
+  "preview": {
+    "type": "reference-image",
+    "src": "../work-canvas-builds/references/iphone-canvas-review.png",
+    "alt": "Native iPhone Canvas review reference"
+  },
+  "related": ["view-work-note-iphone-reference", "view-canvas-desktop-reference", "view-canvas-responsive-reference"]
+}

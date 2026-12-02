@@ -1,0 +1,794 @@
+[
+  {
+    "id": "OA-directory",
+    "url": "https://learn.chatgpt.com/docs/sign-in-with-chatgpt.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "6e1d173c2eed6f108d249301689c713f4e9a0c6df6e3f0bfaefd4a6a13e7e028",
+    "note": ""
+  },
+  {
+    "id": "OA-limits",
+    "url": "https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "051ee06d537d746de9a5f1aa5019a44400fd9856b27ec37b4a9c9fec5874fa0c",
+    "note": ""
+  },
+  {
+    "id": "OA-plan-help",
+    "url": "https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "3cd04687ed37ebacb7ffbb5a77493cdc332ec513d0af3c618a81693a4db5f5a7",
+    "note": ""
+  },
+  {
+    "id": "OA-quickstart",
+    "url": "https://developers.openai.com/siwc/quickstart.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "9333205c63f73c561ee7055b8e8e924ff3bd491d6c9e2e0ca45b52e63a2391ff",
+    "note": ""
+  },
+  {
+    "id": "OA-recap",
+    "url": "https://openai.com/index/devday-2026-recap/",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "7997d47729336ef88d78026e65f1c35e37dd3a0bbcf1a2d2e4a88744b63477a4",
+    "note": ""
+  },
+  {
+    "id": "OA-security",
+    "url": "https://learn.chatgpt.com/docs/security/setup.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "4288f14fa8b83f8eaf45e6bb63cc743519cc6f5e47c89b19ff6ee47735639725",
+    "note": ""
+  },
+  {
+    "id": "amp-models",
+    "url": "https://ampcode.com/docs/models-and-subagents",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "1afe10c0316823b3b9e431d0f1545fa1f6b78da2ed52c1d0badb051dbbe63482",
+    "note": ""
+  },
+  {
+    "id": "amp-orbs",
+    "url": "https://ampcode.com/docs/orbs",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "8deb9207d8d9edfb3ba26e8bc3219d92d9720ddd3e1f1f2915bf91a8e36c95f4",
+    "note": ""
+  },
+  {
+    "id": "amp-pricing",
+    "url": "https://ampcode.com/docs/pricing",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "1614694bc4b6d83531c90890dba10194dc348d55b662444fe972ce1c5be42043",
+    "note": ""
+  },
+  {
+    "id": "amp-remote",
+    "url": "https://ampcode.com/docs/cli/remote-control",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "8181417e2fff084217dbf1b5819ab88920a48c30040de639bd59e363fed9186f",
+    "note": ""
+  },
+  {
+    "id": "amp-security",
+    "url": "https://ampcode.com/security",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "85c6a9524bbe8abdeb27a635f6b8234c80067dbd9667e8f25e814b652a6ad7ec",
+    "note": ""
+  },
+  {
+    "id": "amp-shipping",
+    "url": "https://ampcode.com/docs/orbs/shipping",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "af53e2c075293e24b386d7c8f8708a3ac9979a656d7a88597a1cc8f84abab954",
+    "note": ""
+  },
+  {
+    "id": "amp-tools",
+    "url": "https://ampcode.com/docs/tools",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "2c64e66953f95af98e776fd5059fc6ad046e7947b16254910eca4ac586cf756d",
+    "note": ""
+  },
+  {
+    "id": "amp-workspaces",
+    "url": "https://ampcode.com/docs/collaborate/workspaces",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "e3cb151e05bfdb58ac6374c9034ae54fc5111dab30ff59c2c285fe80f7ea443e",
+    "note": ""
+  },
+  {
+    "id": "conductor-harness",
+    "url": "https://www.conductor.build/docs/reference/harnesses",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "6390ee08ea323428e34c00a0f96723e71c8bd1cec61118cd301529183af45429",
+    "note": ""
+  },
+  {
+    "id": "conductor-security",
+    "url": "https://www.conductor.build/docs/reference/security-and-permissions",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "03cb0c05dfd003350b9c1a93865f5c82c5e7d90602433ade161654f192c239a6",
+    "note": ""
+  },
+  {
+    "id": "conductor-workflow",
+    "url": "https://www.conductor.build/docs/concepts/workflow",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "55927e646033b5ba6b707b78d1bae5050aa188f990e6fc00dcfebcefdbdc08b7",
+    "note": ""
+  },
+  {
+    "id": "dactyl-architecture",
+    "url": "https://dactyl.dev/blog/how-dactyl-works/",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "8d4128316a513f8c895f4ad6b4c7d87d0145274da6366f94721bb45ea7d98569",
+    "note": ""
+  },
+  {
+    "id": "dactyl-home",
+    "url": "https://dactyl.dev/",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "d7ff39883ad092ef272915b8fe5e5d48371a792c17a2cc8976b610bdd1500e81",
+    "note": ""
+  },
+  {
+    "id": "dactyl-workspace",
+    "url": "https://dactyl.dev/docs/workspace/",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "7c97df4380c0d110f13c609bdd64acb71f95c2fbe7a2814636018dfc7b7b40c6",
+    "note": ""
+  },
+  {
+    "id": "devin-admin-security",
+    "url": "https://docs.devin.ai/admin/security.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "4a2624dd30d50396fb94c6c3ea3d384fe426a8b45382167d31147128377c2e8a",
+    "note": ""
+  },
+  {
+    "id": "devin-capabilities",
+    "url": "https://docs.devin.ai/work-with-devin/advanced-capabilities.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "9b8e268dfb0ea3d45decbbf4f0ca5e46bb18522cc2bd34fcd9a5ba2e60f2e29d",
+    "note": ""
+  },
+  {
+    "id": "devin-deepwiki",
+    "url": "https://docs.devin.ai/work-with-devin/deepwiki.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "418472fc427705c639edf5aeab628b5d4b4afd3a090a4504332542cb89ca4659",
+    "note": ""
+  },
+  {
+    "id": "devin-index",
+    "url": "https://docs.devin.ai/llms.txt",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "e9ac50fc985f507514638c7d078691a27b21b587e723b786a31a128edcee812a",
+    "note": ""
+  },
+  {
+    "id": "devin-outposts",
+    "url": "https://docs.devin.ai/cloud/outposts/overview.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "ded5534f10c96944adce147b68bd7f8bb0318f041ca57f372d121b1c0489afef",
+    "note": ""
+  },
+  {
+    "id": "devin-profiles",
+    "url": "https://docs.devin.ai/product-guides/security-profiles.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "a83e6d800948c9852f333b8fd561ff67f52787c5b7c3842f91c3910bd9e1af4f",
+    "note": ""
+  },
+  {
+    "id": "devin-swarm",
+    "url": "https://docs.devin.ai/work-with-devin/security-swarm.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "25bc3ca9495b1fb2400868fbd36cf8a0c50e41837f05a398bf00817bad0d3b48",
+    "note": ""
+  },
+  {
+    "id": "hermes-features",
+    "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/overview/",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "a034a8e06a0dddc814b34d92b253fedaa735672fa9cf9e56910ca7df82033faa",
+    "note": ""
+  },
+  {
+    "id": "hermes-overview",
+    "url": "https://hermes-agent.nousresearch.com/docs/",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "cbc805bbb4ba292783b3fed8809ca706032f32027b7e70598f9ba33d50906df7",
+    "note": ""
+  },
+  {
+    "id": "hermes-security",
+    "url": "https://hermes-agent.nousresearch.com/docs/user-guide/security",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "17e4a73cad2ea960c2ee720cb08386b2fee0441ba34e4190265cbe0c87243fc8",
+    "note": ""
+  },
+  {
+    "id": "hermes-skills",
+    "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/skills",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "b61f6a2a14d159cf5ddf8471dd859b3c2c2795f575af6deccc94543386fe59fd",
+    "note": ""
+  },
+  {
+    "id": "hyperagent-browser",
+    "url": "https://www.hyperagent.com/docs/tools/browser",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "e48870b4b45a117b63b767c281587269a32ebfe81ab9701c992913557f869fb0",
+    "note": ""
+  },
+  {
+    "id": "hyperagent-config",
+    "url": "https://www.hyperagent.com/docs/concepts/agents/configuration",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "3fb0ca201346eaa980784bc602ee61ac9ae4aeb1f0a3f3bd85744bf3ddc77c07",
+    "note": ""
+  },
+  {
+    "id": "hyperagent-delegation",
+    "url": "https://www.hyperagent.com/docs/concepts/agents/invocations/other-agents",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "9062ab7a5ea79fe603adaae4106af8f6245bd945cab81af22e4f4a183942dbbb",
+    "note": ""
+  },
+  {
+    "id": "hyperagent-overview",
+    "url": "https://www.hyperagent.com/docs/concepts/how-hyperagent-fits-together",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "2d207b6f83544c060116ec73dd64c324091f709bf13101f27e92c7f6d52a5d58",
+    "note": ""
+  },
+  {
+    "id": "hyperagent-schedules",
+    "url": "https://www.hyperagent.com/docs/concepts/agents/invocations/schedules",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "32a17213c9aa8e055038c6446192d522a47ffeb3723e29679d4bf4c5b7695212",
+    "note": ""
+  },
+  {
+    "id": "hyperagent-tools",
+    "url": "https://www.hyperagent.com/docs/tools",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "a63d79c29dc21cc41015b7550e02e2943ad5a3ef380085fb8ba99a67321a10be",
+    "note": ""
+  },
+  {
+    "id": "hyperagent-workspaces",
+    "url": "https://www.hyperagent.com/docs/concepts/teams/team-agents",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "4e13e6e09df9b97293b6adc4c2ac23409ffb03bcdc849309bacdfc52e487b7ca",
+    "note": ""
+  },
+  {
+    "id": "kilo-automate",
+    "url": "https://kilo.ai/docs/automate",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "2193bea163e5f2d2b764c44ea550f90fca6aca28a904b5caa0b97258d86196b4",
+    "note": ""
+  },
+  {
+    "id": "kilo-code",
+    "url": "https://kilo.ai/docs/code-with-ai",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "18893de0a141980bb17e39edc08a5974f814ae96baae0e6e20638551d2625084",
+    "note": ""
+  },
+  {
+    "id": "kilo-deploy-retired",
+    "url": "https://kilo.ai/docs/deploy-secure",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "d715e4dcf997293459004067ef4ba5a310782999c29d6d90b11daf1546461593",
+    "note": ""
+  },
+  {
+    "id": "kilo-enterprise",
+    "url": "https://kilo.ai/enterprise",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "5b3161cbb253467e98571389c501df07d8c911407d8d30bfdf0bd31dc689d94e",
+    "note": ""
+  },
+  {
+    "id": "kilo-index",
+    "url": "https://kilo.ai/docs",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "310ca890453b26a144b2d44d223840094b6bbb1f2a7a29b16c2b9898d8badf21",
+    "note": ""
+  },
+  {
+    "id": "kilo-security",
+    "url": "https://kilo.ai/docs/deploy-secure/security-reviews",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "91f6b8e221662427c6e9ea96c65373b2c0e1be213e4cb0b450981416efa89eaf",
+    "note": ""
+  },
+  {
+    "id": "lovable-cloud",
+    "url": "https://docs.lovable.dev/features/cloud.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "3e9c5eb4bc96451df300a1b44897b68bffeeaf707f6ccfbe71632bf5cb231c6e",
+    "note": ""
+  },
+  {
+    "id": "lovable-enterprise",
+    "url": "https://docs.lovable.dev/introduction/lovable-for-enterprise.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "bacaee1faeedfdb09dde74494b1165b93dc8b92b8f221e422976d10e4a39dba9",
+    "note": ""
+  },
+  {
+    "id": "lovable-forges",
+    "url": "https://docs.lovable.dev/integrations/git-sync-overview.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "e7150e87f3704d4d96365d5ffa79be095ddcb76d6dd576f26d3100011c4ab1bf",
+    "note": ""
+  },
+  {
+    "id": "lovable-git",
+    "url": "https://docs.lovable.dev/integrations/github.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "d7744ea31516f79a76baf584012be5dc62e5b3a09c66a773b2c2627288f62bda",
+    "note": ""
+  },
+  {
+    "id": "lovable-overview",
+    "url": "https://docs.lovable.dev/introduction/welcome.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "4752f1c9d6028e2bd7ce3595b00b51ee96dcd21ad52432e46fc06c62009afb0d",
+    "note": ""
+  },
+  {
+    "id": "lovable-plan",
+    "url": "https://docs.lovable.dev/features/plan-mode.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "81af63f565f3a5d5df3770b7c8df1b9792b16edad52d517bc6b8a27dd51fcb0d",
+    "note": ""
+  },
+  {
+    "id": "lovable-security",
+    "url": "https://docs.lovable.dev/features/security.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "70c80bccd7c8163183c61343dd8a2f3ae4eef265c9bf010883fc2570c0b446b3",
+    "note": ""
+  },
+  {
+    "id": "lovable-testing",
+    "url": "https://docs.lovable.dev/features/testing.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "bb6ad0f19aa040a68ea87dddf3c1727a8839419142ce9cedb971a3428e484899",
+    "note": ""
+  },
+  {
+    "id": "lovable-trust",
+    "url": "https://docs.lovable.dev/features/trust-center.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "a481160bf45ec47450ca5b7654f6b85e62923bb7d578ee5905363b28da81d7cd",
+    "note": ""
+  },
+  {
+    "id": "notion-agents",
+    "url": "https://www.notion.com/help/custom-agents",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "4d1111b22a031e87f66c13bc478820e7f518fff8466622e3b5537fefe009c994",
+    "note": ""
+  },
+  {
+    "id": "notion-ai",
+    "url": "https://www.notion.com/help/notion-ai-faqs",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "59317ff8730dcc222762d11facbd69aac80362bd82beb4b24d40ee4195dfedf7",
+    "note": ""
+  },
+  {
+    "id": "notion-security",
+    "url": "https://www.notion.com/help/custom-agents-security-features",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "fcf955dc2d687aab7a0ffdc7166b1320398153300ca4ef800775799bb0939399",
+    "note": ""
+  },
+  {
+    "id": "openclaw-features",
+    "url": "https://docs.openclaw.ai/concepts/features",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "5fce9808ee502e8d3b722ed3e2fdd5616d4a5148dad60b52936ff1e7bafde776",
+    "note": ""
+  },
+  {
+    "id": "openclaw-permissions",
+    "url": "https://docs.openclaw.ai/gateway/security/tool-permissions",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "e6392f35588eacba5fe2524c7f5c1f13584fa14525cfcbbf7c8632486309c925",
+    "note": ""
+  },
+  {
+    "id": "openclaw-readme",
+    "url": "https://raw.githubusercontent.com/openclaw/openclaw/main/README.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "322b322be5a2650ddaa2c0259721f0b71f5ec3f4634a230eb331962a5d8d2bc2",
+    "note": ""
+  },
+  {
+    "id": "openclaw-sandbox",
+    "url": "https://docs.openclaw.ai/gateway/sandboxing",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "332ba2b906f268e5828f0e708289a9fe9cc7b1ddd41022aac6e44227611feebd",
+    "note": ""
+  },
+  {
+    "id": "openclaw-security",
+    "url": "https://docs.openclaw.ai/gateway/security",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "1b9389a7e99dab5364f395c15681d83edcb29564abda083f27699070f624a9f6",
+    "note": ""
+  },
+  {
+    "id": "opencode-acp",
+    "url": "https://opencode.ai/docs/acp/",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "53d483e6506654feb05c33220fe70ee23834890fadd69874df8a0d917cc5e0bf",
+    "note": ""
+  },
+  {
+    "id": "opencode-agents",
+    "url": "https://opencode.ai/docs/agents/",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "eba301a5626eba16f9918d659194159ace720ab87915c82eb18546d0de483c62",
+    "note": ""
+  },
+  {
+    "id": "opencode-github",
+    "url": "https://opencode.ai/docs/github/",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "c8237e34e2441c8e2e41db5949c87906574e0f0a0fff61632438ad317ccea0ff",
+    "note": ""
+  },
+  {
+    "id": "opencode-index",
+    "url": "https://opencode.ai/docs/",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "1aeda99a6d80338a4a4372a0d2b7ef50427f5ec753d5c0c4ac5d514fcc285a06",
+    "note": ""
+  },
+  {
+    "id": "opencode-lsp",
+    "url": "https://opencode.ai/docs/lsp/",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "229e46f701c749dbb9ae40da4c84ec46679eb8a408fc9aa482bbf4367fa1b7db",
+    "note": ""
+  },
+  {
+    "id": "opencode-permissions",
+    "url": "https://opencode.ai/docs/permissions/",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "3c04c0d3c9120d66d914aeb5c7987e67fd51e2966305bbcb09d8512ac2634511",
+    "note": ""
+  },
+  {
+    "id": "pi-extensions",
+    "url": "https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/extensions.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "26c7542e365fed7d6bd3f1d39b1ac38ef67c30ff1b714477ea49f97a3f7fde9c",
+    "note": ""
+  },
+  {
+    "id": "pi-index",
+    "url": "https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/index.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "4842600756741fd249d63759e5cb7bbb183776eda566c0aba7925f590a3ef284",
+    "note": ""
+  },
+  {
+    "id": "pi-models",
+    "url": "https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/models.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "7132c6c5130a83b0c427db105e8b35fe38390f1e0d43afca0d3bb5898ad0bd71",
+    "note": ""
+  },
+  {
+    "id": "pi-readme",
+    "url": "https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/README.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "43ce839505a4e0dd7f0db56c4a8ee0ae3fcbe6cffb241be2f281791afca1777c",
+    "note": ""
+  },
+  {
+    "id": "pi-security",
+    "url": "https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/security.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "3b1e40a8d28b17c9eb7e496a7ba88fbe04665e3e6ae02873a58b943e325ad504",
+    "note": ""
+  },
+  {
+    "id": "pi-sessions",
+    "url": "https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/sessions.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "5ad5bda19caaa0794bb44f86c85c8e66be6f493c52bb5e6a4d127b58cd8c2c1e",
+    "note": ""
+  },
+  {
+    "id": "t3-git",
+    "url": "https://raw.githubusercontent.com/pingdotgg/t3code/main/docs/user/source-control.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "4082c9de1e7c74d80821666c958e5246cf2495ffb441089c246fb5b5897f40ac",
+    "note": ""
+  },
+  {
+    "id": "t3-guide",
+    "url": "https://t3.codes/",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "9aec8b012611250c515bea3efbe5ec2e464871bcb4e02b08574c5524ca5e7082",
+    "note": ""
+  },
+  {
+    "id": "t3-internals",
+    "url": "https://raw.githubusercontent.com/pingdotgg/t3code/main/docs/internals/overview.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "fcb419d82f91941721af01ae02f51ccd43e39ea152f13d329984c318f3ba5f85",
+    "note": ""
+  },
+  {
+    "id": "t3-permissions",
+    "url": "https://raw.githubusercontent.com/pingdotgg/t3code/main/docs/user/permission-modes.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "f4fb91b651a85b0cb4aa1f979fb16a914fb593090b4174f0ce2adca9def2cb2e",
+    "note": ""
+  },
+  {
+    "id": "t3-readme",
+    "url": "https://raw.githubusercontent.com/pingdotgg/t3code/main/README.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "85b96b26d4967086555394be26fde00fe5f7827da31c694f15a8ddc91ee5d735",
+    "note": ""
+  },
+  {
+    "id": "t3-remote",
+    "url": "https://raw.githubusercontent.com/pingdotgg/t3code/main/docs/user/remote-access.md",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "ad8a7dbc748e16382a24d2e664db3917e6290adc831364ccdf17af90257b8d0a",
+    "note": ""
+  },
+  {
+    "id": "v0-agent",
+    "url": "https://v0.app/docs/agentic-features",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "3344b0669e06579ed0e0786280f2334ac3b5d0374d1c5442f684a2026ce277e0",
+    "note": ""
+  },
+  {
+    "id": "v0-chatgpt",
+    "url": "https://v0.app/docs/chatgpt",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "8f36772311c9e3fe8161a3d471ed0a4fe3eb2c93d6df096e02cb13fa81869ada",
+    "note": ""
+  },
+  {
+    "id": "v0-enterprise",
+    "url": "https://v0.app/docs/enterprise",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "fa2c07191624d044031bb194225b2740739f16bdc2bab43b0d392c922824592f",
+    "note": ""
+  },
+  {
+    "id": "v0-index",
+    "url": "https://v0.app/docs",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "bb9ad8ba97f9fdd07d2a9dd05b9d5c9d12a28a3f50eac7ae8077411f2ddea9e1",
+    "note": ""
+  },
+  {
+    "id": "v0-security",
+    "url": "https://v0.app/docs/security",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "6871a961470c3dbbf0866788c08d2baa404a6ebb4552f8009c11cda65da023b3",
+    "note": ""
+  },
+  {
+    "id": "vercel-gateway",
+    "url": "https://vercel.com/docs/ai-gateway",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "f2685b21ea6f4e512fabf7fe06da702695374bb825211e2ea37230c4c16669c9",
+    "note": ""
+  },
+  {
+    "id": "vercel-sandbox",
+    "url": "https://vercel.com/docs/vercel-sandbox",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "25dcd45409c89a5e34052a47fbc196df8e411f6b8fde899cb3c0a4037af938dd",
+    "note": ""
+  },
+  {
+    "id": "vercel-workflow",
+    "url": "https://vercel.com/docs/workflow",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "91c26b05060bf4b96b5b9fc3d6a5477620922c8f7d10de3f0776da25191c93d9",
+    "note": ""
+  },
+  {
+    "id": "vorflux-manifesto",
+    "url": "https://vorflux.com/manifesto",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "b88b3e073c66f77ca2bd26ddcfcc77abcc2f11f15fdad10f1500f4442c441a41",
+    "note": ""
+  },
+  {
+    "id": "vorflux-privacy",
+    "url": "https://vorflux.com/privacy-policy/",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "675a432f75fbfd67098afb06f76ed89081d0955fd013883108c5bbf732b8a8d5",
+    "note": ""
+  },
+  {
+    "id": "vorflux-terms",
+    "url": "https://vorflux.com/terms-of-service/",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "034836d2c80a6ae00efdd53d88fd20424b3cd1ad6eab7f8e1150ecff1ac3e3d7",
+    "note": ""
+  },
+  {
+    "id": "warp-automation",
+    "url": "https://docs.warp.dev/_llms-txt/automation-platform.txt",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "bacc83ba3d7be42c81fab44beaeb482c738b159938f320972a942d7a813f2e50",
+    "note": ""
+  },
+  {
+    "id": "warp-enterprise",
+    "url": "https://docs.warp.dev/enterprise",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "ae2729f9e3a997d52984cc8e95dfd107ce665211d2bf3758450bd2c8381f3c54",
+    "note": ""
+  },
+  {
+    "id": "warp-factory",
+    "url": "https://docs.warp.dev/factories/",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "a152b14f2f136505f5dd7fdcbd258d3a3ef0998c667571582b05b658e711fb9b",
+    "note": "Extracted from official combined documentation."
+  },
+  {
+    "id": "warp-factory-bench",
+    "url": "https://docs.warp.dev/factories/benchmarks/",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "b85b032b4fac5aca6d7de5c2825a32eb62e743d861f6f756c20ec352a80a054b",
+    "note": "Extracted from official combined documentation."
+  },
+  {
+    "id": "warp-factory-flow",
+    "url": "https://docs.warp.dev/factories/how-factories-work/",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "92fb8ebc47a37381849d192174a2eec36803279ff6427eedb43ebffa23db18a3",
+    "note": "Extracted from official combined documentation."
+  },
+  {
+    "id": "warp-factory-learn",
+    "url": "https://docs.warp.dev/factories/measure-and-improve/self-improvement/",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "64de3ac6d0c5331046367a733965fdfcffe6663634786186d17ea4abe2e70746",
+    "note": "Extracted from official combined documentation."
+  },
+  {
+    "id": "warp-factory-security",
+    "url": "https://docs.warp.dev/factories/infrastructure-and-security/",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "34b486c8c9f3abaabb392f6af0b3d34f453feff3975092f48e82e6fd157f2f39",
+    "note": "Extracted from official combined documentation."
+  },
+  {
+    "id": "warp-harnesses",
+    "url": "https://docs.warp.dev/platform/harnesses/",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "605b5d049acd184701ef2edd3c6696130283fca60aacedbc6d2d0f5d69cf87e7",
+    "note": "Extracted from official combined documentation."
+  },
+  {
+    "id": "warp-security",
+    "url": "https://docs.warp.dev/enterprise/security-and-compliance/security-overview",
+    "checked": "2026-09-30",
+    "kind": "first-party documentation or repository",
+    "capture_sha256": "800916a58cc3417081c669d7a52cc1ad84bb839aff3822f2287d69d483eb9076",
+    "note": ""
+  }
+]

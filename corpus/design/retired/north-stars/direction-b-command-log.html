@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Direction B — Command Log</title>
+<!-- NORTH STAR COMP. FIXTURE data shaped from real graph nodes. -->
+<style>
+  /* One chronological stream. No rail, no panes: the cockpit is a log you
+     read downward and act inside. Navigation = filters over the stream. */
+  :root{
+    --row: 20px;
+    --bg: #0d0d10;
+    --surface: #14141a;
+    --ink: #cdd3dd;
+    --ink-dim: #6b7280;
+    --amber: #ffb454;
+    --green: #7fd962;
+    --red: #f07178;
+    --line: #24242e;
+    --focus: #9fd8ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font:13px/var(--row) "Commit Mono", ui-monospace, "SF Mono", Menlo, monospace}
+  body{background:var(--bg);color:var(--ink);max-width:110ch;margin:0 auto;padding:0 4ch}
+  header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);line-height:calc(var(--row)*2);display:flex;gap:3ch}
+  header .f{color:var(--ink-dim);cursor:pointer}
+  header .f.on{color:var(--ink);border-bottom:2px solid var(--amber)}
+  header .stat{margin-left:auto;color:var(--ink-dim)}
+  .day{color:var(--ink-dim);margin:var(--row) 0 0;border-bottom:1px solid var(--line)}
+  .entry{display:grid;grid-template-columns:7ch 12ch 1fr;column-gap:2ch;padding:calc(var(--row)/2) 0;border-bottom:1px solid var(--line)}
+  .entry .ts{color:var(--ink-dim)}
+  .tok{color:var(--ink-dim)}
+  .tok.needs{color:var(--amber)}
+  .tok.run{color:var(--green)}
+  .tok.fail{color:var(--red)}
+  .entry .body b{font-weight:normal;color:var(--ink)}
+  .entry .meta{color:var(--ink-dim)}
+  .entry.inline-act{background:var(--surface);outline:1px solid var(--line)}
+  .entry.inline-act .card{padding:calc(var(--row)/2) 0}
+  .entry .tree{white-space:pre;color:var(--ink-dim)}
+  button{font:inherit;background:none;border:1px solid var(--line);color:var(--ink);padding:0 2ch;line-height:calc(var(--row)*1.5 - 2px);cursor:pointer;margin-right:2ch}
+  button.approve{border-color:var(--green);color:var(--green)}
+  button.deny{border-color:var(--red);color:var(--red)}
+  button:focus-visible{outline:2px solid var(--focus)}
+  .palette-hint{position:fixed;bottom:0;left:0;right:0;text-align:center;color:var(--ink-dim);background:var(--bg);border-top:1px solid var(--line);line-height:calc(var(--row)*1.5)}
+  kbd{border:1px solid var(--line);padding:0 .5ch}
+</style>
+</head>
+<body>
+<header>
+  <span class="f on">ALL</span><span class="f">NEEDS YOU (2)</span><span class="f">MISSIONS (3)</span><span class="f">BACKLOG</span>
+  <span class="stat">3 agents · $27.14 · doctor ok</span>
+</header>
+
+<div class="day">— 2026-07-18 —</div>
+
+<div class="entry inline-act">
+  <span class="ts">22:15</span><span class="tok needs">DECISION</span>
+  <div class="card">
+    <b>Auto-merge blocked: PR #22 conflicting</b> <span class="meta">01KXVK7G · risk high · $1.82 so far</span>
+    <div class="tree">├ conflict agentos/service.py:1804 _review_transports
+├ conflict agentos/web/app.js:34 waitJob
+└ suite last green at 2fe70c3</div>
+    <div><button class="approve">acknowledge</button><button class="deny">deny</button><button>defer</button></div>
+  </div>
+</div>
+
+<div class="entry">
+  <span class="ts">22:12</span><span class="tok run">RUNNING</span>
+  <div class="body"><b>Restore job-projection sanitization</b> <span class="meta">01KXVJ2SW8 · codex · phase verify · 12m</span></div>
+</div>
+
+<div class="entry">
+  <span class="ts">22:03</span><span class="tok run">MERGED</span>
+  <div class="body"><b>C9: stream live Oracle planning in conversations</b> <span class="meta">PR #20 · squash · gate green 246 tests</span></div>
+</div>
+
+<div class="entry">
+  <span class="ts">21:48</span><span class="tok fail">RECOVERY</span>
+  <div class="body"><b>B4 role presets — reviewer blocked twice</b> <span class="meta">01KXVDGVAS · fix budget exhausted</span>
+  <div class="tree">└ blocker: plan-queued CLI missing --role on queued-idea path</div></div>
+</div>
+
+<div class="entry">
+  <span class="ts">21:31</span><span class="tok">PLANNED</span>
+  <div class="body"><b>Make every push run the canonical gate in CI</b> <span class="meta">01KXVJ7JPF · approved · queued behind lease</span></div>
+</div>
+
+<div class="palette-hint"><kbd>⌘K</kbd> act on anything · <kbd>/</kbd> filter · new entries append live</div>
+</body>
+</html>

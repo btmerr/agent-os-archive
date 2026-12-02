@@ -1,0 +1,1087 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "a107f1d6af1a493eb01e59f67cd8278fd26aa1ca",
+  "scope_note": "Individual test and fixture source-purpose review, not an executed test result.",
+  "records": [
+    {
+      "path": "tests/canvas_revision_fixture.py",
+      "kind": "test",
+      "lifecycle": "Executable Canvas proof fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Serve an isolated Canvas revision fixture with moved, added, removed, annotated and undo history for native/browser proof.",
+      "owner": "verification",
+      "proofs": [
+        "test_ios_theme"
+      ],
+      "supporting_role": "Compute fixture revision metadata with the real canvas change helper and expose a loopback-only history-seeding endpoint.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/work_product.py",
+          "note": "Uses _canvas_changes to match production revision field semantics."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/canvas_revision_fixture.py",
+          "symbol": "Runtime.seed_history; Runtime.undo_canvas; Handler.do_POST; main",
+          "note": "full; ranges [[1, 130]]. Compute fixture revision metadata with the real canvas change helper and expose a loopback-only history-seeding endpoint."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; test and fixture code was not executed.",
+        "Read scope: full [[1, 130]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "4cabba2a7fb697366ebc4c5ae778762664a96b9d29b25cf7155c4d28754b7900",
+        "meaning_sha256": "4629e0d2f31e4e54afb803badd5dd72ad2cc3bee9d1ec8ce997d7a50e692605c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/factories.py",
+      "kind": "test",
+      "lifecycle": "Shared test fixture constructors.",
+      "meaning_source": "catalog",
+      "purpose": "Provide disposable graph/service fixtures, native workspace helpers and scripted Oracle and remote transport doubles shared across test suites.",
+      "owner": "verification",
+      "proofs": [
+        "test_native_factories"
+      ],
+      "supporting_role": "Centralize cleanup order and real native workflow/job setup while scripted planning turns preserve explicit requirement coverage.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tests/native_case.py",
+          "note": "NativeGraphCase builds on the disposable PostgreSQL NativeCase workspace."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/factories.py",
+          "symbol": "GraphCase; NativeGraphCase; make_application_context; ScriptedOracleTransport",
+          "note": "AST inventory and excerpts; ranges [[27, 110], [132, 172], [186, 225]]. Centralize cleanup order and real native workflow/job setup while scripted planning turns preserve explicit requirement coverage."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; test and fixture code was not executed.",
+        "Read scope: AST inventory and excerpts [[27, 110], [132, 172], [186, 225]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "4290072ea09eb042b0d4780c365e329a8a50280e5ac7a0d76a36d1012ea00981",
+        "meaning_sha256": "cfc86c615a0497fb7c5e566e64d1a4215dfa1d0e6acdb46875f08889b38b4a9c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/acp_scripted_runtime.py",
+      "kind": "test",
+      "lifecycle": "Executable scripted provider fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Act as a deterministic stdio ACP peer for engine-driver handshake, permission, file-request, disconnect and terminal-reason tests.",
+      "owner": "verification",
+      "proofs": [
+        "test_acp_engine"
+      ],
+      "supporting_role": "Write one fixture output file and received-message log, emit scripted updates and optionally request client permission without network access.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tests/test_acp_engine.py",
+          "note": "Driver tests launch this peer with explicit fault and protocol options."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/acp_scripted_runtime.py",
+          "symbol": "Peer.prompt_turn; Peer.serve; main",
+          "note": "full; ranges [[1, 133]]. Write one fixture output file and received-message log, emit scripted updates and optionally request client permission without network access."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; test and fixture code was not executed.",
+        "Read scope: full [[1, 133]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "3311c5243092f50384c7d9d4f71b2518326608d46babbffcde9f12563dc19c63",
+        "meaning_sha256": "55a0e82dcf5baf9c4cc7600e8b3b3df17b8c9b302ae04c7cc216582200e33617",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/architecture_contract/cases.json",
+      "kind": "data",
+      "lifecycle": "Declarative architecture contract cases.",
+      "meaning_source": "catalog",
+      "purpose": "Define expected dependency classifications, sunset outcomes and declared/unknown authority categories for architecture-contract tests.",
+      "owner": "verification",
+      "proofs": [
+        "test_architecture_contract"
+      ],
+      "supporting_role": "Contrast view-to-artifact allowed imports, artifact-to-view forbidden imports and undeclared relationships, plus active/expired/removed exceptions.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tests/test_architecture_contract.py",
+          "note": "Consumes the named cases as expected architecture classifications."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/architecture_contract/cases.json",
+          "symbol": "dependencies; sunsets; authority_shape",
+          "note": "Complete JSON parsed and read; ranges [[1, 72]]. Contrast view-to-artifact allowed imports, artifact-to-view forbidden imports and undeclared relationships, plus active/expired/removed exceptions."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; test and fixture code was not executed.",
+        "Read scope: Complete JSON parsed and read [[1, 72]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "1c054e15d8dcecb8bf540a20843ef4f1c2ab08efd36f0b535cc8c7e3eecdf72a",
+        "meaning_sha256": "c923a138956ee8538ca54f08bfe43f4152ed9ae47d9680f74c52565bb8f079da",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/architecture_half_life/README.md",
+      "kind": "reference",
+      "lifecycle": "Architecture trend fixture guide.",
+      "meaning_source": "catalog",
+      "purpose": "Explain the architecture half-life fixture snapshots and expected stable, degrading, superseded and uncertain trends.",
+      "owner": "verification",
+      "proofs": [
+        "test_skillscan"
+      ],
+      "supporting_role": "Document why the added view-layer import violates dependency direction and how durable Decision or missing linkage changes interpretation.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tests/test_skillscan.py",
+          "note": "The architecture trend cases are exercised in this suite."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/architecture_half_life/README.md",
+          "symbol": "Clean and violating snapshots; manifest descriptions",
+          "note": "full; ranges [[1, 20]]. Document why the added view-layer import violates dependency direction and how durable Decision or missing linkage changes interpretation."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; test and fixture code was not executed.",
+        "Read scope: full [[1, 20]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "cae28e26a487c3ae3e3ac84cb18ec0d407a1593a94bd562129de1584ead2e9f0",
+        "meaning_sha256": "e5dc088fd8a761fbc43d2c7be98812a101e47c413995aa697b90334e4bb3c44d",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/architecture_half_life/clean.py",
+      "kind": "data",
+      "lifecycle": "Clean architecture snapshot fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Represent a synthetic graph-module snapshot with no module-level view dependency.",
+      "owner": "verification",
+      "proofs": [
+        "test_skillscan"
+      ],
+      "supporting_role": "Supply the nonviolating baseline import set; this source is fixture input rather than an importable standalone implementation.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/architecture_half_life.py",
+          "note": "Architecture trend analysis reads these source imports."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/architecture_half_life/clean.py",
+          "symbol": "imports; SCHEMA_VERSION",
+          "note": "full; ranges [[1, 12]]. Supply the nonviolating baseline import set; this source is fixture input rather than an importable standalone implementation."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; test and fixture code was not executed.",
+        "Read scope: full [[1, 12]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "9089a072c939c753bd3d4df8b4b6df12ffad3e64fb337744b9296e10e84caffc",
+        "meaning_sha256": "0ef7061e63562c45d1b609d62a59dabe9baef49a19c48eb8305e404707613b02",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/architecture_half_life/degrading.json",
+      "kind": "data",
+      "lifecycle": "Degrading trend fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Describe a clean-to-violating architecture sequence without a superseding Decision.",
+      "owner": "verification",
+      "proofs": [
+        "test_skillscan"
+      ],
+      "supporting_role": "Expect degrading and identify the second Mission as the contributing change.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tests/fixtures/architecture_half_life/violating.py",
+          "note": "Second snapshot introduces the forbidden view import."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/architecture_half_life/degrading.json",
+          "symbol": "snapshots; expected_trend; expected_contributing_mission",
+          "note": "Complete JSON parsed and read; ranges [[1, 17]]. Expect degrading and identify the second Mission as the contributing change."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; test and fixture code was not executed.",
+        "Read scope: Complete JSON parsed and read [[1, 17]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "4ba44799183335f0522cde8d0f10e75d6b0ba59f236a41e171d0bcb0202d988d",
+        "meaning_sha256": "7d82bf0d28d86d91074b84f7168dbb651fd32abc5b9e81a5fc5c4ed1a7b4e11e",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/architecture_half_life/stable.json",
+      "kind": "data",
+      "lifecycle": "Stable trend fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Describe three clean architecture snapshots with a stable expected trend.",
+      "owner": "verification",
+      "proofs": [
+        "test_skillscan"
+      ],
+      "supporting_role": "Keep all revisions on the clean source baseline so no drift is inferred from history alone.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tests/fixtures/architecture_half_life/clean.py",
+          "note": "Every fixture snapshot reads the same nonviolating source."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/architecture_half_life/stable.json",
+          "symbol": "snapshots; expected_trend",
+          "note": "Complete JSON parsed and read; ranges [[1, 21]]. Keep all revisions on the clean source baseline so no drift is inferred from history alone."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; test and fixture code was not executed.",
+        "Read scope: Complete JSON parsed and read [[1, 21]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "49c09cd54715c2cac1c5a8388716d63a1a379efdf3a00673af8d24ec099c1ea3",
+        "meaning_sha256": "0193a85f975f942f48f8b04d00f7769e5db3068971a3254e5447470b995f0f2d",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/architecture_half_life/superseded.json",
+      "kind": "data",
+      "lifecycle": "Superseded trend fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Describe a violating architecture change accompanied by an explicit superseding Decision.",
+      "owner": "verification",
+      "proofs": [
+        "test_skillscan"
+      ],
+      "supporting_role": "Expect superseded and retain the exact Decision identity rather than labeling the change unexplained degradation.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tests/fixtures/architecture_half_life/violating.py",
+          "note": "Uses the same violating source as the degrading case but adds Decision linkage."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/architecture_half_life/superseded.json",
+          "symbol": "snapshots; superseding_decision; expected_trend",
+          "note": "Complete JSON parsed and read; ranges [[1, 18]]. Expect superseded and retain the exact Decision identity rather than labeling the change unexplained degradation."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; test and fixture code was not executed.",
+        "Read scope: Complete JSON parsed and read [[1, 18]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "0d015d3fbdd1869f4df473f995e3a3321ddb917362bbb684dcf6c4d952f60f64",
+        "meaning_sha256": "768e350f22f8e9310b2bc08a69d051ad84530114f6c1a80eee237c166bbf0b91",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/architecture_half_life/uncertain.json",
+      "kind": "data",
+      "lifecycle": "Incomplete-evidence trend fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Describe architecture snapshots whose Mission or superseding Decision references are absent.",
+      "owner": "verification",
+      "proofs": [
+        "test_skillscan"
+      ],
+      "supporting_role": "Exercise visible uncertain evidence when graph linkage is incomplete instead of silently dropping the snapshot.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tests/fixtures/architecture_half_life/violating.py",
+          "note": "Uses violating source with deliberately unresolved lineage references."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/architecture_half_life/uncertain.json",
+          "symbol": "snapshots; missing Mission and Decision identities",
+          "note": "Complete JSON parsed and read; ranges [[1, 21]]. Exercise visible uncertain evidence when graph linkage is incomplete instead of silently dropping the snapshot."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; test and fixture code was not executed.",
+        "Read scope: Complete JSON parsed and read [[1, 21]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "a3367a5baf3f3df3f9451bfc357ae439dde7a108c92cbd0e526960f3c78039f4",
+        "meaning_sha256": "1570ea7ebc332756d2f3422810b8f2f10636b610263d75fb64199bd7f3d22f68",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/architecture_half_life/violating.py",
+      "kind": "data",
+      "lifecycle": "Violating architecture snapshot fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Represent a synthetic graph-module snapshot with a forbidden module-level server import.",
+      "owner": "verification",
+      "proofs": [
+        "test_skillscan"
+      ],
+      "supporting_role": "Add exactly import agentos.server to the clean import set for deterministic dependency-direction drift.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tests/fixtures/architecture_half_life/clean.py",
+          "note": "Provides the otherwise equivalent nonviolating baseline."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/architecture_half_life/violating.py",
+          "symbol": "import agentos.server; SCHEMA_VERSION",
+          "note": "full; ranges [[1, 13]]. Add exactly import agentos.server to the clean import set for deterministic dependency-direction drift."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; test and fixture code was not executed.",
+        "Read scope: full [[1, 13]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "bfbb0eeee6e09bbe87981220638c7d32f07e680d4f9c375724a223209b661475",
+        "meaning_sha256": "003ef06cee28af1adb9553f603268b0400c17e7a5819eecc732261e3881aa693",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/blocked_explanations.json",
+      "kind": "data",
+      "lifecycle": "Retained executable-specification fixture data.",
+      "meaning_source": "catalog",
+      "purpose": "Define expected owner-facing blocked-Build categories, safe next actions and preserved diagnostic text.",
+      "owner": "verification",
+      "proofs": [
+        "test_build_product"
+      ],
+      "supporting_role": "Cover authentication, quota, scope, stale approval, verification, offline delivery, uncertain effects and unknown causes without inventing retry authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "tests/test_build_product.py",
+          "note": "The focused suite loads this fixture to compare observed projections or protocol behavior with recorded expectations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/blocked_explanations.json",
+          "symbol": "cases names and expected mappings; initial 1900 serialized characters",
+          "note": "JSON case inventory, all expected mappings and initial input excerpts. Cover authentication, quota, scope, stale approval, verification, offline delivery, uncertain effects and unknown causes without inventing retry authority."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; fixture consumers were not executed.",
+        "JSON case inventory, all expected mappings and initial input excerpts. Unselected input records were not read in full."
+      ],
+      "review": {
+        "content_sha256": "af6606a2fa4db74a5b464770f6570b9904c5ad57c7f3e04070f588b69a112aa3",
+        "meaning_sha256": "c56897a6bbe8bf63a1366aa427f2d860513dc3d52c732983b9976839dce5ad18",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/capability_manifest/cases.json",
+      "kind": "data",
+      "lifecycle": "Retained executable-specification fixture data.",
+      "meaning_source": "catalog",
+      "purpose": "Specify placement capability classifications and admission/refusal expectations for authority dimensions.",
+      "owner": "verification",
+      "proofs": [
+        "test_capability_manifest"
+      ],
+      "supporting_role": "Distinguish mechanical enforcement, advisory hostname/package limits and unsupported ambient credentials across Seatbelt, Fly, Linux and Xcode cases.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "tests/test_capability_manifest.py",
+          "note": "The focused suite loads this fixture to compare observed projections or protocol behavior with recorded expectations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/capability_manifest/cases.json",
+          "symbol": "base_envelope; resource_profile; cases[].id/expect",
+          "note": "JSON structure, all case expectations and initial 1900 serialized characters. Distinguish mechanical enforcement, advisory hostname/package limits and unsupported ambient credentials across Seatbelt, Fly, Linux and Xcode cases."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; fixture consumers were not executed.",
+        "JSON structure, all case expectations and initial 1900 serialized characters. Unselected input records were not read in full."
+      ],
+      "review": {
+        "content_sha256": "56e374314750d0aa0c659af39706d4163845ef039f6af79c4376c8ad76af2bb7",
+        "meaning_sha256": "40ee0b5884e8749fc5124b9bbf33de63ace41c7cd73b7d95ce136a0c81829e73",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/completion_certificate/cases.json",
+      "kind": "data",
+      "lifecycle": "Retained executable-specification fixture data.",
+      "meaning_source": "catalog",
+      "purpose": "Specify candidate-bound criterion certificate outcomes for complete, partial, stale, deferred, device, zero-diff, binary and historical evidence.",
+      "owner": "verification",
+      "proofs": [
+        "test_creator_flow"
+      ],
+      "supporting_role": "Keep candidate readiness separate from complete proof and identify the precise rerun or deferred obligation for missing or stale facts.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "tests/test_creator_flow.py",
+          "note": "The focused suite loads this fixture to compare observed projections or protocol behavior with recorded expectations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/completion_certificate/cases.json",
+          "symbol": "cases[].name; expected; full case input excerpt",
+          "note": "JSON case inventory, complete expected certificates and initial input excerpt. Keep candidate readiness separate from complete proof and identify the precise rerun or deferred obligation for missing or stale facts."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; fixture consumers were not executed.",
+        "JSON case inventory, complete expected certificates and initial input excerpt. Unselected input records were not read in full."
+      ],
+      "review": {
+        "content_sha256": "cb994cfe5d92098a12aa495a925318388e2d23bb15310f7c4e8d9262b7d54f64",
+        "meaning_sha256": "da5736d9aa48957bd28b5efedd0272ce0425b9685fdfba2d187e7c88b25fae7d",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/control_evidence_result.json",
+      "kind": "data",
+      "lifecycle": "Retained executable-specification fixture data.",
+      "meaning_source": "catalog",
+      "purpose": "Provide a synthetic control-evidence report with met controls and an explicit independent-review omission.",
+      "owner": "verification",
+      "proofs": [
+        "test_control_evidence"
+      ],
+      "supporting_role": "Bind two synthetic Builds and three controls to evidence references; self-review remains the one unmet control.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "tests/test_control_evidence.py",
+          "note": "The focused suite loads this fixture to compare observed projections or protocol behavior with recorded expectations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/control_evidence_result.json",
+          "symbol": "schema; scope; controls; met; not_met",
+          "note": "Complete JSON parsed and read. Bind two synthetic Builds and three controls to evidence references; self-review remains the one unmet control."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; fixture consumers were not executed.",
+        "Complete JSON parsed and read. Unselected input records were not read in full."
+      ],
+      "review": {
+        "content_sha256": "f6e2c5d3c46b41236eab8dc0b03339f0b32e674ad7ff00064f8de7ee3bfb452f",
+        "meaning_sha256": "7dc1c6e08d7879fd3499de7bced1d35fb9e1dbad7ba4b1f4e3c3231321a97b9d",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/corpus_retrieval_cases.json",
+      "kind": "data",
+      "lifecycle": "Retained executable-specification fixture data.",
+      "meaning_source": "catalog",
+      "purpose": "Define source-retrieval evaluation requests and required, helpful and forbidden document sets across repository work stages.",
+      "owner": "verification",
+      "proofs": [
+        "test_corpus"
+      ],
+      "supporting_role": "Exercise doctrine and procedure selection across security, planning, review, deployment, tools and product research using dated fixture expectations.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "tests/test_corpus.py",
+          "note": "The focused suite loads this fixture to compare observed projections or protocol behavior with recorded expectations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/corpus_retrieval_cases.json",
+          "symbol": "schema; evaluation_date; cases[].id; first request/path expectations",
+          "note": "JSON case inventory and initial 1900 serialized characters; later path sets not read individually. Exercise doctrine and procedure selection across security, planning, review, deployment, tools and product research using dated fixture expectations."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; fixture consumers were not executed.",
+        "JSON case inventory and initial 1900 serialized characters; later path sets not read individually. Unselected input records were not read in full."
+      ],
+      "review": {
+        "content_sha256": "b9e6e9438cd21e341faa9b1f2af1d831aab025d4454c308f908a4bcbd4bb81e4",
+        "meaning_sha256": "cab33d77509730940acd8c0c263eae9835436bb3f6e82d394e4aa68a6d55cb53",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/decomposition_preview/cases.json",
+      "kind": "data",
+      "lifecycle": "Retained executable-specification fixture data.",
+      "meaning_source": "catalog",
+      "purpose": "Specify advisory decomposition decisions for atomic work, separable children, shared schema, move preparation and unsafe overlaps.",
+      "owner": "verification",
+      "proofs": [
+        "test_decomposition_preview"
+      ],
+      "supporting_role": "Bind proposed child scopes and shared obligations to expected order and parallel/serialized pairs.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "tests/test_decomposition_preview.py",
+          "note": "The focused suite loads this fixture to compare observed projections or protocol behavior with recorded expectations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/decomposition_preview/cases.json",
+          "symbol": "binding; cases; shared_schema_dependency",
+          "note": "JSON case inventory, all expectations, initial case excerpt and complete shared-schema case. Bind proposed child scopes and shared obligations to expected order and parallel/serialized pairs."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; fixture consumers were not executed.",
+        "JSON case inventory, all expectations, initial case excerpt and complete shared-schema case. Unselected input records were not read in full."
+      ],
+      "review": {
+        "content_sha256": "3aa0ecf09a10e52dca426f4b4307cd7846b0a98437820be1386797eb97cd55da",
+        "meaning_sha256": "1f3a85e3d0e2ef6fabacca6ce78b52a4d5baea2e5337781dae5b3d8af23084a5",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/delegation_frontier_cases.json",
+      "kind": "data",
+      "lifecycle": "Retained executable-specification fixture data.",
+      "meaning_source": "catalog",
+      "purpose": "Provide synthetic routing ledger and Mission observations for delegation frontier tradeoffs and missing-evidence handling.",
+      "owner": "verification",
+      "proofs": [
+        "test_routing"
+      ],
+      "supporting_role": "Contrast owner-directed divergence, incomplete cost, cheaper observed execution and explicit decline without a live graph.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "tests/test_routing.py",
+          "note": "The focused suite loads this fixture to compare observed projections or protocol behavior with recorded expectations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/delegation_frontier_cases.json",
+          "symbol": "eligible_engines; ledger_rows; missions",
+          "note": "Complete JSON parsed and read. Contrast owner-directed divergence, incomplete cost, cheaper observed execution and explicit decline without a live graph."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; fixture consumers were not executed.",
+        "Complete JSON parsed and read. Unselected input records were not read in full."
+      ],
+      "review": {
+        "content_sha256": "ba86c5e914c2c8b97faf66f4617263397f8eb8de4b58e565c27b4cda25805215",
+        "meaning_sha256": "d783d9a76c2e8c527ffd3b9183a73dfc2a97ac6c3247d604310bb893229e7653",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/execution_contract/local_v1.json",
+      "kind": "data",
+      "lifecycle": "Retained executable-specification fixture data.",
+      "meaning_source": "catalog",
+      "purpose": "Provide linked v1 execution wire examples with a local content-addressed Git bundle handoff.",
+      "owner": "verification",
+      "proofs": [
+        "test_execution_contract"
+      ],
+      "supporting_role": "Bind JobEnvelope, LaunchIntent, receipt and CandidateBundle identities; placement remains local and candidate bytes have a digest/size.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "tests/test_execution_contract.py",
+          "note": "The focused suite loads this fixture to compare observed projections or protocol behavior with recorded expectations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/execution_contract/local_v1.json",
+          "symbol": "job_envelope; launch_intent; execution_receipt; candidate_bundle.handoff",
+          "note": "All top-level fields indexed; complete envelope/intent and initial candidate/receipt excerpts. Bind JobEnvelope, LaunchIntent, receipt and CandidateBundle identities; placement remains local and candidate bytes have a digest/size."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; fixture consumers were not executed.",
+        "All top-level fields indexed; complete envelope/intent and initial candidate/receipt excerpts. Unselected input records were not read in full."
+      ],
+      "review": {
+        "content_sha256": "9b60efd092f5e47453bce5fef5eea6be93a6b5eb086ae552ce52f3d8f13068e9",
+        "meaning_sha256": "089b77e59f80c20f8e938798e58814af922b14f44e7acce81174a9472d7aba92",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/execution_contract/ssh_v1.json",
+      "kind": "data",
+      "lifecycle": "Retained executable-specification fixture data.",
+      "meaning_source": "catalog",
+      "purpose": "Provide linked v1 execution wire examples with an exact-head SSH candidate handoff.",
+      "owner": "verification",
+      "proofs": [
+        "test_execution_contract"
+      ],
+      "supporting_role": "Change the candidate handoff to branch/base/head identity while retaining the fixture local envelope and receipt placement; this is not proof of a deployed SSH run.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "tests/test_execution_contract.py",
+          "note": "The focused suite loads this fixture to compare observed projections or protocol behavior with recorded expectations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/execution_contract/ssh_v1.json",
+          "symbol": "job_envelope; launch_intent; execution_receipt.placement; candidate_bundle.handoff",
+          "note": "All top-level fields indexed; complete envelope/intent and initial candidate/receipt excerpts. Change the candidate handoff to branch/base/head identity while retaining the fixture local envelope and receipt placement; this is not proof of a deployed SSH run."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; fixture consumers were not executed.",
+        "All top-level fields indexed; complete envelope/intent and initial candidate/receipt excerpts. Unselected input records were not read in full."
+      ],
+      "review": {
+        "content_sha256": "0f7db72cc57d55cdacf5ba60c9e0cf48091e3be7e1e1e9ea72ed21a9a4fd57e2",
+        "meaning_sha256": "fc4c782ec38e4a92cd65a3f66270c21aa18b622cc2a629d66fb51d61768f8275",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/kimi_run_cases.json",
+      "kind": "data",
+      "lifecycle": "Retained executable-specification fixture data.",
+      "meaning_source": "catalog",
+      "purpose": "Bind recorded redacted Kimi success and provider-error streams to normalized adapter expectations.",
+      "owner": "verification",
+      "proofs": [
+        "test_kimi"
+      ],
+      "supporting_role": "Specify session, event, token, final-message and error observations while leaving unreported cost null.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "tests/test_kimi.py",
+          "note": "The focused suite loads this fixture to compare observed projections or protocol behavior with recorded expectations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/kimi_run_cases.json",
+          "symbol": "recorded_with; redacted; cases",
+          "note": "Complete JSON parsed and read. Specify session, event, token, final-message and error observations while leaving unreported cost null."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; fixture consumers were not executed.",
+        "Complete JSON parsed and read. Unselected input records were not read in full."
+      ],
+      "review": {
+        "content_sha256": "f02d8d5255d0b279f6358c74c4020e779b333f3bd45298b03fdea6355280a965",
+        "meaning_sha256": "bd15f498d55738fdbd5d0051f958a58f3b8fd3d12decf574b83bd4da46e0197c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/kimi_stream_provider_error.jsonl",
+      "kind": "data",
+      "lifecycle": "Retained executable-specification fixture data.",
+      "meaning_source": "catalog",
+      "purpose": "Supply a redacted Kimi stream containing initialization, provider rejection and an error terminal with observed usage.",
+      "owner": "verification",
+      "proofs": [
+        "test_kimi"
+      ],
+      "supporting_role": "Retain the provider_error shape and nine-token usage for adapter error normalization.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "tests/test_kimi.py",
+          "note": "The focused suite loads this fixture to compare observed projections or protocol behavior with recorded expectations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/kimi_stream_provider_error.jsonl",
+          "symbol": "system init; error; result.is_error",
+          "note": "full. Retain the provider_error shape and nine-token usage for adapter error normalization."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; fixture consumers were not executed.",
+        "full. Unselected input records were not read in full."
+      ],
+      "review": {
+        "content_sha256": "3d56f42658e870318b9dab3ddf9e16e87bc1ffff2352227ff4d470260760c4c6",
+        "meaning_sha256": "b3d097d30f6574d072ec5d1040fb7261cd948d179f09eba168ae0a5f79080941",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/kimi_stream_success.jsonl",
+      "kind": "data",
+      "lifecycle": "Retained executable-specification fixture data.",
+      "meaning_source": "catalog",
+      "purpose": "Supply a redacted successful Kimi stream mixed with ignored diagnostics, an unknown event and malformed JSON.",
+      "owner": "verification",
+      "proofs": [
+        "test_kimi"
+      ],
+      "supporting_role": "Exercise tolerant stream parsing while retaining final completion text and 154 observed tokens.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "tests/test_kimi.py",
+          "note": "The focused suite loads this fixture to compare observed projections or protocol behavior with recorded expectations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/kimi_stream_success.jsonl",
+          "symbol": "system init; assistant chunks; future_event; result",
+          "note": "full. Exercise tolerant stream parsing while retaining final completion text and 154 observed tokens."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; fixture consumers were not executed.",
+        "full. Unselected input records were not read in full."
+      ],
+      "review": {
+        "content_sha256": "38276f90faffee524cf04aac0109b06d140951e1fa02a4a452c920a5d91cc86b",
+        "meaning_sha256": "08799cce66ccf9604baa2c179430bb08d1ee1dc6dc75c13c25b5ca861dfeed7f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/procedure_replay.json",
+      "kind": "data",
+      "lifecycle": "Retained executable-specification fixture data.",
+      "meaning_source": "catalog",
+      "purpose": "Provide a digest-bound proposed procedure with Mission lineage, read-HEAD verification and a bounded authority envelope.",
+      "owner": "verification",
+      "proofs": [
+        "test_procedure_proposal"
+      ],
+      "supporting_role": "Retain the original merged source lineage while status remains proposed; the fixture itself grants no replay authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "tests/test_procedure_proposal.py",
+          "note": "The focused suite loads this fixture to compare observed projections or protocol behavior with recorded expectations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/procedure_replay.json",
+          "symbol": "schema; status; lineage; checks; authority; digest",
+          "note": "Complete JSON parsed and read. Retain the original merged source lineage while status remains proposed; the fixture itself grants no replay authority."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; fixture consumers were not executed.",
+        "Complete JSON parsed and read. Unselected input records were not read in full."
+      ],
+      "review": {
+        "content_sha256": "c97bc1cf232246a77f283c033cf605be6364a94ea483e3d885cdb7380302dd16",
+        "meaning_sha256": "fd78852d988ada40532060054efad9b73d63232200b1bb4715d9d81bfc0ff1a7",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/program_bench/cases.json",
+      "kind": "data",
+      "lifecycle": "Retained executable-specification fixture data.",
+      "meaning_source": "catalog",
+      "purpose": "Define long-horizon perturbation and bounded-maintenance Program benchmark cases with explicit constraint and outcome evidence.",
+      "owner": "verification",
+      "proofs": [
+        "test_program_bench"
+      ],
+      "supporting_role": "Separate scripted hidden-verifier outcomes from historical maintenance observations; include restart, provider switch, base drift, conflicting children and incomplete completion cases.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "tests/test_program_bench.py",
+          "note": "The focused suite loads this fixture to compare observed projections or protocol behavior with recorded expectations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/program_bench/cases.json",
+          "symbol": "defaults; cases[].case_id; pb-01-worker-restart; pb-m01-workflow-transition",
+          "note": "All case identities/expectations indexed; complete first long-horizon and first maintenance case read. Separate scripted hidden-verifier outcomes from historical maintenance observations; include restart, provider switch, base drift, conflicting children and incomplete completion cases."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; fixture consumers were not executed.",
+        "All case identities/expectations indexed; complete first long-horizon and first maintenance case read. Unselected input records were not read in full."
+      ],
+      "review": {
+        "content_sha256": "36916a05ddf19fae981a5e8222d3831671d03f4b1d987f470e45390d23e05c1d",
+        "meaning_sha256": "b9343fee3aa96219d5121d8013975eedec7c2cdd39c775b75ad218c17d7fc306",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/program_conflicts/cases.json",
+      "kind": "data",
+      "lifecycle": "Retained executable-specification fixture data.",
+      "meaning_source": "catalog",
+      "purpose": "Define expected disjoint, conflicting and unknown Program child-pair evidence classifications.",
+      "owner": "verification",
+      "proofs": [
+        "test_program_conflicts"
+      ],
+      "supporting_role": "Cover shared paths, consumers, generated/schema/test/symbol facts, incomplete dossiers and protected scopes without converting advisory disjointness into integration authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "tests/test_program_conflicts.py",
+          "note": "Focused suite loads the fixture and compares its expected classifications or retained contract."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/program_conflicts/cases.json",
+          "symbol": "binding; cases[].id/classification",
+          "note": "All case identities/classifications plus initial 1700 source characters. Cover shared paths, consumers, generated/schema/test/symbol facts, incomplete dossiers and protected scopes without converting advisory disjointness into integration authority."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or provider replay.",
+        "All case identities/classifications plus initial 1700 source characters. Other fixture values were not read individually."
+      ],
+      "review": {
+        "content_sha256": "1a28690364e65417f9f25946bc080fabb7d2ffc389e8c2377daade506b4f5eac",
+        "meaning_sha256": "f016ec4e523adfe352adbc6eb8ff928b250f3b4e1b8c237b6a2359c29bf4ceb1",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/program_product/cases.json",
+      "kind": "data",
+      "lifecycle": "Retained executable-specification fixture data.",
+      "meaning_source": "catalog",
+      "purpose": "Define client-neutral owner-view Program states, proof gaps, cost coverage, attention and changed-since-last-seen expectations.",
+      "owner": "verification",
+      "proofs": [
+        "test_program_product"
+      ],
+      "supporting_role": "Exercise all child states and stale/missing/failed evidence, including exact invalidation after a base change.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "tests/test_program_product.py",
+          "note": "Focused suite loads the fixture and compares its expected classifications or retained contract."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/program_product/cases.json",
+          "symbol": "cases[].id/expect; stale_and_invalidated_facts_are_named",
+          "note": "All case expectations plus initial source excerpt and complete stale/base-change case. Exercise all child states and stale/missing/failed evidence, including exact invalidation after a base change."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or provider replay.",
+        "All case expectations plus initial source excerpt and complete stale/base-change case. Other fixture values were not read individually."
+      ],
+      "review": {
+        "content_sha256": "74793bbcb0fb0191bff4952f6955042225d26088de17fb000df7778bcf266b1f",
+        "meaning_sha256": "b5550cede7d017042bf5e16ce9f543ad4f23fff3d91e7d6ec9dd4644909235b5",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/program_reducer/cases.json",
+      "kind": "data",
+      "lifecycle": "Retained executable-specification fixture data.",
+      "meaning_source": "catalog",
+      "purpose": "Specify whole-Program durable-fact reduction outcomes for dependencies, invalidation, recovery and completion.",
+      "owner": "verification",
+      "proofs": [
+        "test_program_reducer"
+      ],
+      "supporting_role": "Require all prerequisites, postconditions and final proof; preserve running children under invalidation and expose exact affected descendant closure.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "tests/test_program_reducer.py",
+          "note": "Focused suite loads the fixture and compares its expected classifications or retained contract."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/program_reducer/cases.json",
+          "symbol": "cases[].id/expect; branch_fan_out",
+          "note": "All case expectations and initial 1700 source characters; later input fact tables not fully read. Require all prerequisites, postconditions and final proof; preserve running children under invalidation and expose exact affected descendant closure."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or provider replay.",
+        "All case expectations and initial 1700 source characters; later input fact tables not fully read. Other fixture values were not read individually."
+      ],
+      "review": {
+        "content_sha256": "390e06ef64084df30e96d18c67ef2abf8134b9ce6ffb862cd933cbd5ab1e172d",
+        "meaning_sha256": "6040d6417ae6097501a768087cde1915ed922f79a28cba405f05a2b782686974",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/response_shape_contract.json",
+      "kind": "data",
+      "lifecycle": "Retained executable-specification fixture data.",
+      "meaning_source": "catalog",
+      "purpose": "Pin observed JSON field-path/type envelopes for browser and Agent API Mission, Decision, policy and fleet responses.",
+      "owner": "verification",
+      "proofs": [
+        "test_response_shape_parity"
+      ],
+      "supporting_role": "Compare complete captured response shapes against a checked-in schema-like fixture and retain route-twin parity.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "tests/test_response_shape_parity.py",
+          "note": "Focused suite loads the fixture and compares its expected classifications or retained contract."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/response_shape_contract.json",
+          "symbol": "agent_decisions; agent_mission_detail; agent_policy; browser routes; cockpit_fleet",
+          "note": "Top-level response inventory, entry counts, initial 1700 characters and fleet sample; consumer assertion inspected. Compare complete captured response shapes against a checked-in schema-like fixture and retain route-twin parity."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or provider replay.",
+        "Top-level response inventory, entry counts, initial 1700 characters and fleet sample; consumer assertion inspected. Other fixture values were not read individually."
+      ],
+      "review": {
+        "content_sha256": "0b1dc1ab0c3cb6af9b811dd9c77f186e296269008568366fd39798b092702c5f",
+        "meaning_sha256": "417975b9ae09ceb4b4c1db4c1bcab7e72f7d363b106a1bd85c4d6c4baecb4e11",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/fixtures/scorer_replay.json",
+      "kind": "data",
+      "lifecycle": "Retained executable-specification fixture data.",
+      "meaning_source": "catalog",
+      "purpose": "Retain 62 recorded review-score arrays for compatibility replay of single-observation versus averaged threshold verdicts.",
+      "owner": "verification",
+      "proofs": [
+        "test_review_verdict"
+      ],
+      "supporting_role": "Keep historical eight-observation criterion data to prove verdict compatibility without replaying provider requests.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "tests/test_review_verdict.py",
+          "note": "Focused suite loads the fixture and compares its expected classifications or retained contract."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/fixtures/scorer_replay.json",
+          "symbol": "source; cases; error_handling; output_correctness; specification_compliance",
+          "note": "Source note, case count, criterion keys, initial 1700 characters and last case; replay assertion inspected. Keep historical eight-observation criterion data to prove verdict compatibility without replaying provider requests."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or provider replay.",
+        "Source note, case count, criterion keys, initial 1700 characters and last case; replay assertion inspected. Other fixture values were not read individually."
+      ],
+      "review": {
+        "content_sha256": "6b35760b1d2a92dd824057b33a5829e242e0d8a5f77f2a016a7f933baea72f0a",
+        "meaning_sha256": "eb3918cc1043ea798ffff3a6f86e09f1d9d9a01379614e358c56aff63fa75ce8",
+        "evidence_sha256": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+diff --git a/agentos/runner/verify.py b/agentos/runner/verify.py
+index 465eaaaf..48e6f647 100644
+--- a/agentos/runner/verify.py
++++ b/agentos/runner/verify.py
+@@ -3251,8 +3251,8 @@ class _CappedCapture:
+             pass
+ 
+     def force_close(self) -> None:
++        # Let the pump retain already-buffered evidence before closing its fd.
+         self._stop.set()
+-        self._close_reader()
+ 
+     def _close_reader(self) -> None:
+         """Close the pipe reader exactly once, including across pump races."""
+@@ -3274,23 +3274,22 @@ class _CappedCapture:
+             return
+         with destination:
+             captured = 0
+-            while not self._stop.is_set():
++            while not (self._stop.is_set() or self.truncated):
+                 try:
+                     chunk = os.read(self.read_fd, 65_536)
+                 except BlockingIOError:
++                    if self._stop.is_set():
++                        break
+                     self._stop.wait(0.01)
+                     continue
+                 except OSError:
+                     break
+                 if not chunk:
+                     break
+-                if captured < self.limit:
+-                    writable = min(len(chunk), self.limit - captured)
+-                    destination.write(chunk[:writable])
+-                    captured += writable
+-                else:
+-                    writable = 0
+-                if writable < len(chunk) and not self.truncated:
++                writable = min(len(chunk), max(0, self.limit - captured))
++                destination.write(chunk[:writable])
++                captured += writable
++                if writable < len(chunk):
+                     self.truncated = True
+                     marker_start = max(0, self.limit - len(marker))
+                     destination.seek(marker_start)
+@@ -3306,7 +3305,9 @@ class _CappedCapture:
+         self._thread.join(timeout=max(0.0, timeout))
+         if self._thread.is_alive():
+             self.force_close()
+-            self._thread.join(timeout=0.05)
++            # The nonblocking pump stops at EOF, an empty pipe, or the capture
++            # bound. Join that drain before hashing or reading the evidence.
++            self._thread.join()
+ 
+ 
+ class _ContainedProcessResult(NamedTuple):
+diff --git a/tests/gate_manifest.json b/tests/gate_manifest.json
+index 888a7805..cf7efd21 100644
+--- a/tests/gate_manifest.json
++++ b/tests/gate_manifest.json
+@@ -255,6 +255,9 @@
+       "test_graph_epoch",
+       "test_graphmart",
+       "test_factory_analytics",
++      "test_mission_cost",
++      "test_mission_reports",
++      "test_mission_timeline",
+       "test_failure_index",
+       "test_knowledge_analytics",
+       "test_advisory_analytics",
+diff --git a/tests/test_verification_lifecycle.py b/tests/test_verification_lifecycle.py
+index 06a9bc31..db001dba 100644
+--- a/tests/test_verification_lifecycle.py
++++ b/tests/test_verification_lifecycle.py
+@@ -63,6 +63,42 @@ def contained_observation(
+     return observation
+ 
+ 
++class CaptureDrainTests(unittest.TestCase):
++    def test_stop_before_pump_runs_preserves_buffered_child_output(self):
++        with tempfile.TemporaryDirectory() as temporary:
++            path = Path(temporary) / "stdout"
++            capture = verify._CappedCapture(path, limit=1024)
++            os.write(capture.write_fd, b"machine-cell-ok")
++            capture.close_parent_writer()
++            # A completed child can outpace scheduling of the drain thread.
++            capture.force_close()
++            capture._pump()
++            self.assertEqual(path.read_bytes(), b"machine-cell-ok")
++
++    def test_stopped_capture_does_not_wait_for_an_idle_descendant_writer(self):
++        with tempfile.TemporaryDirectory() as temporary:
++            path = Path(temporary) / "stdout"
++            capture = verify._CappedCapture(path, limit=1024)
++            try:
++                capture.force_close()
++                capture._pump()
++                self.assertEqual(path.read_bytes(), b"")
++                self.assertTrue(capture._read_closed)
++            finally:
++                capture.close_parent_writer()
++
++    def test_stopped_capture_retains_its_size_bound_and_truncation_marker(self):
++        with tempfile.TemporaryDirectory() as temporary:
++            path = Path(temporary) / "stdout"
++            capture = verify._CappedCapture(path, limit=32)
++            os.write(capture.write_fd, b"x" * 128)
++            capture.close_parent_writer()
++            capture.force_close()
++            capture._pump()
++            self.assertEqual(len(path.read_bytes()), 32)
++            self.assertTrue(capture.truncated)
++
++
+ class MachineCellVerificationLifecycleTests(unittest.TestCase):
+     def test_machine_cell_runs_directly_with_shared_sealed_environment(
+         self,

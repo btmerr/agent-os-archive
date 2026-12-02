@@ -1,0 +1,309 @@
+{
+  "fixtures": [
+    "mission",
+    "ceiling-amendment",
+    "fleet",
+    "structured-brain-turns",
+    "accessible-graph",
+    "list-first-backlog",
+    "settled-history",
+    "empty/error fallbacks"
+  ],
+  "viewports": [
+    "1440x900",
+    "390x844"
+  ],
+  "checks": {
+    "shared_1000_breakpoint": true,
+    "all_panels_owned": true,
+    "mission_actions": true,
+    "producer_keys": true,
+    "truthful_fleet": true,
+    "receipts": true,
+    "structured_brain_turns": true,
+    "accessible_graph_collection": true,
+    "list_first_backlog_capture": true,
+    "backlog_retirement": true,
+    "text_labeled_dialogs": true
+  },
+  "stage_order": [
+    "RUN",
+    "VERIFY",
+    "REVIEW",
+    "DELIVER"
+  ],
+  "fleet_used_slots": 1,
+  "capture_mode": "playwright",
+  "runtime": [
+    {
+      "viewport": "1440x900",
+      "decision": true,
+      "mission": true,
+      "fleet": true,
+      "director": true,
+      "director_attention": true,
+      "director_brain_summary": true,
+      "director_brain_consequence": true,
+      "director_brain_no_duplicate_state": true,
+      "director_brain_no_duplicate_action": true,
+      "director_brain_review": true,
+      "director_brain_detail": true,
+      "brain_composer_layout": true,
+      "director_heading_separated": true,
+      "panel_count": 16,
+      "navigation_round_trip": true,
+      "desktop_navigation_round_trip": true,
+      "fleet_navigation": true,
+      "selected_mission": true,
+      "page_errors": [],
+      "backlog_capture": {
+        "list_first": true,
+        "focused_destination": true,
+        "rows_collapsed": true,
+        "scan_density": true,
+        "detail_reachable": true,
+        "options_collapsed": true,
+        "options_invite_is_explicit": true,
+        "advanced_options_reachable": true,
+        "options_open_state_is_explicit": true,
+        "focused_on_idea": true,
+        "cancel_restores_focus": true,
+        "required_validation": true,
+        "queue_success": true,
+        "result_count": 2,
+        "no_horizontal_overflow": true,
+        "compact_tabs_fit": true,
+        "retirement_reason_required": true,
+        "retirement_invite_is_explicit": true,
+        "retirement_open_state_is_explicit": true,
+        "retirement_success": true,
+        "retirement_removed_row": true
+      },
+      "planning_dialog": {
+        "focused_destination": true,
+        "focused_on_idea": true,
+        "inline_form_absent": true,
+        "primary_action_visible": true,
+        "concise_engine_choice": true,
+        "cancel_restores_focus": true
+      },
+      "legacy_launcher_routing": {
+        "graph-panel": true,
+        "scoreboard-panel": true,
+        "system-panel": true
+      },
+      "history": {
+        "list": {
+          "human_title": true,
+          "no_nested_control": true,
+          "localized_time": true,
+          "keyboard_focusable": true,
+          "visible_affordance": true,
+          "no_horizontal_overflow": true,
+          "focused_without_missions": true,
+          "compact_search_row": true,
+          "clear_initially_contextual": true,
+          "clear_available_for_query": true,
+          "clear_returns_to_contextual": true
+        },
+        "detail": {
+          "keyboard_opened": true,
+          "story_first": true,
+          "lineage_list_visible": true,
+          "technical_evidence_collapsed": true,
+          "localized_dates": true,
+          "missing_draft_pr_omitted": true
+        }
+      },
+      "accessible_graph": {
+        "list_visible": true,
+        "row_count": 3,
+        "keyboard_selected": true,
+        "selection_survives_refresh": true,
+        "detail_summary": true,
+        "canvas_hidden": true,
+        "mode_persisted": true,
+        "reduced_motion": true,
+        "focused_without_other_panels": true,
+        "localized_dates": true,
+        "empty_state": true,
+        "error_state": true,
+        "dense_fixture": {
+          "count": 1500,
+          "overflow": 0,
+          "last": "MissionArtifact 1: preserve exact provenance and keyboard access across an intentionally long repository and outcome labelbrian \u00b7 Jul 31, 2026, 7:00 AM"
+        }
+      },
+      "standalone_brain": {
+        "goal_visible": true,
+        "authorization_visible": true,
+        "decision_action": true,
+        "delivery_visible": true,
+        "composer_only_contains_delivery": true,
+        "delivery_row_compact": true,
+        "raw_goal_commands_absent": true,
+        "no_horizontal_overflow": true,
+        "goal_dialog": {
+          "focused": true,
+          "current_goal_preserved": true,
+          "save_visible": true,
+          "save_restores_focus": true
+        },
+        "message_submit": {
+          "draft_cleared": true,
+          "delivery_reset": true,
+          "receipt_visible": true
+        }
+      }
+    },
+    {
+      "viewport": "390x844",
+      "decision": true,
+      "mission": true,
+      "fleet": true,
+      "director": true,
+      "director_attention": true,
+      "director_brain_summary": true,
+      "director_brain_consequence": true,
+      "director_brain_no_duplicate_state": true,
+      "director_brain_no_duplicate_action": true,
+      "director_brain_review": true,
+      "director_brain_detail": true,
+      "brain_composer_layout": true,
+      "director_heading_separated": true,
+      "panel_count": 16,
+      "navigation_round_trip": true,
+      "desktop_navigation_round_trip": true,
+      "fleet_navigation": true,
+      "selected_mission": false,
+      "page_errors": [],
+      "backlog_capture": {
+        "list_first": true,
+        "focused_destination": true,
+        "rows_collapsed": true,
+        "scan_density": true,
+        "detail_reachable": true,
+        "options_collapsed": true,
+        "options_invite_is_explicit": true,
+        "advanced_options_reachable": true,
+        "options_open_state_is_explicit": true,
+        "focused_on_idea": true,
+        "cancel_restores_focus": true,
+        "required_validation": true,
+        "queue_success": true,
+        "result_count": 2,
+        "no_horizontal_overflow": true,
+        "compact_tabs_fit": true,
+        "retirement_reason_required": true,
+        "retirement_invite_is_explicit": true,
+        "retirement_open_state_is_explicit": true,
+        "retirement_success": true,
+        "retirement_removed_row": true
+      },
+      "planning_dialog": {
+        "focused_destination": true,
+        "focused_on_idea": true,
+        "inline_form_absent": true,
+        "primary_action_visible": true,
+        "concise_engine_choice": true,
+        "cancel_restores_focus": true
+      },
+      "legacy_launcher_routing": {
+        "graph-panel": true,
+        "scoreboard-panel": true,
+        "system-panel": true
+      },
+      "history": {
+        "list": {
+          "human_title": true,
+          "no_nested_control": true,
+          "localized_time": true,
+          "keyboard_focusable": true,
+          "visible_affordance": true,
+          "no_horizontal_overflow": true,
+          "focused_without_missions": true,
+          "compact_search_row": true,
+          "clear_initially_contextual": true,
+          "clear_available_for_query": true,
+          "clear_returns_to_contextual": true
+        },
+        "detail": {
+          "keyboard_opened": true,
+          "story_first": true,
+          "lineage_list_visible": true,
+          "technical_evidence_collapsed": true,
+          "localized_dates": true,
+          "missing_draft_pr_omitted": true
+        }
+      },
+      "accessible_graph": {
+        "list_visible": true,
+        "row_count": 3,
+        "keyboard_selected": true,
+        "selection_survives_refresh": true,
+        "detail_summary": true,
+        "canvas_hidden": true,
+        "mode_persisted": true,
+        "reduced_motion": true,
+        "focused_without_other_panels": true,
+        "localized_dates": true,
+        "empty_state": true,
+        "error_state": true,
+        "dense_fixture": {
+          "count": 1500,
+          "overflow": 0,
+          "last": "MissionArtifact 1: preserve exact provenance and keyboard access across an intentionally long repository and outcome labelbrian \u00b7 Jul 31, 2026, 7:00 AM"
+        }
+      },
+      "standalone_brain": {
+        "goal_visible": true,
+        "authorization_visible": true,
+        "decision_action": true,
+        "delivery_visible": true,
+        "composer_only_contains_delivery": true,
+        "delivery_row_compact": true,
+        "raw_goal_commands_absent": true,
+        "no_horizontal_overflow": true,
+        "goal_dialog": {
+          "focused": true,
+          "current_goal_preserved": true,
+          "save_visible": true,
+          "save_restores_focus": true
+        },
+        "message_submit": {
+          "draft_cleared": true,
+          "delivery_reset": true,
+          "receipt_visible": true
+        }
+      }
+    }
+  ],
+  "resize_sequence": [
+    1440,
+    800,
+    1440
+  ],
+  "panel_ownership_regression": "tests/test_panel_parity.py",
+  "screenshots": [
+    "desktop-1440x900.png",
+    "compact-390x844.png",
+    "graph-list-1440x900.png",
+    "graph-list-390x844.png",
+    "backlog-list-1440x900.png",
+    "backlog-list-390x844.png",
+    "backlog-detail-1440x900.png",
+    "backlog-detail-390x844.png",
+    "backlog-new-1440x900.png",
+    "backlog-new-390x844.png",
+    "brain-1440x900.png",
+    "brain-390x844.png",
+    "brain-goal-1440x900.png",
+    "brain-goal-390x844.png",
+    "idea-planning-1440x900.png",
+    "idea-planning-390x844.png",
+    "history-list-1440x900.png",
+    "history-list-390x844.png",
+    "history-detail-1440x900.png",
+    "history-detail-390x844.png"
+  ]
+}

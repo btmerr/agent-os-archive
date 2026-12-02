@@ -1,0 +1,1260 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "a107f1d6af1a493eb01e59f67cd8278fd26aa1ca",
+  "scope_note": "Individual browser asset source-purpose review; no rendering or live proof.",
+  "records": [
+    {
+      "path": "agentos/web/governance-auth.html",
+      "kind": "asset",
+      "lifecycle": "Isolated authentication document.",
+      "meaning_source": "catalog",
+      "purpose": "Provide the isolated passkey sign-in, enrollment and recovery page structure.",
+      "owner": "product",
+      "proofs": [
+        "test_governance_http",
+        "test_product_smoke"
+      ],
+      "supporting_role": "Expose staged passkey/recovery-code controls and explicit workspace-access status with no-referrer metadata.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/governance-auth.js",
+          "note": "Loads the controller through the private /auth/auth.js route."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/governance-auth.html",
+          "symbol": "steps; recovery-form; code-list; ready",
+          "note": "full; ranges [[1, 48]]. Expose staged passkey/recovery-code controls and explicit workspace-access status with no-referrer metadata."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering or tests were executed.",
+        "Read scope: full [[1, 48]]."
+      ],
+      "review": {
+        "content_sha256": "54bb2506d3d548121318b0523ad0eff9c28d8215145162f50c61b65e42e65d15",
+        "meaning_sha256": "a9c63a4f36e1d4a766f0729518966255ff3612c4c925fe45cc63bfa1957201e7",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/governance-auth.js",
+      "kind": "asset",
+      "lifecycle": "Passkey account-access controller.",
+      "meaning_source": "catalog",
+      "purpose": "Drive passkey login, enrollment, owner recovery and recovery-code download through scoped authentication ceremonies.",
+      "owner": "product",
+      "proofs": [
+        "test_governance_http"
+      ],
+      "supporting_role": "Consume enrollment capability from the fragment, remove it from browser history and keep ceremonies/codes in memory while using same-origin HttpOnly-cookie APIs.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/governance-auth.html",
+          "note": "Binds the authentication document controls and status regions."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/governance-auth.js",
+          "symbol": "complete; load; begin; work; response",
+          "note": "full; ranges [[1, 47]]. Consume enrollment capability from the fragment, remove it from browser history and keep ceremonies/codes in memory while using same-origin HttpOnly-cookie APIs."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering or tests were executed.",
+        "Read scope: full [[1, 47]]."
+      ],
+      "review": {
+        "content_sha256": "b89a20ecea4b1059e91368bbcab514b82a4beda41776c5147614081f8330d35e",
+        "meaning_sha256": "7636a2041a9e19e74697370e026d9ff9e704a509b27df7116f6772936e4910d7",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/graph-time-lapse.js",
+      "kind": "asset",
+      "lifecycle": "Loaded graph history inspection.",
+      "meaning_source": "catalog",
+      "purpose": "Filter and animate the loaded provenance graph by creation time with keyboard-accessible history controls.",
+      "owner": "product",
+      "proofs": [
+        "test_graph_window"
+      ],
+      "supporting_role": "Keep both link endpoints in the visible node set, disclose selections beyond the cutoff and disable playback under reduced motion.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/app.js",
+          "note": "Supplies history controls and visible-data callbacks for the cockpit graph renderer."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/graph-time-lapse.js",
+          "symbol": "GraphTimeLapse.create; visibleData; sync; start; setReducedMotion",
+          "note": "full; ranges [[1, 212]]. Keep both link endpoints in the visible node set, disclose selections beyond the cutoff and disable playback under reduced motion."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering or tests were executed.",
+        "Read scope: full [[1, 212]]."
+      ],
+      "review": {
+        "content_sha256": "c70a89f7120aab85a0b5b4ea66a9b9a87763f2a6394cbb327629acb08dae979f",
+        "meaning_sha256": "773d9236502c0c4ffa8386837599b7fb34469b051ad3c8cdb2d9df5415a35224",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/icon-180.png",
+      "kind": "asset",
+      "lifecycle": "Packaged small application icon.",
+      "meaning_source": "catalog",
+      "purpose": "Provide the 180-pixel Agent OS touch and web-app icon.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Display the green triangular Agent OS mark on a dark square for small installed-app identity.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/manifest.webmanifest",
+          "note": "Manifest declares this exact 180x180 icon; index.html also uses it as apple-touch-icon."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/icon-180.png",
+          "symbol": "PNG signature and IHDR 180x180",
+          "note": "Complete image viewed; PNG header inspected; ranges []. Display the green triangular Agent OS mark on a dark square for small installed-app identity."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering or tests were executed.",
+        "Read scope: Complete image viewed; PNG header inspected [].",
+        "No focused proof module is claimed for this exact asset."
+      ],
+      "review": {
+        "content_sha256": "873d6d4ce38fa85610d4d1767554bcf989bd24037531082f61c03dac7bac3945",
+        "meaning_sha256": "3660d841435d5c330fb05add26d2370d2a8ba84864800ef1a7b65ff68e75066a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/icon-512.png",
+      "kind": "asset",
+      "lifecycle": "Packaged large application icon.",
+      "meaning_source": "catalog",
+      "purpose": "Provide the 512-pixel Agent OS installable web-app icon.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Display the same green triangular mark on a dark square at the large application-icon size.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/manifest.webmanifest",
+          "note": "Manifest declares this exact 512x512 image for installed-app identity."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/icon-512.png",
+          "symbol": "PNG signature and IHDR 512x512",
+          "note": "Complete image viewed; PNG header inspected; ranges []. Display the same green triangular mark on a dark square at the large application-icon size."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering or tests were executed.",
+        "Read scope: Complete image viewed; PNG header inspected [].",
+        "No focused proof module is claimed for this exact asset."
+      ],
+      "review": {
+        "content_sha256": "31e9a83ececfbb3c7e7dd336b72dbb68269208ca189a2db39ea4e81df4e0344e",
+        "meaning_sha256": "d7a22ec79df4673de78d6ebfcf71c2389a278a5ebb90618e0f7c99cf4e50981e",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/index.html",
+      "kind": "asset",
+      "lifecycle": "Operations cockpit HTML shell.",
+      "meaning_source": "catalog",
+      "purpose": "Compose the browser operations cockpit document, navigation, panels, dialogs and controller assets.",
+      "owner": "product",
+      "proofs": [
+        "test_panel_parity",
+        "test_command_center"
+      ],
+      "supporting_role": "Host Brain, Mission, Decision, planning, history, graph and system targets with responsive navigation and direct notification destinations.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/app.js",
+          "note": "Loads the cockpit controller after shared, Brain and graph-history helpers."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/index.html",
+          "symbol": "command-center; view-work; view-system; tabbar; script includes",
+          "note": "Section/dialog/script inventory and excerpts; ranges [[1, 60], [340, 371]]. Host Brain, Mission, Decision, planning, history, graph and system targets with responsive navigation and direct notification destinations."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering or tests were executed.",
+        "Read scope: Section/dialog/script inventory and excerpts [[1, 60], [340, 371]]."
+      ],
+      "review": {
+        "content_sha256": "3f895fad496f8f6df10e1e870b4ae4f6a0f64021666fe1c8de5fce9cd059bd48",
+        "meaning_sha256": "f03802ebd65f7bc3aab937d2af5946dea1eaeb71b6379deca3f8d8d7ebabd6bc",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/manifest.webmanifest",
+      "kind": "asset",
+      "lifecycle": "Web application manifest.",
+      "meaning_source": "catalog",
+      "purpose": "Declare Agent OS installable-web-app identity, Work start route, standalone display and packaged icon sizes.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Set /work as both app id and start URL while keeping navigation scope at the site root.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work.html",
+          "note": "The installation start route opens the Work product surface."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/manifest.webmanifest",
+          "symbol": "name; id; start_url; scope; icons",
+          "note": "full; ranges [[1, 15]]. Set /work as both app id and start URL while keeping navigation scope at the site root."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering or tests were executed.",
+        "Read scope: full [[1, 15]].",
+        "No focused proof module is claimed for this exact asset."
+      ],
+      "review": {
+        "content_sha256": "fd62773dab0f9230a8a2ec5c692cdc09cfa6146e5f605e2de31e91074eabfcec",
+        "meaning_sha256": "5e40c10300caa42ceed711d55122f5fc54e6a14d59a91f920201a96e1a1e0f90",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/pulse.css",
+      "kind": "asset",
+      "lifecycle": "Pulse analytics stylesheet.",
+      "meaning_source": "catalog",
+      "purpose": "Style the evidence-backed factory Pulse report with responsive charts, tables, status banners and accessible focus/motion behavior.",
+      "owner": "product",
+      "proofs": [
+        "test_pulse"
+      ],
+      "supporting_role": "Use shared metric colors and convert wide engine tables into labeled mobile cards while retaining reduced-motion settings.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/pulse.html",
+          "note": "Provides layout and state styles for the Pulse document."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/pulse.css",
+          "symbol": ":root; .pulse-header; .flow-row; mobile table rules",
+          "note": "Stylesheet excerpts; ranges [[1, 65], [240, 292]]. Use shared metric colors and convert wide engine tables into labeled mobile cards while retaining reduced-motion settings."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering or tests were executed.",
+        "Read scope: Stylesheet excerpts [[1, 65], [240, 292]]."
+      ],
+      "review": {
+        "content_sha256": "17f93ee06aa7caecbf2ea233d2e89d9ae3e8cf6674b10bb28357e03ef8f9d54b",
+        "meaning_sha256": "5fad9df372a73dde07fb93312f388dd8318cb9f1aa8e71d27189674de423527f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/pulse.html",
+      "kind": "asset",
+      "lifecycle": "Pulse report HTML shell.",
+      "meaning_source": "catalog",
+      "purpose": "Define the read-only Pulse factory report layout and explicit missing-evidence explanations.",
+      "owner": "product",
+      "proofs": [
+        "test_pulse",
+        "test_server",
+        "test_product_smoke"
+      ],
+      "supporting_role": "Host current Builds, delivery measures, stage evidence, owner interventions, engine intervals, knowledge insights and provenance-backed ship history.",
+      "supporting_features": [
+        "FEAT-016",
+        "FEAT-023"
+      ],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/pulse.js",
+          "note": "Loads the report controller and its API-backed renderers."
+        },
+        {
+          "type": "used_by",
+          "path": "agentos/server.py",
+          "note": "/pulse route sends pulse.html with browser authentication."
+        },
+        {
+          "type": "loads",
+          "path": "agentos/web/pulse.js",
+          "note": "Provides DOM ids consumed by renderer and loads the script."
+        },
+        {
+          "type": "loads",
+          "path": "agentos/web/pulse.css",
+          "note": "Page layout, styling and responsive rules."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_pulse.py",
+          "note": "Checks analytics headings and advisory wording."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_server.py",
+          "note": "/pulse page signature, HTTP status and cache/cookie behavior."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_product_smoke.py",
+          "note": "Checks this page and its referenced static assets."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/pulse.html",
+          "symbol": "pulse-main; flow-chart; engine-rows; ship-log; pulse.js",
+          "note": "full; ranges [[1, 181]]. Host current Builds, delivery measures, stage evidence, owner interventions, engine intervals, knowledge insights and provenance-backed ship history."
+        },
+        {
+          "path": "agentos/web/pulse.html",
+          "symbol": "#pulse-main",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/web/pulse.html",
+          "symbol": "#pulse-title",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/web/pulse.html",
+          "symbol": "#state-banner",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_pulse.py",
+          "symbol": "PulseSnapshotTest.test_phone_pulse_renders_new_analytics_without_inventing_scores",
+          "note": "Required sections and advisory copy. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tests/test_server.py",
+          "symbol": "ServerTest.test_staged_work_preview_and_operator_routes",
+          "note": "Route content contract. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/web/pulse.js",
+          "symbol": "renderReport",
+          "note": "Fills and refreshes the static placeholders."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering or tests were executed.",
+        "Read scope: full [[1, 181]].",
+        "Stage bars are explicitly labeled evidence counts rather than a strict conversion funnel. The page is private operator analytics, not an acceptance or deployment attestation.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review.",
+        "Semantic markup and static or asset-serving assertions do not establish visual accessibility."
+      ],
+      "review": {
+        "content_sha256": "f759fbfdf3afd3fca54fafdbd4a948f260266ad8e756725e51e42338830e7697",
+        "meaning_sha256": "a089867a91c3a77283c3afb539ab490eabab78affc2fabd91636579adcd66dd5",
+        "evidence_sha256": {
+          "agentos/web/pulse.js": "4fb1a0b2dc0da81085819002a701d4f8f4dcf94076a460d42368c9228716cec6",
+          "tests/test_pulse.py": "1899728304b9db817da825c450bc77e7f4ed670e0211651bad43419d1701662d",
+          "tests/test_server.py": "acc9e98d4e777077792351a7e4e7be9cb088401b7dbc976c5b0b770b4fcbb2a2"
+        }
+      }
+    },
+    {
+      "path": "agentos/web/pulse.js",
+      "kind": "asset",
+      "lifecycle": "Read-only Pulse report controller.",
+      "meaning_source": "catalog",
+      "purpose": "Read factory snapshot and Build endpoints and render Pulse metrics, coverage, historical associations and refresh failures.",
+      "owner": "product",
+      "proofs": [
+        "test_pulse",
+        "test_product_smoke"
+      ],
+      "supporting_role": "Keep missing prices or low-sample estimates explicit and preserve historical snapshots with a stale banner when refresh fails.",
+      "supporting_features": [
+        "FEAT-016",
+        "FEAT-023"
+      ],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/pulse.html",
+          "note": "Populates the report document through existing element IDs."
+        },
+        {
+          "type": "loaded_by",
+          "path": "agentos/web/pulse.html",
+          "note": "HTML supplies the named DOM targets and loads /pulse.js."
+        },
+        {
+          "type": "uses",
+          "path": "agentos/web/pulse.css",
+          "note": "Renderers assign CSS classes and use shared color variables."
+        },
+        {
+          "type": "uses",
+          "path": "agentos/pulse.py",
+          "note": "Consumes selected sections, freshness and unavailable reasons from projection contract."
+        },
+        {
+          "type": "uses",
+          "path": "agentos/server.py",
+          "note": "Fetches /api/v1/pulse and /api/v1/builds?limit=100."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_pulse.py",
+          "note": "Static contract strings for field access; does not execute this script."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_product_smoke.py",
+          "note": "Pulse belongs to page/asset closure test."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/pulse.js",
+          "symbol": "refresh; renderReport; renderEngines; renderNewInsights",
+          "note": "full; ranges [[1, 265]]. Keep missing prices or low-sample estimates explicit and preserve historical snapshots with a stale banner when refresh fails."
+        },
+        {
+          "path": "agentos/web/pulse.js",
+          "symbol": "refresh",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/web/pulse.js",
+          "symbol": "renderReport",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/web/pulse.js",
+          "symbol": "renderLiveBuilds",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_pulse.py",
+          "symbol": "PulseSnapshotTest.test_phone_pulse_renders_new_analytics_without_inventing_scores",
+          "note": "Static field/copy contract. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tests/test_product_smoke.py",
+          "symbol": "LoopbackPageServeTest.test_pages_and_full_asset_closure_serve",
+          "note": "Page and referenced asset serving. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/web/pulse.html",
+          "symbol": "#pulse-main",
+          "note": "Provides the DOM targets used by the script."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering or tests were executed.",
+        "Read scope: full [[1, 265]].",
+        "The live rail filters at most 100 fetched Builds to Building/Needs you and shows at most five cards; it is not a whole-factory authoritative census.",
+        "This source contains no individual risk gate; displayed risk/ETA cohorts remain advisory.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review.",
+        "Static checks and page serving do not prove chart correctness, refresh transitions or browser accessibility."
+      ],
+      "review": {
+        "content_sha256": "4fb1a0b2dc0da81085819002a701d4f8f4dcf94076a460d42368c9228716cec6",
+        "meaning_sha256": "e12a83f1cf1c777de8a7c6a53e519cf4d014b7aec3dd012730f21d07d1890bc9",
+        "evidence_sha256": {
+          "agentos/web/pulse.html": "f759fbfdf3afd3fca54fafdbd4a948f260266ad8e756725e51e42338830e7697",
+          "tests/test_product_smoke.py": "c5822ad8d50b59bd8a8a016a9d389e4ec101d5ed65d8f35e37d61f814e2c5a00",
+          "tests/test_pulse.py": "1899728304b9db817da825c450bc77e7f4ed670e0211651bad43419d1701662d"
+        }
+      }
+    },
+    {
+      "path": "agentos/web/settings.html",
+      "kind": "asset",
+      "lifecycle": "Policy settings browser surface.",
+      "meaning_source": "catalog",
+      "purpose": "Provide the browser policy settings document and serialized per-key editing controller.",
+      "owner": "product",
+      "proofs": [
+        "test_settings_page"
+      ],
+      "supporting_role": "Queue desired values FIFO, reject stale responses for display and restore confirmed server truth after failed writes.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/shared.js",
+          "note": "Uses shared browser escaping and CSRF helpers."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/settings.html",
+          "symbol": "postValue; drainKey; refresh",
+          "note": "Function inventory and excerpts; ranges [[425, 498], [753, 789]]. Queue desired values FIFO, reject stale responses for display and restore confirmed server truth after failed writes."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, browser rendering or network calls.",
+        "Read scope: Function inventory and excerpts [[425, 498], [753, 789]]; unselected implementation text was not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "7d61e37a75a21802882cb3b9a60621ea89a95d8150790ea5f96a45cea70ad51f",
+        "meaning_sha256": "578d1d3e84fe67dcd1b38ada2c876a88c3dd4325a211d511424ebee662b6fb99",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/shared.js",
+      "kind": "asset",
+      "lifecycle": "Classic-script browser utility functions.",
+      "meaning_source": "catalog",
+      "purpose": "Share browser escaping, CSRF lookup, Decision freshness and payment-route presentation helpers.",
+      "owner": "product",
+      "proofs": [
+        "test_decision_card_web"
+      ],
+      "supporting_role": "Make Decision answerability depend on online status and a recent confirmed read, while preserving unknown payment facts.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/app.js",
+          "note": "Cockpit consumes the shared helpers loaded before its controller."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/shared.js",
+          "symbol": "escapeHTML; csrfToken; decisionsFreshness; paymentRoutesMarkup",
+          "note": "full; ranges [[1, 64]]. Make Decision answerability depend on online status and a recent confirmed read, while preserving unknown payment facts."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, browser rendering or network calls.",
+        "Read scope: full [[1, 64]]; unselected implementation text was not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "1db3ca9eb60265a423eea955513747eb3d2f42b8899a70e553869802f224c3bf",
+        "meaning_sha256": "1fda64b6a187e88d43fd7df15ce05cd4e6deeeade293b9cde30127c31512df2b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/status.html",
+      "kind": "asset",
+      "lifecycle": "Standalone infrastructure status page.",
+      "meaning_source": "catalog",
+      "purpose": "Display read-only infrastructure watchdog, deployment and worker status with explicit stale and unavailable states.",
+      "owner": "product",
+      "proofs": [
+        "test_infra_watchdog",
+        "test_server"
+      ],
+      "supporting_role": "Poll infra-status, distinguish absent/stale watchdog evidence and present current pipeline identities without invoking recovery actions.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/fonts/CommitMono-400.woff2",
+          "note": "Self-contained styles reference the packaged regular browser face."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/status.html",
+          "symbol": "refresh; render; NAMES",
+          "note": "Function inventory and controller excerpts; ranges [[110, 209]]. Poll infra-status, distinguish absent/stale watchdog evidence and present current pipeline identities without invoking recovery actions."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, browser rendering or network calls.",
+        "Read scope: Function inventory and controller excerpts [[110, 209]]; unselected implementation text was not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "fe6d41dce540e0141250b81e1886533275240e4811552a547e99582206f7df48",
+        "meaning_sha256": "643c1f298c75e8917b846d678ad685c62050c9b7c454491a8360f265f0b5b9f8",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/style.css",
+      "kind": "asset",
+      "lifecycle": "Operations cockpit stylesheet.",
+      "meaning_source": "catalog",
+      "purpose": "Style the operations cockpit panels, state tokens, forms, provenance views and responsive command-center layout.",
+      "owner": "product",
+      "proofs": [
+        "test_ios_theme",
+        "test_panel_parity"
+      ],
+      "supporting_role": "Define light/dark tokens, private font faces, desktop zones and mobile tabs with explicit reduced-motion overrides.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/index.html",
+          "note": "Supplies the operations cockpit document style rules."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/style.css",
+          "symbol": "@font-face; :root; #command-center; media rules",
+          "note": "Section and media-rule inventory with excerpts; ranges [[1, 55], [535, 581]]. Define light/dark tokens, private font faces, desktop zones and mobile tabs with explicit reduced-motion overrides."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, browser rendering or network calls.",
+        "Read scope: Section and media-rule inventory with excerpts [[1, 55], [535, 581]]; unselected implementation text was not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "d3eaaa30577b8ffd49233a5879477cb9c62dd9ebf2c481756e64b861da6321ec",
+        "meaning_sha256": "b99aea61619f7dda2b6adfd5b0c001fe9fa0c2abfaefd052b8fc58712b049298",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/vendor/VENDOR.md",
+      "kind": "reference",
+      "lifecycle": "Third-party asset provenance reference.",
+      "meaning_source": "catalog",
+      "purpose": "Record vendored browser dependency version, source, digest, license and refresh instructions.",
+      "owner": "product",
+      "proofs": [
+        "test_graph_window"
+      ],
+      "supporting_role": "Pin force-graph 1.51.4 to an exact checked-in hash and explain the local versioned loader contract.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/vendor/force-graph.min.js",
+          "note": "Recorded digest was recomputed and matches the checked-in asset."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/vendor/VENDOR.md",
+          "symbol": "force-graph; SHA-256; Refresh procedure",
+          "note": "full; ranges [[1, 47]]. Pin force-graph 1.51.4 to an exact checked-in hash and explain the local versioned loader contract."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, browser rendering or network calls.",
+        "Read scope: full [[1, 47]]; unselected implementation text was not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "cc3ff58f6d0f4e86d034e06f9bcf1e21c01c320c0a2dd58cf1dba458446c4465",
+        "meaning_sha256": "c0205876b3d341666f376119d61ffddadc33ab9ebcf4547778c263d4dbbd60d5",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/vendor/force-graph.min.js",
+      "kind": "asset",
+      "lifecycle": "Vendored third-party canvas graph renderer.",
+      "meaning_source": "catalog",
+      "purpose": "Provide the locally vendored force-graph UMD renderer for the cockpit provenance canvas.",
+      "owner": "product",
+      "proofs": [
+        "test_graph_window"
+      ],
+      "supporting_role": "Expose ForceGraph without a CDN request; the exact bytes match the VENDOR.md 1.51.4 pin.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/app.js",
+          "note": "ensureForceGraph injects the local script and consumes window.ForceGraph."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/vendor/force-graph.min.js",
+          "symbol": "UMD ForceGraph export; version header; renderer tail",
+          "note": "First 450 and last 650 characters, full-file hash, caller inspection; ranges []. Expose ForceGraph without a CDN request; the exact bytes match the VENDOR.md 1.51.4 pin."
+        },
+        {
+          "path": "agentos/web/vendor/VENDOR.md",
+          "symbol": "force-graph",
+          "note": "Read complete provenance record and matched its hash."
+        },
+        {
+          "path": "agentos/web/app.js",
+          "symbol": "ensureForceGraph",
+          "note": "Read lines 2481\u20132529; local script loading and graph callbacks."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, browser rendering or network calls.",
+        "Read scope: First 450 and last 650 characters, full-file hash, caller inspection []; unselected implementation text was not reviewed line by line.",
+        "The 177599-byte minified third-party implementation was not fully read or security-audited."
+      ],
+      "review": {
+        "content_sha256": "1008539bb9e171a0dc343453366451a1b3a6ded06028ef4f978608b658ba2d0a",
+        "meaning_sha256": "fcd4c642a1e132031bba2b27d0ca12d04553d164440eb66272a02d1b977c0e94",
+        "evidence_sha256": {
+          "agentos/web/app.js": "e35ea2232268a4b2faa00fc0323d064484f9067bca4f4520ad1bee27853a35bf",
+          "agentos/web/vendor/VENDOR.md": "cc3ff58f6d0f4e86d034e06f9bcf1e21c01c320c0a2dd58cf1dba458446c4465"
+        }
+      }
+    },
+    {
+      "path": "agentos/web/work-agent-review.js",
+      "kind": "asset",
+      "lifecycle": "Library agent-review browser flow.",
+      "meaning_source": "catalog",
+      "purpose": "Present and manage bounded agent-assisted Library review proposals while preserving human edits and evidence freshness.",
+      "owner": "product",
+      "proofs": [
+        "test_library_agent_review"
+      ],
+      "supporting_role": "Retain unconfirmed request identity, poll/cancel review jobs and disable proposal use when source or evidence changed.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work-library-freshness.js",
+          "note": "Uses evidenceNeedsReview and evidenceWarning before allowing proposal adoption."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work-agent-review.js",
+          "symbol": "openAgentReview; load; render; start",
+          "note": "full; ranges [[1, 72]]. Retain unconfirmed request identity, poll/cancel review jobs and disable proposal use when source or evidence changed."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, browser rendering or network calls.",
+        "Read scope: full [[1, 72]]; unselected implementation text was not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "ae23feda22584518c99e241373fdc78818e06e91aa5efc59a0814c0985461de5",
+        "meaning_sha256": "cadd70c836a6104eab75f344422b1c9ea4f01f764b69e5eb7d33e3a4b8d947fc",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work-api.js",
+      "kind": "asset",
+      "lifecycle": "Work product API transport helpers.",
+      "meaning_source": "catalog",
+      "purpose": "Provide typed browser requests for Work, Builds, planning jobs, Decisions, knowledge and Visual Versions.",
+      "owner": "product",
+      "proofs": [
+        "test_work_calibration"
+      ],
+      "supporting_role": "Bind revisions and delivery to digests, attach supplied CSRF headers and restrict recovery requests to known server action routes.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work.js",
+          "note": "Product controller consumes these endpoint wrappers rather than constructing lifecycle authority locally."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work-api.js",
+          "symbol": "request; reviseWork; getWork; retryBuild; handleWork",
+          "note": "Export inventory and excerpts; ranges [[1, 102], [178, 221]]. Bind revisions and delivery to digests, attach supplied CSRF headers and restrict recovery requests to known server action routes."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, browser rendering or network calls.",
+        "Read scope: Export inventory and excerpts [[1, 102], [178, 221]]; unselected implementation text was not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "f881359d1eb930431580d6b734f7e47ff096b94cc4bc82407b9a64f597cf7240",
+        "meaning_sha256": "c9f4047e8197940496915e55de669b39d484a67568871eea7f1ce24f28d018a7",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work-build-explanation.js",
+      "kind": "asset",
+      "lifecycle": "Read-only Build explanation presentation.",
+      "meaning_source": "catalog",
+      "purpose": "Render and lazily load the server-recorded account of one Build, including failures, timeline, next action, usage coverage and plan-versus-result reconciliation.",
+      "owner": "product",
+      "proofs": [
+        "test_work_calibration"
+      ],
+      "supporting_role": "Keep unrecorded facts explicit, show retryable load errors, and render server-recorded reconciliation with escaped values and HTTP(S)-only pull-request links without deriving a new Build state.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work-api.js",
+          "note": "Build explanation is supplied through the getBuildExplanation endpoint wrapper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work-build-explanation.js",
+          "symbol": "reconciliationMarkup; evidenceRow; renderBuildExplanation",
+          "note": "Drift review compares a107f1d6af1a493eb01e59f67cd8278fd26aa1ca with 61b4ad82b4b85c32ff8e3a8876f01b96006a84d7; current source ranges [[57, 104], [114, 118]] and changed-body/testcase inventory were inspected. Original review remains historical; unselected bodies were not reread. Adds server-recorded approved work, criteria, deviations, unresolved effects, evidence, record version and return-to-work fields after existing cost sections. Values are escaped and only HTTP(S) PR URLs become anchors. Reconciliation is conditional on the payload."
+        }
+      ],
+      "limits": [
+        "Source-purpose reconciliation only; no tests, suites, browser, network, provider or live actions were executed.",
+        "Drift review compares a107f1d6af1a493eb01e59f67cd8278fd26aa1ca with 61b4ad82b4b85c32ff8e3a8876f01b96006a84d7; current source ranges [[57, 104], [114, 118]] and changed-body/testcase inventory were inspected. Original review remains historical; unselected bodies were not reread.",
+        "No browser rendering, interaction test or server-payload execution was performed."
+      ],
+      "review": {
+        "content_sha256": "2e516365aa40b0c846ea855c8605f928e43ec901bad03c8e1ccb7a9d0cfac32e",
+        "meaning_sha256": "2624c840388f2cb778231dacc6892c2378431be832fb4bef20ccfc838c54b5fe",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work-builds.js",
+      "kind": "asset",
+      "lifecycle": "Shared Build view projections.",
+      "meaning_source": "catalog",
+      "purpose": "Normalize and render Build summaries, lineage, approval specifications, intent traces, proof stages and blocked-action explanations.",
+      "owner": "product",
+      "proofs": [
+        "test_work_entry",
+        "test_build_product"
+      ],
+      "supporting_role": "Preserve server-projected state and expose exact approval/proof gaps; show recovery controls only for matching eligible server actions.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work.js",
+          "note": "Main product controller uses these normalized records and markup helpers."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work-builds.js",
+          "symbol": "normalizeBuildSummary; renderApprovalSpecification; renderOutcomeReceipt; renderBlockedExplanation",
+          "note": "Export inventory and excerpts; ranges [[21, 101], [138, 174], [328, 406]]. Preserve server-projected state and expose exact approval/proof gaps; show recovery controls only for matching eligible server actions."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, browser rendering or network calls.",
+        "Read scope: Export inventory and excerpts [[21, 101], [138, 174], [328, 406]]; unselected implementation text was not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "508b4dcbb231400f19b4a22ec85d7ed1828b6c0ff0c20b5e1dbac2ee04aff4e5",
+        "meaning_sha256": "1048a7d20d362513b920289a3c52c64df0dacbd0fcf673e8dda9330c87c3a713",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work-comparison.js",
+      "kind": "asset",
+      "lifecycle": "Library draft comparison flow.",
+      "meaning_source": "catalog",
+      "purpose": "Compare a saved Library Idea draft with existing Work and record selected relationships or an explicit link to an existing Idea.",
+      "owner": "product",
+      "proofs": [
+        "test_library_drafts"
+      ],
+      "supporting_role": "Preserve selections and request identity across uncertain saves, recheck exact record digests and require an explanation before linking.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work-materials.js",
+          "note": "Uses materialMarkdown to present bounded record scope for comparison."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work-comparison.js",
+          "symbol": "openComparison; search; inspect; saveSelection; confirmLink",
+          "note": "Entry inventory and excerpts; ranges [[1, 18], [50, 72], [89, 110]]. Preserve selections and request identity across uncertain saves, recheck exact record digests and require an explanation before linking."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering, tests or network calls.",
+        "Read scope: Entry inventory and excerpts [[1, 18], [50, 72], [89, 110]]. Unselected implementation was not read line by line.",
+        "Proof references include relevant backing API contracts where no direct browser harness was inspected; no passing or complete UI coverage is claimed."
+      ],
+      "review": {
+        "content_sha256": "4f4454b35a116f702907b527fd144fca6b19b3f4485e5d765d71b87b222244f8",
+        "meaning_sha256": "12be0d11d986aa903dca3eff70ca3d6c40fd34b0fbf1206e479498f3d78a554a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work-idea-draft.js",
+      "kind": "asset",
+      "lifecycle": "Library Idea preparation flow.",
+      "meaning_source": "catalog",
+      "purpose": "Prepare and persist editable Idea drafts from reviewed Library sources before explicit comparison or backlog promotion.",
+      "owner": "product",
+      "proofs": [
+        "test_library_drafts"
+      ],
+      "supporting_role": "Retain unsaved edits and revision bindings across conflicts; saving a draft does not queue work.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work-comparison.js",
+          "note": "Opens the comparison flow with saved draft identity and retained selected references."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work-idea-draft.js",
+          "symbol": "openIdeaDraft; save; compare; promote",
+          "note": "Entry inventory and excerpts; ranges [[9, 32], [113, 166]]. Retain unsaved edits and revision bindings across conflicts; saving a draft does not queue work."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering, tests or network calls.",
+        "Read scope: Entry inventory and excerpts [[9, 32], [113, 166]]. Unselected implementation was not read line by line.",
+        "Proof references include relevant backing API contracts where no direct browser harness was inspected; no passing or complete UI coverage is claimed."
+      ],
+      "review": {
+        "content_sha256": "33a5550f611dbb5bbdb6ed818818255e5b7cbc15ad7d95f055ff7042d184c86d",
+        "meaning_sha256": "e80b1020a1f3ff0f4ca4b19cfa9e7bca3eac3799efa8ff9c71e8cb36d6f66130",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work-library-freshness.js",
+      "kind": "asset",
+      "lifecycle": "Library evidence freshness presentation.",
+      "meaning_source": "catalog",
+      "purpose": "Render explicit stale or unavailable implementation-evidence warnings and expose the shared review-needed predicate.",
+      "owner": "product",
+      "proofs": [
+        "test_library_evidence_freshness"
+      ],
+      "supporting_role": "Treat every supplied non-current evidence status as requiring recheck while retaining original proposals and edits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work-agent-review.js",
+          "note": "Agent-review UI uses the shared predicate before enabling proposal adoption."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work-library-freshness.js",
+          "symbol": "evidenceNeedsReview; evidenceWarning",
+          "note": "full; ranges [[1, 6]]. Treat every supplied non-current evidence status as requiring recheck while retaining original proposals and edits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering, tests or network calls.",
+        "Read scope: full [[1, 6]]. Unselected implementation was not read line by line.",
+        "Proof references include relevant backing API contracts where no direct browser harness was inspected; no passing or complete UI coverage is claimed."
+      ],
+      "review": {
+        "content_sha256": "20ae0f84007a021aa25c7838e2607f102bade0bb127c1864e031180ea275efa0",
+        "meaning_sha256": "518fca8c611dfd5dec169a5f4dac9f1a4cfd17462fb123edfed1248f809d1605",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work-library-organizer.js",
+      "kind": "asset",
+      "lifecycle": "Library organization and source combination.",
+      "meaning_source": "catalog",
+      "purpose": "Manage Library selections, revision-bound collections, combined-source candidate drafts and exact Work source references.",
+      "owner": "product",
+      "proofs": [
+        "test_library_organization"
+      ],
+      "supporting_role": "Retain selected materials across failures, bind candidate sources to digests and recheck changed exact excerpts before review or promotion.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work-library-sources.js",
+          "note": "Uses sourceRequest for collection, candidate and Work-reference endpoints."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work-library-organizer.js",
+          "symbol": "candidateEvidence; organizeMaterials; submit; workReferencesMarkup; mountWorkReferences",
+          "note": "Entry inventory and excerpts; ranges [[9, 44], [71, 84], [114, 145]]. Retain selected materials across failures, bind candidate sources to digests and recheck changed exact excerpts before review or promotion."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering, tests or network calls.",
+        "Read scope: Entry inventory and excerpts [[9, 44], [71, 84], [114, 145]]. Unselected implementation was not read line by line.",
+        "Proof references include relevant backing API contracts where no direct browser harness was inspected; no passing or complete UI coverage is claimed."
+      ],
+      "review": {
+        "content_sha256": "70be72fc28effe5eeba2862b1b252f933a91fb6d7dba37056f613db7807f3781",
+        "meaning_sha256": "64d447b9db1c845117154a35adc22d7df2c13d3be8a1952946d2e6ed089f5e4b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work-library-sections.js",
+      "kind": "asset",
+      "lifecycle": "Library section browser and citation attachment.",
+      "meaning_source": "catalog",
+      "purpose": "Search and read retained corpus sections and attach exact section versions to existing Work.",
+      "owner": "product",
+      "proofs": [
+        "test_library_sections"
+      ],
+      "supporting_role": "Distinguish historical, superseded, unverified and changed references; retain attach request identity for safe retry.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work-materials.js",
+          "note": "Reuses Library navigation and Markdown presentation."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work-library-sections.js",
+          "symbol": "loadSections; sectionStatus; referenceStatus; refresh",
+          "note": "Entry inventory and excerpts; ranges [[1, 18], [30, 42], [60, 82]]. Distinguish historical, superseded, unverified and changed references; retain attach request identity for safe retry."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering, tests or network calls.",
+        "Read scope: Entry inventory and excerpts [[1, 18], [30, 42], [60, 82]]. Unselected implementation was not read line by line.",
+        "Proof references include relevant backing API contracts where no direct browser harness was inspected; no passing or complete UI coverage is claimed."
+      ],
+      "review": {
+        "content_sha256": "b55d9c62cc0b13c567843f8963a46e8b3ee0e4c80294b2ed3bf17347e2ba8c66",
+        "meaning_sha256": "a9b2947527d54f685903c804a7894fc99c54fa41fe29ea4a85a266854624d059",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work-library-sources.js",
+      "kind": "asset",
+      "lifecycle": "Library source and import browser flow.",
+      "meaning_source": "catalog",
+      "purpose": "Manage Library sources, resumable private file imports and retained material version history.",
+      "owner": "product",
+      "proofs": [
+        "test_library_sources",
+        "test_library_imports"
+      ],
+      "supporting_role": "Hash selected originals, resume missing upload chunks with the same request and preserve user details when source operations cannot be confirmed.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work-materials.js",
+          "note": "Source management opens imported or retained versions in the shared material reader."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work-library-sources.js",
+          "symbol": "sourceRequest; openLibrarySources; upload; appendMaterialHistory",
+          "note": "Entry inventory and excerpts; ranges [[1, 11], [40, 92]]. Hash selected originals, resume missing upload chunks with the same request and preserve user details when source operations cannot be confirmed."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering, tests or network calls.",
+        "Read scope: Entry inventory and excerpts [[1, 11], [40, 92]]. Unselected implementation was not read line by line.",
+        "Proof references include relevant backing API contracts where no direct browser harness was inspected; no passing or complete UI coverage is claimed."
+      ],
+      "review": {
+        "content_sha256": "14d13d7b162ed1f001d141e498609c91324f034d8bcc458880a0179446c4df55",
+        "meaning_sha256": "429082c9ccc48b8bc43c9f2c3b3aaf537e0ddecb0dafa0de36d82d51efbc4bf6",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work-library.js",
+      "kind": "asset",
+      "lifecycle": "Pure Knowledge view normalization.",
+      "meaning_source": "catalog",
+      "purpose": "Normalize Library Knowledge records and pages into consistent repository, age and provenance labels.",
+      "owner": "product",
+      "proofs": [
+        "test_work_calibration"
+      ],
+      "supporting_role": "Preserve source statement and provenance facts while filtering records without identity.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work.js",
+          "note": "Product controller consumes the normalized Knowledge page."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work-library.js",
+          "symbol": "normalizeKnowledge; normalizeKnowledgePage",
+          "note": "full; ranges [[1, 66]]. Preserve source statement and provenance facts while filtering records without identity."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering, tests or network calls.",
+        "Read scope: full [[1, 66]]. Unselected implementation was not read line by line.",
+        "Proof references include relevant backing API contracts where no direct browser harness was inspected; no passing or complete UI coverage is claimed."
+      ],
+      "review": {
+        "content_sha256": "234d43b4ddca7bcd922784b88ad320e60f5144a6e0cfd76b9919832254f03a4e",
+        "meaning_sha256": "a00d54be9b2e12b2e4667d32fad282f9e52cbbd596ddaa72ad3df87e9cc516ee",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work-materials.css",
+      "kind": "asset",
+      "lifecycle": "Library materials and review stylesheet.",
+      "meaning_source": "catalog",
+      "purpose": "Style the Library source browser, review/draft panels, organization controls and responsive reader layouts.",
+      "owner": "product",
+      "proofs": [
+        "test_product_smoke"
+      ],
+      "supporting_role": "Use a split source-list/reader layout on wide screens and a focused reader view with collapsible filters on phones.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work-materials.js",
+          "note": "Styles the DOM emitted by the materials controller and its review flows."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work-materials.css",
+          "symbol": ".materials-shell; .material-layout; .material-reader; media rules",
+          "note": "Section/media inventory and excerpts; ranges [[1, 24], [235, 262]]. Use a split source-list/reader layout on wide screens and a focused reader view with collapsible filters on phones."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering, tests or network calls.",
+        "Read scope: Section/media inventory and excerpts [[1, 24], [235, 262]]. Unselected implementation was not read line by line.",
+        "Proof references include relevant backing API contracts where no direct browser harness was inspected; no passing or complete UI coverage is claimed."
+      ],
+      "review": {
+        "content_sha256": "a76dda2a98503a1b926720534bd0d7c7f0b491de703ba603c04da4cf662d2aeb",
+        "meaning_sha256": "cd7f54dd78824dbe5e35fabd06366b5b2233bbafac73a479a976458df5d4dd64",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work-materials.js",
+      "kind": "asset",
+      "lifecycle": "Library materials controller and Markdown renderer.",
+      "meaning_source": "catalog",
+      "purpose": "Browse and read version-bound Library materials, render bounded Markdown and connect source, review, organization and search flows.",
+      "owner": "product",
+      "proofs": [
+        "test_library_materials",
+        "test_findability"
+      ],
+      "supporting_role": "Keep source freshness and extraction limits visible, reject stale async render results and preserve exact version identity in navigation.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work-reviews.js",
+          "note": "Opens explicit source review with current identity and saved-review callbacks."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work-materials.js",
+          "symbol": "materialMarkdown; loadMaterials; open; refresh",
+          "note": "Entry inventory and excerpts; ranges [[39, 78], [89, 116], [148, 175], [188, 215]]. Keep source freshness and extraction limits visible, reject stale async render results and preserve exact version identity in navigation."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering, tests or network calls.",
+        "Read scope: Entry inventory and excerpts [[39, 78], [89, 116], [148, 175], [188, 215]]. Unselected implementation was not read line by line.",
+        "Proof references include relevant backing API contracts where no direct browser harness was inspected; no passing or complete UI coverage is claimed."
+      ],
+      "review": {
+        "content_sha256": "ad45444d21af8f59db8e57989e347667ba923bd0ad55f5933d7d7968db35b025",
+        "meaning_sha256": "010b3bf9051ea5405dffbfc8fdefd2f63b6d9e41fa85d33a99affea7040c11b9",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work-notifications.js",
+      "kind": "asset",
+      "lifecycle": "Notification preferences browser flow.",
+      "meaning_source": "catalog",
+      "purpose": "Explain recorded notification-tier delivery rules and edit the permitted owner notification policies through existing policy endpoints.",
+      "owner": "product",
+      "proofs": [
+        "test_attention"
+      ],
+      "supporting_role": "Save changed values independently, retain refused inputs and show partial-save outcomes and immutable interruption rules.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work.js",
+          "note": "Main Work router loads the notification settings surface."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work-notifications.js",
+          "symbol": "tierRows; savePolicyWrites; loadNotifications",
+          "note": "Entry inventory and excerpts; ranges [[56, 76], [161, 222]]. Save changed values independently, retain refused inputs and show partial-save outcomes and immutable interruption rules."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering, tests or network calls.",
+        "Read scope: Entry inventory and excerpts [[56, 76], [161, 222]]. Unselected implementation was not read line by line.",
+        "Proof references include relevant backing API contracts where no direct browser harness was inspected; no passing or complete UI coverage is claimed."
+      ],
+      "review": {
+        "content_sha256": "a5157fd78bd32d4a377019ffa91549b41ebc2b526ca991443b6847209db4491d",
+        "meaning_sha256": "7a07a45b2012ec404f44d13f4e8983dbef1a34b2832480c898daeed7a1226b8f",
+        "evidence_sha256": {}
+      }
+    }
+  ]
+}

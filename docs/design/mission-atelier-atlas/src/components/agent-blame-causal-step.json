@@ -1,0 +1,14 @@
+{
+  "id": "agent-blame-causal-step",
+  "kind": "component",
+  "name": "Agent Blame causal step",
+  "band": "visual-memory",
+  "order": -94,
+  "figma_node": "155:162",
+  "description": "Ordered intent, plan, Build, correction, review, and delivery evidence without exposing a transcript.",
+  "variants": ["6 kinds × default/selected"],
+  "surfaces": ["shared", "web", "mobile-web", "ios", "ipados"],
+  "states": ["neutral", "ready"],
+  "preview": {"type": "agent-blame-causal-step"},
+  "related": ["agent-blame-attribution", "view-vtm-agent-blame", "flow-vtm-ask-why"]
+}

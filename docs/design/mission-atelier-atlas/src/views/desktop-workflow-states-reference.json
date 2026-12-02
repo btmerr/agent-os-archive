@@ -1,0 +1,25 @@
+{
+  "id": "view-desktop-workflow-states-reference",
+  "kind": "view",
+  "name": "Desktop · Workflow states",
+  "band": "views",
+  "order": -214,
+  "description": "Focused decision, code result, visual result, and return-to-Work states without operational clutter.",
+  "variants": ["Four-screen storyboard"],
+  "surfaces": ["web"],
+  "states": ["ready", "settled"],
+  "dimensions": "1536 × 1024",
+  "figma_node": "94:6",
+  "figma_nodes": [
+    { "label": "Desktop all states", "node": "94:6" },
+    { "label": "iPad review", "node": "94:253" }
+  ],
+  "implementation_path": "agentos/web/",
+  "runtime_status": "Published design reference. Web and native surfaces have scoped retained proof in docs/design/work-web-proof/ and docs/design/ios-proof/current/manifest.json. These captures do not establish complete design parity or current live behavior.",
+  "preview": {
+    "type": "reference-image",
+    "src": "../work-canvas-builds/references/desktop-workflow-states.png",
+    "alt": "Desktop workflow state storyboard"
+  },
+  "related": ["view-desktop-product-surfaces-reference", "view-iphone-workflow-states-reference"]
+}

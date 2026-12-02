@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+.DS_Store
+.agents/
+
+# Gate output is a working artifact, never a repository file (swept in
+# accidentally by a hand-merge, 2026-07-31).
+gate*.log

@@ -1,0 +1,92 @@
+{
+  "integrity": {
+    "age_seconds": 0.051,
+    "available": true,
+    "chain_healthy": true,
+    "checked_count": 4,
+    "current_token": [
+      26,
+      4,
+      3
+    ],
+    "evidence_claim": {
+      "chain_healthy": true,
+      "level": "locally-integrity-checked"
+    },
+    "first_break": null,
+    "grandfathered_count": 0,
+    "observation_only": true,
+    "reason": null,
+    "scope": "workspace",
+    "stale": false,
+    "verified_at": "2026-11-20 04:08:16.801234-08",
+    "verified_token": [
+      26,
+      4,
+      3
+    ]
+  },
+  "missions": [
+    {
+      "admission": {
+        "entered_at": null,
+        "holder_ref": null,
+        "kind": "immediate",
+        "position": null,
+        "provisional": false,
+        "reason": null,
+        "status": "immediate",
+        "wait_age_seconds": 0
+      },
+      "blocked_reason": null,
+      "decision_id": null,
+      "displayed_state": "RUNNING",
+      "engine": "codex",
+      "event_count": 0,
+      "execution_host": "local",
+      "execution_role": {
+        "description": "Build and verify the approved product or code change.",
+        "digest": "sha256:8c4ae44c57fa0682cf4a04753ffe5ccd3ae3f519ecb9e8960a5575ebea9d91d6",
+        "id": "implementer",
+        "instructions": "Implement the complete approved outcome directly. Preserve existing behavior outside scope, use the repository's established patterns, verify the result, and commit coherent changes.",
+        "label": "Implementer",
+        "phase": "execution",
+        "version": "1"
+      },
+      "goal": "prove native clients decode the agent payloads",
+      "host_context": {
+        "engine": "codex",
+        "failure": null,
+        "host": "local",
+        "parked": false,
+        "pool": "local/codex"
+      },
+      "merged": false,
+      "mission_id": "mission-ios-contract",
+      "mission_ref": {
+        "id": "mission-ios-contract",
+        "label": "prove native clients decode the agent payloads",
+        "type": "Mission"
+      },
+      "recovery_hint": {
+        "reason": "No recovery action is required for the current mission state.",
+        "recommended_action": null
+      },
+      "repository": {
+        "root": "/work/repo",
+        "slug": "acme/repo"
+      },
+      "state": "RUNNING",
+      "superseded_by": null,
+      "updated_at": "2026-11-20T12:08:16.740126+00:00"
+    }
+  ],
+  "pagination": {
+    "has_more": false,
+    "limit": 50,
+    "next_cursor": null,
+    "returned": 1,
+    "total": 1,
+    "truncated": false
+  }
+}

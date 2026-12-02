@@ -1,0 +1,1 @@
+{"id":"mission-status","kind":"component","name":"Mission Status","band":"orientation","figma_node":"10:12","description":"Text-and-shape state token for Ready, Running, Recovery, and Settled records.","variants":["Ready","Running","Recovery","Settled"],"surfaces":["shared"],"states":["ready","running","recovery","settled"],"related":["mission-header","schema-status"]}

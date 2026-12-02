@@ -1,0 +1,111 @@
+name: AgentOS
+options:
+  bundleIdPrefix: com.btm
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Signing.xcconfig
+  Release: Signing.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: "YES"
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    GENERATE_INFOPLIST_FILE: "YES"
+    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "0.1.0"
+targets:
+  AgentOS:
+    type: application
+    platform: iOS
+    sources: [AgentOS]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.btm.agentos
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_CFBundleDisplayName: "Agent OS"
+        INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait"
+    info:
+      path: AgentOS/Info.plist
+      properties:
+        CFBundleURLTypes:
+          - CFBundleURLName: com.btm.agentos.links
+            CFBundleURLSchemes: [agentos]
+        UIAppFonts:
+          - CommitMonoV142-400Regular.otf
+          - CommitMonoV142-700Regular.otf
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        "UISupportedInterfaceOrientations~ipad":
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        AgentOSAPNsEnabled: "$(AGENTOS_ENABLE_APNS)"
+        AgentOSAPNsEnvironment: "$(AGENTOS_APNS_ENVIRONMENT)"
+  AgentOSUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [AgentOSUITests]
+    dependencies:
+      - target: AgentOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.btm.agentos.uitests
+        TEST_TARGET_NAME: AgentOS
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+  # Logic-only: decodes deterministic JSON fixtures through the real agent and
+  # Product Codable models and exercises the real namespace-aware transport.
+  # No dependency on target AgentOS
+  # and no TEST_HOST, so this never launches the app or a UI-automation host —
+  # tools/verify_ios_contract.py runs it with `-only-testing:AgentOSContractTests`.
+  AgentOSContractTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: AgentOSContractTests/ContractDecodeTests.swift
+      - path: AgentOSContractTests/Fixtures/missions_valid.json
+      - path: AgentOSContractTests/Fixtures/missions_shape_broken.json
+      - path: AgentOSContractTests/Fixtures/decisions_valid.json
+      - path: AgentOSContractTests/Fixtures/decisions_shape_broken.json
+      - path: AgentOS/Models/Models.swift
+      - path: AgentOS/Models/Format.swift
+      - path: AgentOSContractTests/Fixtures/review_threads.json
+      - path: AgentOS/Models/BuildReviewModels.swift
+      - path: AgentOS/Models/ProductModels.swift
+      - path: AgentOS/Models/NotificationPreferences.swift
+      - path: AgentOS/API/APIClient.swift
+      - path: AgentOS/API/MutationKeys.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.btm.agentos.contracttests
+        # XCTestCase's Objective-C initializers are nonisolated; the project's
+        # MainActor default would conflict with them. The decoded models stay
+        # explicitly `nonisolated` in Models.swift regardless of this target
+        # setting, so it doesn't weaken the actor-isolation proof below.
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+schemes:
+  AgentOS:
+    build:
+      targets: { AgentOS: all }
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - AgentOSUITests
+  # A dedicated scheme so `xcodebuild test` never has to build AgentOS or
+  # AgentOSUITests: AgentOSContractTests carries no dependency on either, so
+  # this is the logic-only proof tools/verify_ios_contract.py runs — no app
+  # launch, no UI-automation host.
+  AgentOSContractTests:
+    build:
+      targets: { AgentOSContractTests: [test] }
+    test:
+      config: Debug
+      targets:
+        - AgentOSContractTests

@@ -1,0 +1,20 @@
+{
+  "id": "view-vtm-desktop-timeline",
+  "kind": "view",
+  "name": "Canvas · Desktop visual timeline",
+  "band": "views",
+  "order": -299,
+  "description": "Canvas keeps the visual result primary while a recognizable Version filmstrip and selected Known Good detail support recovery.",
+  "variants": ["Version 12 · Known Good selected"],
+  "surfaces": ["web"],
+  "states": ["ready"],
+  "dimensions": "1440 × 1024",
+  "figma_node": "158:132",
+  "runtime_status": "Design reference for the implemented browser vertical slice; see docs/design/visual-time-machine-agent-blame/feature-manifest.json for scope and retained proof. Exact element attribution and native capture/reproduction remain future work; this record is not a live-status verdict.",
+  "preview": {
+    "type": "reference-image",
+    "src": "../visual-time-machine-agent-blame/figma-proof/desktop-visual-timeline.png",
+    "alt": "Desktop Canvas with current visual, selected Known Good Version, and visual history filmstrip"
+  },
+  "related": ["visual-version-card", "visual-timeline-marker", "view-vtm-desktop-compare"]
+}

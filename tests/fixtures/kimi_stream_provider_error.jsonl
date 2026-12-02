@@ -1,0 +1,3 @@
+{"type":"system","subtype":"init","session_id":"redacted-session-k3-error","version":"0.27.0"}
+{"type":"error","session_id":"redacted-session-k3-error","error":{"type":"provider_error","message":"Provider rejected the recorded request"}}
+{"type":"result","session_id":"redacted-session-k3-error","is_error":true,"subtype":"provider_error","usage":{"input_tokens":9,"output_tokens":0,"total_tokens":9}}

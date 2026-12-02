@@ -1,0 +1,41 @@
+diff --git a/agentos/goal_acceptance.py b/agentos/goal_acceptance.py
+index a4948e62..aedfcdf7 100644
+--- a/agentos/goal_acceptance.py
++++ b/agentos/goal_acceptance.py
+@@ -70,7 +70,7 @@ def latest(brain, goal):
+ def enqueue(brain):
+     """Queue each exact Goal/merge pair once; sensing itself stays read-only."""
+     goal = brain._active_intent_node()
+-    if brain.jobs is None or goal is None:
++    if goal is None and brain.jobs is None:
+         return
+     contract = parse_goal_contract(goal.payload.get("statement", ""))
+     if not contract.acceptance or contract.findings:
+diff --git a/tests/test_doctor.py b/tests/test_doctor.py
+index 4d5fbf11..7987b72d 100644
+--- a/tests/test_doctor.py
++++ b/tests/test_doctor.py
+@@ -481,7 +481,8 @@ class DoctorCliPostureWarningTest(unittest.TestCase):
+         ):
+             code = cli.main(["doctor"])
+         self.assertEqual(code, 0)
+-        self.assertEqual(stderr.getvalue(), "")
++        self.assertNotIn(
++            "process-local doctor lacks bootstrap-only env keys", stderr.getvalue())
+         self.assertEqual(
+             diagnose_kwargs.get("posture_provenance"),
+             POSTURE_PROVENANCE_PROCESS_LOCAL_BOOTSTRAP,
+diff --git a/tests/test_goal_acceptance.py b/tests/test_goal_acceptance.py
+index 69f29e13..ea677b96 100644
+--- a/tests/test_goal_acceptance.py
++++ b/tests/test_goal_acceptance.py
+@@ -13,6 +13,9 @@ from tests.support import git, wait_until
+ 
+ 
+ class GoalAcceptanceTest(GraphCase):
++    def test_no_goal_needs_no_job_runner(self):
++        acceptance.enqueue(SimpleNamespace(_active_intent_node=lambda: None))
++
+     def setUp(self):
+         super().setUp()
+         self.repo = self.root / "repo"

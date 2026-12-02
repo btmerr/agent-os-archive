@@ -1,0 +1,333 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1600" viewBox="0 0 1920 1600" role="img" aria-labelledby="title desc">
+  <title id="title">Agent OS state machine, operating modes, and control methods</title>
+  <desc id="desc">A system map of Agent OS showing entry surfaces, digest-bound approval, guarded and fast assurance lanes, the thirteen canonical Mission states, recovery doors, final states, and append-only authority.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07101d"/>
+      <stop offset="0.55" stop-color="#0a1424"/>
+      <stop offset="1" stop-color="#08111f"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.2" cy="0.05" r="0.65">
+      <stop offset="0" stop-color="#3757d6" stop-opacity="0.23"/>
+      <stop offset="1" stop-color="#3757d6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.95" cy="0.55" r="0.55">
+      <stop offset="0" stop-color="#1eb8a7" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#1eb8a7" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#b6c7e3" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#02050a" flood-opacity="0.34"/>
+    </filter>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#6f8fbd"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#7ea2ff"/>
+    </marker>
+    <marker id="arrowMint" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#54d6b7"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#f2bb68"/>
+    </marker>
+    <style>
+      text { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .eyebrow { fill:#83a2d2; font-size:14px; font-weight:700; letter-spacing:2.2px; }
+      .title { fill:#f3f7ff; font-size:48px; font-weight:720; letter-spacing:-1.5px; }
+      .subtitle { fill:#a7b6cc; font-size:19px; font-weight:420; }
+      .panel { fill:#0d192b; fill-opacity:0.94; stroke:#263954; stroke-width:1.2; }
+      .panelTitle { fill:#dce7f7; font-size:20px; font-weight:680; letter-spacing:-0.2px; }
+      .panelNote { fill:#8498b5; font-size:13px; }
+      .card { fill:#111f34; stroke:#2c4262; stroke-width:1.1; }
+      .cardStrong { fill:#13243b; stroke:#42628e; stroke-width:1.2; }
+      .cardTitle { fill:#eef4ff; font-size:17px; font-weight:670; }
+      .body { fill:#a9b9cf; font-size:14px; }
+      .small { fill:#8195b2; font-size:12.5px; }
+      .mono { font-family:"SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+      .pillText { fill:#d8e5f8; font-size:12px; font-weight:650; letter-spacing:0.2px; }
+      .stateName { fill:#f6f8fc; font-size:15px; font-weight:750; letter-spacing:0.4px; }
+      .stateHint { fill:#8fa4c0; font-size:11.5px; }
+      .edgeLabel { fill:#8399b8; font-size:11px; font-family:"SFMono-Regular", Consolas, monospace; }
+      .sectionNo { fill:#5f7ba7; font-size:12px; font-weight:800; letter-spacing:1.8px; }
+      .rule { stroke:#314966; stroke-width:1; }
+    </style>
+  </defs>
+
+  <rect width="1920" height="1600" fill="url(#bg)"/>
+  <rect width="1920" height="1600" fill="url(#glowA)"/>
+  <rect width="1920" height="1600" fill="url(#glowB)"/>
+  <rect width="1920" height="1600" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <g transform="translate(72 62)">
+    <text class="eyebrow" y="0">AGENT OS · VERIFIED CHANGE CONTROL</text>
+    <text class="title" y="62">From intent to an exact, reviewable change</text>
+    <text class="subtitle" y="102">One authority model. Two assurance lanes. Every state change leaves durable evidence.</text>
+  </g>
+  <g transform="translate(1350 54)">
+    <rect x="0" y="0" width="144" height="34" rx="17" fill="#132542" stroke="#35527d"/>
+    <text class="pillText" x="72" y="22" text-anchor="middle">13 STATES</text>
+    <rect x="154" y="0" width="166" height="34" rx="17" fill="#102a2b" stroke="#28635d"/>
+    <text class="pillText" x="237" y="22" text-anchor="middle">55 LEGAL EDGES</text>
+    <rect x="330" y="0" width="160" height="34" rx="17" fill="#2c2417" stroke="#6c5330"/>
+    <text class="pillText" x="410" y="22" text-anchor="middle">35 TRIGGERS</text>
+    <text class="small mono" x="490" y="62" text-anchor="end">audited from origin/main · c137aa14c81c</text>
+  </g>
+
+  <!-- 01 Enter and steer -->
+  <g filter="url(#shadow)">
+    <rect class="panel" x="60" y="188" width="1800" height="260" rx="24"/>
+  </g>
+  <text class="sectionNo" x="92" y="225">01 · ENTER &amp; STEER</text>
+  <text class="panelTitle" x="92" y="254">Many surfaces, one Mission authority</text>
+  <text class="panelNote" x="1828" y="236" text-anchor="end">Reads never advance a Mission.</text>
+
+  <g transform="translate(92 278)">
+    <rect class="card" width="390" height="126" rx="16"/>
+    <circle cx="30" cy="29" r="10" fill="#7ea2ff" opacity="0.9"/>
+    <text class="cardTitle" x="50" y="35">Product method</text>
+    <text class="body" x="24" y="64">Work / Backlog → queued Idea → Oracle planning</text>
+    <text class="body" x="24" y="84">→ digest-bound Mission at <tspan class="mono" fill="#c8d8ef">SPEC_READY</tspan></text>
+    <rect x="24" y="102" width="122" height="18" rx="9" fill="#172d4c"/>
+    <text class="small" x="85" y="115" text-anchor="middle">web · iOS</text>
+  </g>
+  <g transform="translate(510 278)">
+    <rect class="card" width="390" height="126" rx="16"/>
+    <circle cx="30" cy="29" r="10" fill="#54d6b7" opacity="0.9"/>
+    <text class="cardTitle" x="50" y="35">Direct specification</text>
+    <text class="body" x="24" y="64"><tspan class="mono">submit_spec</tspan> validates a complete owner spec.</text>
+    <text class="body" x="24" y="84">It re-observes the repository and skips Oracle.</text>
+    <rect x="24" y="102" width="148" height="18" rx="9" fill="#153638"/>
+    <text class="small" x="98" y="115" text-anchor="middle">no model turn</text>
+  </g>
+  <g transform="translate(928 278)">
+    <rect class="card" width="390" height="126" rx="16"/>
+    <circle cx="30" cy="29" r="10" fill="#b99aff" opacity="0.9"/>
+    <text class="cardTitle" x="50" y="35">Control methods</text>
+    <text class="body" x="24" y="64">Agent API · MCP · TUI · terminal cockpit</text>
+    <text class="body" x="24" y="84">call the same service commands and Decisions.</text>
+    <rect x="24" y="102" width="184" height="18" rx="9" fill="#2a2244"/>
+    <text class="small" x="116" y="115" text-anchor="middle">transport, not authority</text>
+  </g>
+  <g transform="translate(1346 278)">
+    <rect class="card" width="422" height="126" rx="16"/>
+    <circle cx="30" cy="29" r="10" fill="#f2bb68" opacity="0.95"/>
+    <text class="cardTitle" x="50" y="35">Brain team · off by default</text>
+    <text class="body" x="24" y="64">Assistant answers only. Operator owns one scoped</text>
+    <text class="body" x="24" y="84">assignment; privileged proposals open a Decision.</text>
+    <rect x="24" y="102" width="168" height="18" rx="9" fill="#352a19"/>
+    <text class="small" x="108" y="115" text-anchor="middle">brain.enabled = false</text>
+  </g>
+
+  <path d="M286 410V426H1557V410" fill="none" stroke="#47678f" stroke-width="1.4"/>
+  <rect x="708" y="412" width="504" height="30" rx="15" fill="#172946" stroke="#395980"/>
+  <text class="pillText" x="960" y="432" text-anchor="middle">MISSION LIFECYCLE WRITES → MISSION SERVICE → WORKFLOW REDUCER</text>
+
+  <!-- 02 Assurance pin -->
+  <g filter="url(#shadow)">
+    <rect class="panel" x="60" y="476" width="1800" height="282" rx="24"/>
+  </g>
+  <text class="sectionNo" x="92" y="513">02 · PIN ASSURANCE AT APPROVAL</text>
+  <text class="panelTitle" x="92" y="542">The approval Answer freezes the lane for every retry and resume</text>
+
+  <g transform="translate(92 565)">
+    <rect class="cardStrong" width="420" height="142" rx="17"/>
+    <text class="eyebrow" x="24" y="29" style="font-size:11px">COMMON GATE · BOTH LANES</text>
+    <text class="cardTitle" x="24" y="59">Digest + base + blocking preflight</text>
+    <text class="body" x="24" y="86">Approval binds the exact spec and base commit.</text>
+    <text class="body" x="24" y="107">Command shape, lane gaps, and containment</text>
+    <text class="body" x="24" y="128">hazards are checked before <tspan class="mono" fill="#d7e5fa">APPROVED</tspan>.</text>
+  </g>
+
+  <path d="M512 636H580" fill="none" stroke="#7ea2ff" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <g transform="translate(600 547)">
+    <rect class="card" width="504" height="160" rx="18" stroke="#5e7fc1"/>
+    <rect x="0" y="0" width="504" height="5" rx="3" fill="#7ea2ff"/>
+    <text class="eyebrow" x="24" y="32" style="font-size:11px">GUARDED · DEFAULT</text>
+    <text class="cardTitle" x="24" y="63">Full mission assurance</text>
+    <text class="body" x="24" y="91">Contained verification → exact candidate identity →</text>
+    <text class="body" x="24" y="113">binding review, independence-first → draft delivery.</text>
+    <rect x="24" y="126" width="176" height="21" rx="10.5" fill="#172d4c"/>
+    <text class="small" x="112" y="141" text-anchor="middle">all guarded paths</text>
+  </g>
+
+  <path d="M512 690V714H1170V690" fill="none" stroke="#54d6b7" stroke-width="1.8" marker-end="url(#arrowMint)"/>
+  <rect x="760" y="703" width="184" height="19" rx="9.5" fill="#153638"/>
+  <text class="small" x="852" y="717" text-anchor="middle">or · only when fast-eligible</text>
+  <g transform="translate(1190 547)">
+    <rect class="card" width="578" height="160" rx="18" stroke="#34776d"/>
+    <rect x="0" y="0" width="578" height="5" rx="3" fill="#54d6b7"/>
+    <text class="eyebrow" x="24" y="32" style="font-size:11px">FAST · ONLY OUTSIDE GUARDED PATHS</text>
+    <text class="cardTitle" x="24" y="63">Contained execution, reduced mission checks</text>
+    <text class="body" x="24" y="91">Records skipped Evidence, then bypasses mission</text>
+    <text class="body" x="24" y="113">verification and binding review. Delivery stays draft.</text>
+    <rect x="24" y="126" width="238" height="21" rx="10.5" fill="#153638"/>
+    <text class="small" x="143" y="141" text-anchor="middle">deploy gate still always runs</text>
+  </g>
+  <rect x="92" y="729" width="1676" height="22" rx="11" fill="#0c2230" stroke="#284a5e"/>
+  <text class="small" x="930" y="744" text-anchor="middle">Shared floors: write containment · immutable approval · append-only history · exact delivery identity · unconditional continuous-deploy gate</text>
+
+  <!-- 03 Canonical state machine -->
+  <g filter="url(#shadow)">
+    <rect class="panel" x="60" y="786" width="1800" height="420" rx="24"/>
+  </g>
+  <text class="sectionNo" x="92" y="823">03 · CANONICAL MISSION STATE MACHINE</text>
+  <text class="panelTitle" x="92" y="852">The reducer owns these 13 states; product labels are projections</text>
+  <g transform="translate(1540 808)">
+    <line x1="0" y1="8" x2="42" y2="8" stroke="#7ea2ff" stroke-width="2" marker-end="url(#arrowBlue)"/>
+    <text class="small" x="52" y="12">common path</text>
+    <line x1="142" y1="8" x2="184" y2="8" stroke="#f2bb68" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrowAmber)"/>
+    <text class="small" x="194" y="12">side path</text>
+  </g>
+
+  <!-- Main path arrows -->
+  <g fill="none" stroke="#7ea2ff" stroke-width="2.2" marker-end="url(#arrowBlue)">
+    <path d="M288 934H331"/><path d="M533 934H576"/><path d="M778 934H821"/>
+    <path d="M1023 934H1066"/><path d="M1268 934H1311"/><path d="M1513 934H1556"/>
+  </g>
+  <g class="edgeLabel" text-anchor="middle" style="font-size:9px">
+    <text x="310" y="918">approve</text><text x="555" y="918">launch</text>
+    <text x="800" y="918">verify</text><text x="1045" y="918">review</text>
+    <text x="1290" y="918">deliver</text><text x="1535" y="918">merge</text>
+  </g>
+
+  <!-- Main state cards -->
+  <g transform="translate(86 884)">
+    <rect class="cardStrong" width="202" height="94" rx="15"/>
+    <rect width="202" height="5" rx="3" fill="#b99aff"/>
+    <text class="stateName mono" x="101" y="41" text-anchor="middle">SPEC_READY</text>
+    <text class="stateHint" x="101" y="66" text-anchor="middle">approval Decision open</text>
+  </g>
+  <g transform="translate(331 884)">
+    <rect class="cardStrong" width="202" height="94" rx="15"/>
+    <rect width="202" height="5" rx="3" fill="#7ea2ff"/>
+    <text class="stateName mono" x="101" y="41" text-anchor="middle">APPROVED</text>
+    <text class="stateHint" x="101" y="66" text-anchor="middle">queued / admission-ready</text>
+  </g>
+  <g transform="translate(576 884)">
+    <rect class="cardStrong" width="202" height="94" rx="15"/>
+    <rect width="202" height="5" rx="3" fill="#7ea2ff"/>
+    <text class="stateName mono" x="101" y="41" text-anchor="middle">RUNNING</text>
+    <text class="stateHint" x="101" y="66" text-anchor="middle">executor owns a worktree</text>
+  </g>
+  <g transform="translate(821 884)">
+    <rect class="cardStrong" width="202" height="94" rx="15"/>
+    <rect width="202" height="5" rx="3" fill="#7ea2ff"/>
+    <text class="stateName mono" x="101" y="41" text-anchor="middle">VERIFYING</text>
+    <text class="stateHint" x="101" y="66" text-anchor="middle">candidate + Evidence bound</text>
+  </g>
+  <g transform="translate(1066 884)">
+    <rect class="cardStrong" width="202" height="94" rx="15"/>
+    <rect width="202" height="5" rx="3" fill="#7ea2ff"/>
+    <text class="stateName mono" x="101" y="41" text-anchor="middle">REVIEWING</text>
+    <text class="stateHint" x="101" y="66" text-anchor="middle">binding review or fast skip</text>
+  </g>
+  <g transform="translate(1311 884)">
+    <rect class="cardStrong" width="202" height="94" rx="15"/>
+    <rect width="202" height="5" rx="3" fill="#54d6b7"/>
+    <text class="stateName mono" x="101" y="41" text-anchor="middle">DRAFT_READY</text>
+    <text class="stateHint" x="101" y="66" text-anchor="middle">draft PR recorded</text>
+  </g>
+  <g transform="translate(1556 884)">
+    <rect width="218" height="94" rx="15" fill="#102b2b" stroke="#37786c" stroke-width="1.2"/>
+    <rect width="218" height="5" rx="3" fill="#54d6b7"/>
+    <text class="stateName mono" x="109" y="41" text-anchor="middle">MERGED</text>
+    <text class="stateHint" x="109" y="66" text-anchor="middle">final · merge Receipt exists</text>
+  </g>
+
+  <!-- Side states -->
+  <path d="M922 978V1007" fill="none" stroke="#54d6b7" stroke-width="2" marker-end="url(#arrowMint)"/>
+  <text class="edgeLabel" x="935" y="998">already_satisfied</text>
+  <g transform="translate(794 1013)">
+    <rect width="256" height="104" rx="15" fill="#102b2b" stroke="#37786c"/>
+    <text class="stateName mono" x="128" y="39" text-anchor="middle">ALREADY_SATISFIED</text>
+    <text class="stateHint" x="128" y="63" text-anchor="middle">final · approved base proved enough</text>
+    <text class="stateHint" x="128" y="83" text-anchor="middle">no candidate or PR fabricated</text>
+  </g>
+
+  <path d="M1167 978V1007" fill="none" stroke="#f2bb68" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrowAmber)"/>
+  <g transform="translate(1072 1013)">
+    <rect width="190" height="104" rx="15" fill="#2b2418" stroke="#765831"/>
+    <text class="stateName mono" x="95" y="39" text-anchor="middle">WAITING</text>
+    <text class="stateHint" x="95" y="63" text-anchor="middle">amendment or delivery wait</text>
+    <text class="stateHint" x="95" y="83" text-anchor="middle">Decision / observation resumes</text>
+  </g>
+
+  <path d="M1412 978V1007" fill="none" stroke="#ef7c8e" stroke-width="2" marker-end="url(#arrow)"/>
+  <g transform="translate(1284 1013)">
+    <rect width="256" height="104" rx="15" fill="#2a1922" stroke="#7a3f55"/>
+    <text class="stateName mono" x="128" y="39" text-anchor="middle">RECOMPOSE_BLOCKED</text>
+    <text class="stateHint" x="128" y="63" text-anchor="middle">merge-time reverify stayed red</text>
+    <text class="stateHint" x="128" y="83" text-anchor="middle">retry_pipeline → DRAFT_READY</text>
+  </g>
+
+  <path d="M1540 1065H1556" fill="none" stroke="#7789a3" stroke-width="2" marker-end="url(#arrow)"/>
+  <text class="edgeLabel" x="1548" y="1053" text-anchor="middle" style="font-size:9px">cancel</text>
+  <g transform="translate(1562 1013)">
+    <rect width="212" height="104" rx="15" fill="#18202d" stroke="#46546a"/>
+    <text class="stateName mono" x="106" y="39" text-anchor="middle">CANCELLED</text>
+    <text class="stateHint" x="106" y="63" text-anchor="middle">final · closed or stopped</text>
+    <text class="stateHint" x="106" y="83" text-anchor="middle">with lineage: display SUPERSEDED</text>
+  </g>
+
+  <path d="M677 978V1107" fill="none" stroke="#ef7c8e" stroke-width="1.7" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+  <text class="edgeLabel" x="660" y="1098" text-anchor="end">fault → recovery rail</text>
+  <rect x="86" y="1140" width="1688" height="42" rx="12" fill="#101c2e" stroke="#293d59"/>
+  <text class="small" x="930" y="1166" text-anchor="middle">The visual shows the operating paths. The companion ledger lists all 55 legal state pairs, including retries, self-records, and historical replay edges.</text>
+
+  <!-- 04 Recovery and terminal law -->
+  <g filter="url(#shadow)">
+    <rect class="panel" x="60" y="1234" width="1800" height="242" rx="24"/>
+  </g>
+  <text class="sectionNo" x="92" y="1271">04 · EXPLICIT RECOVERY &amp; TERMINAL LAW</text>
+  <text class="panelTitle" x="92" y="1300">Automation records the problem; a legal command chooses the next effort</text>
+
+  <g transform="translate(92 1323)">
+    <rect class="card" width="345" height="116" rx="16" stroke="#844257"/>
+    <text class="cardTitle mono" x="22" y="34">FAILED</text>
+    <text class="body" x="22" y="61">Provider, check, or review failure.</text>
+    <text class="body" x="22" y="83">Server eligibility selects retry_run,</text>
+    <text class="body" x="22" y="103">retry_pipeline, or no executable door.</text>
+  </g>
+  <g transform="translate(461 1323)">
+    <rect class="card" width="370" height="116" rx="16" stroke="#844257"/>
+    <text class="cardTitle mono" x="22" y="34">RECOVERY_REQUIRED</text>
+    <text class="body" x="22" y="61">Identity, containment, launch, or delivery</text>
+    <text class="body" x="22" y="83">machinery needs an explicit recovery choice.</text>
+    <text class="body" x="22" y="103">Any candidate material is retained.</text>
+  </g>
+  <g transform="translate(855 1323)">
+    <rect class="card" width="418" height="116" rx="16" stroke="#6b568f"/>
+    <text class="cardTitle" x="22" y="34">Six command triggers</text>
+    <text class="body mono" x="22" y="61" style="font-size:12px">approve · amendment_approved · amendment_rejected</text>
+    <text class="body mono" x="22" y="83">retry_run · retry_pipeline · cancel</text>
+    <text class="small" x="22" y="105">The other 29 triggers are observed facts.</text>
+  </g>
+  <g transform="translate(1297 1323)">
+    <rect width="477" height="116" rx="16" fill="#10262b" stroke="#326a63"/>
+    <text class="cardTitle" x="22" y="34">Final means final</text>
+    <text class="body mono" x="22" y="61" style="font-size:12px">MERGED · ALREADY_SATISFIED · CANCELLED</text>
+    <text class="body" x="22" y="83">have no outgoing transition. Corrections create a new</text>
+    <text class="body" x="22" y="103">or superseding Mission; they never resurrect history.</text>
+  </g>
+
+  <!-- Authority rail -->
+  <rect x="60" y="1504" width="1800" height="58" rx="18" fill="#111f33" stroke="#324b6c"/>
+  <circle cx="92" cy="1533" r="8" fill="#7ea2ff" filter="url(#softGlow)"/>
+  <text class="pillText" x="116" y="1538">OBSERVED STATE + VERSION</text>
+  <path d="M302 1533H360" stroke="#6f8fbd" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text class="pillText" x="386" y="1538">ONE TRANSACTION: STATE + EVENT + EFFECT INTENTS</text>
+  <path d="M785 1533H843" stroke="#6f8fbd" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text class="pillText" x="869" y="1538">APPEND-ONLY GRAPH</text>
+  <path d="M1046 1533H1104" stroke="#6f8fbd" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text class="pillText" x="1130" y="1538">WORK · BUILDS · LIBRARY · HISTORY</text>
+  <text class="small mono" x="1828" y="1538" text-anchor="end">CAS refuses stale writers</text>
+  <text class="small" x="960" y="1587" text-anchor="middle">Current runtime: thin API plane + unconditional worker plane. Owner-managed remote hosts can execute; verification evidence is still local and non-Darwin verification fails closed.</text>
+</svg>

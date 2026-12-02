@@ -1,0 +1,224 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "a107f1d6af1a493eb01e59f67cd8278fd26aa1ca",
+  "scope_note": "Supplementary source-purpose review with explicit per-file read ranges. No runtime or passing-test claim.",
+  "records": [
+    {
+      "path": "agentos/engine_score.py",
+      "kind": "module",
+      "lifecycle": "Advisory engine-quality measurement.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Combine recency-weighted per-mission quality evidence into pooled/shrunk engine macro-class scores without selecting a route.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/bundles.py",
+          "note": "Collects mission evidence neighborhoods before deriving score observations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/engine_score.py",
+          "symbol": "score_from_observations; build_score_table; observations_from_graph",
+          "note": "AST inventory and excerpts; ranges [[200, 237], [352, 396]]. Combine recency-weighted per-mission quality evidence into pooled/shrunk engine macro-class scores without selecting a route."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live state were invoked.",
+        "Read scope: AST inventory and excerpts [[200, 237], [352, 396]]. Other bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "ff39254ddd318f978bb65ec05a434315ef70361aa51b6e7a61f40ee2f267703a",
+        "meaning_sha256": "82fe6f91b3e6203744a80217a64716030104bbf0d31fceb48fc7591dfa6d6131",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/execution_contract.py",
+      "kind": "module",
+      "lifecycle": "Execution wire validation and candidate reconstruction.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Validate closed worker wire records and exact digest links, with explicit helpers for reconstructing and verifying retained candidate artifacts.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/manifest.py",
+          "note": "Reuses committed manifest validation for candidate identity checks."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/execution_contract.py",
+          "symbol": "JobEnvelope.from_dict; reconstruct_candidate",
+          "note": "AST inventory and excerpts; ranges [[326, 381], [1042, 1091]]. Validate closed worker wire records and exact digest links, with explicit helpers for reconstructing and verifying retained candidate artifacts."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live state were invoked.",
+        "Read scope: AST inventory and excerpts [[326, 381], [1042, 1091]]. Other bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "a8452cedf5f81adfc1a20e6b8625090e60a53f24ae384c92fec33ab5c8e97cd5",
+        "meaning_sha256": "576fa92aa39d55562bfeb85f1b41c2a4c84121f2cc6c1a07e1fcb69431d620c8",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/feature_registry.py",
+      "kind": "module",
+      "lifecycle": "Descriptive feature registry and documentation source.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Declare feature/module/proof/document relationships and a dated roadmap audit; validate registry references without treating location as feature acceptance.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/architecture_modules.json",
+          "note": "Reads canonical module paths to check feature claims and the explicit unclaimed baseline."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/feature_registry.py",
+          "symbol": "Feature; FEATURES; verify_registry",
+          "note": "AST inventory and excerpts; ranges [[72, 125], [535, 557]]. Declare feature/module/proof/document relationships and a dated roadmap audit; validate registry references without treating location as feature acceptance."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, provider calls or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[72, 125], [535, 557]]. Unselected bodies/registry entries were indexed or structurally parsed, not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "635d2ace72c8c6e8790766338720d9b54179b0235172b05cb239ede02ab60027",
+        "meaning_sha256": "c46824d20df955ed385073ff3fb61f93e45feda3fe57d1280c4ff0a709896309",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/gate_contracts.json",
+      "kind": "data",
+      "lifecycle": "Corrective planning rule data.",
+      "meaning_source": "catalog",
+      "supporting_role": "Map recognized failure strings to checked-in remedy text; the catalog itself executes no command or approval.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/corrective_replan.py",
+          "note": "load_contracts reads signatures/remedies and match_failure selects an unambiguous contract."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/gate_contracts.json",
+          "symbol": "contract_version; gates",
+          "note": "full; ranges [[1, 154]]. Map recognized failure strings to checked-in remedy text; the catalog itself executes no command or approval."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, provider calls or live actions were executed.",
+        "Read scope: full [[1, 154]]. Unselected bodies/registry entries were indexed or structurally parsed, not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "19f20786ac1e1d689cfee4dba056a7c4dab2c8b73706ae070c47804b880f9421",
+        "meaning_sha256": "ca4365b18dc16fef7fdf33cf0b381086990f4d4841065df174a8415b25fec10f",
+        "evidence_sha256": {}
+      },
+      "purpose": "Define versioned TEACH-1 gate failure signatures, existing enforcement references, bounded corrective remedies and planning activation guidance.",
+      "owner": "planning",
+      "proofs": [
+        "test_gate_contracts",
+        "test_recovery_actions"
+      ]
+    },
+    {
+      "path": "agentos/gate_reissue.py",
+      "kind": "module",
+      "lifecycle": "Native planning recovery after landing-gate drift.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Queue lineage-bounded gate corrective/reissue replies and separately refresh unapproved specs when observed main changed their writable scope.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/project_graph.py",
+          "note": "SPEC_READY refresh uses native reply jobs only for a project graph."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/gate_reissue.py",
+          "symbol": "_queue; queue; correct; refresh_stale_specs",
+          "note": "AST inventory and excerpts; ranges [[478, 545], [679, 701]]. Queue lineage-bounded gate corrective/reissue replies and separately refresh unapproved specs when observed main changed their writable scope."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, provider calls or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[478, 545], [679, 701]]. Unselected bodies/registry entries were indexed or structurally parsed, not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "3601001566fe77edb915cc99c4295869aec1dbc87dc1c74f6be97328341b37e4",
+        "meaning_sha256": "e0e17b0a908020203b0f090b85091ba8d35fc1c0e65ab8f65509d9f4bb8b06f5",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/idea_queue.py",
+      "kind": "module",
+      "lifecycle": "Idea lifecycle mutations and queue views.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Own append-only Idea revisions, queue reads and retirement under current planning and Mission claim guards.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_delegation.py",
+          "note": "Queue creation validates delegated dependencies before recording an Idea."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/idea_queue.py",
+          "symbol": "IdeaQueue.queue; IdeaQueue.retire",
+          "note": "AST inventory and excerpts; ranges [[102, 144], [439, 469]]. Own append-only Idea revisions, queue reads and retirement under current planning and Mission claim guards."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live state were invoked.",
+        "Read scope: AST inventory and excerpts [[102, 144], [439, 469]]. Other bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "59ed7e59057d8d6cf30ad1876096b5608322685a28646cd13ef275ca43d33924",
+        "meaning_sha256": "651954c891a28ad8524288e4805e341c10c336d31903deada93fa5be1c9b164f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/instruction_experiments.py",
+      "kind": "module",
+      "lifecycle": "Opt-in offline instruction experiments.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Freeze an exact instruction paragraph change and compare alternating control/treatment replays in bounded offline containers.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/instruction_experiments.py",
+          "symbol": "prepare; run",
+          "note": "AST inventory and excerpts; ranges [[116, 164], [406, 431]]. Freeze an exact instruction paragraph change and compare alternating control/treatment replays in bounded offline containers."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live state were invoked.",
+        "Read scope: AST inventory and excerpts [[116, 164], [406, 431]]. Other bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "eb7e80bbc166661a95bb645385c501d4f9e4f0c031bf039bae17cb065984852c",
+        "meaning_sha256": "e8fe8bf49a5048644b528c52d492676dd1266c2b5796c78bb219d466f38a6eba",
+        "evidence_sha256": {}
+      }
+    }
+  ]
+}

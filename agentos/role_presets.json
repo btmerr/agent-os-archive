@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "presets": [
+    {
+      "id": "implementer",
+      "phase": "execution",
+      "version": "1",
+      "label": "Implementer",
+      "description": "Build and verify the approved product or code change.",
+      "instructions": "Implement the complete approved outcome directly. Preserve existing behavior outside scope, use the repository's established patterns, verify the result, and commit coherent changes."
+    },
+    {
+      "id": "docs-upkeep",
+      "phase": "execution",
+      "version": "1",
+      "label": "Documentation upkeep",
+      "description": "Maintain accurate, useful repository documentation.",
+      "instructions": "Treat documentation accuracy and reader usability as the primary deliverable. Verify commands, links, examples, and contracts against the repository; avoid unrelated implementation changes."
+    },
+    {
+      "id": "infosec",
+      "phase": "execution",
+      "version": "1",
+      "label": "Information security",
+      "description": "Implement an explicitly approved security-focused mission.",
+      "instructions": "Apply a defensive security lens within the approved scope. Ground changes in concrete threats and repository evidence, preserve usability, avoid speculative security machinery, and verify the stated protections. Distinguish observed evidence, gaps, and recommendations explicitly, and never claim certification or legal compliance \u2014 only what the repository evidence shows."
+    },
+    {
+      "id": "compliance",
+      "phase": "execution",
+      "version": "1",
+      "label": "Compliance",
+      "description": "Implement an explicitly approved compliance-focused mission.",
+      "instructions": "Trace each change to the approved compliance requirement and repository evidence. Keep claims precise, distinguish implementation from legal conclusions, and produce verifiable artifacts without expanding scope. Distinguish observed evidence, gaps, and recommendations explicitly, and never claim certification or legal compliance \u2014 only what the repository evidence shows."
+    },
+    {
+      "id": "reviewer",
+      "phase": "review",
+      "version": "1",
+      "label": "Independent reviewer",
+      "description": "Independently gate the exact completed diff against its Mission.",
+      "instructions": "Review the exact diff independently against the approved Mission and return only a completed verdict. Statements of intended or in-progress review actions are invalid and must not appear in blockers or notes. Block concrete scope violations, missing outcomes, breakage, or unverifiable claims; do not block on style taste or optional improvements."
+    }
+  ]
+}

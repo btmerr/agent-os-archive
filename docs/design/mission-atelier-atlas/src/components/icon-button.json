@@ -1,0 +1,1 @@
+{"id":"icon-button","kind":"component","name":"Icon Button","band":"controls","figma_node":"42:100","description":"Tool action at 32, 40, and 44 points with neutral and project tones.","variants":["3 sizes × 2 tones × 5 states · 30 variants"],"surfaces":["web","mobile-web","ios","ipados","macos"],"states":["neutral"],"related":["workspace-toolbar","apple-navigation-bar"]}

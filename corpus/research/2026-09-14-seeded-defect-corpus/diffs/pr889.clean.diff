@@ -1,0 +1,75 @@
+diff --git a/agentos/brain.py b/agentos/brain.py
+index 2e9db054..46acca17 100644
+--- a/agentos/brain.py
++++ b/agentos/brain.py
+@@ -1069,6 +1069,14 @@ class OperatorBrain:
+                 "current_standing_intent": current,
+                 "standing_intent": current}
+ 
++    def _start_approved(self, mission_id: str, approval: dict) -> dict:
++        try:
++            started = self.service.start_run(mission_id=mission_id)
++        except Exception as exc:
++            # Keep durable approval and report genuine continuation failures.
++            started = {"status": "failure", "error": str(exc)[:500]}
++        return {"approval": approval, "start": started}
++
+     def standing_intent(self) -> dict | None:
+         node = self._intent_node()
+         if node is None:
+@@ -3968,20 +3976,9 @@ class OperatorBrain:
+                     approve_args["goal_delegation"] = dict(goal_delegation)
+                 approval = self.service.approve(
+                     **approve_args)
+-                if proposal.get("advance_after_approval"):
+-                    try:
+-                        started = self.service.start_run(
+-                            mission_id=target["mission_id"])
+-                        result = {"approval": approval, "start": started}
+-                    except Exception as start_exc:
+-                        # Approval is already durable. Preserve that effect as
+-                        # success and expose the failed continuation honestly;
+-                        # the next observation can handle the APPROVED mission.
+-                        result = {
+-                            "approval": approval,
+-                            "start": {"status": "failure",
+-                                      "error": str(start_exc)[:500]},
+-                        }
++                if (proposal.get("advance_after_approval")
++                        and approval.get("state") == "APPROVED"):
++                    result = self._start_approved(target["mission_id"], approval)
+                 else:
+                     result = approval
+             elif action == "start_run":
+diff --git a/tests/test_brain.py b/tests/test_brain.py
+index 46f36e90..98bb6871 100644
+--- a/tests/test_brain.py
++++ b/tests/test_brain.py
+@@ -4538,6 +4538,27 @@ class SpecReadinessTest(unittest.TestCase):
+         brain._resume_authorization(decision)
+         self.assertEqual(len(service.calls), 2)
+ 
++    def test_approval_that_already_advanced_does_not_start_again(self):
++        for state in ("RUNNING", "VERIFYING", "REVIEWING", "MERGED"):
++            with self.subTest(state=state):
++                conversation, mission = self._spec_ready_pair()
++                brain, service, _ = self._brain_for_readiness(
++                    mission.id, conversation.id,
++                    {"ready": True, "advance_after_approval": True})
++                approval = {"state": state, "mission_id": mission.id,
++                            "run_id": "existing-run"}
++                service.approve = mock.Mock(return_value=approval)
++                service.start_run = mock.Mock(
++                    side_effect=AssertionError("duplicate start"))
++                waiting = brain.step()
++                self._authorize(self.graph.require(waiting["decision_id"]))
++                result = brain.step()
++                event = self.graph.require(result["event_id"])
++                self.assertEqual(event.payload["status"], "success")
++                self.assertNotEqual(event.payload.get("outcome"), "continuation_failed")
++                self.assertEqual(event.payload["result"], approval)
++                service.start_run.assert_not_called()
++
+     def test_approval_success_is_preserved_when_automatic_start_fails(self):
+         conversation = self.graph.put_node(
+             "Conversation", {"turns": [],

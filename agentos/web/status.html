@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Status — Agent OS</title>
+<style>
+/* Self-contained on purpose, matching brain.html: style.css belongs to the
+   cockpit app and is mid-replacement. Tokens mirror the family palette. */
+@font-face { font-family:"Commit Mono"; font-weight:400;
+  src:url("/fonts/CommitMono-400.woff2") format("woff2"); }
+@font-face { font-family:"Commit Mono"; font-weight:700;
+  src:url("/fonts/CommitMono-700.woff2") format("woff2"); }
+:root {
+  --bg:#f2efe6; --surface:#faf8f1; --well:#eae6d8;
+  --ink:#1e241f; --ink2:#4c584f; --ink3:#7d8a80;
+  --line:#d4cfbe; --rule:#bcb6a2;
+  --acc:#0a7046; --amber:#815a00; --red:#a63a2e;
+  --acc-soft:rgba(10,112,70,.09); --red-soft:rgba(166,58,46,.09);
+  --amber-soft:rgba(129,90,0,.10);
+  --mono:"Commit Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#0a0f0c; --surface:#0d1410; --well:#08100b;
+    --ink:#cde6d3; --ink2:#8fb39c; --ink3:#587a68;
+    --line:#1c2a21; --rule:#273b2f;
+    --acc:#2ee88a; --amber:#f0b45c; --red:#ff6f61;
+    --acc-soft:rgba(46,232,138,.08); --red-soft:rgba(255,111,97,.09);
+    --amber-soft:rgba(240,180,92,.10);
+  }
+}
+* { box-sizing:border-box; min-width:0; }
+body {
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--mono); font-size:13.5px; line-height:1.6;
+  min-height:100dvh;
+}
+header {
+  position:sticky; top:0; background:var(--bg); z-index:2;
+  padding:10px 16px 12px; border-bottom:1px solid var(--line);
+  display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;
+}
+header h1 { font-size:15px; margin:0; }
+header a { color:var(--ink3); text-decoration:none; font-size:12px; }
+header a:hover { color:var(--ink); }
+main { max-width:860px; margin:0 auto; padding:16px; }
+#verdict {
+  border:1px solid var(--line); border-radius:8px; padding:14px 16px;
+  margin-bottom:16px; font-weight:700; font-size:15px;
+  display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+}
+#verdict.ok  { background:var(--acc-soft); color:var(--acc); }
+#verdict.bad { background:var(--red-soft); color:var(--red); }
+#verdict.stale { background:var(--amber-soft); color:var(--amber); }
+#verdict small { font-weight:400; color:var(--ink2); }
+.grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:10px; margin-bottom:20px;
+}
+.card {
+  background:var(--surface); border:1px solid var(--line);
+  border-radius:8px; padding:10px 12px;
+}
+.card .name { color:var(--ink2); font-size:12px; }
+.card .state { font-weight:700; }
+.card.ok .state { color:var(--acc); }
+.card.bad .state { color:var(--red); }
+.card .detail {
+  color:var(--ink2); font-size:12px; margin-top:4px;
+  overflow-wrap:anywhere;
+}
+h2 {
+  font-size:12px; color:var(--ink3); text-transform:uppercase;
+  letter-spacing:.08em; margin:18px 0 8px;
+}
+table { width:100%; border-collapse:collapse; background:var(--surface);
+  border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+td { padding:7px 12px; border-top:1px solid var(--line);
+  vertical-align:top; }
+tr:first-child td { border-top:none; }
+td:first-child { color:var(--ink2); width:38%; }
+code { background:var(--well); padding:1px 5px; border-radius:4px; }
+footer {
+  color:var(--ink3); font-size:12px; max-width:860px;
+  margin:0 auto; padding:0 16px 24px;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Agent OS status</h1>
+  <a href="/">cockpit</a> <a href="/work">work</a> <a href="/brain">brain</a>
+  <a href="/settings">settings</a>
+</header>
+<main>
+  <div id="verdict">Loading…</div>
+  <div class="grid" id="conditions"></div>
+  <h2>Pipeline</h2>
+  <table id="pipeline"></table>
+</main>
+<footer>
+  Fed by the independent infrastructure watchdog
+  (<code>tools/infra_watchdog.py</code>, one tick every 2 minutes, outside
+  the server process). If this page will not load at all, the watchdog still
+  pages the phone directly.
+</footer>
+<script>
+const NAMES = {
+  serve_readiness: "Web + API serving",
+  front_door: "Front-door assets",
+  worker_heartbeat: "Worker heartbeat",
+  main_red_parked: "Main deployability",
+  silent_park: "Deploy pickup",
+  wedged_gate: "Test-gate liveness",
+  orphan_tests: "Stray processes",
+  low_disk: "Disk space",
+  flaky_modules: "Repeat-offender flaky tests",
+};
+const esc = (t) => { const d = document.createElement("div");
+  d.textContent = t == null ? "" : String(t); return d.innerHTML; };
+const ago = (s) => s == null ? "unknown"
+  : s < 90 ? `${Math.round(s)}s ago`
+  : s < 5400 ? `${Math.round(s / 60)} min ago`
+  : `${(s / 3600).toFixed(1)} h ago`;
+const short = (c) => c ? String(c).slice(0, 9) : "—";
+
+async function refresh() {
+  let data;
+  try {
+    const rsp = await fetch("/api/v1/infra-status",
+      {headers: {"Accept": "application/json"}});
+    data = await rsp.json();
+  } catch (err) {
+    render({watchdog: null, deploy: {}, worker: {}}, `fetch failed: ${err}`);
+    return;
+  }
+  render(data, null);
+}
+
+function render(data, fetchError) {
+  const verdict = document.getElementById("verdict");
+  const grid = document.getElementById("conditions");
+  const wd = data.watchdog;
+  const findings = (wd && wd.findings) || {};
+  const failed = Object.keys(findings).filter((k) => findings[k]);
+  const age = data.watchdog_age_seconds;
+
+  if (fetchError) {
+    verdict.className = "bad";
+    verdict.innerHTML = `Status API unreachable <small>${esc(fetchError)}</small>`;
+  } else if (!wd) {
+    verdict.className = "stale";
+    verdict.innerHTML = "Watchdog has not reported yet " +
+      "<small>no status.json — is the LaunchAgent installed?</small>";
+  } else if (age != null && age > 300) {
+    verdict.className = "stale";
+    verdict.innerHTML = `Watchdog itself is quiet
+      <small>last tick ${esc(ago(age))} (expected every 2 min)</small>`;
+  } else if (failed.length === 0) {
+    verdict.className = "ok";
+    verdict.innerHTML = `All clear
+      <small>last tick ${esc(ago(age))}</small>`;
+  } else {
+    verdict.className = "bad";
+    verdict.innerHTML = `${failed.length} issue${failed.length > 1 ? "s" : ""}
+      <small>last tick ${esc(ago(age))}</small>`;
+  }
+
+  grid.innerHTML = Object.keys(NAMES).map((key) => {
+    const message = findings[key];
+    const known = key in findings;
+    return `<div class="card ${message ? "bad" : "ok"}">
+      <div class="name">${esc(NAMES[key])}</div>
+      <div class="state">${message ? "PROBLEM" : known ? "ok" : "—"}</div>
+      ${message ? `<div class="detail">${esc(message)}</div>` : ""}
+    </div>`;
+  }).join("");
+
+  const deploy = data.deploy || {};
+  const worker = data.worker || {};
+  const context = (wd && wd.context) || {};
+  const red = deploy.failed_candidate;
+  const rows = [
+    ["Deployed commit", `<code>${esc(short(deploy.deployed_commit))}</code>`],
+    ["origin/main tip", `<code>${esc(short(context.origin_main_tip))}</code>`
+      + (context.origin_main_tip && deploy.deployed_commit
+         && String(deploy.deployed_commit).startsWith(context.origin_main_tip)
+         ? " (deployed)" : " (pending deploy)")],
+    ["Deploy gate", context.gate_running ? "running" : "idle"],
+    ["Red candidate", red
+      ? `<code>${esc(short(red.commit))}</code> ${esc(ago(data.deploy.failed_age_seconds))} — ${esc(red.detail || "")}`
+      : "none"],
+    ["Worker", worker.pid
+      ? `pid ${esc(worker.pid)}, heartbeat ${esc(ago(worker.heartbeat_age_seconds))}`
+      : "no heartbeat"],
+    ["Verifying / reviewing", (worker.verifying_reviewing || []).length
+      ? worker.verifying_reviewing.map((m) => `<code>${esc(m)}</code>`).join(" ")
+      : "idle"],
+  ];
+  document.getElementById("pipeline").innerHTML =
+    rows.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("");
+}
+
+refresh();
+setInterval(refresh, 30000);
+</script>
+</body>
+</html>

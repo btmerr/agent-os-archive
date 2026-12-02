@@ -1,0 +1,1 @@
+{"id":"schema-status","kind":"component","name":"Schema Status","band":"schema","figma_node":"41:40","description":"Neutral status when the schema cannot assert completed proof.","variants":["Available","Unavailable"],"surfaces":["shared"],"states":["settled","neutral"],"related":["mission-status","view-wide-schema"]}

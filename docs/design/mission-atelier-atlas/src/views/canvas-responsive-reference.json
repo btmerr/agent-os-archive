@@ -1,0 +1,26 @@
+{
+  "id": "view-canvas-responsive-reference",
+  "kind": "view",
+  "name": "Canvas · Responsive surfaces",
+  "band": "views",
+  "order": -212,
+  "description": "Purpose-built iPad editing, compact-web review, and desktop full-screen focus modes.",
+  "variants": ["iPad", "Compact web", "Desktop focus"],
+  "surfaces": ["ipados", "mobile-web", "web"],
+  "states": ["ready"],
+  "dimensions": "1705 × 922",
+  "figma_node": "92:114",
+  "figma_nodes": [
+    { "label": "iPad edit", "node": "92:114" },
+    { "label": "Compact review", "node": "92:52" },
+    { "label": "Desktop directions", "node": "92:6" }
+  ],
+  "implementation_path": "agentos/web/ · apps/ios/",
+  "runtime_status": "Published design reference. Web and native surfaces have scoped retained proof in docs/design/work-web-proof/ and docs/design/ios-proof/current/manifest.json. These captures do not establish complete design parity or current live behavior.",
+  "preview": {
+    "type": "reference-image",
+    "src": "../work-canvas-builds/references/responsive-canvas-surfaces.png",
+    "alt": "Responsive Canvas references for iPad, compact web, and desktop"
+  },
+  "related": ["view-canvas-desktop-reference", "view-canvas-iphone-reference"]
+}

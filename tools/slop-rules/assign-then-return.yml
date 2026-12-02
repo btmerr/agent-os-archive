@@ -1,0 +1,25 @@
+# Assign-then-return inline: x = expr; return x → return expr
+# Two docs: bare body first so empty $$$BEFORE does not leave a blank line.
+id: assign-then-return
+language: python
+rule:
+  pattern: |
+    def $F($$$ARGS):
+        $X = $EXPR
+        return $X
+fix: |
+  def $F($$$ARGS):
+      return $EXPR
+---
+id: assign-then-return
+language: python
+rule:
+  pattern: |
+    def $F($$$ARGS):
+        $$$BEFORE
+        $X = $EXPR
+        return $X
+fix: |
+  def $F($$$ARGS):
+      $$$BEFORE
+      return $EXPR

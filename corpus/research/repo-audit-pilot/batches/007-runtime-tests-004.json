@@ -1,0 +1,262 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "a107f1d6af1a493eb01e59f67cd8278fd26aa1ca",
+  "scope_note": "Individual source-purpose review; exact excerpt limits are recorded. No functional proof claim.",
+  "records": [
+    {
+      "path": "agentos/log_signals.py",
+      "kind": "module",
+      "lifecycle": "Core process supervision and advisory paging.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Expose stale-monitor and active process-error findings and retain each observed signal once as a graph Event.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/graph.py",
+          "note": "Deduplicates process.log_signal Event evidence by signal identity."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/log_signals.py",
+          "symbol": "watchdog_findings; retain_signals",
+          "note": "AST inventory and excerpts; ranges [[511, 551]]. Expose stale-monitor and active process-error findings and retain each observed signal once as a graph Event."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[511, 551]]; unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "321d411967010337e750c6063eaf840b3333bce8bea45ae0b681a648e301fbd5",
+        "meaning_sha256": "4a3ca17e64dbf0e6c3ff02ef6d5785e8827b45df7a3f3faa8c599e048348f5de",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/manifest.py",
+      "kind": "module",
+      "lifecycle": "Candidate artifact observation and binding checks.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Observe exact committed Git artifacts, require declared review coverage and reject candidate observations that differ from recorded verification identity.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/git_inspection.py",
+          "note": "Reuses hardened capture with read-only Git configuration and preserves inspection failures."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/git_inspection.py",
+          "note": "Uses read-only Git config/environment, revision validation and structured inspection errors."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/candidate_pipeline.py",
+          "note": "Generates and enforces the canonical manifest before verification/review."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/test_impact.py",
+          "note": "Supplies changed paths/content identities for release selection."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/service.py",
+          "note": "Compares recorded and fresh manifests before trusting candidate evidence."
+        },
+        {
+          "type": "read_by",
+          "path": "agentos/architecture_contract.py",
+          "note": "Exposes artifact_policy as the artifact authority, without copying it."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/manifest.py",
+          "symbol": "generate_manifest; enforce_artifact_policy; validate_manifest; compare_observation",
+          "note": "AST inventory and excerpts; ranges [[181, 230], [289, 341]]. Observe exact committed Git artifacts, require declared review coverage and reject candidate observations that differ from recorded verification identity."
+        },
+        {
+          "path": "agentos/manifest.py",
+          "symbol": "generate_manifest",
+          "note": "Observes committed trees and attributes, not mutable worktree file contents."
+        },
+        {
+          "path": "agentos/manifest.py",
+          "symbol": "enforce_artifact_policy",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/manifest.py",
+          "symbol": "compare_observation",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_changed_manifest.py",
+          "symbol": "ChangedManifestTests.test_real_history_covers_change_metadata_and_is_deterministic",
+          "note": "Real Git history, deterministic metadata, malformed records, failure propagation and shared manifest publication. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tests/test_artifact_identity.py",
+          "symbol": "ContentIdentityTests.test_policy_and_content_descriptors_are_bound_into_the_digest",
+          "note": "Content hashes, committed-tree reads, metadata coverage and pre-verification binary refusal. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/candidate_pipeline.py",
+          "symbol": "module declarations",
+          "note": "Generates and enforces the canonical manifest before verification/review."
+        },
+        {
+          "path": "agentos/architecture_modules.json",
+          "symbol": "modules[path='agentos/manifest.py']",
+          "note": "Canonical purpose, domain owner and focused proof references, bound by the resolved meaning digest rather than the whole registry."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[181, 230], [289, 341]]; unselected bodies were indexed, not read line by line.",
+        "A content hash establishes identity, not artifact correctness or human review quality.",
+        "Gitlinks record the referenced commit but do not hash the external repository contents.",
+        "Writes no generated repository file itself; callers persist the returned observation.",
+        "Committed .gitattributes in inspected candidate repositories are runtime inputs, not tracked files in this pilot checkout.",
+        "Artifact identity and coverage have direct proof references beyond the canonical focused suite; a listed proof is not a passing result."
+      ],
+      "review": {
+        "content_sha256": "05f292873321f6deb4bab37ff973750fad685ca2139863204c99e2e382c6e84b",
+        "meaning_sha256": "d2633700a4b81ec0fa0c6bd38c3ef2d37c467a641afbfbe8d7cf23bd0d37d607",
+        "evidence_sha256": {
+          "agentos/candidate_pipeline.py": "8d863ca81945dc0cfb7e700348b35cc838a275f573377e2841d9bd89ef9753a7",
+          "tests/test_artifact_identity.py": "e317e02fb4a21ef0a0288b43eafc6caa94b694c1e177df6c3fe51498c4bce058",
+          "tests/test_changed_manifest.py": "f8922421cc9e9177b9466d54acec9e78c3f6581a8cfa61e0da76bd6790b1b6c6"
+        }
+      }
+    },
+    {
+      "path": "agentos/mission_queries.py",
+      "kind": "module",
+      "lifecycle": "Read-side graph and Mission query mixin.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Read bounded provenance neighborhoods, story and lineage views, current Conversations and repository-scoped unsuperseded Memories.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/policy.py",
+          "note": "Bounds Memory results with the shared policy limit before paging graph records."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/mission_queries.py",
+          "symbol": "MissionQueries.subgraph; MissionQueries.memories",
+          "note": "AST inventory and excerpts; ranges [[55, 82], [513, 547]]. Read bounded provenance neighborhoods, story and lineage views, current Conversations and repository-scoped unsuperseded Memories."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[55, 82], [513, 547]]; unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "b0a2ee795b2a70ae809b420aaecafc1cd34a205cd5bdfbe8af99fd0b55c3f5dc",
+        "meaning_sha256": "d5f89068487500a14e8d4a9d9e55c50dbb49dfdf6fea3d33cdcd063f7f2d802b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/monitor_registry.py",
+      "kind": "module",
+      "lifecycle": "Monitor inventory and live-state audit projection.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Report each monitor observation, run evidence, missing-result visibility and authority bound; stale or absent evidence yields a danger tone.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/log_signals.py",
+          "note": "Log-signal reader results contribute active-error and silence findings to the monitor audit."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/monitor_registry.py",
+          "symbol": "audit_monitor; audit",
+          "note": "AST inventory and excerpts; ranges [[553, 609]]. Report each monitor observation, run evidence, missing-result visibility and authority bound; stale or absent evidence yields a danger tone."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[553, 609]]; unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "211a9f635aac0b8a98a9c4aaa194146bc9e120a508636e82f24ba62d0c4d2ecd",
+        "meaning_sha256": "7ac7eded215014e27b406b5d0d1a1d9d9c3f5861879e5e613cfba49abd7e1e6b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/oracle/remote_turn.py",
+      "kind": "module",
+      "lifecycle": "Remote Oracle worker process boundary.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Stage read-only Oracle inputs on a registered worker, share one deadline and report containment or provider failure without exposing worker paths.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/linux_sandbox.py",
+          "note": "worker_turn invokes run_oracle_readonly only after reconstructing bounded request inputs."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/oracle/remote_turn.py",
+          "symbol": "FlyOracleTransport.run_turn; FlyOracleTransport._run_turn; worker_turn",
+          "note": "AST inventory and excerpts; ranges [[125, 169], [515, 559]]. Stage read-only Oracle inputs on a registered worker, share one deadline and report containment or provider failure without exposing worker paths."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or runtime actions were executed.",
+        "Read scope: AST inventory and excerpts [[125, 169], [515, 559]]. Unselected function bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "ce5baf149d67f5d45705e42a92602013f555c2405ac6da79ea83947c44c18fcf",
+        "meaning_sha256": "b86d6829b14568c5d60c2296ee621dc644f98e2c3a01b9c2be28b09ec6ccf9b7",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/planning_consistency.py",
+      "kind": "module",
+      "lifecycle": "Planning consistency checks and bounded correction support.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Detect explicit scope/proof conflicts and provide narrowly classified correction helpers that preserve authored authority and required proof.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/proof_stages.py",
+          "note": "Shares authored proof-stage findings with payload validation and approval checks."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/planning_consistency.py",
+          "symbol": "authored_findings; require_approval; deterministic_repair",
+          "note": "AST inventory and excerpts; ranges [[87, 129], [232, 260]]. Detect explicit scope/proof conflicts and provide narrowly classified correction helpers that preserve authored authority and required proof."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[87, 129], [232, 260]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "65ebd50a960a73f25d33232dc3af4290eef8ed6247bea40a31e0a4e062d8a92e",
+        "meaning_sha256": "818bac195e75f97785005681d6e01ad5995deba040bdfea9622f22735753f449",
+        "evidence_sha256": {}
+      }
+    }
+  ]
+}

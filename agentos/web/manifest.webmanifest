@@ -1,0 +1,15 @@
+{
+  "name": "Agent OS",
+  "short_name": "Agent OS",
+  "description": "Agent OS is the verified change-control plane for AI coding agents.",
+  "id": "/work",
+  "display": "standalone",
+  "start_url": "/work",
+  "scope": "/",
+  "background_color": "#faf9f7",
+  "theme_color": "#faf9f7",
+  "icons": [
+    {"src": "/icon-180.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

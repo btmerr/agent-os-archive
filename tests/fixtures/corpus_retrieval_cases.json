@@ -1,0 +1,224 @@
+{
+  "schema": "agentos.corpus-eval.v2",
+  "evaluation_date": "2026-11-04",
+  "cases": [
+    {
+      "id": "append-only-approval-invariants",
+      "request": {"repository_root": ".", "goal": "append-only graph one digest approval exact base commit", "stage": "planning", "category": "security", "doctrine_could_change_decision": true},
+      "required_paths": ["docs/INVARIANTS.md"],
+      "helpful_paths": ["docs/OPERATIONS.md", "corpus/research/2026-07-assurance-drag-audit.md"],
+      "forbidden_paths": ["corpus/reviews/2026-07-brutal/tasks/E00-product-contract-and-governance/AOSV1-004-codify-non-regression-invariants.md"]
+    },
+    {
+      "id": "containment-threat-model",
+      "request": {"repository_root": ".", "goal": "Seatbelt containment denied sockets secret redaction threat model", "stage": "verification", "category": "security", "doctrine_could_change_decision": true},
+      "required_paths": ["docs/SECURITY_THREAT_MODEL.md"],
+      "helpful_paths": ["corpus/research/2026-07-assurance-drag-audit.md", ".claude/skills/muse-code/SKILL.md"],
+      "forbidden_paths": ["corpus/reviews/2026-07-brutal/tasks/E00-product-contract-and-governance/AOSV1-002-write-the-formal-agent-os-threat-model.md"]
+    },
+    {
+      "id": "dependency-policy",
+      "request": {"repository_root": ".", "goal": "Tier 1 stdlib dependency policy pinned exception cryptography", "stage": "consequential_action", "category": "security", "doctrine_could_change_decision": true},
+      "required_paths": ["docs/DEPENDENCY_POLICY.md"],
+      "helpful_paths": ["docs/COST_MODEL.md", "corpus/research/2026-07-world-class-application-builder-design-pipeline.md"],
+      "forbidden_paths": []
+    },
+    {
+      "id": "claim-lexicon",
+      "request": {"repository_root": ".", "goal": "claim lexicon verified attested observed terminology", "stage": "review", "category": "research", "doctrine_could_change_decision": true},
+      "required_paths": ["docs/CLAIM_LEXICON.md"],
+      "helpful_paths": ["docs/POSITIONING.md", "corpus/notes/CUTOVER_REPORT.md"],
+      "forbidden_paths": ["corpus/reviews/2026-07-brutal/tasks/E00-product-contract-and-governance/AOSV1-003-create-a-precise-security-and-integrity-claim-lexicon.md"]
+    },
+    {
+      "id": "policy-registry-operations",
+      "request": {"repository_root": ".", "goal": "policy registry workflow guarded paths operational inventory", "stage": "execution", "category": "unfamiliar_technical", "doctrine_could_change_decision": true},
+      "required_paths": ["docs/OPERATIONS.md"],
+      "helpful_paths": ["corpus/research/2026-07-assurance-drag-audit.md", "docs/POSITIONING.md"],
+      "forbidden_paths": ["corpus/notes/policy-registry-plan.md"]
+    },
+    {
+      "id": "agent-api-planning-jobs",
+      "request": {"repository_root": ".", "goal": "Agent API planning jobs bearer token endpoint submit spec", "stage": "execution", "category": "unfamiliar_technical", "doctrine_could_change_decision": true},
+      "required_paths": ["docs/AGENT_API.md"],
+      "helpful_paths": ["docs/MCP.md", ".claude/skills/agentos-babysit/SKILL.md", "docs/WORK_BUILD_CAPABILITIES.md"],
+      "forbidden_paths": []
+    },
+    {
+      "id": "recompose-blocked-recovery-contract",
+      "request": {"repository_root": ".", "goal": "Diagnose retry.recompose_candidate_changed for a RECOMPOSE_BLOCKED mission and identify the exact reviewed-head recovery contract", "stage": "failure_recovery", "category": "unfamiliar_technical", "doctrine_could_change_decision": true, "paths": ["agentos/service.py"], "signals": ["RECOMPOSE_BLOCKED", "retry.recompose_candidate_changed"]},
+      "required_paths": ["docs/AGENT_API.md"],
+      "helpful_paths": ["docs/INVARIANTS.md", "docs/MCP.md"],
+      "forbidden_paths": ["docs/design/DESIGN_SYSTEM.md"],
+      "required_excerpt_terms": ["retry.recompose_candidate_changed", "clean candidate", "independently reviewed HEAD"]
+    },
+    {
+      "id": "mcp-submit-spec",
+      "request": {"repository_root": ".", "goal": "MCP submit_spec queue idea tool contract", "stage": "execution", "category": "unfamiliar_technical", "doctrine_could_change_decision": true},
+      "required_paths": ["docs/MCP.md"],
+      "helpful_paths": [".claude/skills/agentos-babysit/SKILL.md", "corpus/notes/CUTOVER_REPORT.md", "docs/OPERATIONS.md"],
+      "forbidden_paths": ["corpus/notes/2026-08-06-mcp-conformance-audit.md"]
+    },
+    {
+      "id": "routing-cost-model",
+      "request": {"repository_root": ".", "goal": "engine model routing cost rates privacy tier", "stage": "review", "category": "research", "doctrine_could_change_decision": true},
+      "required_paths": ["docs/COST_MODEL.md"],
+      "helpful_paths": ["corpus/research/2026-07-assurance-drag-audit.md", ".claude/skills/muse-code/SKILL.md"],
+      "forbidden_paths": ["corpus/notes/model-routing-proposal.md"]
+    },
+    {
+      "id": "work-builds-library-authority",
+      "request": {"repository_root": ".", "goal": "Work Builds Library product design authority current Figma", "stage": "review", "category": "design", "doctrine_could_change_decision": true},
+      "required_paths": ["docs/design/work-canvas-builds/README.md"],
+      "helpful_paths": [".claude/skills/ui-surface-parity/SKILL.md", "docs/design/DESIGN_MODE.md"],
+      "forbidden_paths": ["corpus/design/retired/UX2_PROPOSAL.md"]
+    },
+    {
+      "id": "figma-design-mode",
+      "request": {"repository_root": ".", "goal": "design mode Figma editable artifact reference manifest", "stage": "execution", "category": "design", "doctrine_could_change_decision": true},
+      "required_paths": ["docs/design/DESIGN_SYSTEM.md"],
+      "helpful_paths": ["docs/design/work-canvas-builds/README.md", "docs/design/visual-time-machine-agent-blame/README.md"],
+      "forbidden_paths": ["corpus/reviews/2026-08-06-ios-design-review-plan.md"]
+    },
+    {
+      "id": "continuous-deploy-procedure",
+      "request": {"repository_root": ".", "goal": "continuous deploy exact main restart defer busy doctor", "stage": "execution", "category": "unfamiliar_technical", "doctrine_could_change_decision": true},
+      "required_paths": [".claude/skills/agentos-deploy/SKILL.md"],
+      "helpful_paths": ["corpus/research/2026-07-assurance-drag-audit.md", "docs/OPERATIONS.md", "docs/INSTALL.md"],
+      "forbidden_paths": ["corpus/notes/2026-08-06-gate-outage-postmortem.md"]
+    },
+    {
+      "id": "mission-babysit-procedure",
+      "request": {"repository_root": ".", "goal": "approve start run watch mission recover fastlane", "stage": "execution", "category": "unfamiliar_technical", "doctrine_could_change_decision": true},
+      "required_paths": [".claude/skills/agentos-babysit/SKILL.md"],
+      "helpful_paths": [".claude/skills/agentos-spec-authoring/SKILL.md", "corpus/TOOLBOOK.md"],
+      "forbidden_paths": []
+    },
+    {
+      "id": "mission-spec-authoring",
+      "request": {"repository_root": ".", "goal": "author mission spec writable paths success criteria verification commands", "stage": "execution", "category": "unfamiliar_technical", "doctrine_could_change_decision": true},
+      "required_paths": [".claude/skills/agentos-spec-authoring/SKILL.md"],
+      "helpful_paths": [".claude/skills/agentos-babysit/SKILL.md", "corpus/research/2026-07-assurance-drag-audit.md", "docs/INVARIANTS.md"],
+      "forbidden_paths": []
+    },
+    {
+      "id": "consumer-surface-parity",
+      "request": {"repository_root": ".", "goal": "surface parity Work Builds Library iOS web push notification", "stage": "review", "category": "design", "doctrine_could_change_decision": true},
+      "required_paths": [".claude/skills/ui-surface-parity/SKILL.md"],
+      "helpful_paths": [".claude/skills/notification-design/SKILL.md", "corpus/design/audits/2026-08-01-ios-history-search/README.md"],
+      "forbidden_paths": []
+    },
+    {
+      "id": "lexical-retrieval-gate",
+      "request": {"repository_root": ".", "goal": "GraphRAG embeddings lexical retrieval architecture gate", "stage": "planning", "category": "research", "doctrine_could_change_decision": true},
+      "required_paths": [".claude/skills/corpus-search/SKILL.md"],
+      "helpful_paths": ["corpus/research/2026-07-assurance-drag-audit.md", "docs/AGENT_API.md"],
+      "forbidden_paths": ["corpus/notes/2026-07-29-shared-memory-oneshot-prompt.md"]
+    },
+    {
+      "id": "toolbook-proof-rig",
+      "request": {"repository_root": ".", "goal": "gpt image Figma MCP simulator proof rig toolbook", "stage": "failure_recovery", "category": "unfamiliar_technical", "doctrine_could_change_decision": true},
+      "required_paths": ["corpus/TOOLBOOK.md"],
+      "helpful_paths": ["corpus/README.md", ".claude/skills/corpus-search/SKILL.md"],
+      "forbidden_paths": []
+    },
+    {
+      "id": "grok-cli",
+      "request": {"repository_root": ".", "goal": "grok CLI version help flags noninteractive", "stage": "failure_recovery", "category": "unfamiliar_technical", "doctrine_could_change_decision": true},
+      "required_paths": ["corpus/clis/grok.md"],
+      "helpful_paths": ["corpus/clis/gh.md", "corpus/clis/codex.md"],
+      "forbidden_paths": []
+    },
+    {
+      "id": "kimi-cli",
+      "request": {"repository_root": ".", "goal": "kimi CLI print mode flags", "stage": "failure_recovery", "category": "unfamiliar_technical", "doctrine_could_change_decision": true},
+      "required_paths": ["corpus/clis/kimi.md"],
+      "helpful_paths": ["docs/SECURITY_THREAT_MODEL.md", "docs/COST_MODEL.md"],
+      "forbidden_paths": []
+    },
+    {
+      "id": "muse-cli",
+      "request": {"repository_root": ".", "goal": "muse CLI auth command help", "stage": "failure_recovery", "category": "unfamiliar_technical", "doctrine_could_change_decision": true},
+      "required_paths": ["corpus/clis/muse.md"],
+      "helpful_paths": ["corpus/TOOLBOOK.md", "corpus/clis/gh.md"],
+      "forbidden_paths": ["corpus/notes/muse-engine-onboarding.md"]
+    },
+    {
+      "id": "codex-cli",
+      "request": {"repository_root": ".", "goal": "codex CLI exec sandbox approval flags", "stage": "failure_recovery", "category": "unfamiliar_technical", "doctrine_could_change_decision": true},
+      "required_paths": ["corpus/clis/codex.md"],
+      "helpful_paths": ["corpus/TOOLBOOK.md", "docs/SECURITY_THREAT_MODEL.md", "corpus/clis/muse.md"],
+      "forbidden_paths": ["corpus/notes/2026-07-30-codex-performance-reliability-plan.md"]
+    },
+    {
+      "id": "claude-cli",
+      "request": {"repository_root": ".", "goal": "claude CLI print permission mode flags", "stage": "failure_recovery", "category": "unfamiliar_technical", "doctrine_could_change_decision": true},
+      "required_paths": ["corpus/clis/claude.md"],
+      "helpful_paths": ["docs/COST_MODEL.md", "docs/SECURITY_THREAT_MODEL.md"],
+      "forbidden_paths": []
+    },
+    {
+      "id": "github-cli",
+      "request": {"repository_root": ".", "goal": "GitHub gh CLI pr merge api help", "stage": "failure_recovery", "category": "unfamiliar_technical", "doctrine_could_change_decision": true},
+      "required_paths": ["corpus/clis/gh.md"],
+      "helpful_paths": ["corpus/brain-doctrine.md", "docs/AGENT_API.md"],
+      "forbidden_paths": []
+    },
+    {
+      "id": "ipados-rulebook",
+      "request": {"repository_root": ".", "goal": "iPadOS Apple rulebook pointer hover keyboard Stage Manager", "stage": "planning", "category": "design", "doctrine_could_change_decision": true},
+      "required_paths": ["corpus/design/ipad/apple-ipados26-rulebook.md"],
+      "helpful_paths": ["corpus/design/ipad/grok-ipados26-dev-reactions.md", "corpus/design/ipad/SYNTHESIS.md"],
+      "forbidden_paths": ["corpus/design/ipad/kimi-design-consult.md"]
+    },
+    {
+      "id": "best-ipad-apps",
+      "request": {"repository_root": ".", "goal": "best designed iPad apps teardown Things Craft Procreate", "stage": "execution", "category": "design", "doctrine_could_change_decision": true},
+      "required_paths": ["corpus/design/ipad/best-ipad-apps-teardown.md"],
+      "helpful_paths": ["corpus/design/ipad/grok-best-designed-discourse.md", "corpus/design/ipad/SYNTHESIS.md"],
+      "forbidden_paths": []
+    },
+    {
+      "id": "ipad-spatial-synthesis",
+      "request": {"repository_root": ".", "goal": "iPad sends on faders perspective flip spatial doctrine", "stage": "planning", "category": "design", "doctrine_could_change_decision": true},
+      "required_paths": ["corpus/design/ipad/SYNTHESIS.md"],
+      "helpful_paths": ["corpus/design/ipad/best-ipad-apps-teardown.md", "corpus/design/ipad/CRITIQUE.md"],
+      "forbidden_paths": ["corpus/design/ipad/anti-exemplars/web-cockpit-on-ipad-2026-07-21.md"]
+    },
+    {
+      "id": "ipad-agent-market",
+      "request": {"repository_root": ".", "goal": "agents on iPad market competitor landscape", "stage": "planning", "category": "research", "doctrine_could_change_decision": true},
+      "required_paths": ["corpus/design/ipad/grok-agents-on-ipad-market.md"],
+      "helpful_paths": ["corpus/design/ipad/SYNTHESIS.md", "corpus/research/2026-07-competitive-strategy.md"],
+      "forbidden_paths": []
+    },
+    {
+      "id": "release-plan-research",
+      "request": {"repository_root": ".", "goal": "Road to Release W1 W6 research product plan", "stage": "planning", "category": "research", "doctrine_could_change_decision": true},
+      "required_paths": ["corpus/research/2026-07-release-research.md"],
+      "helpful_paths": ["corpus/research/2026-07-world-class-application-builder-design-pipeline.md", ".claude/skills/notification-design/SKILL.md", "corpus/research/2026-08-12-commercial-release-roadmap.md"],
+      "forbidden_paths": ["corpus/reviews/2026-07-brutal/ROADMAP.md"]
+    },
+    {
+      "id": "application-builder-pipeline",
+      "request": {"repository_root": ".", "goal": "world class application builder design pipeline evaluation", "stage": "planning", "category": "research", "doctrine_could_change_decision": true},
+      "required_paths": ["corpus/research/2026-07-world-class-application-builder-design-pipeline.md"],
+      "helpful_paths": ["corpus/research/2026-07-ios-world-class-design.md", ".claude/skills/ios-swiftui-craft/SKILL.md", "corpus/plans/future-ideas/05-application-builder-program.md"],
+      "forbidden_paths": []
+    },
+    {
+      "id": "ios-design-research",
+      "request": {"repository_root": ".", "goal": "world class iOS design research liquid glass accessibility", "stage": "planning", "category": "design", "doctrine_could_change_decision": true},
+      "required_paths": ["corpus/research/2026-07-ios-world-class-design.md"],
+      "helpful_paths": [".claude/skills/ios-swiftui-craft/SKILL.md", ".claude/skills/ios-liquid-glass-design/SKILL.md"],
+      "forbidden_paths": ["corpus/reviews/2026-08-06-ios-design-review-plan.md"]
+    },
+    {
+      "id": "competitive-strategy",
+      "request": {"repository_root": ".", "goal": "competitive strategy verified change control AI coding agents", "stage": "planning", "category": "research", "doctrine_could_change_decision": true},
+      "required_paths": ["corpus/research/2026-07-competitive-strategy.md"],
+      "helpful_paths": ["docs/POSITIONING.md", "corpus/design/ipad/grok-agents-on-ipad-market.md"],
+      "forbidden_paths": ["corpus/reviews/2026-07-brutal/MARKET_POSITIONING.md"]
+    }
+  ]
+}

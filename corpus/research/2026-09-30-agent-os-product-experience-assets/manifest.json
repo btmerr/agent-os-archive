@@ -1,0 +1,64 @@
+{
+  "captured_on": "2026-09-30",
+  "live_commit": "01095159e1150d6062741cb3b5e6e4d2e4cee329",
+  "live_origin": "https://jammy.example.ts.net",
+  "desktop_viewport": [
+    1280,
+    720
+  ],
+  "mobile_viewport": [
+    390,
+    844
+  ],
+  "method": "Codex in-app browser; exact screenshot bytes retained; no image alteration",
+  "files": [
+    {
+      "file": "operator-entry.jpg",
+      "sha256": "0b30fc091c1f10188c922307f2a02441ae769ea52f6e56c7826bde144983a1d0",
+      "bytes": 54567,
+      "kind": "live-product-capture"
+    },
+    {
+      "file": "work-desktop.jpg",
+      "sha256": "fa09b476964c5965d09748a54c8a6970fe5d074385eb020e80ad98e88541f03d",
+      "bytes": 44067,
+      "kind": "live-product-capture"
+    },
+    {
+      "file": "open-build-confirmation.jpg",
+      "sha256": "5489b225793fac3ea27962c232a1f870dcbb10262860d87ea439c8670c9d173a",
+      "bytes": 40138,
+      "kind": "live-product-capture"
+    },
+    {
+      "file": "build-detail-desktop.jpg",
+      "sha256": "a28ada6bb4b62a3c6ac3ac6b422d10d907d672525feb359ed28fee7b718a5634",
+      "bytes": 55120,
+      "kind": "live-product-capture"
+    },
+    {
+      "file": "build-detail-mobile.jpg",
+      "sha256": "37067a90d5f7d872d83749bbd7f7df33fa7e639a70814cd4f1ef53e6c66f76ce",
+      "bytes": 37217,
+      "kind": "live-product-capture"
+    },
+    {
+      "file": "library-mobile.jpg",
+      "sha256": "106a120d2c0ce682cc82e158856978cc5f004398181a544499d39ef73aba71c4",
+      "bytes": 34148,
+      "kind": "live-product-capture"
+    },
+    {
+      "file": "linear-reference.jpg",
+      "sha256": "beef807f35ce4dd5da0fe08cddeac46a30e20e970a1d79cde74982723cff211a",
+      "bytes": 37617,
+      "kind": "reference-page-capture"
+    },
+    {
+      "file": "stripe-reference.jpg",
+      "sha256": "2de6b3cfbb7311f6924ca265389874729ed9bead0a361c50513df3ec736875c8",
+      "bytes": 94204,
+      "kind": "reference-page-capture"
+    }
+  ]
+}

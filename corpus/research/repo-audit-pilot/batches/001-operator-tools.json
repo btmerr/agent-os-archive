@@ -1,0 +1,629 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "c28ae47b30b70bb59dbbdc4de2c29d5e14b5f2bf",
+  "scope_note": "Batch001 operator-tool shard:10 tools and1 test full source reviews with material caller/proof inspection. Source bindings include the documented candidate SQL and wording repairs. Optional lookup data only; no new workflow obligations, no general safety/semantic certification and no live proof. Native SQL boundary proof and focused executions are recorded separately. Unknown roadmap presentation and installer consolidation remain explicit findings.",
+  "records": [
+    {
+      "path": "tools/operator.py",
+      "kind": "tool",
+      "lifecycle": "Retain maintained source; invoke only in its documented context.",
+      "meaning_source": "catalog",
+      "purpose": "Provide operator commands for disposable unit proof, retained or foreground gated landing, committed-source lookup, decision answers, diagnosis and repair-surface classification.",
+      "owner": "Operator workflow",
+      "proofs": [
+        "test_operator_tool",
+        "test_landing_continuation_operator"
+      ],
+      "supporting_role": "Select the observed target policy for advisory repair classification; retain unbound local deploy failures only as local diagnostics, and route existing proof, landing and core operations.",
+      "supporting_features": [
+        "FEAT-009"
+      ],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/fastlane.py",
+          "note": "Delegates actual composition, gates and push to landclean."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_operator_tool.py",
+          "note": "Focused proof reference; execution evidence is recorded separately in the batch report. Uses temporary repositories and patched subprocess/API seams for proof, landing, audit and dispatch behavior."
+        },
+        {
+          "type": "calls",
+          "path": "tools/fastlane.py",
+          "note": "run_landclean is the foreground push/gate path; strict prelanding obtains the deploy-job environment."
+        },
+        {
+          "type": "calls",
+          "path": "tools/landing_queue.py",
+          "note": "Default CLI land submits a durable exact commit set; drain/status/cancel use the queue authority."
+        },
+        {
+          "type": "calls",
+          "path": "tools/release_gate.py",
+          "note": "Optional strict prelanding runs the existing prelanding gate in the target worktree."
+        },
+        {
+          "type": "calls",
+          "path": "tools/mcpcall.py",
+          "note": "answer_decision and post-landing retire_idea go through the canonical client."
+        },
+        {
+          "type": "calls",
+          "path": "tools/operator_core.py",
+          "note": "Handles core-sql, stack-dump and codex-login."
+        },
+        {
+          "type": "registered_by",
+          "path": "agentos/release_checks.py",
+          "note": "SUPPORT_CHECKS names test_operator_tool and test_landing_continuation_operator."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/operator.py",
+          "symbol": "main",
+          "note": "Full source read and relevant dependency/proof inspection establish this purpose. Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_operator_tool.py",
+          "symbol": "ProveTest",
+          "note": "Source-checked proof reference; not a claim that every test was executed. Prove real child exit/environment, land delegation, queue behavior and CLI dispatch. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tools/operator.py",
+          "symbol": "prove",
+          "note": "Restricts environment, uses disposable state and preserves the real child exit; it is not an OS sandbox."
+        },
+        {
+          "path": "tools/operator.py",
+          "symbol": "land",
+          "note": "Delegates to the existing landing queue or foreground gate; admission alone does not mean pushed."
+        },
+        {
+          "path": "agentos/release_checks.py",
+          "symbol": "SUPPORT_CHECKS",
+          "note": "Existing support-check declaration owns tool proof registration."
+        }
+      ],
+      "limits": [
+        "The prove command restricts environment and state, not OS filesystem or network access. Commands other than audit/inspect can mutate Git, graph decisions or remote host state.",
+        "Owner names here identify responsibility domains, not newly assigned people or permissions.",
+        "prove restricts the child environment and creates disposable state; it is not an operating-system sandbox.",
+        "CLI land defaults to queued admission, so exit 0 from admission does not establish PUSHED or live deployment.",
+        "audit and inspect can fetch Git refs; answer/land/drain/codex-login can mutate state. The file-purpose lookup must not call them.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review.",
+        "Operator diagnostics support operations, but no explicit watchdog-feature membership was established; that inferred feature edge is omitted."
+      ],
+      "review": {
+        "content_sha256": "e2fb59ee17c3910e6e757f18de6822cf4c5bd0ebe3edccd0602a6627797c9c81",
+        "meaning_sha256": "4bb47a406a2b33983d3a0eef5b18b0c47b77658f8dcd79d76fe7966468712e14",
+        "evidence_sha256": {
+          "agentos/release_checks.py": "58095616645412acd4814e766a6a50787ad5acbe651808e2cb2fb557c0bda85e",
+          "tests/test_operator_tool.py": "dff4180b315ad159640d2789be7e38de120c241c2d8fb441efe64a431c2ea594"
+        }
+      }
+    },
+    {
+      "path": "tools/operator_core.py",
+      "kind": "tool",
+      "lifecycle": "Retain maintained source; invoke only in its documented context.",
+      "meaning_source": "catalog",
+      "purpose": "Run core SQL through the read-only database login, capture process stacks, and supervise a Fly worker Codex device-login and pool requalification.",
+      "owner": "Core operations",
+      "proofs": [
+        "test_operator_core"
+      ],
+      "supporting_role": "Run read-only core SQL, collect per-invocation private stack dumps, and hold/cancel/release an explicit login lease with acknowledgement before requalification.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/deploy_state.py",
+          "note": "Uses the readonly.dsn produced by readonly_login; the SQL prefix filter is not a full SQL validator."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_operator_core.py",
+          "note": "Focused proof reference; execution evidence is recorded separately in the batch report."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/operator_core.py",
+          "symbol": "core_sql",
+          "note": "Full source read and relevant dependency/proof inspection establish this purpose."
+        },
+        {
+          "path": "tests/test_operator_core.py",
+          "symbol": "CoreSqlTest",
+          "note": "Source-checked proof reference; not a claim that every test was executed."
+        }
+      ],
+      "limits": [
+        "SQL mode uses one psql -c argument with startup scripts disabled. Stack and login operations write remote temporary files; login starts a Machine and changes pool qualification. The module is not wholly read-only.",
+        "Owner names here identify responsibility domains, not newly assigned people or permissions."
+      ],
+      "review": {
+        "content_sha256": "6f8a85b50542bbf441279100b8abcc3b0642b5a0e50ef86d9293fd94766ef5dc",
+        "meaning_sha256": "3357ed91c1d3abf097e87f13c8fb334914f37fdafc9e7006e580bfad01aa48ee",
+        "evidence_sha256": {
+          "tests/test_operator_core.py": "db23546207b641a4c0b69dcc6113cfb1749887be6039f39e4037f4cd6526be04"
+        }
+      }
+    },
+    {
+      "path": "tools/file_purpose.py",
+      "kind": "tool",
+      "lifecycle": "Retain maintained source; invoke only in its documented context.",
+      "meaning_source": "catalog",
+      "purpose": "Inspect indexed reviewed file purposes, canonical module meaning, source/evidence bindings and explicitly declared audit metadata without running proof or changing workflow authority.",
+      "owner": "Repository knowledge",
+      "proofs": [
+        "test_file_purpose"
+      ],
+      "supporting_role": "Provide focused text/JSON lookup, full inventory checks and explicit historical-pilot selection; distinguish current bindings, declared metadata and the exact instruction alias.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/impact_map.py",
+          "note": "Uses module_map to resolve existing module purpose, domain owner and focused proofs."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_file_purpose.py",
+          "note": "Focused proof reference; execution evidence is recorded separately in the batch report."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/file_purpose.py",
+          "symbol": "inspect",
+          "note": "Full source read and relevant dependency/proof inspection establish this purpose."
+        },
+        {
+          "path": "tests/test_file_purpose.py",
+          "symbol": "FilePurposeTest",
+          "note": "Source-checked proof reference; not a claim that every test was executed."
+        }
+      ],
+      "limits": [
+        "A current status means matching review bindings, not semantic correctness or passing behavior. Catalogs are limited to100 records and the current reader rejects symlink sources. Alternate catalogs are optional.",
+        "Owner names here identify responsibility domains, not newly assigned people or permissions."
+      ],
+      "review": {
+        "content_sha256": "191e22640ea947bb75b9c3d8c1738967d082978c9d790775f4218ac6b329f5aa",
+        "meaning_sha256": "a0e6c8c7b34d5ee272f04bbd7eb2d276edd7b128382213eee88cf43dd07eeb9f",
+        "evidence_sha256": {
+          "tests/test_file_purpose.py": "45c937203aa6accf0fc7f5b59c425b2e6154c120a995ec1cfb6df66ee130eaf1"
+        }
+      }
+    },
+    {
+      "path": "tools/release_gate.py",
+      "kind": "tool",
+      "lifecycle": "Retain maintained source; invoke only in its documented context.",
+      "meaning_source": "catalog",
+      "purpose": "Select and execute candidate release checks across smoke, isolated method/command workers, sharded modules and qualified remote hosts, retaining failures, deferrals and rerun evidence.",
+      "owner": "Release verification",
+      "proofs": [
+        "test_release_gate"
+      ],
+      "supporting_role": "Select and execute candidate release checks across smoke, isolated method/command workers, sharded modules and qualified remote hosts, retaining failures, deferrals and rerun evidence.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/release_checks.py",
+          "note": "candidate_scope supplies the committed change selection and protected requirements."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_release_gate.py",
+          "note": "Focused proof reference; execution evidence is recorded separately in the batch report."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/release_gate.py",
+          "symbol": "release_plan",
+          "note": "Full source read and relevant dependency/proof inspection establish this purpose."
+        },
+        {
+          "path": "tests/test_release_gate.py",
+          "symbol": "RunnerTest",
+          "note": "Source-checked proof reference; not a claim that every test was executed."
+        }
+      ],
+      "limits": [
+        "--plan inspects committed objects and runs no proof. Normal execution starts disposable processes and may invoke qualified remote infrastructure. Whole registered modules use the sharded runner rather than the per-item pool budget.",
+        "Owner names here identify responsibility domains, not newly assigned people or permissions."
+      ],
+      "review": {
+        "content_sha256": "a4e30bcbf2bbbedd064a5dc4fdbb013368f90ae690f58d288f2c90518b062f9e",
+        "meaning_sha256": "e1188dbb3e08f0692c1773e15431be6036b85a8e850b9d3a10b8b513993e3dad",
+        "evidence_sha256": {
+          "tests/test_release_gate.py": "9bfb91c1def0794e672a19a43c3182d0b69e58a82a6b7cf79069157130f049c7"
+        }
+      }
+    },
+    {
+      "path": "tools/feature_status.py",
+      "kind": "tool",
+      "lifecycle": "Retain maintained source; invoke only in its documented context.",
+      "meaning_source": "catalog",
+      "purpose": "Compute and render feature placement, individual smoke-check status, roadmap requirement counts, open decisions and recent commits from registry, Git and current core observations.",
+      "owner": "Feature evidence",
+      "proofs": [
+        "test_feature_status"
+      ],
+      "supporting_role": "Compute and render feature placement, individual smoke-check status, roadmap requirement counts, open decisions and recent commits from registry, Git and current core observations.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/feature_registry.py",
+          "note": "Reads FEATURES and ROADMAP as declarations; does not own their statuses or grant acceptance."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_feature_status.py",
+          "note": "Focused proof reference; execution evidence is recorded separately in the batch report."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/feature_status.py",
+          "symbol": "compute",
+          "note": "Full source read and relevant dependency/proof inspection establish this purpose."
+        },
+        {
+          "path": "tests/test_feature_status.py",
+          "symbol": "ComputeTest",
+          "note": "Source-checked proof reference; not a claim that every test was executed."
+        }
+      ],
+      "limits": [
+        "Feature smoke success is not requirement acceptance. Missing roadmap counts currently render as not queued even when the core was not read; that is an identified accuracy gap. deploy_current does not compare the deployed hash with the selected ref.",
+        "Owner names here identify responsibility domains, not newly assigned people or permissions."
+      ],
+      "review": {
+        "content_sha256": "b7e876b66df3bf9a0178c16b540218fa1e804929c506dbd91ea0df75cb7ecf43",
+        "meaning_sha256": "5af65ea130b396afc81a6fac4c3871b34dec071bd43256307c6d06142066309c",
+        "evidence_sha256": {
+          "tests/test_feature_status.py": "5299579d0c48eae0587c340268d02e19566cb054aaef2db4ad8d8c0821770c0b"
+        }
+      }
+    },
+    {
+      "path": "tools/corpus.py",
+      "kind": "tool",
+      "lifecycle": "Retain maintained source; invoke only in its documented context.",
+      "meaning_source": "catalog",
+      "purpose": "Expose corpus build, lexical search, bounded context packets, shadow receipts, retrieval evaluation and freshness/index diagnosis as a CLI.",
+      "owner": "Repository knowledge",
+      "proofs": [
+        "test_corpus"
+      ],
+      "supporting_role": "Expose corpus build, lexical search, bounded context packets, shadow receipts, retrieval evaluation and freshness/index diagnosis as a CLI.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/corpus.py",
+          "note": "Delegates index, retrieval, packet and freshness semantics to the corpus module."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_corpus.py",
+          "note": "Focused proof reference; execution evidence is recorded separately in the batch report."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/corpus.py",
+          "symbol": "main",
+          "note": "Full source read and relevant dependency/proof inspection establish this purpose."
+        },
+        {
+          "path": "tests/test_corpus.py",
+          "symbol": "CorpusTests",
+          "note": "Source-checked proof reference; not a claim that every test was executed."
+        }
+      ],
+      "limits": [
+        "Build and shadow write local evidence; search and packet may cause the corpus module to rebuild a stale index. Use an explicit disposable database for proof. This is not purely a read-only wrapper.",
+        "Owner names here identify responsibility domains, not newly assigned people or permissions."
+      ],
+      "review": {
+        "content_sha256": "b12cb2921f8e180c800d076b102fa6eba9b406f5871ef289f5b9446fd9cfb0f6",
+        "meaning_sha256": "812d35799769be89c52be75a0bb3db69429fe710c179825a51317cbe5bc254d2",
+        "evidence_sha256": {
+          "tests/test_corpus.py": "1faf56b9b0000dddac9bf211de07881c8264ae8ea014d231d1c790f27f0b5d02"
+        }
+      }
+    },
+    {
+      "path": "tools/install-analytics-refresh.py",
+      "kind": "tool",
+      "lifecycle": "Retain maintained source; invoke only in its documented context.",
+      "meaning_source": "catalog",
+      "purpose": "Install or remove the optional macOS weekly analytics LaunchAgent and run phase-dwell then failure-index rebuilds against a selected checkout and state root.",
+      "owner": "Analytics operations",
+      "proofs": [
+        "test_analytics_refresh"
+      ],
+      "supporting_role": "Install or remove the optional macOS weekly analytics LaunchAgent and run phase-dwell then failure-index rebuilds against a selected checkout and state root.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/cli.py",
+          "note": "Invokes phase-dwell rebuild then failures rebuild, propagating the first failing exit."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_analytics_refresh.py",
+          "note": "Focused proof reference; execution evidence is recorded separately in the batch report."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/install-analytics-refresh.py",
+          "symbol": "refresh_once",
+          "note": "Full source read and relevant dependency/proof inspection establish this purpose."
+        },
+        {
+          "path": "tests/test_analytics_refresh.py",
+          "symbol": "AnalyticsRefreshInstallerTest",
+          "note": "Source-checked proof reference; not a claim that every test was executed."
+        }
+      ],
+      "limits": [
+        "Install/remove invoke launchctl and modify per-user LaunchAgents. Three installers repeat similar plist activation/rollback code; this is a consolidation opportunity, not evidence they are redundant services.",
+        "Owner names here identify responsibility domains, not newly assigned people or permissions."
+      ],
+      "review": {
+        "content_sha256": "9d5e1276152a0fca278e57095673b7e35d28faf69f773bec56befd5966160b36",
+        "meaning_sha256": "57b533d4973173f5167dae853aad9fbdfa221fe509af0af9ecc1712db7a3765e",
+        "evidence_sha256": {
+          "tests/test_analytics_refresh.py": "b58d172d5359e274c968c2a95c3b0e93bba40f662a818cdcf3ce5d5857fe2d79"
+        }
+      }
+    },
+    {
+      "path": "tools/install-corpus-refresh.py",
+      "kind": "tool",
+      "lifecycle": "Retain maintained source; invoke only in its documented context.",
+      "meaning_source": "catalog",
+      "purpose": "Install or remove the macOS daily corpus-refresh LaunchAgent, optionally advance its dedicated clean checkout to origin/main, then build and diagnose its corpus index.",
+      "owner": "Repository knowledge operations",
+      "proofs": [
+        "test_corpus"
+      ],
+      "supporting_role": "Install or remove the macOS daily corpus-refresh LaunchAgent, optionally advance its dedicated clean checkout to origin/main, then build and diagnose its corpus index.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/corpus.py",
+          "note": "Runs build before doctor and propagates either failure."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_corpus.py",
+          "note": "Focused proof reference; execution evidence is recorded separately in the batch report."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/install-corpus-refresh.py",
+          "symbol": "refresh_once",
+          "note": "Full source read and relevant dependency/proof inspection establish this purpose."
+        },
+        {
+          "path": "tests/test_corpus.py",
+          "symbol": "CorpusRefreshLaunchAgentTests",
+          "note": "Source-checked proof reference; not a claim that every test was executed."
+        }
+      ],
+      "limits": [
+        "--follow-main fetches and switches a dedicated checkout. Its cleanliness check ignores untracked files, so the checkout must not be a shared work area. No installed-agent or live freshness claim follows from source review.",
+        "Owner names here identify responsibility domains, not newly assigned people or permissions."
+      ],
+      "review": {
+        "content_sha256": "3825337e8905b2ee83ecd915d06bedf647b0efddaacd543a88c2edf04e90c7d8",
+        "meaning_sha256": "bd7cfbf15677856cdcbda7f5f2c237158093b022b6a912a5583820fb92db2776",
+        "evidence_sha256": {
+          "tests/test_corpus.py": "1faf56b9b0000dddac9bf211de07881c8264ae8ea014d231d1c790f27f0b5d02"
+        }
+      }
+    },
+    {
+      "path": "tools/install-factory-report.py",
+      "kind": "tool",
+      "lifecycle": "Retain maintained source; invoke only in its documented context.",
+      "meaning_source": "catalog",
+      "purpose": "Install or remove the optional macOS daily factory-report LaunchAgent that invokes graphmart refresh from a selected deployed checkout and state root.",
+      "owner": "Factory reporting operations",
+      "proofs": [
+        "test_graphmart"
+      ],
+      "supporting_role": "Install or remove the optional macOS daily factory-report LaunchAgent that invokes graphmart refresh from a selected deployed checkout and state root.",
+      "supporting_features": [
+        "FEAT-023"
+      ],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/graphmart.py",
+          "note": "Launches the graphmart refresh CLI with RunAtLoad and StartInterval."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_graphmart.py",
+          "note": "Focused proof reference; execution evidence is recorded separately in the batch report. Loads installer by path and checks generated plist command, interval, load behavior, umask, environment and logs."
+        },
+        {
+          "type": "schedules",
+          "path": "tools/graphmart.py",
+          "note": "Plist runs refresh --state-root using selected Python and checkout."
+        },
+        {
+          "type": "uses",
+          "path": "agentos/storage/report_walks.py",
+          "note": "Core uses a supervised native factory walk; this tool supplies the retained Mac/SQLite path."
+        },
+        {
+          "type": "used_by",
+          "path": "agentos/uninstall.py",
+          "note": "Global uninstall inventory includes the factory-report LaunchAgent label suffix."
+        },
+        {
+          "type": "documented_by",
+          "path": "docs/OPERATIONS.md",
+          "note": "Documents installation/removal, intended platform, schedule, shared lock and logs."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/install-factory-report.py",
+          "symbol": "launch_agent",
+          "note": "Full source read and relevant dependency/proof inspection establish this purpose. Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_graphmart.py",
+          "symbol": "test_daily_launch_agent_runs_refresh_from_deployed_checkout",
+          "note": "Source-checked proof reference; not a claim that every test was executed."
+        },
+        {
+          "path": "tools/install-factory-report.py",
+          "symbol": "install",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tools/install-factory-report.py",
+          "symbol": "remove",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_graphmart.py",
+          "symbol": "GraphMartTest.test_daily_launch_agent_runs_refresh_from_deployed_checkout",
+          "note": "Pure plist construction contract; no launchctl call. Source reference only; not executed by the purpose review."
+        }
+      ],
+      "limits": [
+        "The Fly core scheduler is separately implemented in agentos/storage/report_walks.py. This Mac installer is retained as an optional platform path; it is not proof that a Mac service is installed or that the core is maintained.",
+        "Owner names here identify responsibility domains, not newly assigned people or permissions.",
+        "No authoritative per-file module record exists because tools paths are outside the architecture schema.",
+        "The selected test covers plist construction, not install/remove/bootstrap rollback or an installed agent. Lifecycle is retained support, not evidence that an agent is installed now.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review."
+      ],
+      "review": {
+        "content_sha256": "6cf2d42c5cf1a1a88ff694e4aa01a383cfd9be6ec51b58d6005ec2ac8c442e40",
+        "meaning_sha256": "009a5ed0d5613ade8d8ed5998b79950429f18197a0ba2502ea031e1949e4ed68",
+        "evidence_sha256": {
+          "tests/test_graphmart.py": "75500b0a8c7c703b51d6affc8bcd64982cc0041775ebfe715480ba0900791c84"
+        }
+      }
+    },
+    {
+      "path": "tools/postgres_operator_rows_proof.py",
+      "kind": "tool",
+      "lifecycle": "Retain maintained source; invoke only in its documented context.",
+      "meaning_source": "catalog",
+      "purpose": "Exercise native PostgreSQL operator-board pagination, repository/project permissions, lineage-read scaling, settlement freshness and cancellation history using disposable fixture data.",
+      "owner": "Storage verification",
+      "proofs": [
+        "test_operator_board_latency"
+      ],
+      "supporting_role": "Exercise native PostgreSQL operator-board pagination, repository/project permissions, lineage-read scaling, settlement freshness and cancellation history using disposable fixture data.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/postgres_rehearsal.py",
+          "note": "native_fixture creates an empty isolated store rather than accepting a production DSN."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_operator_board_latency.py",
+          "note": "Focused proof reference; execution evidence is recorded separately in the batch report."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_operator_rows_proof.py",
+          "symbol": "prove",
+          "note": "Full source read and relevant dependency/proof inspection establish this purpose."
+        },
+        {
+          "path": "tests/test_operator_board_latency.py",
+          "symbol": "measure",
+          "note": "Source-checked proof reference; not a claim that every test was executed."
+        }
+      ],
+      "limits": [
+        "This source review did not execute the expensive native history rehearsal. The program performs fixture database writes and deliberately tests rejection paths; its cache and latency claims apply only to its measured fixture conditions.",
+        "Owner names here identify responsibility domains, not newly assigned people or permissions."
+      ],
+      "review": {
+        "content_sha256": "22811536fc4d0ebd6f831d4afe5f9c154adfa52225201e7988bfd05ddf80d4f1",
+        "meaning_sha256": "c84e1b88aace1a0b1ab8b0f22ccc90837e344aea2c0c08ec79e379e21677de83",
+        "evidence_sha256": {
+          "tests/test_operator_board_latency.py": "f9f5f1c61af32676168d16b395f10a48658dd6382a26cb2c2d39cacfb0a37293"
+        }
+      }
+    },
+    {
+      "path": "tests/test_operator_core.py",
+      "kind": "test",
+      "lifecycle": "Retain maintained source; invoke only in its documented context.",
+      "meaning_source": "catalog",
+      "purpose": "Verify literal read-only SQL transport, private stack-dump command identity, login-lease cancellation/acknowledgement and failure propagation through fake transports and disposable local fixtures.",
+      "owner": "Core operations",
+      "proofs": [
+        "test_operator_core"
+      ],
+      "supporting_role": "Verify core-query argument transport and exits, stack-dump routing, and worker-login hold/release ordering without contacting Fly or the live core.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/operator_core.py",
+          "note": "Exercises the real command builder with fake Fly transport and a disposable local fake psql executable."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_operator_core.py",
+          "note": "Focused proof reference; execution evidence is recorded separately in the batch report."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_operator_core.py",
+          "symbol": "CoreSqlTest",
+          "note": "Full source read and relevant dependency/proof inspection establish this purpose."
+        },
+        {
+          "path": "tools/operator_core.py",
+          "symbol": "core_sql",
+          "note": "Implementation whose argument transport and exit behavior these tests exercise."
+        }
+      ],
+      "limits": [
+        "Unit tests protect transport and orchestration contracts. The separately retained disposable PostgreSQL18 probe establishes actual client/parser behavior; this module itself does not use a live core or prove provider login.",
+        "Owner names here identify responsibility domains, not newly assigned people or permissions."
+      ],
+      "review": {
+        "content_sha256": "db23546207b641a4c0b69dcc6113cfb1749887be6039f39e4037f4cd6526be04",
+        "meaning_sha256": "68178244819b3d05582d55918c646894114df9f37d28c4b1efec6548a50493c2",
+        "evidence_sha256": {
+          "tools/operator_core.py": "6f8a85b50542bbf441279100b8abcc3b0642b5a0e50ef86d9293fd94766ef5dc"
+        }
+      }
+    }
+  ]
+}

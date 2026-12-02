@@ -1,0 +1,14 @@
+{
+  "id": "visual-compare-mode",
+  "kind": "component",
+  "name": "Visual comparison mode",
+  "band": "visual-memory",
+  "order": -97,
+  "figma_node": "155:48",
+  "description": "Side by side, Overlay, and Changes interpretations that preserve exact comparison operands.",
+  "variants": ["Side by side", "Overlay", "Changes"],
+  "surfaces": ["shared", "web", "mobile-web", "ios", "ipados"],
+  "states": ["neutral"],
+  "preview": {"type": "visual-compare-mode"},
+  "related": ["visual-compare-identity", "view-vtm-desktop-compare"]
+}

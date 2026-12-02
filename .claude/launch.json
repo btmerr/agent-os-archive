@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev-cockpit",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["tools/dev_cockpit.py"],
+      "port": 4747,
+      "autoPort": true
+    }
+  ]
+}

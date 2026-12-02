@@ -1,0 +1,14 @@
+{
+  "id": "version-replay-strength",
+  "kind": "component",
+  "name": "Version replay strength",
+  "band": "visual-memory",
+  "order": -98,
+  "figma_node": "155:26",
+  "description": "Strongest truthful claim: visual reference, code-restorable, runtime-replayable, or visually reproduced.",
+  "variants": ["4 strengths × available/degraded"],
+  "surfaces": ["shared"],
+  "states": ["ready", "recovery"],
+  "preview": {"type": "version-replay-strength"},
+  "related": ["visual-version-card", "visual-recovery-consequence", "view-vtm-restore-storyboard"]
+}

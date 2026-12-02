@@ -1,0 +1,85 @@
+{
+  "checked_at": "2026-09-30T22:39:49.634021+00:00",
+  "scope": "research artifacts only; not a product release or customer validation",
+  "limits": [
+    "No interviews or paid pilots",
+    "No comparative competitor execution trials",
+    "No fresh native-device or complete accessibility audit",
+    "No production mutations from audit"
+  ],
+  "artifacts": [
+    {
+      "path": "corpus/research/2026-09-30-agent-os-product-experience-audit.md",
+      "sha256": "0cdd4a0d20aedecc1c7b6a19a5cc322315f0484c4893b569d1e76c5d463aa44a",
+      "bytes": 13885
+    },
+    {
+      "path": "corpus/research/2026-09-30-agent-os-product-experience-delivery.md",
+      "sha256": "bd9b73b04c6cb26785da51262aa79c5f579d33ddd626690ab3e4c103e30a058e",
+      "bytes": 29039
+    },
+    {
+      "path": "corpus/research/2026-09-30-agent-os-product-experience-sources.md",
+      "sha256": "9d9613521647759556c0cf02b8dbb5f85deef5370346f3b7c728b6989f43f60f",
+      "bytes": 24196
+    },
+    {
+      "path": "corpus/research/2026-09-30-agent-os-product-experience-specification.md",
+      "sha256": "a3defcee90b573f627092f6c70e14c0c3683c62f6da06880abf45ed7b27eae2d",
+      "bytes": 28954
+    },
+    {
+      "path": "corpus/research/2026-09-30-agent-os-product-experience-strategy.md",
+      "sha256": "e88f9e48e0c5025abde052b8f10b4e0fa0cbb6ffa20f2524d6af9d54a27d7988",
+      "bytes": 26089
+    },
+    {
+      "path": "corpus/research/2026-09-30-agent-os-product-experience.html",
+      "sha256": "14871f50d3594dfbc3cb62c6c7489c7468157996c9a03fc5aa68ac7e847fa22d",
+      "bytes": 151669
+    },
+    {
+      "path": "corpus/reviews/2026-09-30-agent-os-product-experience-review.md",
+      "sha256": "ead22328242a98cdcbfc03318ad030bafff8f2a8d3d554caf219dd1ea853b4fb",
+      "bytes": 13147
+    },
+    {
+      "path": "corpus/research/2026-09-30-agent-os-product-experience-assets/backlog-review-receipt.json",
+      "sha256": "5df1ae12021d7974c8788f65ed5b2b4f0b7af3bf8798cc40b3f8c8fc3df5e5c8",
+      "bytes": 17218
+    },
+    {
+      "path": "corpus/research/2026-09-30-agent-os-product-experience-assets/review-desktop.jpg",
+      "sha256": "f3fd365c777b6d8a6ff103592d3925abd790c121acff23793676c2ff3563988e",
+      "bytes": 103053
+    },
+    {
+      "path": "corpus/research/2026-09-30-agent-os-product-experience-assets/review-mobile.jpg",
+      "sha256": "8c4efba7161c1aee6ec6fee830b80c04c4e92f9066b24c22ea0026603486f99b",
+      "bytes": 61068
+    }
+  ],
+  "initial_checks_before_independent_review": {
+    "relative_links": "pass",
+    "audit_image_sha256": "pass: 8 original captures",
+    "source_ids": "pass: R01 through R59 unique",
+    "arithmetic": "pass: contributions 25.78 / 137.78 / 333.78; accounts 194 / 37 / 15",
+    "desktop_reader": "pass: 1280px, chapter navigation, audit image references",
+    "mobile_reader": "pass: 390px strategy, 320px sources and read-all; no document overflow",
+    "calculator": "pass: default, added model cost, negative contribution, zero price",
+    "browser_console": "no error entries observed",
+    "read_all": "all five chapters visible"
+  },
+  "review_checked_at": "2026-10-01T00:07:19.809538+00:00",
+  "checks": {
+    "relative_links": "pass",
+    "original_audit_images": "8 original capture digests unchanged",
+    "reviewers": "2 independent reviews plus bounded checks of new backlog draft",
+    "review_coverage": "14 consolidated findings integrated; existing design authority conflict named",
+    "backlog": "13 successors and 11 new queued Ideas independently read; full text retained; no duplicate campaign entries",
+    "economics": "existing contribution arithmetic retained; founder workload scenarios 28.12 and 42.55 hours verified",
+    "report": "new collaboration/capacity sections rendered, chapter navigation works, default calculator output retained",
+    "responsive": "review captures at 1280px and 390px; no document overflow at 390px",
+    "scope": "research and backlog only; no implementation started by this task"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "live_calls": [
+    {
+      "body": {
+        "restore_token": "<present>"
+      },
+      "route": "/api/v1/work/idea-I-VISUAL-HISTORY/visual-versions/01K-VISUAL-13/restore"
+    }
+  ],
+  "ok": true,
+  "screenshots": [
+    "fixture-timeline-1440x1000.png",
+    "fixture-compare-1440x1000.png",
+    "fixture-agent-blame-1440x1000.png",
+    "fixture-degraded-1440x1000.png",
+    "fixture-restore-confirm-1440x1000.png",
+    "fixture-timeline-390x844.png",
+    "fixture-compare-390x844.png",
+    "fixture-timeline-768x1024.png",
+    "live-restore-result-1440x1000.png",
+    "live-empty-768x1024.png"
+  ]
+}

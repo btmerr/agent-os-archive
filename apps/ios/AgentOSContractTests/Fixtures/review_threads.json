@@ -1,0 +1,244 @@
+{
+  "comments": [
+    {
+      "anchor": "0e31ba394d8b28b5f8668a03a6710d79c85a7afc8a73611398b3f6b2b0896f33",
+      "at": 1794744464.0101893,
+      "author": "reviewer@example.com",
+      "base": "5acc302fff279e36d88a20366de6521781630e7d",
+      "body": "why 3",
+      "end": 2,
+      "event": "comment",
+      "excerpt": "def a():",
+      "head": "be1c50f40fb4bd66be5f5965cf5df7ba40ae43ba",
+      "path": "app.py",
+      "repository": "acme/app",
+      "request_id": "4b8c2c949f4145f0977133d45793171c",
+      "start": 1,
+      "thread": "f00749b406df45ca"
+    },
+    {
+      "anchor": "dafa262c1ae7ef8c505ce2ae027b03a3a6a3a8412f23a709e8893f0eea2238de",
+      "at": 1794744464.1135666,
+      "author": "reviewer@example.com",
+      "base": "5acc302fff279e36d88a20366de6521781630e7d",
+      "body": "why 3",
+      "end": 5,
+      "event": "comment",
+      "excerpt": "def b():",
+      "head": "be1c50f40fb4bd66be5f5965cf5df7ba40ae43ba",
+      "path": "app.py",
+      "repository": "acme/app",
+      "request_id": "b61141c0897a4fdbab88cb7a932b9cf7",
+      "start": 4,
+      "thread": "aa5d7c8de2684f0e"
+    },
+    {
+      "anchor": "95dee35e4681eaf33a2824c97add8ee0511c9885ffb7eb279d673851566f9ca5",
+      "at": 1794744464.2161744,
+      "author": "reviewer@example.com",
+      "base": "5acc302fff279e36d88a20366de6521781630e7d",
+      "body": "why 3",
+      "end": 1,
+      "event": "comment",
+      "excerpt": "def a():",
+      "head": "be1c50f40fb4bd66be5f5965cf5df7ba40ae43ba",
+      "path": "app.py",
+      "repository": "acme/app",
+      "request_id": "4d60cfc23d434d3eb45e8cc354de41f7",
+      "start": 1,
+      "thread": "1971a41e7166415a"
+    },
+    {
+      "anchor": "53c12eb946042ae3b9ba989052cf85e8cb2a0f8502c61b3f8429f78013cfc459",
+      "at": 1794744464.3157883,
+      "author": "reviewer@example.com",
+      "base": "5acc302fff279e36d88a20366de6521781630e7d",
+      "body": "why 3",
+      "end": 2,
+      "event": "comment",
+      "excerpt": "    return 1",
+      "head": "be1c50f40fb4bd66be5f5965cf5df7ba40ae43ba",
+      "path": "app.py",
+      "repository": "acme/app",
+      "request_id": "652186fe06d24c679e59d2aeccb85502",
+      "start": 2,
+      "thread": "89f27e467bf94090"
+    }
+  ],
+  "drafts": {
+    "drafts": [
+      {
+        "at": 1794744465.4525232,
+        "author": "reviewer@example.com",
+        "base": "5acc302fff279e36d88a20366de6521781630e7d",
+        "body": "Saved on web",
+        "draft": "dd7adb073c023573",
+        "end": 5,
+        "head": "3aa04ea6efffb95c42cc23596b1a25d3bb81d00c",
+        "path": "app.py",
+        "repository": "acme/app",
+        "request_id": "a58cf42856e945a9b1d0a3293473ec32",
+        "start": 4
+      }
+    ],
+    "head": "3aa04ea6efffb95c42cc23596b1a25d3bb81d00c"
+  },
+  "listing": {
+    "diff": {
+      "files": [
+        {
+          "hunks": [
+            {
+              "header": "@@ -2,4 +2,4 @@ def a():",
+              "lines": [
+                {
+                  "head": 2,
+                  "kind": "context",
+                  "text": "    return 1"
+                },
+                {
+                  "head": 3,
+                  "kind": "context",
+                  "text": ""
+                },
+                {
+                  "head": 4,
+                  "kind": "context",
+                  "text": "def b():"
+                },
+                {
+                  "head": null,
+                  "kind": "removed",
+                  "text": "    return 2"
+                },
+                {
+                  "head": 5,
+                  "kind": "added",
+                  "text": "    return 4"
+                }
+              ]
+            }
+          ],
+          "path": "app.py"
+        },
+        {
+          "hunks": [],
+          "path": "empty.txt"
+        },
+        {
+          "hunks": [],
+          "path": "mode.sh"
+        }
+      ],
+      "truncated": false
+    },
+    "head": "3aa04ea6efffb95c42cc23596b1a25d3bb81d00c",
+    "threads": [
+      {
+        "anchor": "0e31ba394d8b28b5f8668a03a6710d79c85a7afc8a73611398b3f6b2b0896f33",
+        "author": "reviewer@example.com",
+        "body": "why 3",
+        "checked_at_head": "3aa04ea6efffb95c42cc23596b1a25d3bb81d00c",
+        "checks": [
+          {
+            "commands": 1,
+            "passed": true,
+            "summary": "unit passed"
+          }
+        ],
+        "checks_status": "fresh",
+        "commented_on": "be1c50f40fb4bd66be5f5965cf5df7ba40ae43ba",
+        "edit": null,
+        "end": 2,
+        "excerpt": "def a():",
+        "head": "be1c50f40fb4bd66be5f5965cf5df7ba40ae43ba",
+        "path": "app.py",
+        "start": 1,
+        "state": "open",
+        "thread": "f00749b406df45ca"
+      },
+      {
+        "anchor": "dafa262c1ae7ef8c505ce2ae027b03a3a6a3a8412f23a709e8893f0eea2238de",
+        "author": "reviewer@example.com",
+        "body": "why 3",
+        "checked_at_head": "3aa04ea6efffb95c42cc23596b1a25d3bb81d00c",
+        "checks": [
+          {
+            "commands": 1,
+            "passed": true,
+            "summary": "unit passed"
+          }
+        ],
+        "checks_status": "fresh",
+        "commented_on": "be1c50f40fb4bd66be5f5965cf5df7ba40ae43ba",
+        "edit": "@@ -4,2 +4,2 @@ def a():\n def b():\n-    return 3\n+    return 4",
+        "end": 5,
+        "excerpt": "def b():",
+        "head": "be1c50f40fb4bd66be5f5965cf5df7ba40ae43ba",
+        "path": "app.py",
+        "start": 4,
+        "state": "outdated",
+        "thread": "aa5d7c8de2684f0e"
+      },
+      {
+        "anchor": "95dee35e4681eaf33a2824c97add8ee0511c9885ffb7eb279d673851566f9ca5",
+        "author": "reviewer@example.com",
+        "body": "why 3",
+        "checked_at_head": "3aa04ea6efffb95c42cc23596b1a25d3bb81d00c",
+        "checks": [
+          {
+            "commands": 1,
+            "passed": true,
+            "summary": "unit passed"
+          }
+        ],
+        "checks_status": "fresh",
+        "commented_on": "be1c50f40fb4bd66be5f5965cf5df7ba40ae43ba",
+        "edit": null,
+        "end": 1,
+        "excerpt": "def a():",
+        "head": "be1c50f40fb4bd66be5f5965cf5df7ba40ae43ba",
+        "path": "app.py",
+        "start": 1,
+        "state": "addressed",
+        "thread": "1971a41e7166415a"
+      },
+      {
+        "anchor": "53c12eb946042ae3b9ba989052cf85e8cb2a0f8502c61b3f8429f78013cfc459",
+        "author": "reviewer@example.com",
+        "body": "why 3",
+        "checked_at_head": "3aa04ea6efffb95c42cc23596b1a25d3bb81d00c",
+        "checks": [
+          {
+            "commands": 1,
+            "passed": true,
+            "summary": "unit passed"
+          }
+        ],
+        "checks_status": "fresh",
+        "commented_on": "be1c50f40fb4bd66be5f5965cf5df7ba40ae43ba",
+        "edit": null,
+        "end": 2,
+        "excerpt": "    return 1",
+        "head": "be1c50f40fb4bd66be5f5965cf5df7ba40ae43ba",
+        "path": "app.py",
+        "start": 2,
+        "state": "resolved",
+        "thread": "89f27e467bf94090"
+      }
+    ]
+  },
+  "saved_draft": {
+    "at": 1794744465.4525232,
+    "author": "reviewer@example.com",
+    "base": "5acc302fff279e36d88a20366de6521781630e7d",
+    "body": "Saved on web",
+    "draft": "dd7adb073c023573",
+    "end": 5,
+    "head": "3aa04ea6efffb95c42cc23596b1a25d3bb81d00c",
+    "path": "app.py",
+    "repository": "acme/app",
+    "request_id": "a58cf42856e945a9b1d0a3293473ec32",
+    "start": 4
+  }
+}

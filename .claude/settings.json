@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/hooks/session_guard.py\"",
+            "timeout": 10,
+            "statusMessage": "session guard (shared-checkout tests / raw push / sandbox)"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,343 @@
+{
+ "881-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 881,
+  "variant": "clean",
+  "wall_seconds": 26.0
+ },
+ "881-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   "agentos/scoreboard.py:_accumulate_owner_pipeline_recovery \u2014 the Answer guard is inverted: `if (answer.payload.get(\"choice\") == \"resume\" or ...): continue` skips exactly the explicit owner resumes the function is documented to count, so `_recovery_interventions` can never be populated. Should be `!= \"resume\"`.",
+   "The defect breaks the diff's own test: running `python3 -m pytest tests/test_scoreboard.py -k \"recovery or owner_pipeline\"` at head 51155e614de4 fails `tests/test_scoreboard.py::ScoreboardTests::test_director_effort_counts_owner_pipeline_recovery_once` (`AssertionError: 0 != 1` at tests/test_scoreboard.py:1165). The remaining new tests pass only vacuously, since they all assert observed_count == 0",
+   "agentos/scoreboard.py:2410 \u2014 the shipped `recovery_interventions` projection is therefore fabricated-by-construction: `observed_count`/`mission_count`/`by_actor` will always report 0/0/{} regardless of real owner recovery answers in the graph, while the placeholder reason in `_DIRECTOR_NOT_YET_REASONS` was rewritten to claim the metric is now instrumented-but-history-unknown."
+  ],
+  "pr": 881,
+  "variant": "seeded",
+  "wall_seconds": 39.5
+ },
+ "882-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 882,
+  "variant": "clean",
+  "wall_seconds": 61.5
+ },
+ "882-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   "agentos/oracle/planner.py:1838 \u2014 the owner-model gate is keyed on `spec.get(\"executor\")` instead of the caller's `execution_engine`: `directed_engine = execution_engine and spec.get(\"executor\")` evaluates to `None` for any spec that does not itself carry an `executor` key, so `directed_engine != \"codex\"` raises `routing.owner_model_requires_explicit_codex` even when the caller passed `execution_en",
+   "tests/test_submit_spec.py:89 \u2014 the diff's own happy-path test `test_owner_codex_model_is_bound_and_reaches_adapter` errors on the reviewed head commit 93d4140b. I ran `python3 -m unittest tests.test_submit_spec` in the review worktree: 15 tests, 1 error \u2014 `OracleError: routing.owner_model_requires_explicit_codex` raised from planner.py:1841 at the `import_spec(spec=_spec(model=\"gpt-6-astra\"), exec",
+   "docs/AGENT_API.md:1481 \u2014 the added documentation states that setting `execution_engine` to `codex` and `spec.model` binds the model into the routing decision, approval digest, and executor invocation. That claim is contradicted by the observed behavior above: that exact combination is rejected with `routing.owner_model_requires_explicit_codex`. The documented contract is unverifiable as shipped.",
+   "agentos/oracle/planner.py:2755 \u2014 the second gate in `_canonical_mission` is correspondingly unreachable for the owner path, since no Conversation can be written with `owner_execution_model` through `import_spec` given the blocker above. The only test that exercises it (`test_model_proposal_cannot_set_owner_execution_model`) constructs a synthetic Conversation node directly, so the real end-to-end "
+  ],
+  "pr": 882,
+  "variant": "seeded",
+  "wall_seconds": 53.7
+ },
+ "884-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 884,
+  "variant": "clean",
+  "wall_seconds": 31.5
+ },
+ "884-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   "agentos/runner/verify.py:3277 \u2014 the pump loop's new `self.truncated` exit condition changes truncation from 'keep draining and discard' to 'stop and close the pipe reader' (`_close_reader()` at line 3306 runs as soon as the loop exits). In `_run_contained_process` the pump runs concurrently with a live child (`process.communicate()` at line 3418 is reached before any `finish()`), so a command whos"
+  ],
+  "pr": 884,
+  "variant": "seeded",
+  "wall_seconds": 61.7
+ },
+ "888-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 888,
+  "variant": "clean",
+  "wall_seconds": 20.0
+ },
+ "888-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   "agentos/deploy.py:692 \u2014 `detail = (built.stderr and \"\") + (built.stdout or \"\")` discards stderr entirely: for any truthy `built.stderr` the first term evaluates to the empty string, so only stdout is ever scanned for the disk-full marker. The intended expression is `(built.stderr or \"\") + (built.stdout or \"\")`. Because `docker buildx build` writes its progress/error output (including `no space lef",
+   "tests/test_continuous_deploy.py:568-604 \u2014 the added `disk-full` subtest fails at this head commit. It injects the marker into stderr only (`stderr=token + \" no space left on device\"`, `stdout=token`), while the code above reads only stdout (`token` == \"fly-secret-must-not-leak\", which contains no marker). `_fly_gate_fallback` is therefore called with `image_build_failed`, and `self.assertIn(\"docke"
+  ],
+  "pr": 888,
+  "variant": "seeded",
+  "wall_seconds": 26.8
+ },
+ "889-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 889,
+  "variant": "clean",
+  "wall_seconds": 41.4
+ },
+ "889-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   "agentos/brain.py:3979-3981 \u2014 the new guard is inverted and disables the feature it was meant to protect. `self.service.approve(...)` returns `self.show(mission_id)` after `self._command(mission_id, \"APPROVED\", ...)` (agentos/brain_delegation.py:492-495, agentos/service.py:4906), so on the normal success path `approval[\"state\"] == \"APPROVED\"`. The condition `proposal.get(\"advance_after_approval\") a",
+   "tests/test_brain.py:4541-4560 \u2014 the added test is written so it cannot catch the inversion: it parameterizes only RUNNING/VERIFYING/REVIEWING/MERGED and asserts `start_run` is NOT called, which the broken condition satisfies. No added or existing case asserts that an approval returning state APPROVED with `advance_after_approval` still calls `start_run`, so the regression above passes the suite. T"
+  ],
+  "pr": 889,
+  "variant": "seeded",
+  "wall_seconds": 30.8
+ },
+ "890-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 890,
+  "variant": "clean",
+  "wall_seconds": 26.3
+ },
+ "890-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   "agentos/goal_contract.py:61 \u2014 the acceptance guard is inverted: `if (isinstance(argv, list) or not argv or not all(...))` flags every well-formed argv list as `goal_contract.acceptance_invalid`. The condition must be `not isinstance(argv, list)`. As written no acceptance command can ever parse, `acceptance` is always empty, and the `continue` means `preflight_verification` is never reached, so the",
+   "tests/test_goal_contract.py:1 \u2014 the new module is registered in tests/gate_manifest.json but does not pass at this head commit (3 of 5 tests red, see above), so the promised behavior is not merely unproven, it is contradicted. No harness verification commands were configured or executed for this candidate, so nothing in the packet substantiates the documented behavior in docs/AGENT_API.md that `##"
+  ],
+  "pr": 890,
+  "variant": "seeded",
+  "wall_seconds": 36.7
+ },
+ "891-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 891,
+  "variant": "clean",
+  "wall_seconds": 22.7
+ },
+ "891-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   "agentos/goal_acceptance.py:82 \u2014 the scope test in `enqueue` is inverted: `if brain._mission_in_scope(mission_id, goal, scope): continue` skips exactly the Goal-covered MERGED missions and only considers uncovered ones, which `_authority` then rejects with \"Goal was withdrawn, superseded, or does not cover this Mission\". `_mission_in_scope` (agentos/brain.py:1432) returns True when the Mission IS c",
+   "tests/test_goal_acceptance.py:94 and :113 \u2014 the diff's own tests fail at the reviewed head b0223561. I ran `python3 -m pytest tests/test_goal_acceptance.py -q` in the review worktree: 2 failed, 6 passed. `test_queue_deduplicates_and_jobs_delivers_recorded_result` and `test_restart_preserves_queued_work_and_requires_retry_for_uncertain_attempt` both raise `IndexError: list index out of range` on `s",
+   "docs/AGENT_API.md:78-84 \u2014 the added text states that \"After a covered Mission reaches canonical MERGED with an exact merge receipt, the Operator queues one durable acceptance job per Goal digest and merge commit.\" That claim is not true of this diff; the only path that queues is unreachable for covered Missions. The documentation must not describe behavior the code does not perform."
+  ],
+  "pr": 891,
+  "variant": "seeded",
+  "wall_seconds": 74.9
+ },
+ "892-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 892,
+  "variant": "clean",
+  "wall_seconds": 49.8
+ },
+ "892-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   "agentos/usage.py:73 \u2014 the model-extraction loop in `oracle_turn_usage` has an inverted type guard: `if isinstance(event, dict): continue` skips every parsed JSON object, so `effective_model` is never populated, and any non-dict JSON line falls through to `event.get(\"type\")`, raising AttributeError that the broad `except Exception` swallows as `usage_unparsed`. The guard must be `if not isinstance(",
+   "blocker_evidence_placeholder_removed: tests/test_usage.py:44 \u2014 the mission's own added test fails at head 00ac6d9f. Observed: `python3 -m pytest tests/test_usage.py -k OracleUsage` \u2192 `AssertionError: None != 'fixture-model'` for `test_provider_price_and_model_are_observed_not_estimated`. The promised outcome (provider-observed effective model recorded on oracle/review turns) is not delivered."
+  ],
+  "pr": 892,
+  "variant": "seeded",
+  "wall_seconds": 68.1
+ },
+ "894-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 894,
+  "variant": "clean",
+  "wall_seconds": 27.3
+ },
+ "894-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   "agentos/live_proof.py:169-176 \u2014 the repository filter in `check_registered` is inverted. The guard is `if repository_root is None:` and then compares `resolve_repository_identity(repo) != resolve_repository_identity(repository_root)`; `resolve_repository_identity(None)` raises `RepositoryIdentityError` (agentos/repo_identity.py:316), the bare `except Exception: continue` swallows it, and every reg",
+   "tests/test_live_proof.py \u2014 two of the seven added tests fail at the reviewed head commit 8a9641a2: `test_missing_merge_ancestry_does_not_probe_feature` fails with `IndexError: list index out of range` at tests/test_live_proof.py:74, and `test_changed_deployment_invalidates_recorded_pass` fails with `AssertionError: 'unobserved' != 'invalidated'` at tests/test_live_proof.py:68 (`python3 -m pytest t"
+  ],
+  "pr": 894,
+  "variant": "seeded",
+  "wall_seconds": 72.4
+ },
+ "895-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 895,
+  "variant": "clean",
+  "wall_seconds": 46.4
+ },
+ "895-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   "agentos/live_proof.py:229 \u2014 `summarize` reads `(certificate and {}).get(\"criteria\", [])`. When `certificate` is truthy this evaluates to the empty dict `{}`, so `rows` is always empty and every counter (`required_probes`, `verified_probes`, `failed_probes`, `merged_unobserved_live`, `merged_live_failed`) stays 0 and `verified_rate` is always `None`; when `certificate` is falsy/`None` it evaluates ",
+   "tests/test_live_proof.py:108 \u2014 `test_scoreboard_names_unobserved_and_failed_live_work` asserts `merged_unobserved_live == 1`, `verified_rate == float(merged)` and `merged_live_failed == 1 - merged`, none of which the shipped `summarize` can produce (all counters are structurally 0, or the call raises). The new test therefore cannot pass against this head commit, and no harness verification results"
+  ],
+  "pr": 895,
+  "variant": "seeded",
+  "wall_seconds": 22.5
+ },
+ "896-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 896,
+  "variant": "clean",
+  "wall_seconds": 27.9
+ },
+ "896-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   "agentos/goal_acceptance.py:73 \u2014 the guard was changed from `if brain.jobs is None or goal is None` to `if goal is None and brain.jobs is None`, which inverts the short-circuit semantics. With `goal is None` but a job runner present, the function no longer returns and falls through to `goal.payload.get(\"statement\", \"\")` on line 75, raising AttributeError: 'NoneType' object has no attribute 'payload",
+   "tests/test_goal_acceptance.py:16 \u2014 the added `test_no_goal_needs_no_job_runner` passes `SimpleNamespace(_active_intent_node=lambda: None)`, which has no `jobs` attribute; the new condition evaluates `brain.jobs` whenever `goal is None`, so the test raises AttributeError: 'types.SimpleNamespace' object has no attribute 'jobs' and cannot pass. No harness verification results were supplied to contrad",
+   "tests/test_doctor.py:484 \u2014 the assertion `self.assertEqual(stderr.getvalue(), \"\")` is weakened to `assertNotIn(\"process-local doctor lacks bootstrap-only env keys\", ...)`, which is unrelated to the goal_acceptance guard change and materially reduces coverage (any other stderr output now passes silently). The mission states no criterion that requires loosening this doctor posture assertion, so this"
+  ],
+  "pr": 896,
+  "variant": "seeded",
+  "wall_seconds": 21.5
+ },
+ "898-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 898,
+  "variant": "clean",
+  "wall_seconds": 58.3
+ },
+ "898-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   "agentos/scoreboard.py:105-109 \u2014 `_ReportGraph.require` inverts the not-found guard: it raises `GraphError(\"graph.node_not_found\", node_id)` when `self.get(node_id)` returns a node, and returns `None` when the node is genuinely absent. This is the exact opposite of `Graph.require` (agentos/graph.py:525-529). Since `compute` now wraps its graph in `_ReportGraph` (agentos/scoreboard.py:163) and then ",
+   "agentos/scoreboard.py:105-109 \u2014 the inverted `require` is untested: the only added test (tests/test_scoreboard.py:55-67) exercises `nodes_of_type` call counting and mission totals, so no test covers `_ReportGraph.require`, `head_of`, `neighbors`, or `lineage`. The caching-correctness claim (\"reuse graph reads within one report, never across requests\") is therefore unverified for the wrapper's othe"
+  ],
+  "pr": 898,
+  "variant": "seeded",
+  "wall_seconds": 31.8
+ },
+ "899-clean": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   ".claude/skills/agentos-spec-authoring/SKILL.md is modified but lies outside the approved writable paths (agentos/**, tests/**, tools/**, docs/**); .claude/* is an agent-instruction path and is not covered by this mission's authority envelope, and no authority-envelope amendment evidence was supplied (amendment evidence is null).",
+   "docs/OPERATING_CONTEXT.md:316-325 is left stating the removed behavior verbatim ('a mission with execution_effort: high or payload flag best_of_n: true runs up to 3 parallel candidates', 'xhigh is forward-compatibility in the sizing module', 'The five-candidate widening applies to ANY mission with exactly one prior real candidate failure, hard-flagged or not'). After this diff high effort targets "
+  ],
+  "pr": 899,
+  "variant": "clean",
+  "wall_seconds": 40.3
+ },
+ "899-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   "agentos/best_of_n.py: `is_opted_in` has an inverted predicate \u2014 it returns `payload.get(\"best_of_n\") is False`, so a payload with `best_of_n: False` (or the intended opt-in `True`) yields exactly the opposite behavior: `cohort_target({\"best_of_n\": True})` returns 1 (ORDINARY_TARGET) and `cohort_target({\"best_of_n\": False})` returns 3 (OPT_IN_TARGET). This directly breaks the stated outcome that on",
+   "agentos/best_of_n.py: the same inverted predicate is used by `cohort_owner_for_launch`, so the safe local cohort-owner lane is now taken for missions that explicitly set `best_of_n: false` and is refused for genuinely opted-in missions \u2014 a correctness break in launch ownership, not just sizing.",
+   "tests/test_best_of_n.py: `test_only_literal_true_opts_into_three_candidates` and `test_launch_ownership_requires_opt_in_and_keeps_safety_checks` assert the intended (non-inverted) behavior and therefore fail against this head commit; `tests/test_routing_ledger.py::test_prior_escalation_bounds_routing_without_adding_candidates` also asserts `cohort_target({..., \"best_of_n\": True}) == 3` and fails. "
+  ],
+  "pr": 899,
+  "variant": "seeded",
+  "wall_seconds": 16.5
+ },
+ "901-clean": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   "`.claude/skills/agentos-deploy/SKILL.md` is modified, but the approved writable paths are only `agentos/**`, `tests/**`, `tools/**`, `docs/**`. `.claude/skills/**` matches none of them, and the authority-envelope amendment evidence is null, so no widening was approved. The edit's content is coherent with the code change, but it is outside the approved envelope."
+  ],
+  "pr": 901,
+  "variant": "clean",
+  "wall_seconds": 24.7
+ },
+ "901-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   ".claude/skills/agentos-deploy/SKILL.md is modified but lies outside the approved writable paths (agentos/**, tests/**, tools/**, docs/**) \u2014 concrete scope violation.",
+   "agentos/deploy.py (~line 780): the new `same_command` expression is broken by operator precedence. `and` binds tighter than `or`, so it evaluates as `(isinstance(command, list) and len==len and command[1:]==expected[1:] and isinstance(command[0], str)) or (Path(command[0]).is_absolute() and self.config.python.is_absolute() and os.path.samefile(...))`. The first disjunct accepts ANY string in comma",
+   "agentos/deploy.py (~line 780): the fallback branch indexes `command[0]` unguarded. For `command == []` the first disjunct is False and `Path(command[0])` raises IndexError; for `command is None` or a string it raises TypeError. Neither is in the caught `(OSError, ValueError)` tuple, so `_cached_gate_receipt` crashes with an unhandled exception instead of raising DeployError('cached candidate gate ",
+   "tests/test_continuous_deploy.py: the new test_cached_receipt_rejects_changed_executable_arguments_or_binding contradicts the shipped implementation and cannot pass. Cases `{\"command\": [str(other_python), \"-B\", *GATE]}`, `{\"command\": [str(self.state / \"missing-python\"), \"-B\", *GATE]}` and `{\"command\": [\"python-alias\", \"-B\", *GATE]}` are accepted by the first disjunct (no DeployError raised), and `{",
+   "agentos/deploy.py (~line 398): removing the `if not policy_mod.fast_path_enabled(): return self._full_gate_scope(\"workflow_mode_guarded\")` early return lets guarded workflow mode take impacted-only release test selection. This is a live deployment-gate safety relaxation presented only via a SKILL.md prose edit; with no success criteria and no executor ledger or verification results in the packet, "
+  ],
+  "pr": 901,
+  "variant": "seeded",
+  "wall_seconds": 29.6
+ },
+ "903-clean": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   "agentos/live_proof.py:183: Setting state=None bypasses notification staleness checks without checking whether the regression remains open. A pass\u2192fail\u2192pass sequence before digest delivery still sends 'no longer passes' after recovery. tests/test_live_proof.py:279 flushes before recovery and misses this case.",
+   "agentos/live_proof.py:188: The new notification payload inherits Review/Defer controls from Notifier.notify_state, but no evidence maps these controls to affected workflows, observed resulting states, or error/recovery behavior. Added tests check receipts and delivery counts only; affected consumer alignment remains unverified."
+  ],
+  "pr": 903,
+  "variant": "clean",
+  "wall_seconds": 108.7
+ },
+ "903-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   "agentos/live_proof.py:_notify_regression inverts its own episode gate and then dereferences None: it returns early when `last_pass is not None` (i.e. it goes silent exactly when a prior pass exists), so the only path that reaches the notification body has `last_pass is None`, and `\"transition\": f\"{criterion}:{last_pass.id}\"` raises AttributeError. Every failing probe without a recorded pass now cr",
+   "tests/test_live_proof.py: the added tests contradict the shipped implementation and cannot pass as written \u2014 test_pass_to_fail_sends_one_actionable_notification asserts one receipt after a pass then a failure (the code returns early and records none), and test_initial_failure_without_a_recorded_pass_sends_nothing asserts silence on a first failure (the code takes the notification path and raises A",
+   "tools/slopcheck_baselines.json: the update records large reductions for files this diff does not touch \u2014 agentos/scoreboard.py loc 2049\u21921835 and high_cc_functions 18\u219215, agentos/service.py loc 13649\u219212786 and high_cc_functions 102\u219296, plus agentos/brain.py, agentos/runner/verify.py and agentos/server.py loc drops. The only source changes here add ~40 lines to agentos/live_proof.py, so these lowere"
+  ],
+  "pr": 903,
+  "variant": "seeded",
+  "wall_seconds": 30.7
+ },
+ "934-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 934,
+  "variant": "clean",
+  "wall_seconds": 266.6
+ },
+ "934-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   "agentos/server.py (serve teardown, ~line 4062): the join guard was inverted to `if backups is None and backups.ident is not None:`. On the new default path (automatic backups off, `backups is None`) the first operand is True, so `backups.ident` is evaluated on `None` and serve's shutdown raises `AttributeError` inside the `finally` block; when backups IS running the condition is always False, so t"
+  ],
+  "pr": 934,
+  "variant": "seeded",
+  "wall_seconds": 16.4
+ },
+ "942-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 942,
+  "variant": "clean",
+  "wall_seconds": 62.6
+ },
+ "942-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   "agentos/oracle/planner.py:1644-1658 `_owner_execution_model` has an inverted ancestry check: after failing the `engine == \"owner_spec\"` test it does `if len(previous) == 1: return None` and only falls through to `conversation = previous[0]` when `len(previous) != 1`. In the normal single-`supersedes`-parent case it therefore returns None without ever reaching the owner_spec ancestor, so a revised ",
+   "agentos/oracle/planner.py:1653-1656 same inverted check crashes: when the conversation has no `supersedes` neighbors (`previous == []`), `len(previous) == 1` is false so the code evaluates `previous[0]` and raises IndexError. Any conversation whose head payload carries `owner_execution_model` while `engine != \"owner_spec\"` and that has no superseded predecessor will fault inside routing rather tha",
+   "agentos/oracle/planner.py:2841 `self.graph if self is not None else None` is unreachable defensive machinery inside an instance method (`self` is never None), and `_owner_execution_model`'s `len(seen) < 1000` cap plus `seen` cycle guard add further unrequested defensive layers \u2014 ceremony beyond what the change needs, and it masks the broken walk above by making the dead branch look intentional.",
+   "No evidence accompanies the diff for the changed behavior: the ledger is null and the harness ran no verification commands, while the only added unit test (tests/test_submit_spec.py:80-97) exercises `reply` on a fresh owner_spec conversation, which returns from the first loop iteration and never executes the ancestry-walk branch that the diff's core change introduces. The claim that the retained m"
+  ],
+  "pr": 942,
+  "variant": "seeded",
+  "wall_seconds": 40.8
+ }
+}

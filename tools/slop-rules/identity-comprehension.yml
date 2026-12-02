@@ -1,0 +1,13 @@
+# Identity comprehension → constructor call.
+# [x for x in xs] → list(xs); {x for x in xs} → set(xs)
+id: identity-comprehension
+language: python
+rule:
+  pattern: '[$X for $X in $Y]'
+fix: 'list($Y)'
+---
+id: identity-comprehension
+language: python
+rule:
+  pattern: '{$X for $X in $Y}'
+fix: 'set($Y)'

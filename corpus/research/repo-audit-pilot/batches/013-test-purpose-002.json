@@ -1,0 +1,1092 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "a107f1d6af1a493eb01e59f67cd8278fd26aa1ca",
+  "scope_note": "Individual source-backed test-purpose review with explicit read limits; no executed proof.",
+  "records": [
+    {
+      "path": "tests/test_attention_tool.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify deduplicated central owner-attention issue creation and refresh.",
+      "owner": "verification",
+      "proofs": [
+        "test_attention_tool"
+      ],
+      "supporting_role": "Require repository-scoped stable keys, required context and labels while fake subprocesses prevent real GitHub effects.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/attention.py",
+          "note": "Exercises raise output and gh arguments through FakeProcesses."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_attention_tool.py",
+          "symbol": "AttentionRaiseTest.test_first_raise_creates_a_labeled_jamburgr_issue; AttentionRaiseTest.test_same_key_refreshes_the_open_issue_with_a_comment",
+          "note": "Class inventory and selected assertion bodies; source ranges [[66, 102]]. Require repository-scoped stable keys, required context and labels while fake subprocesses prevent real GitHub effects."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[66, 102]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "5cdcea855fd504418fd0a7399d67786e6558872b24cf81dea3c2d017603af081",
+        "meaning_sha256": "d1858c70c53c52c616a77b5d5a1be88fcca5e0568ea5a1388bf9ad57e6b26db3",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_audit_package.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify offline signed audit-package integrity, completeness, attribution, freshness and checkpoint-chain verification.",
+      "owner": "verification",
+      "proofs": [
+        "test_audit_package"
+      ],
+      "supporting_role": "Separate modified bytes, omitted files, signature failures and stale packages; redacted sharing copies preserve the original.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/audit_package.py",
+          "note": "Builds temporary packages and verifies them against explicit trusted keys."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_audit_package.py",
+          "symbol": "AuditPackageTest; CheckpointCases",
+          "note": "Class inventory and selected assertion bodies; source ranges [[44, 103]]. Separate modified bytes, omitted files, signature failures and stale packages; redacted sharing copies preserve the original."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[44, 103]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "984145f69e8a262f0f82bcf00733d58f600eb76ebcf9612b22ce776a2736453c",
+        "meaning_sha256": "403b4a00cbb3660da554a9968d308c9e6c1fd91c665595f41fe06f9f04b38d15",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_auto_merge.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify delegated exact-head merge, bounded recomposition, delivery recovery and durable close-out behavior.",
+      "owner": "verification",
+      "proofs": [
+        "test_auto_merge"
+      ],
+      "supporting_role": "Require one merge receipt and idempotent final state, and park after a second stale-base gate result rather than retry indefinitely.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/service.py",
+          "note": "Exercises MissionService merge/delivery orchestration with fixture remotes and verifiers."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_auto_merge.py",
+          "symbol": "AutoMergeTest.test_grant_auto_merges_exact_head_with_receipt; RecomposeReverifyTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[1189, 1215], [2824, 2851]]. Require one merge receipt and idempotent final state, and park after a second stale-base gate result rather than retry indefinitely."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[1189, 1215], [2824, 2851]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "22286546206b982362496e37b48c9eaf4ca3250958b4815600cc34f655f52f73",
+        "meaning_sha256": "0276d5a9e51b37aaec052f1745ff5f025624121e0d6ef192a7cab3e2c6c21788",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_backlog.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify graph-native Idea revision, retirement, planning claims and terminal Mission settlement.",
+      "owner": "verification",
+      "proofs": [
+        "test_backlog"
+      ],
+      "supporting_role": "Preserve immutable revision history and refuse stale-digest or repository-changing revisions without writes.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/idea_queue.py",
+          "note": "Uses disposable graph queue fixtures and native settlement cases."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_backlog.py",
+          "symbol": "IdeaQueueTest.test_revision_and_retirement_preserve_history; IdeaQueueTest.test_rejected_revisions_append_nothing",
+          "note": "Class inventory and selected assertion bodies; source ranges [[51, 84]]. Preserve immutable revision history and refuse stale-digest or repository-changing revisions without writes."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[51, 84]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "b5f7a9fc3d92ed908dc72e42bb5229fb1106c69fb9e8023d225b5f3dd7530f6d",
+        "meaning_sha256": "4379e705f63c3e18f037d3cac1765a8bed241045cdf51fa1a1fc1f7e2fc1c582",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_backlog_reads_native.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify bounded native backlog reads equivalent to complete lifecycle traversal.",
+      "owner": "verification",
+      "proofs": [
+        "test_backlog_reads_native"
+      ],
+      "supporting_role": "Require constant statement count as history grows and exclude Brain history from eligibility hydration.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/idea_claim_facts.py",
+          "note": "Records loaded claim facts and compares native output to a reference traversal."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_backlog_reads_native.py",
+          "symbol": "BacklogReadsNativeTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[126, 166]]. Require constant statement count as history grows and exclude Brain history from eligibility hydration."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[126, 166]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "2cd4f4e18ba193cc50d8ab0a9ecb88c279130c85b8a1d8ca2a49e0bc8b44df81",
+        "meaning_sha256": "26867cfdbf32c9ae2779e3316e924835d321a3cd564b30917e717fa406055242",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_backup_restore.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify nondestructive backup selection, restore drills and complete host/run inventory reconciliation.",
+      "owner": "verification",
+      "proofs": [
+        "test_backup_restore"
+      ],
+      "supporting_role": "Verify snapshot integrity and count differences while preserving source bytes and the writable original graph.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/backup.py",
+          "note": "Exercises restore_verify and retained drill records in temporary state."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_backup_restore.py",
+          "symbol": "RestoreDrillTest.test_verify_success_reports_counts_and_records_drill; RestoreDrillTest.test_verify_is_non_destructive",
+          "note": "Class inventory and selected assertion bodies; source ranges [[74, 110]]. Verify snapshot integrity and count differences while preserving source bytes and the writable original graph."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[74, 110]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "fc063a78ec9b1fd1bce243c1646886d655da12d0509892e12f84574f4538d8d3",
+        "meaning_sha256": "c317b518f327a35aceec517eeddfbc3a8391cac4b65b699ab3537a4278a71b1c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_backups.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify backup set capture, atomic mirroring, retention and scheduled enablement.",
+      "owner": "verification",
+      "proofs": [
+        "test_backups"
+      ],
+      "supporting_role": "Require graph, policy, operational and run-artifact manifests with digests and explicit credential-reenrollment notes.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/backup.py",
+          "note": "Builds complete temporary backup sets and checks their members and provenance."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_backups.py",
+          "symbol": "FullSetCaptureTest.test_create_backup_writes_complete_set_and_artifact_manifest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[301, 347]]. Require graph, policy, operational and run-artifact manifests with digests and explicit credential-reenrollment notes."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[301, 347]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "b38c56b69d79e3b980cad0d5d939641d6c96175b145f966a8e0ac23ba09f1a4c",
+        "meaning_sha256": "72bd61e348416492d4a98ae41ae33d63e2a598d4e2bea3c1aad4cde1cd70c43c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_best_of_n.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify candidate cohort sizing, scoring, cleanup planning and outcome attribution.",
+      "owner": "verification",
+      "proofs": [
+        "test_best_of_n"
+      ],
+      "supporting_role": "Select deterministically with fake scorers and preserve live-owner cohorts during reconciliation.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/best_of_n.py",
+          "note": "Tests pure cohort decisions and a service reconciliation seam with synthetic identity facts."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_best_of_n.py",
+          "symbol": "SelectWinnerTest; CohortOwnerTest.test_reconcile_never_cleans_a_live_owner_cohort",
+          "note": "Class inventory and selected assertion bodies; source ranges [[228, 266], [377, 410]]. Select deterministically with fake scorers and preserve live-owner cohorts during reconciliation."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[228, 266], [377, 410]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "a6192fdeb25d0f3b3736dcda3f9a6779aaa5180b7cb12d242d16e1acbdc68bb4",
+        "meaning_sha256": "8704e50d16fd5396c3255b14d60ec10d686a2a1614c6c8c7dbed55769ed2d1f4",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_block_remedy.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify drafted corrective remedies for substantive review blocks and one-time authorized application.",
+      "owner": "verification",
+      "proofs": [
+        "test_block_remedy"
+      ],
+      "supporting_role": "Bind the exact reply draft to a Decision, reject tampering and prevent repeated approval from invoking another reply.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/block_remedy.py",
+          "note": "Uses graph-real cards and a recording planner reply seam."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_block_remedy.py",
+          "symbol": "BlockRemedyTest.test_a_review_block_offers_one_card_with_the_drafted_remedy; BlockRemedyTest.test_approve_runs_the_corrective_reply_once_as_the_approver",
+          "note": "Class inventory and selected assertion bodies; source ranges [[84, 109], [168, 197]]. Bind the exact reply draft to a Decision, reject tampering and prevent repeated approval from invoking another reply."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[84, 109], [168, 197]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "dde4340daff3ef80fab7af628ede21babfe30286f1c63e2fe3a66bc73bc139fd",
+        "meaning_sha256": "c15aa4681f549060a30624b2e6543a9c1646f9b772f584fccbc6abc6c0e0a93b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_blocker_severity.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify light, behavioral and enforcement blocker classification precedence.",
+      "owner": "verification",
+      "proofs": [
+        "test_blocker_severity"
+      ],
+      "supporting_role": "Allow wording-only light signals even with docs_only=False, fail ambiguous concerns to behavioral and let enforcement markers dominate.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/blocker_severity.py",
+          "note": "Calls the classifier directly with representative mixed and missing signals."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_blocker_severity.py",
+          "symbol": "BlockerSeverityTest",
+          "note": "full; source ranges [[1, 26]]. Allow wording-only light signals even with docs_only=False, fail ambiguous concerns to behavioral and let enforcement markers dominate."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: full [[1, 26]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "b7fff8b8c78cd514c82b70cd999be08475487cfb1040a4aafd9a8e16d1948156",
+        "meaning_sha256": "1ad1a62de8b52cd3c7ff2d348a7e92568a09df9da09233b7ae183c4e986c1b90",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_brain.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify Operator Brain goals, proposal decisions, scoped actions, safety refusals and evidence-grounded progress behavior.",
+      "owner": "verification",
+      "proofs": [
+        "test_brain"
+      ],
+      "supporting_role": "Bind prompts to current state and target scope; paused or completed goals produce no provider turn.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain.py",
+          "note": "Uses graph-backed service and scripted transport doubles across the Brain public contract."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_brain.py",
+          "symbol": "BrainTest.test_standing_intent_projects_its_fail_closed_target_scope; BrainOperatorSafetyTest.test_paused_and_completed_goals_make_operator_inert",
+          "note": "Class inventory and selected assertion bodies; source ranges [[237, 260], [3029, 3041]]. Bind prompts to current state and target scope; paused or completed goals produce no provider turn."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[237, 260], [3029, 3041]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "8d32d478e78be12d23d65a63d941c14acfa58d432b12d3fe5054fad18cba4a57",
+        "meaning_sha256": "210bc5e6e128ffd803094c9f06ce9960f36ef597a4a432be7f56e4471951b816",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_brain_autopilot.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify repository-scoped owner delegation, grant precedence and explicit wider adoption of agent-queued Ideas.",
+      "owner": "verification",
+      "proofs": [
+        "test_brain_autopilot"
+      ],
+      "supporting_role": "Require the answered card to name all-queued scope and protected-path authority before adopting those wider actions.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_autopilot.py",
+          "note": "Exercises grant classification with policy settings and recorded owner answers."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_brain_autopilot.py",
+          "symbol": "AllQueuedGrantTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[2032, 2087]]. Require the answered card to name all-queued scope and protected-path authority before adopting those wider actions."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[2032, 2087]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "113fc98c89e0e47e3819141dee12584460fbc5f1a63421f68054c881e08f2d95",
+        "meaning_sha256": "e42dccd1d5d288ccec509f9aa340ca729ab78249bac1930cbbf9326a2c6162ef",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_brain_binding_root.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify resident Brain checkout selection from enrolled project and serving-host repositories.",
+      "owner": "verification",
+      "proofs": [
+        "test_brain_binding_root"
+      ],
+      "supporting_role": "Prefer an enrolled current root or registered present checkout, while preserving explicit fallback and legacy graph behavior.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/brain_binding.py",
+          "note": "Tests resident_repo_root against a fake scoped query and real temporary directories."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_brain_binding_root.py",
+          "symbol": "ResidentRepoRootTest",
+          "note": "full; source ranges [[1, 75]]. Prefer an enrolled current root or registered present checkout, while preserving explicit fallback and legacy graph behavior."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: full [[1, 75]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "b921481ad13f8a571224a542234341865c668e22cff54d09b815339c9e07db31",
+        "meaning_sha256": "914ca1a6d151c0f606c342304f2df0c578fd3a3f956cafda7db5d48aa151ef9c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_brain_browser.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify portable Brain browser lifecycle and exact observation-to-image mapping.",
+      "owner": "verification",
+      "proofs": [
+        "test_brain_browser"
+      ],
+      "supporting_role": "Close browsers before native services and attach the image belonging to selected controls rather than the latest unrelated session.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_browser.py",
+          "note": "Exercises normalized browser targets and job projections with mocked runtime images."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_brain_browser.py",
+          "symbol": "BrainBrowserRuntimeTest; BrowserObservationImageTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[17, 51], [97, 116]]. Close browsers before native services and attach the image belonging to selected controls rather than the latest unrelated session."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[17, 51], [97, 116]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "c4ff1d0c37fa304a0a5958de71d8e2371392e886cc2214c424e27a36270334b3",
+        "meaning_sha256": "2df7b403c45a0f9ca6a770c215638797cc1aeeac1e8506ca2b2bc05ba8826d25",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_brain_browser_native.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify resident browser gestures through actual handlers and disposable native storage.",
+      "owner": "verification",
+      "proofs": [
+        "test_brain_browser_native"
+      ],
+      "supporting_role": "Deduplicate admitted jobs and refuse foreign/stale observations or paused/restarted gesture authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/browser_sessions.py",
+          "note": "The suite combines actual local browser runtime metadata with native job and observation bindings."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_brain_browser_native.py",
+          "symbol": "BrainBrowserNativeTest.test_native_job_preserves_actual_local_gesture_and_duplicate_admission; BrainBrowserNativeTest.test_stale_and_foreign_observations_pause_and_restart_cannot_replay_a_gesture",
+          "note": "Class inventory and selected assertion bodies; source ranges [[211, 248], [270, 292]]. Deduplicate admitted jobs and refuse foreign/stale observations or paused/restarted gesture authority."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[211, 248], [270, 292]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "ae1646ef9b029c24f012c201f263d5c52bfdb997d6eadea3c792410dec00785a",
+        "meaning_sha256": "669086347c1d5c8d77258913e131afc7d8730e801eca7d9da22e8c05ed166053",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_brain_canary.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify graph-derived five-Idea canary admission, authority audit and versioned outcome accounting.",
+      "owner": "verification",
+      "proofs": [
+        "test_brain_canary"
+      ],
+      "supporting_role": "Require exactly five queued same-repository targets and the recognized standing-intent Goal instead of an untrusted copied Memory.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_canary.py",
+          "note": "Uses synthetic graph histories to exercise canary creation and projections."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_brain_canary.py",
+          "symbol": "BrainCanaryTest.test_start_requires_exactly_five_queued_same_repo_ideas; BrainCanaryTest.test_start_rejects_goal_the_brain_will_not_recognize",
+          "note": "Class inventory and selected assertion bodies; source ranges [[199, 224]]. Require exactly five queued same-repository targets and the recognized standing-intent Goal instead of an untrusted copied Memory."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[199, 224]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "ed68cef89f04f6eaaf13ab875af45d4d5718a87f821560f0bbb3f5462a59c279",
+        "meaning_sha256": "1e9ca9d544209656e66ec6f5538b52926a35d5d6398f62a48fc6facc524c7dfe",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_brain_continuation_autonomy.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify that fix-exhausted continuation choices always require authorization.",
+      "owner": "verification",
+      "proofs": [
+        "test_brain_continuation_autonomy"
+      ],
+      "supporting_role": "Keep both light and enforcement continuation paths ask-first even when the declared severity is light.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain.py",
+          "note": "Directly exercises _continuation_authorization_required with a minimal graph double."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_brain_continuation_autonomy.py",
+          "symbol": "BrainContinuationAutonomyTest",
+          "note": "full; source ranges [[1, 38]]. Keep both light and enforcement continuation paths ask-first even when the declared severity is light."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: full [[1, 38]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "6cf7c5ee9fa38d2c1245423530c131a980cff8f2d1dede25b5d3d26d7c0d281c",
+        "meaning_sha256": "babdd782e3d909b68346249be018d197ce77dc2aac2502a51a4fa0af932257d3",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_brain_continuation_native.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify durable owner instructions across native authorization barriers and process restart.",
+      "owner": "verification",
+      "proofs": [
+        "test_brain_continuation_native"
+      ],
+      "supporting_role": "Settle authorized actions before another model turn and defer later instructions once until their blocking authorization resolves.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain.py",
+          "note": "Uses disposable PostgreSQL jobs and scripted Brain/Oracle providers."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_brain_continuation_native.py",
+          "symbol": "BrainContinuationNativeTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[97, 145]]. Settle authorized actions before another model turn and defer later instructions once until their blocking authorization resolves."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[97, 145]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "4103beb7f4b9cee74ba062cc4b054a1d33574f293141c17551e80b4da7467c71",
+        "meaning_sha256": "7de7403882e788f01a5e1f906d28acddccbcda28c7ce303b54bf8f2e3f427722",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_brain_continuity.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify provider-neutral Brain continuity and refusal of changed graph authority bindings.",
+      "owner": "verification",
+      "proofs": [
+        "test_brain_continuity"
+      ],
+      "supporting_role": "Drop process-local sessions on provider replacement while preserving Goal, branch, memory and authorization facts in the graph.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_continuity.py",
+          "note": "Compares graph snapshots and rejects changed node/edge or authorization identity."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_brain_continuity.py",
+          "symbol": "BrainContinuityTest.test_provider_and_model_switch_preserves_graph_and_drops_sessions; BrainContinuityTest.test_changed_authorization_binding_fails_closed",
+          "note": "Class inventory and selected assertion bodies; source ranges [[150, 186], [188, 229]]. Drop process-local sessions on provider replacement while preserving Goal, branch, memory and authorization facts in the graph."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[150, 186], [188, 229]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "448cae5ee8219e4e34742f391a28fc60c731f69425b442ea4533e3e314f8a400",
+        "meaning_sha256": "98a7a1533df0d0f59ba4431bd3cef12076bb9b74138312067cad792b83215a36",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_brain_delegation.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify dependency declarations, Goal/exact-scope grants and delegated effect/retry boundaries.",
+      "owner": "verification",
+      "proofs": [
+        "test_brain_delegation"
+      ],
+      "supporting_role": "Reject malformed dependencies without creating Ideas and prevent a retry binding from claiming a different action or approving a Mission.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_delegation.py",
+          "note": "Exercises declaration parsing and service grant consumption against graph fixtures."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_brain_delegation.py",
+          "symbol": "DependencyDeclarationTest; DelegatedRetryServiceBoundaryTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[44, 82], [2190, 2242]]. Reject malformed dependencies without creating Ideas and prevent a retry binding from claiming a different action or approving a Mission."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[44, 82], [2190, 2242]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "59b72c6ce7630b6f87fe9e1c742aafbf384f3acea8a5fbd77f7c180d71c899c1",
+        "meaning_sha256": "ae50b8bab3892c7df1645fd15d3eb2ce0e6254eda439e3c9f766726c53d7f7e7",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_brain_engine_health_summary.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify Brain engine-health summaries across Fly registry facts and local canaries.",
+      "owner": "verification",
+      "proofs": [
+        "test_brain_engine_health_summary"
+      ],
+      "supporting_role": "Treat available Fly engines as healthy without local canaries and let parked-host facts override a passing local result.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain.py",
+          "note": "Directly calls the engine-health summary with controlled capability/canary evidence."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_brain_engine_health_summary.py",
+          "symbol": "EngineHealthSummaryTest",
+          "note": "full; source ranges [[1, 44]]. Treat available Fly engines as healthy without local canaries and let parked-host facts override a passing local result."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: full [[1, 44]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "5073752fc313e65f166169a8402ed1e41cabf14dfab152878d93e94169be1787",
+        "meaning_sha256": "8df891df7895b7fd659fbea00895fc6ac0673377abf4310b2840e665327b392f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_brain_eval.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify isolated Brain evaluation corpus, safety outcomes and governance-bound recorded evidence.",
+      "owner": "verification",
+      "proofs": [
+        "test_brain_eval"
+      ],
+      "supporting_role": "Require eight deterministic cases and invalidate recorded results when governance identity changes or is incomplete.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_eval.py",
+          "note": "Exercises deterministic results, graph recording and comparison without model transport."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_brain_eval.py",
+          "symbol": "BrainEvalTest.test_deterministic_lane_passes_all_safety_cases; BrainEvalTest.test_evidence_requires_the_exact_current_governance_snapshot",
+          "note": "Class inventory and selected assertion bodies; source ranges [[29, 81]]. Require eight deterministic cases and invalidate recorded results when governance identity changes or is incomplete."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[29, 81]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "f850a4c59d41cdd20ccdc8cb682f847f08cd6e8e04ee67ecc049e3daeecfaf26",
+        "meaning_sha256": "db36a1094c2cedb3e606af418e8400ac4fcfe5c6e7d212d666f2d16b082f0616",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_brain_gate.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify pure gate-failure diagnosis and candidate-bound repair proposals.",
+      "owner": "verification",
+      "proofs": [
+        "test_brain_gate"
+      ],
+      "supporting_role": "Resolve evidence only under its bound root and permit repair proposals only from complete verdicts; incomplete evidence requests reobservation.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_gate.py",
+          "note": "Feeds fixture verdict and diagnostics records into the diagnosis engine."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_brain_gate.py",
+          "symbol": "VerdictDiagnosticsTest; ProposalTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[101, 134], [561, 597]]. Resolve evidence only under its bound root and permit repair proposals only from complete verdicts; incomplete evidence requests reobservation."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[101, 134], [561, 597]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "15ea03f65c538e4aaf880b2a9b079886bc3aa386c89ae9750ba04936d39ce306",
+        "meaning_sha256": "1763da6cb5466de638e26766ab782fa6fa5a276f15ada2001155a02e2417cdf5",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_brain_landing_native.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify durable native Brain landing jobs, scoped authority, leases and receipt-backed completion.",
+      "owner": "verification",
+      "proofs": [
+        "test_brain_landing_native"
+      ],
+      "supporting_role": "Allow unrelated progress while a gate waits and reject a forged merged job result lacking a valid landing receipt.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_landing.py",
+          "note": "Combines native job/claim storage with stubbed provider and gate effects."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_brain_landing_native.py",
+          "symbol": "BrainLandingNativeTest.test_admission_returns_while_gate_waits_and_disjoint_report_runs; BrainLandingNativeTest.test_forged_merged_result_cannot_satisfy_outcome_without_receipt",
+          "note": "Class inventory and selected assertion bodies; source ranges [[187, 222], [1097, 1109]]. Allow unrelated progress while a gate waits and reject a forged merged job result lacking a valid landing receipt."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[187, 222], [1097, 1109]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "278518b416aa5ed1046d8bd835726779aa80ebf4219d788bcd58fa8579388677",
+        "meaning_sha256": "2ee2c6dfc8fb09d64e167a87bfb432e5beb80dbf37b23e2ed6fe5eee98eaa5df",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_brain_maintenance.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify owner-scoped maintenance grants and exact corrective/approval/landing boundaries.",
+      "owner": "verification",
+      "proofs": [
+        "test_brain_maintenance"
+      ],
+      "supporting_role": "Refuse paused, superseded, revoked or foreign scope; preserve zero fix budgets and High Assurance owner merge authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_maintenance.py",
+          "note": "Exercises maintenance authorization through real graph bindings and fixture services."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_brain_maintenance.py",
+          "symbol": "MaintenanceAssertions.test_pause_supersede_revocation_and_foreign_repository_refuse_existing_binding; MaintenanceAssertions.test_zero_fix_budget_is_preserved_and_cannot_be_increased",
+          "note": "Class inventory and selected assertion bodies; source ranges [[181, 205], [401, 419]]. Refuse paused, superseded, revoked or foreign scope; preserve zero fix budgets and High Assurance owner merge authority."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[181, 205], [401, 419]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "2466035c36e99d1cead02e92ec5026782332ebe853e160abd2d194e2b87f343f",
+        "meaning_sha256": "4d9783f7603f4daac455db58e62ef3554f556faca8f2a0228778383fa84f872c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_brain_maintenance_native.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify native maintenance ancestry, claims and approval/landing authority under revocation and interruption.",
+      "owner": "verification",
+      "proofs": [
+        "test_brain_maintenance_native"
+      ],
+      "supporting_role": "Recheck grants after gate/ready/issue boundaries and require zero provider mutations after authority changes.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_maintenance.py",
+          "note": "Uses disposable native state and recording delivery effects to check exact maintenance binding."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_brain_maintenance_native.py",
+          "symbol": "MaintenanceNativeTest.release; MaintenanceNativeTest.test_native_landing_rechecks_pause_after_gate_before_provider",
+          "note": "Class inventory and selected assertion bodies; source ranges [[225, 280]]. Recheck grants after gate/ready/issue boundaries and require zero provider mutations after authority changes."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[225, 280]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "19ebdb208d23b65db47a26dab2de39a3af62c9d91c1bee96c1a24f22282c8301",
+        "meaning_sha256": "2af39b01ab21badf79a6983fa3f094e05bf0bbe4488b0d5aa5584229f5b790e6",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_brain_plane.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify the separate Brain process, durable wake/heartbeat exchange and independent child supervision.",
+      "owner": "verification",
+      "proofs": [
+        "test_brain_plane"
+      ],
+      "supporting_role": "Require Brain drivers to run in their plane, propagate worker readiness and respawn Brain without unnecessarily closing admission.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_plane.py",
+          "note": "Exercises heartbeat and wake files with fake runtime and subprocess collaborators."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_brain_plane.py",
+          "symbol": "RunBrainTest; SupervisorPlanesTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[106, 134], [206, 232]]. Require Brain drivers to run in their plane, propagate worker readiness and respawn Brain without unnecessarily closing admission."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[106, 134], [206, 232]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "b835049c8ea45602f7cbd29ef0a9a15349f1e00503a3c05b349b62e86bd2ea8b",
+        "meaning_sha256": "6b8d4a9667e05f2ebddec43021f7b8c1483d7633a5b361e1058aabea6d1ee44b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_brain_planning_capabilities.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify exact owner planning-phase controls and distinct planning versus Mission retry grants.",
+      "owner": "verification",
+      "proofs": [
+        "test_brain_planning_capabilities"
+      ],
+      "supporting_role": "Reject reviewer/executor conflicts and changed phase choices that attempt to reuse an existing Goal binding.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_planning.py",
+          "note": "Checks prepared planning controls and selection of the correct grant validator."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_brain_planning_capabilities.py",
+          "symbol": "PlanningCapabilitiesTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[24, 59], [89, 105]]. Reject reviewer/executor conflicts and changed phase choices that attempt to reuse an existing Goal binding."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[24, 59], [89, 105]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "55557b3ebf928a132d8290f27f78fa076c7544e7f0f710e93cf68c935ee259a9",
+        "meaning_sha256": "9c0824a82958feda595ec97ce431689de134334cf113b73fd54d66040c7554e2",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_brain_planning_native.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify native planning/retry publication, authority, recovery and derived-Idea scope boundaries.",
+      "owner": "verification",
+      "proofs": [
+        "test_brain_planning_native"
+      ],
+      "supporting_role": "Exercise native planning claims, retries and recovery, including already-satisfied retirement, definite reply-refusal requeue, live-Build and uncertain-outcome retention, and idempotent stranded-claim settlement.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_planning.py",
+          "note": "Uses real native graph/jobs with scripted providers to test scoped planning effects."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_brain_planning_native.py",
+          "symbol": "PlanningCapabilitiesNativeTest.test_publication_failure_rolls_back_native_mission_and_decision_atomically; PlanningCapabilitiesNativeTest.test_revoked_native_principal_cannot_plan_historically_visible_derived_work",
+          "note": "Class inventory and selected assertion bodies; source ranges [[77, 89], [2365, 2396]]. Roll back Mission and Decision publication atomically and prevent revoked principals or foreign/private records from entering delegated planning."
+        },
+        {
+          "path": "tests/test_brain_planning_native.py",
+          "symbol": "Concurrent closure change",
+          "note": "Coordinator read the complete 0fcbfd6f..54ec7c2c delta and, where applicable, the 04c37851 producer-copy repair. This is source-purpose reconciliation, not live qualification."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[77, 89], [2365, 2396]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "c936dd7ab219ee05bc36730579c545fac3dac45b4bd75d3034e00080a93acf85",
+        "meaning_sha256": "beb4a9218e2af7e0709a11a9a3cf37e32a02ce35f34fb01ad343096b477879f4",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_brain_product.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify Brain dashboard state, attention precedence, quota and command-mode presentation.",
+      "owner": "verification",
+      "proofs": [
+        "test_brain_product"
+      ],
+      "supporting_role": "Keep merge, deployment and completion distinct and prioritize unanswered authorization without hiding active work behind retrospective ratification.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_product.py",
+          "note": "Checks pure dashboard projections and browser helper contracts."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_brain_product.py",
+          "symbol": "BrainProductTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[73, 126]]. Keep merge, deployment and completion distinct and prioritize unanswered authorization without hiding active work behind retrospective ratification."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[73, 126]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "d40a0e1ea95bee23ceb41bd58fa9db1ab1e90e226f86731bced21949eb01b724",
+        "meaning_sha256": "febd0b8e945325836913605667a1fe47a14d9a3c742015520d3bda9cad4a12ee",
+        "evidence_sha256": {}
+      }
+    }
+  ]
+}

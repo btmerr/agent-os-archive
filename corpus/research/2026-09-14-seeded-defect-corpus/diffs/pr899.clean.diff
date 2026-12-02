@@ -1,0 +1,349 @@
+diff --git a/.claude/skills/agentos-spec-authoring/SKILL.md b/.claude/skills/agentos-spec-authoring/SKILL.md
+index 2f4c4cc6..8ceb5354 100644
+--- a/.claude/skills/agentos-spec-authoring/SKILL.md
++++ b/.claude/skills/agentos-spec-authoring/SKILL.md
+@@ -109,15 +109,12 @@ Errors here cost a full plan-execute-fail cycle, so front-load precision.
+   `.claude/*`, `AGENTS.md`, and `CLAUDE.md` (`AGENT_INSTRUCTION_PATHS` in
+   `agentos/policy.py`), so matching missions take the full guarded lane
+   automatically.
+-- **Best-of-N is automatic for hard missions** (`execution_effort: high`,
+-  or the digest-bound payload flag `best_of_n: true`; `xhigh` is
+-  forward-compatibility in the sizing module only — the payload validator
+-  rejects it, so never author it): up to 3 parallel candidates,
+-  scorer-selected winner only through verification/review. ANY mission
+-  with exactly one prior real candidate failure widens to 5, hard-flagged
+-  or not. Expect multiple worktrees on such missions; budget engine slots
+-  accordingly, and set the flag explicitly only when a below-threshold
+-  mission still warrants the cohort.
++- **Best-of-N requires explicit opt-in.** High execution effort still runs
++  one candidate. Only the digest-bound `best_of_n: true` flag requests up
++  to three parallel candidates; missing or false leaves one. Prior failures
++  never increase that count. Only the scorer-selected winner proceeds
++  through verification/review. Set the flag only when the approved task
++  warrants multiple attempts, and budget engine slots accordingly.
+ - **Don't pad a spec to force a diff.** A mission that finds the work
+   already done ends `ALREADY_SATISFIED`: the executor emits the
+   documented sentinel (`AGENTOS-NO-CHANGES: <reason>`) with an empty
+diff --git a/agentos/best_of_n.py b/agentos/best_of_n.py
+index 4fdc5fff..379f891c 100644
+--- a/agentos/best_of_n.py
++++ b/agentos/best_of_n.py
+@@ -1,7 +1,6 @@
+-"""Best-of-N candidate selection for hard missions.
++"""Explicit opt-in Best-of-N candidate selection.
+ 
+-A "hard" mission (execution effort ``high``/``xhigh``, or an explicit
+-``best_of_n: true`` on the Mission payload) runs several independent
++A mission with ``best_of_n: true`` in its approved payload runs independent
+ candidate attempts from the same approved base instead of one, ranks the
+ valid ones with the configured GradeScorer against every Mission success
+ criterion, and sends only the winner through the existing contained
+@@ -18,21 +17,10 @@ import math
+ from dataclasses import dataclass
+ from typing import Callable, Mapping, Sequence
+ 
+-#: Recorded execution efforts a mission's routing decision can carry that
+-#: mark it "hard" for cohort-sizing purposes. ``xhigh`` is not yet a value
+-#: `agentos.mission.validate_mission_payload` accepts for `execution_effort`
+-#: -- it is recognized here so cohort sizing does not need a second change
+-#: the day routing starts recording it.
+-HARD_EXECUTION_EFFORTS = frozenset({"high", "xhigh"})
+-
+-#: Cohort target for an ordinary (non-hard) mission, or a hard mission whose
+-#: scorer is unavailable at launch time.
++#: Default, regardless of reasoning effort or predecessor failures.
+ ORDINARY_TARGET = 1
+-#: Cohort target for a hard mission's first candidate-producing attempt.
+-BASE_HARD_TARGET = 3
+-#: Cohort target for a mission with exactly one recorded non-infrastructure
+-#: candidate-producing predecessor failure (its "second attempt").
+-RETRY_TARGET = 5
++#: Maximum requested by the existing digest-bound best_of_n opt-in.
++OPT_IN_TARGET = 3
+ 
+ #: Degradation codes recorded on cohort evidence. Stable strings, never
+ #: raised as exceptions -- callers record them, they do not classify them.
+@@ -48,40 +36,14 @@ UNKNOWN_OUTCOME_REASON = (
+ )
+ 
+ 
+-def is_hard_execution_effort(execution_effort: object) -> bool:
+-    return (isinstance(execution_effort, str)
+-            and execution_effort in HARD_EXECUTION_EFFORTS)
+-
++def is_opted_in(payload: Mapping[str, object]) -> bool:
++    """Only a literal true in the approved payload requests parallel work."""
++    return payload.get("best_of_n") is True
+ 
+-def is_hard_mission(payload: Mapping[str, object]) -> bool:
+-    """True when `payload` calls for a Best-of-N cohort at all.
+ 
+-    Either an explicit `best_of_n: true` (digest-bound, like every other
+-    Mission field) or a recorded `high`/`xhigh` execution effort qualifies;
+-    everything else is an ordinary one-candidate mission.
+-    """
+-    if payload.get("best_of_n") is True:
+-        return True
+-    return is_hard_execution_effort(payload.get("execution_effort"))
+-
+-
+-def cohort_target(
+-    payload: Mapping[str, object], *,
+-    prior_non_infrastructure_candidate_failures: int = 0,
+-) -> int:
+-    """How many candidates this mission's attempt should aim to produce.
+-
+-    Exactly one recorded non-infrastructure candidate-producing predecessor
+-    failure raises the target to five regardless of hard-ness (a retry of an
+-    ordinary mission that already burned one real candidate attempt gets the
+-    wider search too); a hard mission with zero or more-than-one such
+-    failures targets three; every other mission targets one.
+-    """
+-    if prior_non_infrastructure_candidate_failures == 1:
+-        return RETRY_TARGET
+-    if is_hard_mission(payload):
+-        return BASE_HARD_TARGET
+-    return ORDINARY_TARGET
++def cohort_target(payload: Mapping[str, object]) -> int:
++    """Effort and retry history never increase the approved candidate count."""
++    return OPT_IN_TARGET if is_opted_in(payload) else ORDINARY_TARGET
+ 
+ 
+ class CohortInterrupted(Exception):
+@@ -148,7 +110,7 @@ def cohort_owner_for_launch(
+     identity_observer: Callable[[int], Mapping[str, object]],
+ ) -> dict[str, object] | None:
+     """Return an exact owner only when the safe local cohort lane applies."""
+-    if remote_selected or not scorer_available or not is_hard_mission(payload):
++    if remote_selected or not scorer_available or not is_opted_in(payload):
+         return None
+     return cohort_owner_process(pid, identity_observer)
+ 
+diff --git a/agentos/service.py b/agentos/service.py
+index 01466803..4e49ba9d 100644
+--- a/agentos/service.py
++++ b/agentos/service.py
+@@ -7698,43 +7698,6 @@ class MissionService(PreparedCandidateMixin, brain_delegation.ServiceMixin):
+                       run_id=run.id)
+         return run
+ 
+-    def _best_of_n_predecessor_signal(self, mission_id: str) -> int:
+-        """Read-only: 1 if this mission's sole direct predecessor (the one
+-        Mission it `supersedes`, if exactly one) produced a candidate that a
+-        binding review blocked on substantive findings -- a non-
+-        infrastructure-shaped verdict, i.e. `approve is False` and
+-        `outcome != "transport_unavailable"`; 0 otherwise, including when
+-        there is no such predecessor, more than one, or graph access fails.
+-
+-        This sizes a Best-of-N cohort only. It never drives, and is never
+-        consulted by, any retry/recovery/replan decision -- those stay
+-        exactly as recorded today.
+-        """
+-        try:
+-            predecessors = [
+-                node for _, node in self.graph.neighbors(
+-                    mission_id, edge_type="supersedes", direction="out")
+-                if node.type == "Mission"
+-            ]
+-            if len(predecessors) != 1:
+-                return 0
+-            runs = [
+-                node for _, node in self.graph.neighbors(
+-                    predecessors[0].id, edge_type="executed_as", direction="out")
+-                if node.type == "Run"
+-            ]
+-            for run in runs:
+-                for _, review in self.graph.neighbors(
+-                        run.id, edge_type="reviewed_by", direction="out"):
+-                    if (review.type == "Review"
+-                            and review.payload.get("approve") is False
+-                            and review.payload.get("outcome")
+-                            != "transport_unavailable"):
+-                        return 1
+-        except Exception:
+-            return 0
+-        return 0
+-
+     @staticmethod
+     def _best_of_n_candidate_git(
+         *, worktree_path: str, base_commit: str,
+@@ -7785,7 +7748,7 @@ class MissionService(PreparedCandidateMixin, brain_delegation.ServiceMixin):
+         engine_cap: int, engine_id: str, owner_process: dict[str, object],
+         assessment_fingerprint: str | None = None,
+     ) -> Node:
+-        """Fan out, score, and collapse one hard mission's cohort to a
++        """Fan out, score, and collapse one opted-in mission's cohort to a
+         single winning Run.
+ 
+         Every candidate is a fresh worktree/branch/run_dir spawned with the
+@@ -7799,11 +7762,7 @@ class MissionService(PreparedCandidateMixin, brain_delegation.ServiceMixin):
+         be, so verification/review/delivery never need to know a cohort
+         ran at all.
+         """
+-        target = best_of_n_mod.cohort_target(
+-            payload,
+-            prior_non_infrastructure_candidate_failures=(
+-                self._best_of_n_predecessor_signal(mission_id)),
+-        )
++        target = best_of_n_mod.cohort_target(payload)
+         claims: dict[int, dict] = {}
+         for ordinal in range(2, target + 1):
+             claim, blocker = self._claim_launch_slot(
+diff --git a/docs/AGENT_API.md b/docs/AGENT_API.md
+index ead7c696..6c214586 100644
+--- a/docs/AGENT_API.md
++++ b/docs/AGENT_API.md
+@@ -1756,15 +1756,13 @@ recovery choice instead of automatic replay. This request contract does not
+ claim exactly-once delivery by external providers: provider calls use their
+ documented stable delivery identity and at-least-once semantics.
+ 
+-## Best-of-N execution (hard missions)
+-
+-Since 2026-08-25 (`agentos/best_of_n.py`) a Mission whose payload carries
+-`best_of_n: true` or whose `execution_effort` is `high` is a hard mission
+-(`xhigh` is recognized by the sizing module for forward compatibility but
+-is not yet an accepted payload value): execution launches up to three
+-isolated candidate attempts, all on the approved engine and model in
+-separate worktrees. ANY mission with exactly one prior real,
+-non-infrastructure candidate failure widens to five, hard-flagged or not.
++## Best-of-N execution (explicit opt-in)
++
++A Mission runs one candidate by default, including at high execution effort.
++Only `best_of_n: true` in the approved payload requests up to three isolated
++candidate attempts, all on the approved engine and model in separate
++worktrees. Missing or false leaves one candidate. Prior failures do not
++increase the candidate count; explicit opt-in still targets at most three.
+ The configured continuous grade scorer ranks completed valid candidates
+ against the mission's success criteria; only the winner enters contained
+ verification and binding review. A missing scorer configuration falls back
+@@ -1773,8 +1771,8 @@ lost before reporting any terminal outcome interrupts the whole cohort:
+ the mission goes to RECOVERY_REQUIRED (never zero-valid-candidates
+ FAILED) and no sibling is selected. Cohort evidence (launched, completed,
+ selected, degradations) is recorded on the run. `best_of_n` is a
+-digest-bound payload field — spec authors set it only when a mission below
+-the effort threshold still warrants the cohort.
++digest-bound payload field, separate from reasoning effort. Changing it
++requires a revised Mission and approval, not an implicit retry escalation.
+ 
+ ## Execution roles
+ 
+diff --git a/tests/test_best_of_n.py b/tests/test_best_of_n.py
+index 7e74d477..6a0d65d4 100644
+--- a/tests/test_best_of_n.py
++++ b/tests/test_best_of_n.py
+@@ -39,48 +39,41 @@ class _FailingScorer:
+         return SimpleNamespace(expected_score=0.5)
+ 
+ 
+-class IsHardMissionTest(unittest.TestCase):
+-    def test_high_and_xhigh_execution_effort_are_hard(self):
+-        self.assertTrue(best_of_n.is_hard_mission({"execution_effort": "high"}))
+-        self.assertTrue(best_of_n.is_hard_mission({"execution_effort": "xhigh"}))
+-
+-    def test_explicit_flag_is_hard_regardless_of_effort(self):
+-        self.assertTrue(best_of_n.is_hard_mission(
+-            {"execution_effort": "low", "best_of_n": True}))
+-
+-    def test_ordinary_mission_is_not_hard(self):
+-        self.assertFalse(best_of_n.is_hard_mission({"execution_effort": "low"}))
+-        self.assertFalse(best_of_n.is_hard_mission({}))
+-        self.assertFalse(best_of_n.is_hard_mission({"best_of_n": False}))
+-
+-
+ class CohortTargetTest(unittest.TestCase):
+-    def test_hard_mission_targets_three(self):
+-        self.assertEqual(3, best_of_n.cohort_target(
+-            {"execution_effort": "high"}))
+-        self.assertEqual(3, best_of_n.cohort_target(
+-            {"execution_effort": "xhigh"}))
+-        self.assertEqual(3, best_of_n.cohort_target({"best_of_n": True}))
+-
+-    def test_ordinary_mission_targets_one(self):
+-        self.assertEqual(1, best_of_n.cohort_target({"execution_effort": "low"}))
++    def test_every_effort_defaults_to_one_without_mutating_the_payload(self):
++        for effort in ("low", "medium", "high", "xhigh"):
++            with self.subTest(effort=effort):
++                payload = {"execution_effort": effort}
++                self.assertEqual(1, best_of_n.cohort_target(payload))
++                self.assertEqual({"execution_effort": effort}, payload)
+         self.assertEqual(1, best_of_n.cohort_target({}))
+ 
+-    def test_exactly_one_prior_failure_targets_five_even_when_not_hard(self):
+-        self.assertEqual(5, best_of_n.cohort_target(
+-            {"execution_effort": "low"},
+-            prior_non_infrastructure_candidate_failures=1))
+-        self.assertEqual(5, best_of_n.cohort_target(
+-            {"execution_effort": "high"},
+-            prior_non_infrastructure_candidate_failures=1))
+-
+-    def test_more_than_one_prior_failure_falls_back_to_ordinary_rule(self):
++    def test_only_literal_true_opts_into_three_candidates(self):
++        for flag in (True, False, None, 1, "true", "false"):
++            with self.subTest(flag=flag):
++                payload = {"execution_effort": "high", "best_of_n": flag}
++                self.assertEqual(3 if flag is True else 1,
++                                 best_of_n.cohort_target(payload))
+         self.assertEqual(3, best_of_n.cohort_target(
+-            {"execution_effort": "high"},
+-            prior_non_infrastructure_candidate_failures=2))
+-        self.assertEqual(1, best_of_n.cohort_target(
+-            {"execution_effort": "low"},
+-            prior_non_infrastructure_candidate_failures=2))
++            {"execution_effort": "low", "best_of_n": True}))
++
++    def test_launch_ownership_requires_opt_in_and_keeps_safety_checks(self):
++        identity = mock.Mock(return_value={"pid": 42})
++        for flag, remote, scorer in ((None, False, True), (False, False, True),
++                                     (True, True, True), (True, False, False),
++                                     (True, False, True)):
++            with self.subTest(flag=flag, remote=remote, scorer=scorer):
++                identity.reset_mock()
++                owner = best_of_n.cohort_owner_for_launch(
++                    {"execution_effort": "high", "best_of_n": flag},
++                    remote_selected=remote, scorer_available=scorer,
++                    pid=42, identity_observer=identity)
++                if flag is True and not remote and scorer:
++                    self.assertEqual({"pid": 42, "process_identity": {"pid": 42}}, owner)
++                    identity.assert_called_once_with(42)
++                else:
++                    self.assertIsNone(owner)
++                    identity.assert_not_called()
+ 
+ 
+ class BoundedLaunchCountTest(unittest.TestCase):
+diff --git a/tests/test_routing_ledger.py b/tests/test_routing_ledger.py
+index c26897e6..9ace79b1 100644
+--- a/tests/test_routing_ledger.py
++++ b/tests/test_routing_ledger.py
+@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
+ from factories import GraphCase
+ 
+ from agentos import policy as policy_mod
+-from agentos.best_of_n import RETRY_TARGET, cohort_target
++from agentos.best_of_n import cohort_target
+ from agentos.graph import Graph
+ from agentos.ids import content_digest
+ from agentos.mission import validate_mission_payload
+@@ -1073,7 +1073,7 @@ class EscalationRoutingTests(unittest.TestCase):
+             **kwargs, predecessor_context=self.context(failure="infra"))
+         self.assertEqual(result, normal)
+ 
+-    def test_prior_escalation_bounds_routing_but_keeps_best_of_five(self):
++    def test_prior_escalation_bounds_routing_without_adding_candidates(self):
+         policy = load_routing_policy()
+         kwargs = {"mission_class": "bounded-fix", "policy": policy,
+                   "eligible_engines": ["hermes", "opencode"],
+@@ -1082,10 +1082,9 @@ class EscalationRoutingTests(unittest.TestCase):
+         result = resolve_routing(
+             **kwargs, predecessor_context=self.context(escalated=True))
+         self.assertEqual(result, normal)
+-        self.assertEqual(cohort_target(
+-            {"execution_effort": result["execution_effort"]},
+-            prior_non_infrastructure_candidate_failures=1), RETRY_TARGET)
+-        self.assertEqual(RETRY_TARGET, 5)
++        payload = {"execution_effort": result["execution_effort"]}
++        self.assertEqual(cohort_target(payload), 1)
++        self.assertEqual(cohort_target({**payload, "best_of_n": True}), 3)
+ 
+     def test_frontier_route_does_not_escalate(self):
+         policy = load_routing_policy()

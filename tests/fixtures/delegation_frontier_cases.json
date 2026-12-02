@@ -1,0 +1,147 @@
+{
+  "description": "Fixture cases for Delegation Frontier unit tests. No live graph required.",
+  "eligible_engines": ["claude", "kimi", "grok", "codex"],
+  "ledger_rows": [
+    {
+      "mission_class": "bounded-fix",
+      "engine": "kimi",
+      "sample_counts": {"missions": 10, "merged": 8, "quality_resolved": 9},
+      "merged_rate": 0.889,
+      "cost_per_merged_pr_usd": 0.4,
+      "cost_evidence": {"complete": true, "basis": "reported"}
+    },
+    {
+      "mission_class": "bounded-fix",
+      "engine": "claude",
+      "sample_counts": {"missions": 8, "merged": 7, "quality_resolved": 8},
+      "merged_rate": 0.875,
+      "cost_per_merged_pr_usd": 2.5,
+      "cost_evidence": {"complete": true, "basis": "imputed_split"}
+    },
+    {
+      "mission_class": "bounded-fix",
+      "engine": "grok",
+      "sample_counts": {"missions": 6, "merged": 5, "quality_resolved": 6},
+      "merged_rate": 0.833,
+      "cost_per_merged_pr_usd": 0.6,
+      "cost_evidence": {"complete": true, "basis": "reported"}
+    },
+    {
+      "mission_class": "service-core",
+      "engine": "codex",
+      "sample_counts": {"missions": 3, "merged": 2, "quality_resolved": 3},
+      "merged_rate": 0.667,
+      "cost_per_merged_pr_usd": 1.2,
+      "cost_evidence": {"complete": false, "basis": null, "unpriced_count": 1}
+    }
+  ],
+  "missions": [
+    {
+      "mission_id": "fixture-owner-directive-divergence",
+      "state": "MERGED",
+      "mission_class": "bounded-fix",
+      "engine": "claude",
+      "engine_mix": {
+        "execution": "claude",
+        "execution_mode": "explicit",
+        "planning": "claude",
+        "review_mode": "auto"
+      },
+      "routing_rationale": {
+        "winning_rule": "owner-directive",
+        "engine": "claude",
+        "executor_authority": {
+          "selected": "claude",
+          "controlling": "owner-directive"
+        }
+      },
+      "has_runs": true,
+      "has_binding_review": true,
+      "outcome_overall": "merged",
+      "accepted_outcome": true,
+      "owner_attention_minutes": 15.0,
+      "cost_usd": 2.8,
+      "cost_complete": true,
+      "cost_basis": "reported",
+      "latency_minutes": 42.0,
+      "reversibility": "hard",
+      "planning_engine": "claude",
+      "eligible_engines": ["claude", "kimi", "grok", "codex"]
+    },
+    {
+      "mission_id": "fixture-incomplete-cost",
+      "state": "MERGED",
+      "mission_class": "bounded-fix",
+      "engine": "kimi",
+      "engine_mix": {
+        "execution": "kimi",
+        "execution_mode": "auto",
+        "planning": "claude"
+      },
+      "routing_rationale": {
+        "winning_rule": "qualified-ledger",
+        "engine": "kimi"
+      },
+      "has_runs": true,
+      "has_binding_review": false,
+      "outcome_overall": "merged",
+      "accepted_outcome": true,
+      "owner_attention_minutes": 6.0,
+      "cost_usd": null,
+      "cost_complete": false,
+      "cost_basis": null,
+      "unpriced_count": 1,
+      "latency_minutes": 20.0,
+      "reversibility": "hard",
+      "planning_engine": "claude",
+      "eligible_engines": ["claude", "kimi", "grok"]
+    },
+    {
+      "mission_id": "fixture-cheap-executor-observed",
+      "state": "MERGED",
+      "mission_class": "bounded-fix",
+      "engine": "kimi",
+      "engine_mix": {
+        "execution": "kimi",
+        "execution_mode": "auto",
+        "planning": "claude"
+      },
+      "routing_rationale": {
+        "winning_rule": "mission-class-policy",
+        "engine": "kimi"
+      },
+      "has_runs": true,
+      "has_binding_review": true,
+      "outcome_overall": "merged",
+      "accepted_outcome": true,
+      "owner_attention_minutes": 8.5,
+      "cost_usd": 0.45,
+      "cost_complete": true,
+      "cost_basis": "reported",
+      "latency_minutes": 18.0,
+      "reversibility": "hard",
+      "planning_engine": "claude"
+    },
+    {
+      "mission_id": "fixture-defer-decline",
+      "state": "CANCELLED",
+      "mission_class": "bounded-fix",
+      "engine": "unknown",
+      "engine_mix": {},
+      "routing_rationale": {
+        "owner_choice": "decline"
+      },
+      "has_runs": false,
+      "has_binding_review": false,
+      "outcome_overall": "stopped",
+      "accepted_outcome": false,
+      "owner_attention_minutes": 2.0,
+      "cost_usd": 0.0,
+      "cost_complete": true,
+      "cost_basis": "no-runs",
+      "latency_minutes": 1.0,
+      "reversibility": "easy",
+      "observed_route_hint": "defer-decline"
+    }
+  ]
+}

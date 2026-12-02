@@ -1,0 +1,1 @@
+{"id":"scoped-path-row","kind":"component","name":"Scoped Path Row","band":"mission","figma_node":"16:29","description":"Exact writable path and purpose aligned for scope inspection.","variants":["Default","Long path","Selected"],"surfaces":["web","ipados","macos"],"states":["ready","running","recovery"],"related":["compact-scoped-path-row"]}

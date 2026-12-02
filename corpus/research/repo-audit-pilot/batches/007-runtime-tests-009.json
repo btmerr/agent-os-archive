@@ -1,0 +1,447 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "a107f1d6af1a493eb01e59f67cd8278fd26aa1ca",
+  "scope_note": "Individual source-purpose review with explicit read scope; no runtime proof.",
+  "records": [
+    {
+      "path": "agentos/web/work-promotion.js",
+      "kind": "asset",
+      "lifecycle": "Library draft promotion flow.",
+      "meaning_source": "catalog",
+      "purpose": "Confirm and promote an exact reviewed Library Idea draft into the backlog with current repository and automation context.",
+      "owner": "product",
+      "proofs": [
+        "test_library_drafts"
+      ],
+      "supporting_role": "Bind promotion to preview digest and retained request identity, surface changed confirmations and return existing Idea receipts instead of creating duplicates.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work-idea-draft.js",
+          "note": "Opened from an already saved Idea draft."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work-promotion.js",
+          "symbol": "openPromotion; load; add; receipt",
+          "note": "full; ranges [[1, 76]]. Bind promotion to preview digest and retained request identity, surface changed confirmations and return existing Idea receipts instead of creating duplicates."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering, tests or live actions.",
+        "Read scope: full [[1, 76]]. Unselected implementation was not read line by line.",
+        "Proof references include relevant backing API contracts; no complete UI coverage claim."
+      ],
+      "review": {
+        "content_sha256": "ec37e54898f141c51e249b5b204c63bf433b5b42ef4da8d46a3dd595dcc4f079",
+        "meaning_sha256": "930da4b6393bbab21fa4f6a7798ab08dd3a720bf75ee388bc650cd455b4fb94a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work-protected-acceptance.js",
+      "kind": "asset",
+      "lifecycle": "Protected acceptance evidence presentation.",
+      "meaning_source": "catalog",
+      "purpose": "Render protected acceptance suite bindings and independent check outcomes for a Build.",
+      "owner": "product",
+      "proofs": [
+        "test_protected_acceptance"
+      ],
+      "supporting_role": "Show success only for a passed current suite binding and distinguish missing execution proof, revoked suites and authoritative test changes.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work.js",
+          "note": "Build detail mounts this protected-evidence section."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work-protected-acceptance.js",
+          "symbol": "renderProtectedAcceptance",
+          "note": "full; ranges [[1, 12]]. Show success only for a passed current suite binding and distinguish missing execution proof, revoked suites and authoritative test changes."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering, tests or live actions.",
+        "Read scope: full [[1, 12]]. Unselected implementation was not read line by line.",
+        "Proof references include relevant backing API contracts; no complete UI coverage claim."
+      ],
+      "review": {
+        "content_sha256": "8a91ac72f935b36f457a1105a7b544714f54c2193de45db87b56d60095aace75",
+        "meaning_sha256": "5e6cb41f2671fe2a4cb257704e21c77034fe3a8767006115a0a286773ce218e1",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work-repositories.js",
+      "kind": "asset",
+      "lifecycle": "Repository chooser normalization.",
+      "meaning_source": "catalog",
+      "purpose": "Normalize serving-host repository choices while retaining aliases and deduplicating case-insensitive slugs.",
+      "owner": "product",
+      "proofs": [
+        "test_work_calibration"
+      ],
+      "supporting_role": "Keep the first checkout root and union all equivalent roots without offering explicitly remote-only rows.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work.js",
+          "note": "Work creation uses these stable checkout choices."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work-repositories.js",
+          "symbol": "repositoryChoices",
+          "note": "full; ranges [[1, 25]]. Keep the first checkout root and union all equivalent roots without offering explicitly remote-only rows."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering, tests or live actions.",
+        "Read scope: full [[1, 25]]. Unselected implementation was not read line by line.",
+        "Proof references include relevant backing API contracts; no complete UI coverage claim."
+      ],
+      "review": {
+        "content_sha256": "441efc554853843f913c878ae7b8067e5d47ff996bfd7659963a0d5ce88edc4c",
+        "meaning_sha256": "2038407e5c649659bd527a69ef1c65cfdd23db40840ee17ddae0817e7c1365f4",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work-review-load.js",
+      "kind": "asset",
+      "lifecycle": "Read-only owner review workload presentation.",
+      "meaning_source": "catalog",
+      "purpose": "Read and render open Decision counts, oldest waits and observed answer rates by consequence tier.",
+      "owner": "product",
+      "proofs": [
+        "test_review_queue"
+      ],
+      "supporting_role": "Display explicit unavailable status when the review-load endpoint fails instead of fabricating an empty queue.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work.js",
+          "note": "Product controller loads the review-load section."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work-review-load.js",
+          "symbol": "reviewLoadMarkup; loadReviewLoad",
+          "note": "full; ranges [[1, 60]]. Display explicit unavailable status when the review-load endpoint fails instead of fabricating an empty queue."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering, tests or live actions.",
+        "Read scope: full [[1, 60]]. Unselected implementation was not read line by line.",
+        "Proof references include relevant backing API contracts; no complete UI coverage claim."
+      ],
+      "review": {
+        "content_sha256": "06604f5d5f939787470ff5a265cdf92f2143c2856e69615efa39a9ecbc7065ae",
+        "meaning_sha256": "57f970a0a6b34032bc2d7341b9b1d7b43333a446043f8e762e445befc1fe4f8a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work-reviews.js",
+      "kind": "asset",
+      "lifecycle": "Library source review flow.",
+      "meaning_source": "catalog",
+      "purpose": "Record source-version-bound Library assessments and related-work links while preserving edits across source, review or evidence conflicts.",
+      "owner": "product",
+      "proofs": [
+        "test_library_reviews"
+      ],
+      "supporting_role": "Retain local draft identity, require an assessment reason and distinguish saved review from queued or started work.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work-agent-review.js",
+          "note": "Offers agent proposals as an editable input to the explicit source review."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work-reviews.js",
+          "symbol": "openReview; save",
+          "note": "Entry inventory and excerpts; ranges [[17, 45], [185, 207]]. Retain local draft identity, require an assessment reason and distinguish saved review from queued or started work."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering, tests or live actions.",
+        "Read scope: Entry inventory and excerpts [[17, 45], [185, 207]]. Unselected implementation was not read line by line.",
+        "Proof references include relevant backing API contracts; no complete UI coverage claim."
+      ],
+      "review": {
+        "content_sha256": "e77ad90ca0b89e96d636b9023190f0ac6ac58c7d50e6e4aefd8c9cd2d17516d8",
+        "meaning_sha256": "0f94dfa6a55e7a2d530209ce653da8024180853f14364d94be54158dd6e26774",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work-search.js",
+      "kind": "asset",
+      "lifecycle": "Cross-product search browser flow.",
+      "meaning_source": "catalog",
+      "purpose": "Search Work, Builds and Library with grouped results, retained filters and scroll state, and freshness-aware navigation.",
+      "owner": "product",
+      "proofs": [
+        "test_findability"
+      ],
+      "supporting_role": "Restore loaded result depth and selection, reject stale async pages and withhold links for revoked or unavailable records.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work-materials.js",
+          "note": "Reuses Library navigation and is loaded by the materials search route."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work-search.js",
+          "symbol": "rememberView; restoredView; searchHref; loadSearch.refresh",
+          "note": "Entry inventory and excerpts; ranges [[13, 44], [103, 132]]. Restore loaded result depth and selection, reject stale async pages and withhold links for revoked or unavailable records."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering, tests or live actions.",
+        "Read scope: Entry inventory and excerpts [[13, 44], [103, 132]]. Unselected implementation was not read line by line.",
+        "Proof references include relevant backing API contracts; no complete UI coverage claim."
+      ],
+      "review": {
+        "content_sha256": "8eb390f9d42bba271c57c7ec6a486dcb605f16aac1b22b3048168ac365e8d6d4",
+        "meaning_sha256": "ecc71a7037949ea25243c7a16cfeb1a49a5fa49c787f8e4af4b115ce4808abbd",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work-state.js",
+      "kind": "asset",
+      "lifecycle": "Pure Work client state normalization.",
+      "meaning_source": "catalog",
+      "purpose": "Normalize Work summaries and details, including revision, suggestions, draft and canvas state, and define stable local draft keys.",
+      "owner": "product",
+      "proofs": [
+        "test_work_calibration"
+      ],
+      "supporting_role": "Preserve accepted content and canvas coordinates across view changes rather than deriving new server authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work.js",
+          "note": "Main controller reads normalized Work records and draft storage keys."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work-state.js",
+          "symbol": "normalizeSummary; normalizeDetail; normalizeList; noteDraftKey",
+          "note": "full; ranges [[1, 122]]. Preserve accepted content and canvas coordinates across view changes rather than deriving new server authority."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering, tests or live actions.",
+        "Read scope: full [[1, 122]]. Unselected implementation was not read line by line.",
+        "Proof references include relevant backing API contracts; no complete UI coverage claim."
+      ],
+      "review": {
+        "content_sha256": "715d7a7333b151cb98cdf6f98e4343b7ed504343f4a812d23c9b52e4604ba447",
+        "meaning_sha256": "ab1c91afb7ca1f501be5f62fa64a12dfeb74fd07c6f3531ab8d9ad7c8f0fb8e2",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work-visual-history.js",
+      "kind": "asset",
+      "lifecycle": "Visual history browser interaction.",
+      "meaning_source": "catalog",
+      "purpose": "Browse, compare and inspect Work Visual Versions and request Known Good or restore actions, with a separately labeled fixture mode.",
+      "owner": "product",
+      "proofs": [
+        "test_visual_history"
+      ],
+      "supporting_role": "Use server restore eligibility and stable restore tokens; fixture flows explicitly report that no Build was created.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work-api.js",
+          "note": "Calls listVisualVersions, markVisualVersionKnownGood and restoreVisualVersion for real operations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work-visual-history.js",
+          "symbol": "bindVisualHistory; showRestore; setKnownGood",
+          "note": "Entry inventory and excerpts; ranges [[181, 204], [226, 300]]. Use server restore eligibility and stable restore tokens; fixture flows explicitly report that no Build was created."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering, tests or live actions.",
+        "Read scope: Entry inventory and excerpts [[181, 204], [226, 300]]. Unselected implementation was not read line by line.",
+        "Proof references include relevant backing API contracts; no complete UI coverage claim."
+      ],
+      "review": {
+        "content_sha256": "b86ca67a3b28519f85e39c8040f6811c5928f818170d61fd6fd116dc798413a2",
+        "meaning_sha256": "eef3861241abf462562fa54a9333bc9ff951400dac3588b7a07de39634b73e44",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work.css",
+      "kind": "asset",
+      "lifecycle": "Work product stylesheet.",
+      "meaning_source": "catalog",
+      "purpose": "Style the Work, Builds and Library product shell, notes, proof views, notifications and visual history across responsive layouts.",
+      "owner": "product",
+      "proofs": [
+        "test_work_calibration",
+        "test_product_smoke"
+      ],
+      "supporting_role": "Define product typography and semantic colors, accessible navigation, narrow-screen layout changes and reduced-motion rules, including readable reconciliation facts, lists and long identifiers.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work.html",
+          "note": "Loaded by the Work document as the main product stylesheet."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work.css",
+          "symbol": ".reconciliation-facts; .reconciliation-list; .reconciliation-version",
+          "note": "Drift review compares a107f1d6af1a493eb01e59f67cd8278fd26aa1ca with 61b4ad82b4b85c32ff8e3a8876f01b96006a84d7; current source ranges [[1363, 1374]] and changed-body/testcase inventory were inspected. Original review remains historical; unselected bodies were not reread. Six added rules style reconciliation facts, lists, links and wrapping monospace identifiers beside the existing explanation cost table."
+        }
+      ],
+      "limits": [
+        "Source-purpose reconciliation only; no tests, suites, browser, network, provider or live actions were executed.",
+        "Drift review compares a107f1d6af1a493eb01e59f67cd8278fd26aa1ca with 61b4ad82b4b85c32ff8e3a8876f01b96006a84d7; current source ranges [[1363, 1374]] and changed-body/testcase inventory were inspected. Original review remains historical; unselected bodies were not reread.",
+        "CSS declarations were inspected; visual layout, accessibility and responsiveness were not rendered or tested."
+      ],
+      "review": {
+        "content_sha256": "68fceba08b23a41006c6c8c5998ca2f950c23197c285296dc168ba6eca1d64c8",
+        "meaning_sha256": "7768b403cfdf4971896031fd390c9f548be62f47c2758f7e2864000b28f88ec6",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work.html",
+      "kind": "asset",
+      "lifecycle": "Work product HTML shell.",
+      "meaning_source": "catalog",
+      "purpose": "Define the Work product document, primary navigation, accessible content outlet and explicit planning handoff dialog.",
+      "owner": "product",
+      "proofs": [
+        "test_work_calibration",
+        "test_product_smoke"
+      ],
+      "supporting_role": "Load shared helpers and the module controller with both desktop and compact navigation and live announcements.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work.js",
+          "note": "Loads the main product module controller."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work.html",
+          "symbol": "work-main; handoff-dialog; announcement; script includes",
+          "note": "full; ranges [[1, 67]]. Load shared helpers and the module controller with both desktop and compact navigation and live announcements."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering, tests or live actions.",
+        "Read scope: full [[1, 67]]. Unselected implementation was not read line by line.",
+        "Proof references include relevant backing API contracts; no complete UI coverage claim."
+      ],
+      "review": {
+        "content_sha256": "8f128de5f873f65691969374f9caaca82511ea55bbe784b2e38c4d895bd57bbd",
+        "meaning_sha256": "37e5582a0d636f856171ed758af6e85a7cb918b4e56902cf4a358a8637d68649",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/workflow.py",
+      "kind": "module",
+      "lifecycle": "Transactional Mission workflow reducer.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Reduce typed commands and observed facts into one atomic version-checked lifecycle transition with causal Event and effect intents.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/transitions.py",
+          "note": "Checks the canonical legal state/trigger pair before writing authority and read projection."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/workflow.py",
+          "symbol": "WorkflowReducer.apply_in_transaction",
+          "note": "AST/public-entry inventory and excerpts [[441, 497]]. Reduce typed commands and observed facts into one atomic version-checked lifecycle transition with causal Event and effect intents."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions.",
+        "Read ranges [[441, 497]]; unselected function bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "3bfb7b28f4c14e89ce1ae957f83a80d052bf62ee577295f73e0cce37a1d7c85c",
+        "meaning_sha256": "1e9f563a08ce34c9ec3d33d835b62e8f7d726d0a6bbbcae3d3b0e90328fea6c1",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/work.js",
+      "kind": "asset",
+      "lifecycle": "Main Work product controller.",
+      "meaning_source": "catalog",
+      "purpose": "Coordinate the Work browser product, routing notes/canvas, Builds, planning, Library, notifications and owner actions through existing APIs.",
+      "owner": "product",
+      "proofs": [
+        "test_work_calibration",
+        "test_work_entry"
+      ],
+      "supporting_role": "Serialize Work draft/canvas revisions against confirmed digests, preserve route identity across async responses and delegate specialized views to their modules.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work-api.js",
+          "note": "Routes writes and reads through typed API helpers, including digest-bound Work revisions."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/work.js",
+          "symbol": "writeWorkRevision; pumpWorkRevisionLane; route",
+          "note": "Function inventory and excerpts [[1, 65], [1017, 1033], [1130, 1144], [2309, 2379]]. Serialize Work draft/canvas revisions against confirmed digests, preserve route identity across async responses and delegate specialized views to their modules."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering or tests.",
+        "Read ranges [[1, 65], [1017, 1033], [1130, 1144], [2309, 2379]]; other controller bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "53a5c03a308c70c5dc19cf513115f5b17fb4a159d3a6a4ab57df3fbd1b195fb0",
+        "meaning_sha256": "8e03a34b6d956955d8ee81a35b5bafc758dbc209328d9b4269f57c4fc3972e44",
+        "evidence_sha256": {}
+      }
+    }
+  ]
+}

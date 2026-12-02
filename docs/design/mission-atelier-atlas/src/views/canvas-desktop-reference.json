@@ -1,0 +1,21 @@
+{
+  "id": "view-canvas-desktop-reference",
+  "kind": "view",
+  "name": "Work Canvas · Desktop authority",
+  "band": "views",
+  "order": -218,
+  "description": "Canvas as a view inside Work, with inspectable directions, annotations, selection tools, and Build handoff.",
+  "variants": ["Canonical reference"],
+  "surfaces": ["web"],
+  "states": ["ready"],
+  "dimensions": "1486 × 1059",
+  "figma_node": "92:6",
+  "implementation_path": "agentos/web/",
+  "runtime_status": "Published design reference. Web and native surfaces have scoped retained proof in docs/design/work-web-proof/ and docs/design/ios-proof/current/manifest.json. These captures do not establish complete design parity or current live behavior.",
+  "preview": {
+    "type": "reference-image",
+    "src": "../work-canvas-builds/references/desktop-canvas-directions.png",
+    "alt": "Desktop Canvas showing three visual directions and a selected frame"
+  },
+  "related": ["view-work-note-desktop-reference", "view-canvas-iphone-reference", "view-canvas-responsive-reference"]
+}

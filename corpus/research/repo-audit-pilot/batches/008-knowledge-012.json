@@ -1,0 +1,364 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "a107f1d6af1a493eb01e59f67cd8278fd26aa1ca",
+  "scope_note": "Knowledge shard 012: 9 individually reviewed records; Atlas view JSON, design/proof artifacts and staged identity guidance. Text scope is explicit, raster images visually inspected, terminal SVG text and pairing inspected. No runtime action or behavior qualification.",
+  "records": [
+    {
+      "path": "docs/design/work-web-proof/work-home-composer-desktop-1440x900.png",
+      "kind": "asset",
+      "lifecycle": "Retained design reference or captured proof image with its distinct surface/state role; not a fresh behavior claim.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the desktop Work-home capture with the new-work composer expanded above continuation rows.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the desktop Work-home capture with the new-work composer expanded above continuation rows.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "docs/design/work-web-proof/README.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-supported design authority, generator, capture report or paired reference."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/design/work-web-proof/work-home-composer-desktop-1440x900.png",
+          "symbol": "image format, decoded content and visible state",
+          "note": "Inspected actual PNG format and 37961 bytes; decoded image and visually reviewed its labeled contact-sheet rendering against the companion manifest/report. No recapture or interaction was performed."
+        },
+        {
+          "path": "docs/design/work-web-proof/README.md",
+          "symbol": "manifest, source consumer or paired artifact",
+          "note": "Read companion context to establish distinct role and evidence boundary."
+        }
+      ],
+      "limits": [
+        "Purpose review only. No retained proof, historical live observation, product capability or identity migration was newly executed or qualified."
+      ],
+      "review": {
+        "content_sha256": "38448327f27c516f8027ef17a41851496bb130269c974cbca185313d8d77a70d",
+        "meaning_sha256": "970a7fc8ee12c06663ea94610c234a5fa48d142acbc538906e1f9990ceff0c43",
+        "evidence_sha256": {
+          "docs/design/work-web-proof/README.md": "51cdf2c9c87a200a77e5bce71ebbc18df35becc1203604b19bffef8673e30768",
+          "docs/design/work-web-proof/work-home-composer-desktop-1440x900.png": "38448327f27c516f8027ef17a41851496bb130269c974cbca185313d8d77a70d"
+        }
+      }
+    },
+    {
+      "path": "docs/design/work-web-proof/work-home-composer-mobile-390x844.png",
+      "kind": "asset",
+      "lifecycle": "Retained design reference or captured proof image with its distinct surface/state role; not a fresh behavior claim.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the compact Work-home capture with expanded outcome/repository composer and continuation navigation.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the compact Work-home capture with expanded outcome/repository composer and continuation navigation.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "docs/design/work-web-proof/README.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-supported design authority, generator, capture report or paired reference."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/design/work-web-proof/work-home-composer-mobile-390x844.png",
+          "symbol": "image format, decoded content and visible state",
+          "note": "Inspected actual PNG format and 30591 bytes; decoded image and visually reviewed its labeled contact-sheet rendering against the companion manifest/report. No recapture or interaction was performed."
+        },
+        {
+          "path": "docs/design/work-web-proof/README.md",
+          "symbol": "manifest, source consumer or paired artifact",
+          "note": "Read companion context to establish distinct role and evidence boundary."
+        }
+      ],
+      "limits": [
+        "Purpose review only. No retained proof, historical live observation, product capability or identity migration was newly executed or qualified."
+      ],
+      "review": {
+        "content_sha256": "e010f7ae76ed9a4ee460791e99ddff1760a1e4f14ddfe0d66adfe86388607550",
+        "meaning_sha256": "7e0970b3f9afcbf7e78234687c6f8396052e9e6a23eb70d61837341d09d33656",
+        "evidence_sha256": {
+          "docs/design/work-web-proof/README.md": "51cdf2c9c87a200a77e5bce71ebbc18df35becc1203604b19bffef8673e30768",
+          "docs/design/work-web-proof/work-home-composer-mobile-390x844.png": "e010f7ae76ed9a4ee460791e99ddff1760a1e4f14ddfe0d66adfe86388607550"
+        }
+      }
+    },
+    {
+      "path": "docs/design/work-web-proof/work-home-desktop-1440x900.png",
+      "kind": "asset",
+      "lifecycle": "Retained design reference or captured proof image with its distinct surface/state role; not a fresh behavior claim.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the desktop Work-home capture with new-work entry and an existing continuation row.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the desktop Work-home capture with new-work entry and an existing continuation row.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "docs/design/work-web-proof/README.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-supported design authority, generator, capture report or paired reference."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/design/work-web-proof/work-home-desktop-1440x900.png",
+          "symbol": "image format, decoded content and visible state",
+          "note": "Inspected actual PNG format and 31150 bytes; decoded image and visually reviewed its labeled contact-sheet rendering against the companion manifest/report. No recapture or interaction was performed."
+        },
+        {
+          "path": "docs/design/work-web-proof/README.md",
+          "symbol": "manifest, source consumer or paired artifact",
+          "note": "Read companion context to establish distinct role and evidence boundary."
+        }
+      ],
+      "limits": [
+        "Purpose review only. No retained proof, historical live observation, product capability or identity migration was newly executed or qualified."
+      ],
+      "review": {
+        "content_sha256": "2b517e4fbfea2593f9ff8b8a153a3ddb247fc2677e9b2642198b81be7d4e14e1",
+        "meaning_sha256": "c2d059186f9aed99a286ccc218908bf0d92356333de08999919c509b042b69c5",
+        "evidence_sha256": {
+          "docs/design/work-web-proof/README.md": "51cdf2c9c87a200a77e5bce71ebbc18df35becc1203604b19bffef8673e30768",
+          "docs/design/work-web-proof/work-home-desktop-1440x900.png": "2b517e4fbfea2593f9ff8b8a153a3ddb247fc2677e9b2642198b81be7d4e14e1"
+        }
+      }
+    },
+    {
+      "path": "docs/design/work-web-proof/work-home-mobile-390x844.png",
+      "kind": "asset",
+      "lifecycle": "Retained design reference or captured proof image with its distinct surface/state role; not a fresh behavior claim.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the compact Work-home capture with continuation row, older-work action and bottom navigation.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the compact Work-home capture with continuation row, older-work action and bottom navigation.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "docs/design/work-web-proof/README.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-supported design authority, generator, capture report or paired reference."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/design/work-web-proof/work-home-mobile-390x844.png",
+          "symbol": "image format, decoded content and visible state",
+          "note": "Inspected actual PNG format and 24819 bytes; decoded image and visually reviewed its labeled contact-sheet rendering against the companion manifest/report. No recapture or interaction was performed."
+        },
+        {
+          "path": "docs/design/work-web-proof/README.md",
+          "symbol": "manifest, source consumer or paired artifact",
+          "note": "Read companion context to establish distinct role and evidence boundary."
+        }
+      ],
+      "limits": [
+        "Purpose review only. No retained proof, historical live observation, product capability or identity migration was newly executed or qualified."
+      ],
+      "review": {
+        "content_sha256": "3d80cb4946597a84c3a868c1701f65ff8006c375b983911088651f2428e47b9e",
+        "meaning_sha256": "09382b3d88a66a70aa825a253f4f4cfd5c01beb1b5e9e6adc7f1b77eccd7fc17",
+        "evidence_sha256": {
+          "docs/design/work-web-proof/README.md": "51cdf2c9c87a200a77e5bce71ebbc18df35becc1203604b19bffef8673e30768",
+          "docs/design/work-web-proof/work-home-mobile-390x844.png": "3d80cb4946597a84c3a868c1701f65ff8006c375b983911088651f2428e47b9e"
+        }
+      }
+    },
+    {
+      "path": "docs/design/work-web-proof/work-note-actions-mobile-390x844.png",
+      "kind": "asset",
+      "lifecycle": "Retained design reference or captured proof image with its distinct surface/state role; not a fresh behavior claim.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the compact Work Note action-area capture with Handle it, Keep working and context-save controls.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the compact Work Note action-area capture with Handle it, Keep working and context-save controls.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "docs/design/work-web-proof/README.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-supported design authority, generator, capture report or paired reference."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/design/work-web-proof/work-note-actions-mobile-390x844.png",
+          "symbol": "image format, decoded content and visible state",
+          "note": "Inspected actual JPEG format and 33653 bytes; decoded image and visually reviewed its labeled contact-sheet rendering against the companion manifest/report. No recapture or interaction was performed."
+        },
+        {
+          "path": "docs/design/work-web-proof/README.md",
+          "symbol": "manifest, source consumer or paired artifact",
+          "note": "Read companion context to establish distinct role and evidence boundary."
+        }
+      ],
+      "limits": [
+        "Purpose review only. No retained proof, historical live observation, product capability or identity migration was newly executed or qualified."
+      ],
+      "review": {
+        "content_sha256": "ff6a9043c0fa65ca7609d158b1981c33ebf9ee46c83e5d39a461464f7e415c96",
+        "meaning_sha256": "d1bf2c58a6f7f991a2f561a4f8436c4c85ba55f9566307bed562187827efa915",
+        "evidence_sha256": {
+          "docs/design/work-web-proof/README.md": "51cdf2c9c87a200a77e5bce71ebbc18df35becc1203604b19bffef8673e30768",
+          "docs/design/work-web-proof/work-note-actions-mobile-390x844.png": "ff6a9043c0fa65ca7609d158b1981c33ebf9ee46c83e5d39a461464f7e415c96"
+        }
+      }
+    },
+    {
+      "path": "docs/design/work-web-proof/work-note-desktop-1440x900.png",
+      "kind": "asset",
+      "lifecycle": "Retained design reference or captured proof image with its distinct surface/state role; not a fresh behavior claim.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the desktop Work Note capture with conditions, completion evidence, contextual suggestion and handoff.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the desktop Work Note capture with conditions, completion evidence, contextual suggestion and handoff.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "docs/design/work-web-proof/README.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-supported design authority, generator, capture report or paired reference."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/design/work-web-proof/work-note-desktop-1440x900.png",
+          "symbol": "image format, decoded content and visible state",
+          "note": "Inspected actual PNG format and 113165 bytes; decoded image and visually reviewed its labeled contact-sheet rendering against the companion manifest/report. No recapture or interaction was performed."
+        },
+        {
+          "path": "docs/design/work-web-proof/README.md",
+          "symbol": "manifest, source consumer or paired artifact",
+          "note": "Read companion context to establish distinct role and evidence boundary."
+        }
+      ],
+      "limits": [
+        "Purpose review only. No retained proof, historical live observation, product capability or identity migration was newly executed or qualified."
+      ],
+      "review": {
+        "content_sha256": "43819358282bce931578df94196a717b75e486844527b1b89e90598e34ca36c2",
+        "meaning_sha256": "5e89528d0b4dd7d785b99f83acdc9d0b68171b0fcb4dcb9c7e3d9c1e1d7e0b96",
+        "evidence_sha256": {
+          "docs/design/work-web-proof/README.md": "51cdf2c9c87a200a77e5bce71ebbc18df35becc1203604b19bffef8673e30768",
+          "docs/design/work-web-proof/work-note-desktop-1440x900.png": "43819358282bce931578df94196a717b75e486844527b1b89e90598e34ca36c2"
+        }
+      }
+    },
+    {
+      "path": "docs/design/work-web-proof/work-note-mobile-390x844.png",
+      "kind": "asset",
+      "lifecycle": "Retained design reference or captured proof image with its distinct surface/state role; not a fresh behavior claim.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the compact Work Note capture with readable conditions and contextual suggestion below the Note/Canvas switch.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the compact Work Note capture with readable conditions and contextual suggestion below the Note/Canvas switch.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "docs/design/work-web-proof/README.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-supported design authority, generator, capture report or paired reference."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/design/work-web-proof/work-note-mobile-390x844.png",
+          "symbol": "image format, decoded content and visible state",
+          "note": "Inspected actual PNG format and 68240 bytes; decoded image and visually reviewed its labeled contact-sheet rendering against the companion manifest/report. No recapture or interaction was performed."
+        },
+        {
+          "path": "docs/design/work-web-proof/README.md",
+          "symbol": "manifest, source consumer or paired artifact",
+          "note": "Read companion context to establish distinct role and evidence boundary."
+        }
+      ],
+      "limits": [
+        "Purpose review only. No retained proof, historical live observation, product capability or identity migration was newly executed or qualified."
+      ],
+      "review": {
+        "content_sha256": "7ffc44cc14cd2879e3f350b6f8bd6adb2077e7d20da003ac368d986cc1757163",
+        "meaning_sha256": "448df1463e26b25c099935a29bed63f4e9bd0fd3a02b11913d9f001a1e0b8f2f",
+        "evidence_sha256": {
+          "docs/design/work-web-proof/README.md": "51cdf2c9c87a200a77e5bce71ebbc18df35becc1203604b19bffef8673e30768",
+          "docs/design/work-web-proof/work-note-mobile-390x844.png": "7ffc44cc14cd2879e3f350b6f8bd6adb2077e7d20da003ac368d986cc1757163"
+        }
+      }
+    },
+    {
+      "path": "docs/identity-owner-setup.md",
+      "kind": "procedure",
+      "lifecycle": "Active staged authentication procedure; explicitly does not enable production multi-user admission.",
+      "meaning_source": "catalog",
+      "purpose": "Explain staged owner-passkey initialization, optional authentication routes and offline recovery without enabling multi-user admission.",
+      "owner": "operations",
+      "proofs": [],
+      "supporting_role": "Explain staged owner-passkey initialization, optional authentication routes and offline recovery without enabling multi-user admission.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "docs/plans/2026-09-29-agent-os-multi-user-identity-governance.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-supported design authority, generator, capture report or paired reference."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/identity-owner-setup.md",
+          "symbol": "title; scope; structure; limits",
+          "note": "Read title/status, opening scope, section structure and selected conclusion/limits; long documents were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. No retained proof, historical live observation, product capability or identity migration was newly executed or qualified."
+      ],
+      "review": {
+        "content_sha256": "e1fa0e8b0d1a9d6c4c60156db413657ca7f5daa97a373da44cd5a80fe5e4aeca",
+        "meaning_sha256": "eef17a1b4f7977ecb5ea48e58f1c7e950971ab6f526b3261d6a85b87cfad15ff",
+        "evidence_sha256": {
+          "docs/identity-owner-setup.md": "e1fa0e8b0d1a9d6c4c60156db413657ca7f5daa97a373da44cd5a80fe5e4aeca"
+        }
+      }
+    },
+    {
+      "path": "docs/plans/2026-09-29-agent-os-multi-user-identity-governance.md",
+      "kind": "reference",
+      "lifecycle": "Active implementation planning record with production migration and multi-user admission still explicitly closed.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the multi-user identity/governance implementation plan, staged checkpoints, locked boundaries and adversarial acceptance requirements.",
+      "owner": "operations",
+      "proofs": [],
+      "supporting_role": "Preserve the multi-user identity/governance implementation plan, staged checkpoints, locked boundaries and adversarial acceptance requirements.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "docs/identity-owner-setup.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Source-supported design authority, generator, capture report or paired reference."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/plans/2026-09-29-agent-os-multi-user-identity-governance.md",
+          "symbol": "title; scope; structure; limits",
+          "note": "Read title/status, opening scope, section structure and selected conclusion/limits; long documents were not read in full."
+        }
+      ],
+      "limits": [
+        "Purpose review only. No retained proof, historical live observation, product capability or identity migration was newly executed or qualified."
+      ],
+      "review": {
+        "content_sha256": "162c827d9f153885c53d6f5799acbc3a2043b141df32612116689532939c4ee1",
+        "meaning_sha256": "9e6753baade534f11fab98b26090ef8f822c25f566608b95ed9835fa5c75e648",
+        "evidence_sha256": {
+          "docs/plans/2026-09-29-agent-os-multi-user-identity-governance.md": "162c827d9f153885c53d6f5799acbc3a2043b141df32612116689532939c4ee1"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+ "ceilings": {
+  "hotspots": {
+   "agentos/attention.py": {
+    "high_cc_functions": 2,
+    "high_cc_mass": 559.8581,
+    "loc": 911
+   },
+   "agentos/brain.py": {
+    "high_cc_functions": 30,
+    "high_cc_mass": 5386.2925,
+    "loc": 4501
+   },
+   "agentos/runner/verify.py": {
+    "high_cc_functions": 16,
+    "high_cc_mass": 6029.3984,
+    "loc": 3808
+   },
+   "agentos/scoreboard.py": {
+    "high_cc_functions": 14,
+    "high_cc_mass": 1734.8465,
+    "loc": 1872
+   },
+   "agentos/server.py": {
+    "high_cc_functions": 14,
+    "high_cc_mass": 1836.1316,
+    "loc": 4206
+   },
+   "agentos/service.py": {
+    "high_cc_functions": 78,
+    "high_cc_mass": 16407.6733,
+    "loc": 11803
+   },
+   "agentos/web/app.js": {
+    "high_cc_functions": 0,
+    "high_cc_mass": 0,
+    "loc": 3439
+   }
+  },
+  "mission_service_forwarding_methods": 24,
+  "near_clone_lines": 2336,
+  "required_dependency_getattr_fallbacks": 40,
+  "unknown_architecture_module_fields": 924
+ },
+ "reconciliation": {
+  "approved_base": "4de03dc5e1943c7309629b2e199b3b70f4be4875",
+  "candidate": "5f45d8dad0369b001620833250136f5716c350e9",
+  "kind": "structure_ratchet_merge_reconciliation",
+  "main_tip": "47557bef4dc9b179f1c193c46e69eabf6e3a7a35",
+  "measures": [
+   {
+    "expected_composed": 20059.0163,
+    "live_at_approved_base": 20102.1563,
+    "live_at_main_tip": 20096.009,
+    "measure": "high_cc_mass",
+    "measured_composed": 20059.0163,
+    "mission_delta": -36.9927,
+    "recorded_candidate": 20065.1636,
+    "subject": "agentos/service.py"
+   }
+  ]
+ },
+ "slopcheck_version": "1.1.0",
+ "update_rule": "Reductions pass without re-recording. Explicit updates lower ceilings. A file's LOC ceiling may increase by up to 50 per change while complexity remains within its ceilings; other increases require a matching owner-decision authorization in tools/slopcheck_debt_ledger.json."
+}

@@ -1,0 +1,1087 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "a107f1d6af1a493eb01e59f67cd8278fd26aa1ca",
+  "scope_note": "Individual source-backed test-purpose review with explicit read limits; no executed proof.",
+  "records": [
+    {
+      "path": "tests/test_maintenance_retirement.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify evidence requirements for reviewing retirement candidates.",
+      "owner": "verification",
+      "proofs": [
+        "test_maintenance_retirement"
+      ],
+      "supporting_role": "Asserts incomplete runtime coverage, stale source bindings, historical consumers and protected operational roles block retirement recommendations; complete evidence grants no deletion authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/maintenance_retirement.py",
+          "note": "Exercises retirement dossiers with explicit uncertainty and evidence references."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_maintenance_retirement.py",
+          "symbol": "RetirementTest",
+          "note": "Targeted test bodies; source ranges [[1, 90]]. Asserts incomplete runtime coverage, stale source bindings, historical consumers and protected operational roles block retirement recommendations; complete evidence grants no deletion authority."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[1, 90]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "c16831e85253a4732003167ea30c131b9d65b2f2389305ec56720911894e2829",
+        "meaning_sha256": "9477579982dbac24de7d9a12c8f0317e3737777353819ebe70faf7c0bf41e077",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_maintenance_tool.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify maintenance command reports and explicit proposal queueing.",
+      "owner": "verification",
+      "proofs": [
+        "test_maintenance_tool"
+      ],
+      "supporting_role": "Asserts machine-readable read-only reports, malformed-input refusal, default queue preview and exactly one request when execution is explicitly selected.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/maintenance.py",
+          "note": "Exercises report and proposal CLI dispatch with injected queue transport."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_maintenance_tool.py",
+          "symbol": "MaintenanceToolTest",
+          "note": "Targeted test bodies; source ranges [[1, 26], [40, 72], [85, 98]]. Asserts machine-readable read-only reports, malformed-input refusal, default queue preview and exactly one request when execution is explicitly selected."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[1, 26], [40, 72], [85, 98]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "570713fc3ac9f027d99de1384b259a3b15ecf9b951b2a578809a52298080509e",
+        "meaning_sha256": "dda0a4254366d247f1b937f74085864686aba0f4a0f36893aad77c393b66b36b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_mcp.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify MCP tool schema, stdio framing and authenticated product API forwarding.",
+      "owner": "verification",
+      "proofs": [
+        "test_mcp"
+      ],
+      "supporting_role": "Asserts one authenticated approval request, structured HTTP errors and local rejection of missing arguments, invalid views or unknown tools.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/mcp.py",
+          "note": "Drives the MCP subprocess protocol against a local HTTP stub."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_mcp.py",
+          "symbol": "McpStdioTest",
+          "note": "Targeted test bodies; source ranges [[407, 427], [624, 669]]. Asserts one authenticated approval request, structured HTTP errors and local rejection of missing arguments, invalid views or unknown tools."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[407, 427], [624, 669]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "838dc20ffbbe1ba06f3e25c43de0439c488a1734d8c769ebb8022225774c97b6",
+        "meaning_sha256": "21f8188fed551ada931116da54c58236261f347b8bdcb4bc4c6c73cbc3dd1164",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_mcpcall.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify the MCP call helper child environment and tool-error propagation.",
+      "owner": "verification",
+      "proofs": [
+        "test_mcpcall"
+      ],
+      "supporting_role": "Asserts bytecode-disabled child arguments, decoded content results and nonzero tool-error termination.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/mcpcall.py",
+          "note": "Exercises the command helper using framed mock subprocess replies."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_mcpcall.py",
+          "symbol": "McpCallTest",
+          "note": "Full source read; source ranges [[1, 43]]. Asserts bytecode-disabled child arguments, decoded content results and nonzero tool-error termination."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Full source read [[1, 43]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "7a6f17a9d8d194e667e1ffbee042dd0ba967ba72a8b3cd9077b55bdfbff517c4",
+        "meaning_sha256": "6eeae0f67005135ab05a9673f9f8069672fafa740d239c532cc32798949ac0c4",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_mechanical_redelivery.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify equivalent candidate redelivery after base movement.",
+      "owner": "verification",
+      "proofs": [
+        "test_mechanical_redelivery"
+      ],
+      "supporting_role": "Asserts clean equivalence can become push-ready while content drift, textual conflicts, red proof and unavailable proof restore the reviewed candidate.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/worktrees.py",
+          "note": "Exercises WorktreeManager mechanical redelivery on temporary Git repositories."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_mechanical_redelivery.py",
+          "symbol": "MechanicalRedeliveryTest",
+          "note": "Targeted test bodies; source ranges [[98, 164]]. Asserts clean equivalence can become push-ready while content drift, textual conflicts, red proof and unavailable proof restore the reviewed candidate."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[98, 164]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "6a98e7c6c023856e3f884e29f24bb5a4d94e62b5f100d70d707fa840f3f664a3",
+        "meaning_sha256": "fb77e0cd7ac2830820b92253042954f23b0ed1b749ee6864e5ee6af8a786b2c4",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_mechanical_test_redelivery.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify bounded composition of independent test edits and regenerated baselines.",
+      "owner": "verification",
+      "proofs": [
+        "test_mechanical_test_redelivery"
+      ],
+      "supporting_role": "Asserts preserved test changes, exact composed-head receipts, refusal of verification-induced dirt and no push after failed verification.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/worktrees.py",
+          "note": "Exercises test-conflict composition and candidate preservation during service redelivery."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_mechanical_test_redelivery.py",
+          "symbol": "MechanicalTestRedelivery",
+          "note": "Targeted test bodies; source ranges [[222, 245], [326, 356]]. Asserts preserved test changes, exact composed-head receipts, refusal of verification-induced dirt and no push after failed verification."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[222, 245], [326, 356]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "66d48047d8234f9216b0672b727fd63f58db11b56710d5cdf2fb482fd3de0ea7",
+        "meaning_sha256": "7015c0816d88f737789ef80c0a33f0b97fcef3ba8496c2333eb01c5204215471",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_memory.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify automatic and manual memory lifecycle, trust screening and planning context.",
+      "owner": "verification",
+      "proofs": [
+        "test_memory"
+      ],
+      "supporting_role": "Asserts mission-linked failure memories and creator, provenance and repository-scope decisions before memories enter context.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/memory_firewall.py",
+          "note": "Screens memory records while service fixtures supply automatic failure history."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_memory.py",
+          "symbol": "AutomaticFailureMemoryTest; MemoryFirewallTest",
+          "note": "Targeted test bodies; source ranges [[190, 226], [696, 753]]. Asserts mission-linked failure memories and creator, provenance and repository-scope decisions before memories enter context."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[190, 226], [696, 753]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "9127292d65ddd2f46a980cdbf6b0c40fd15cbd974152b03e1eda2c1cd3f2a57f",
+        "meaning_sha256": "b6b61dd27535ab2166c04a174428fc6d548d0f25450d0def1b897f3878815bf5",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_merge_memory.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify compact merge memories and resilient mission close-out.",
+      "owner": "verification",
+      "proofs": [
+        "test_merge_memory"
+      ],
+      "supporting_role": "Asserts goal, PR and changed-surface provenance without raw diffs, and durable degraded receipts when memory recording fails after merge.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/service.py",
+          "note": "Exercises merge observation and memory-writing effects in MissionService."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_merge_memory.py",
+          "symbol": "MergeCloseOutRecordsMemoryTest; MergeMemoryRecordingErrorTest",
+          "note": "Targeted test bodies; source ranges [[115, 147], [208, 235]]. Asserts goal, PR and changed-surface provenance without raw diffs, and durable degraded receipts when memory recording fails after merge."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[115, 147], [208, 235]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "3134f7088536c5cb00968f639a337fcb95451898a34212fbc6fb1197de4deffc",
+        "meaning_sha256": "6ce483b467e704559506b27443779654c358ef314313ea8f94ffd5b0bd993e16",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_merge_ratchet_reconciliation.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify provenance-bound reconciliation of composed structure baseline changes.",
+      "owner": "verification",
+      "proofs": [
+        "test_merge_ratchet_reconciliation"
+      ],
+      "supporting_role": "Asserts independently explained deltas match the measured composed tree and unexplained drift refuses without modifying the conflicted baseline.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/deliver.py",
+          "note": "Calls the delivery ratchet reconciliation helper over real temporary Git branches."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_merge_ratchet_reconciliation.py",
+          "symbol": "MergeRatchetReconciliationTest",
+          "note": "Targeted test bodies; source ranges [[128, 196]]. Asserts independently explained deltas match the measured composed tree and unexplained drift refuses without modifying the conflicted baseline."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[128, 196]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "995c81993495438640d799fe1ad647abf68b40432fa014d5a089f12d4e4d9734",
+        "meaning_sha256": "ac4dafdab7c6d0e24e75b6c85717e760d8997c401f1680820b4487c92a728b2b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_merge_train_gate.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify ordered merge-train composition, gate receipts and exact-head push admission.",
+      "owner": "verification",
+      "proofs": [
+        "test_merge_train_gate"
+      ],
+      "supporting_role": "Asserts one gate for the composed top, preserved local changes, refusal of red or unavailable proof and lease-bound pushes that reject moved inputs.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/merge_train.py",
+          "note": "Exercises compose_and_gate and push with fixture pull-request records."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_merge_train_gate.py",
+          "symbol": "MergeTrainGateTest",
+          "note": "Targeted test bodies; source ranges [[121, 139], [181, 200], [344, 367]]. Asserts one gate for the composed top, preserved local changes, refusal of red or unavailable proof and lease-bound pushes that reject moved inputs."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[121, 139], [181, 200], [344, 367]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "85be2d0dab9487a7763a726e7fc5828102745e484461e306043bd4ba1b995a56",
+        "meaning_sha256": "bd0889853719b2f0aff11b8fa0368d4566d27170fe07f6bf590ef5bad3b5ee24",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_mission_atelier_catalog.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify reproducible Mission Atelier Atlas metadata generation.",
+      "owner": "verification",
+      "proofs": [
+        "test_mission_atelier_catalog"
+      ],
+      "supporting_role": "Asserts checked catalog and runtime bytes reproduce from manifest fields, metadata changes propagate, and missing or duplicate authority-page identities fail clearly.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "docs/design/mission-atelier-atlas/build_catalog.py",
+          "note": "Calls the Atlas builder with in-memory manifest variations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_mission_atelier_catalog.py",
+          "symbol": "GeneratedOutputContractTest; MetadataValidationTest",
+          "note": "Targeted test bodies; source ranges [[58, 93], [130, 162]]. Asserts checked catalog and runtime bytes reproduce from manifest fields, metadata changes propagate, and missing or duplicate authority-page identities fail clearly."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[58, 93], [130, 162]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "a898e9c2c03f031504c5d4756a8d0f61fe95a9e9d60e31ce81a57e7c0ab426e8",
+        "meaning_sha256": "e3851d460d6e26f97a54f84473a6fe4079010d9d6a87da79e5d26b2b99aa0051",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_mission_collection.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify bounded and complete mission collection projections.",
+      "owner": "verification",
+      "proofs": [
+        "test_mission_collection"
+      ],
+      "supporting_role": "Asserts truthful pagination envelopes, deterministic gapless cursor traversal and one integrity check without per-row detail queries.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/service.py",
+          "note": "Exercises service-level mission summary pages and collection compatibility."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_mission_collection.py",
+          "symbol": "MissionPageProjectionTest",
+          "note": "Targeted test bodies; source ranges [[114, 149], [190, 202]]. Asserts truthful pagination envelopes, deterministic gapless cursor traversal and one integrity check without per-row detail queries."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[114, 149], [190, 202]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "88e6e9066b99e586df03894a326884d77abc6bd0300ffc576010ba8ae7c8079d",
+        "meaning_sha256": "d98de70566c7c645400b7b40e2bced3ac7320bcfc823ec4835819697a47cdba7",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_mission_contract.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify immutable typed mission parsing and historical epoch adaptation.",
+      "owner": "verification",
+      "proofs": [
+        "test_mission_contract"
+      ],
+      "supporting_role": "Asserts digest-bound live-probe retirement declarations, rejection of malformed or duplicate targets and named epoch adapters preserving current contracts.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/mission_contract.py",
+          "note": "Parses and serializes mission payloads through the typed compatibility boundary."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_mission_contract.py",
+          "symbol": "MissionContractTest",
+          "note": "Targeted test bodies; source ranges [[100, 136], [168, 187]]. Asserts digest-bound live-probe retirement declarations, rejection of malformed or duplicate targets and named epoch adapters preserving current contracts."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[100, 136], [168, 187]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "8c56765a79f776810b5b819c5903b9762c3566341004f9677dd7f95683f2089d",
+        "meaning_sha256": "0ffe564a9d307089c371ef9e89abe4545c70692e0e41cac3e615a6299d7d1ddb",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_mission_cost.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify source-linked mission costs across planning, execution retries and reviews.",
+      "owner": "verification",
+      "proofs": [
+        "test_mission_cost"
+      ],
+      "supporting_role": "Asserts superseded usage correction, deduplicated review attribution, truthful unknown costs and unchanged logical graph state.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/mission_cost.py",
+          "note": "Invokes the mission cost report against a disposable graph fixture."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_mission_cost.py",
+          "symbol": "MissionCostAcceptanceTest",
+          "note": "Targeted test bodies; source ranges [[52, 118]]. Asserts superseded usage correction, deduplicated review attribution, truthful unknown costs and unchanged logical graph state."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[52, 118]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "7d2c3dd97800e6ae35e7ccffc6f11cfd5785654614ba5fbb7f3597cb18f000f7",
+        "meaning_sha256": "f2ee9fd1606b5d85a4057cfb8bb8178fc716b24fde9c1b3b18650c6968871f8c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_mission_envelopes.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify mission size bounds, evidence obligations and authority envelopes.",
+      "owner": "verification",
+      "proofs": [
+        "test_mission_envelopes"
+      ],
+      "supporting_role": "Asserts advisory versus hard limits, hard writable-path boundaries, unobserved obligations and digest changes for every granted authority dimension.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/mission.py",
+          "note": "Exercises mission envelope validation, obligation construction and approval digest semantics."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_mission_envelopes.py",
+          "symbol": "FixedEnvelopeTests; MissionObligationContractTests; AuthorityEnvelopeSchemaTests",
+          "note": "Targeted test bodies; source ranges [[58, 94], [670, 716], [1179, 1211]]. Asserts advisory versus hard limits, hard writable-path boundaries, unobserved obligations and digest changes for every granted authority dimension."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[58, 94], [670, 716], [1179, 1211]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "61cf202cd7e28fe100c59f8999bdf1d6fe82c6bff6284796f6109a0b50579e57",
+        "meaning_sha256": "a30af3d3e3e35ae70ba415cbef93ae7aa10a618a17a83e3642092772fdfda6a3",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_mission_reports.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify read-only mission cost and timeline report integration.",
+      "owner": "verification",
+      "proofs": [
+        "test_mission_reports"
+      ],
+      "supporting_role": "Asserts committed WAL data is visible without logical source mutation and missing or corrupt databases are never initialized.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/mission_timeline.py",
+          "note": "Invokes timeline and cost report CLIs against disposable source databases."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_mission_reports.py",
+          "symbol": "MissionReportIntegrationTest",
+          "note": "Full source read; source ranges [[1, 75]]. Asserts committed WAL data is visible without logical source mutation and missing or corrupt databases are never initialized."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Full source read [[1, 75]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "4eca8b44583989d5c73aabf7e265a29442a8721033e31d794bd13bbf49891a38",
+        "meaning_sha256": "07b2257d54cdec046ddae94c1704f7e474a6c598599be98b7aff9155559a7fcc",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_mission_show_cache.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify mission detail caching and fresh integrity observations.",
+      "owner": "verification",
+      "proofs": [
+        "test_mission_show_cache"
+      ],
+      "supporting_role": "Asserts SPEC_READY bypasses cached detail, graph writes invalidate normal entries and integrity evidence refreshes without recomputing cached detail.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/service.py",
+          "note": "Exercises MissionService.show cache decisions and integrity overlays."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_mission_show_cache.py",
+          "symbol": "MissionShowCacheTest",
+          "note": "Targeted test bodies; source ranges [[56, 104], [115, 136]]. Asserts SPEC_READY bypasses cached detail, graph writes invalidate normal entries and integrity evidence refreshes without recomputing cached detail."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[56, 104], [115, 136]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "c08768acbbaecddac7826295fb23db70420b0a6a1a29f872bcd639444e93343e",
+        "meaning_sha256": "9e293eba4065e92591137005e05ec1fddea13b1b2f7bce8431c41a473048e572",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_mission_summary_pages.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify mission summary and execution page projection fields and snapshot identity.",
+      "owner": "verification",
+      "proofs": [
+        "test_mission_summary_pages"
+      ],
+      "supporting_role": "Asserts state, admission, recovery and settlement fields plus mutation-sensitive execution tokens and recorded run allocations.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/service.py",
+          "note": "Constructs MissionSummaryPages directly from its service-module definition with injected dependencies."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_mission_summary_pages.py",
+          "symbol": "MissionSummaryPagesTest",
+          "note": "Targeted test bodies; source ranges [[108, 159], [236, 278]]. Asserts state, admission, recovery and settlement fields plus mutation-sensitive execution tokens and recorded run allocations."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[108, 159], [236, 278]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "e2441936d2348b88f32c5e09187921d52b32e095ee60df4db657f94e24f11128",
+        "meaning_sha256": "cbfd9c8cab2bd3520d1ab979ac36e4a2d6de2812b624527efd1defebd97f2c22",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_mission_timeline.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify evidence-derived mission phase timing and attribution.",
+      "owner": "verification",
+      "proofs": [
+        "test_mission_timeline"
+      ],
+      "supporting_role": "Asserts retry and overlapping execution accounting, explicit wait and unknown intervals, open elapsed durations and refusal to infer missing start events.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/mission_timeline.py",
+          "note": "Invokes timeline reporting over linked transition and run-event fixtures."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_mission_timeline.py",
+          "symbol": "MissionTimelineAcceptance",
+          "note": "Targeted test bodies; source ranges [[127, 201]]. Asserts retry and overlapping execution accounting, explicit wait and unknown intervals, open elapsed durations and refusal to infer missing start events."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[127, 201]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "0fe63bbe24193f752d74ee7b205b4363641f73bbda0b6959d5205256ac48cfbd",
+        "meaning_sha256": "28354a07e8c0d6f34777b26b86982c1572575b0d633eaa0fe2b65f1ee044b51f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_model_identity.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify effective model selection, run stamps and usage-event identity.",
+      "owner": "verification",
+      "proofs": [
+        "test_model_identity"
+      ],
+      "supporting_role": "Asserts explicit model overrides configured values, absent models stay absent and usage records use the stored run model.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/service.py",
+          "note": "Exercises service model stamping and usage recording with multiple adapter contracts."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_model_identity.py",
+          "symbol": "AdapterEffectiveModelTests; EffectiveModelStampTests; RunUsageEffectiveModelTests",
+          "note": "Targeted test bodies; source ranges [[38, 99], [128, 143]]. Asserts explicit model overrides configured values, absent models stay absent and usage records use the stored run model."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[38, 99], [128, 143]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "b4fbfb18a31421468f1b8145baf1714c98c48306151e24484ccd2e62d7557e6d",
+        "meaning_sha256": "30f4a3a5bcb2e6865fca764aab77e00990cba2249cee17c50f1d07a147cf997f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_monitor_registry.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify monitor inventory and truthful freshness audits.",
+      "owner": "verification",
+      "proofs": [
+        "test_monitor_registry"
+      ],
+      "supporting_role": "Asserts fresh result interpretation and danger states for stopped, missing or failed monitors while inapplicable core rows stay neutral.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/monitor_registry.py",
+          "note": "Audits disposable monitor state files and graph-backed reader results."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_monitor_registry.py",
+          "symbol": "AuditTest",
+          "note": "Targeted test bodies; source ranges [[106, 179]]. Asserts fresh result interpretation and danger states for stopped, missing or failed monitors while inapplicable core rows stay neutral."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[106, 179]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "4f04cab069a42bc51ad0b365add2977ebfad011190695f84f9637846b34a8d2f",
+        "meaning_sha256": "33271e1b5cb975a707a64f2d67a9dac4d6a7288aa564cd5c16c07d039129dfb5",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_move_lane.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify move-only preflight and checkpoint accounting.",
+      "owner": "verification",
+      "proofs": [
+        "test_move_lane"
+      ],
+      "supporting_role": "Asserts undeclared logic blocks at the ship mirror and move-only thresholds count novel lines while ordinary missions retain raw delta accounting.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/verification_preflight.py",
+          "note": "Exercises move-only lane findings before service checkpoint measurement."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_move_lane.py",
+          "symbol": "SmuggledLogicBlocksAtShipMirrorTest; CheckpointMeasurementTest",
+          "note": "Targeted test bodies; source ranges [[155, 180], [261, 280]]. Asserts undeclared logic blocks at the ship mirror and move-only thresholds count novel lines while ordinary missions retain raw delta accounting."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[155, 180], [261, 280]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "0a83beb213deebf51ca4437fda5809f5dfe694223f5a0f41876f38d0d6b053b0",
+        "meaning_sha256": "e37688c13fb8708c0ec41d7e840bb070e47260aa05c8f12d8a61159228337636",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_move_proof.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify deterministic structural verification of declared symbol moves.",
+      "owner": "verification",
+      "proofs": [
+        "test_move_proof"
+      ],
+      "supporting_role": "Asserts unchanged moves pass and altered symbol bodies fail with named violations; inventory also covers imports, undeclared changes and cycles.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/move_proof.py",
+          "note": "Compares base and candidate source trees through verify_move."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_move_proof.py",
+          "symbol": "CleanMoveTest; EditedDuringMoveTest",
+          "note": "Targeted test bodies; source ranges [[83, 137]]. Asserts unchanged moves pass and altered symbol bodies fail with named violations; inventory also covers imports, undeclared changes and cycles."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[83, 137]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "a571ddc0a83b3e2d9a87ef30853ad6f829c8940f98d2a721dafb8d7eb9d8e39a",
+        "meaning_sha256": "afc7fd8da2bb9e49fed933262cd957fb7feba9bb2fbffd326b2be79f1ca871ea",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_muse_oracle.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify read-only Muse Oracle launch flags and schema-bound replies.",
+      "owner": "verification",
+      "proofs": [
+        "test_muse_oracle"
+      ],
+      "supporting_role": "Asserts fresh bounded turns disable write, shell and web tools without bypassing sandbox approval, and malformed replies fail closed.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/oracle/transport.py",
+          "note": "Exercises MuseOracleTransport with injected stream replies and captured argv."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_muse_oracle.py",
+          "symbol": "MuseOracleTransportTest",
+          "note": "Targeted test bodies; source ranges [[37, 95]]. Asserts fresh bounded turns disable write, shell and web tools without bypassing sandbox approval, and malformed replies fail closed."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[37, 95]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "c93686343171dc9cdf82e550c24a19dedb561f87b6fd0ec41e27e049c52f88ca",
+        "meaning_sha256": "c17f60522c880562f988a065790d275a8e167eed5e999c0bcdb88ef8569516e2",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_native_evidence.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify native PostgreSQL evidence registration for storage modules.",
+      "owner": "verification",
+      "proofs": [
+        "test_native_evidence"
+      ],
+      "supporting_role": "Asserts every storage module has declared or reachable native proof and all native checks and unittest modules belong to registered gate lanes.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tests/gate_manifest.json",
+          "note": "Checks native proof registration against architecture and release-check declarations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_native_evidence.py",
+          "symbol": "NativeEvidenceTest",
+          "note": "Targeted test bodies; source ranges [[1, 32], [69, 102]]. Asserts every storage module has declared or reachable native proof and all native checks and unittest modules belong to registered gate lanes."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[1, 32], [69, 102]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "ac26cfbec0f3d5aa50c0354b98f6fa17cd07fb6ce1fb7b37b7616813ee9485f6",
+        "meaning_sha256": "d5ff2634492d21715cdbe3da2913e032b4a0576ca403fdd6ec89c554c18a1fb9",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_native_factories.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify lazy native test factories and disposable graph resource ownership.",
+      "owner": "verification",
+      "proofs": [
+        "test_native_factories"
+      ],
+      "supporting_role": "Asserts importing factories does not load psycopg, legacy helper signatures remain stable and native service cleanup closes notifiers and removes roots.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tests/factories.py",
+          "note": "Exercises shared test factories and NativeGraphCase resources."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_native_factories.py",
+          "symbol": "FactoriesImportTest; NativeGraphResourcesTest",
+          "note": "Targeted test bodies; source ranges [[17, 38], [42, 85]]. Asserts importing factories does not load psycopg, legacy helper signatures remain stable and native service cleanup closes notifiers and removes roots."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[17, 38], [42, 85]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "264462c31e8ef58c6f9bf9d6b82f0ca0c0d1f38c61f7b899e1ac29d5a82d9220",
+        "meaning_sha256": "2c966b8665a5d275c54c1662b5aa9f0add5bfecc350c64e185badca771ea68f6",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_nightly_gate.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify scheduled full-gate diagnostics with budget and recovery controls.",
+      "owner": "verification",
+      "proofs": [
+        "test_nightly_gate"
+      ],
+      "supporting_role": "Asserts one daily run, explicit disabled or budget-limited skips, durable incomplete-run paging and no automatic action after a red gate.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/nightly_gate.py",
+          "note": "Exercises daily tick decisions and exact-commit rerun action handling."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_nightly_gate.py",
+          "symbol": "NightlyGateTest",
+          "note": "Targeted test bodies; source ranges [[71, 123], [144, 175]]. Asserts one daily run, explicit disabled or budget-limited skips, durable incomplete-run paging and no automatic action after a red gate."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[71, 123], [144, 175]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "9d959181eade1e9d4bee62bdbef7572bf4c1cd544415cc30fe9210852602e86d",
+        "meaning_sha256": "e08e0044f63437cc4605bf1138f4cf0ed52b4e8aeb507ff7da411f035f42df4d",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_node_scans.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify complete bounded native node scans and selective usage history reads.",
+      "owner": "verification",
+      "proofs": [
+        "test_node_scans"
+      ],
+      "supporting_role": "Asserts stable scan boundaries across pages, project filters, transaction inheritance and exclusion of unrelated run artifacts from planner history.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/node_reads.py",
+          "note": "Exercises iter_select and native history readers over small paged fixtures."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_node_scans.py",
+          "symbol": "NodeScanTests; UsageHeadNativeTests",
+          "note": "Targeted test bodies; source ranges [[29, 44], [55, 101], [117, 151]]. Asserts stable scan boundaries across pages, project filters, transaction inheritance and exclusion of unrelated run artifacts from planner history."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[29, 44], [55, 101], [117, 151]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "1b20a9441cad48ac221cbb42a4e1f47bc0749fc15377cb94b4fff90b20f3ce65",
+        "meaning_sha256": "4416377dce1bf81dc9b2cad2d95f6e94fc4b33b2c1df8d1d164637b933b5b802",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_notification_screen.mjs",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify notification policy screen controls and policy-write requests.",
+      "owner": "verification",
+      "proofs": [
+        "test_attention"
+      ],
+      "supporting_role": "Asserts owner-blocking tiers cannot be disabled, limits controls to four policies and posts exact values with CSRF protection.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/work-notifications.js",
+          "note": "Renders policy markup and builds writes using payloads supplied by test_attention."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_notification_screen.mjs",
+          "symbol": "tests for always-on tiers, policy controls and savePolicyWrites",
+          "note": "Imports and targeted JavaScript test bodies; source ranges [[1, 19], [55, 96]]. Asserts owner-blocking tiers cannot be disabled, limits controls to four policies and posts exact values with CSRF protection."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Imports and targeted JavaScript test bodies [[1, 19], [55, 96]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "221da9d928826bea90daadec93e0a026c1c9254f84df6b77f98ebc4dc2a5c8b9",
+        "meaning_sha256": "e8eeb8c968f277bcd6b4f80e70744c68e5c8c1f378d1a96de717da95c2a674c1",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_opencode.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify OpenCode adapter launch, stream parsing and read-only Oracle transport.",
+      "owner": "verification",
+      "proofs": [
+        "test_opencode"
+      ],
+      "supporting_role": "Asserts pinned JSON launch arguments, tolerant usage aggregation, resumed planning sessions with denied write tools and one-shot schema failure.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/opencode.py",
+          "note": "Exercises the OpenCode executor adapter alongside its Oracle transport."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_opencode.py",
+          "symbol": "OpenCodeAdapterTest; OpenCodeOracleTest",
+          "note": "Targeted test bodies; source ranges [[26, 48], [153, 168], [186, 219]]. Asserts pinned JSON launch arguments, tolerant usage aggregation, resumed planning sessions with denied write tools and one-shot schema failure."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Targeted test bodies [[26, 48], [153, 168], [186, 219]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "0cb4aef8968f4797060756546403ee81a2597fabfc69688ef0d78c6014e9d337",
+        "meaning_sha256": "867217c9d4635f985dac59f02b7176759c090db2cccdeefb7727cb34903e4711",
+        "evidence_sha256": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Agent OS is the verified change-control plane for AI coding agents.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#faf9f7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Agent OS">
+  <title>Work · Agent OS</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <link rel="stylesheet" href="/work.css">
+  <link rel="stylesheet" href="/work-materials.css">
+</head><body>
+  <a class="skip-link" href="#work-main">Skip to work</a>
+  <header class="app-header">
+    <a class="brand" href="/work" aria-label="Agent OS Work home">
+      <span>Agent OS</span>
+    </a>
+    <nav class="wide-nav" aria-label="Primary">
+      <a class="active" data-product-nav="work" href="/work">Work</a>
+      <a data-product-nav="builds" href="#/builds">Builds</a>
+      <a data-settings-nav="decision-groups" href="#/decision-groups">Review together</a>
+      <a data-product-nav="library" href="#/library">Library</a>
+      <a data-settings-nav="notifications" href="#/notifications">Notifications</a>
+      <a data-settings-nav="delegations" href="#/delegations">Delegations</a>
+      <a data-settings-nav="tool-calls" href="#/tool-calls">Held calls</a>
+    </nav>
+  </header>
+  <main id="work-main" tabindex="-1"></main>
+  <nav class="compact-nav" aria-label="Primary">
+    <a class="active" data-product-nav="work" href="/work">
+      <span>Work</span>
+    </a>
+    <a data-product-nav="builds" href="#/builds">
+      <span>Builds</span>
+    </a>
+    <a data-settings-nav="decision-groups" href="#/decision-groups">
+      <span>Review together</span>
+    </a>
+    <a data-product-nav="library" href="#/library">
+      <span>Library</span>
+    </a>
+    <a data-settings-nav="notifications" href="#/notifications">
+      <span>Notifications</span>
+    </a>
+    <a data-settings-nav="delegations" href="#/delegations">
+      <span>Delegations</span>
+    </a>
+    <a data-settings-nav="tool-calls" href="#/tool-calls">
+      <span>Held calls</span>
+    </a>
+  </nav>
+  <dialog id="handoff-dialog" class="handoff-dialog" aria-labelledby="handoff-title">
+    <form method="dialog">
+      <button class="dialog-close" value="cancel">Close</button>
+      <p class="eyebrow" id="handoff-eyebrow">Build handoff</p>
+      <h2 id="handoff-title">Ready to plan this Build?</h2>
+      <p id="handoff-copy">
+        Planning will use the exact saved Work revision, repository, draft,
+        constraints, and accepted context shown here.
+      </p>
+      <dl>
+        <div><dt>Repository</dt><dd>Repository</dd></div>
+        <div><dt>Revision</dt><dd id="handoff-source">Saved Work revision</dd></div>
+        <div><dt>Accepted context</dt><dd id="handoff-context">None</dd></div>
+        <div><dt>Next</dt><dd id="handoff-next">Planning</dd></div>
+      </dl>
+      <div class="dialog-actions">
+        <button value="cancel" class="secondary">Keep working</button>
+        <button type="button" id="confirm-handoff" class="primary">Start planning</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="announcement" class="sr-only" aria-live="polite"></div>
+  <script src="/shared.js"></script>
+  <script type="module" src="/work.js"></script>
+</body></html>

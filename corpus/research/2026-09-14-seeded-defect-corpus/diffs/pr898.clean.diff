@@ -1,0 +1,90 @@
+diff --git a/agentos/scoreboard.py b/agentos/scoreboard.py
+index 288c3f6d..24dbbe85 100644
+--- a/agentos/scoreboard.py
++++ b/agentos/scoreboard.py
+@@ -22,6 +22,7 @@ import json
+ import sqlite3
+ import statistics
+ import sys
++from functools import cache
+ from datetime import datetime, timedelta, timezone
+ from pathlib import Path
+ from typing import Callable, Mapping, Sequence
+@@ -91,6 +92,35 @@ _INFRA_CODES = (
+ )
+ 
+ 
++class _ReportGraph:
++    """Reuse graph reads within one report, never across requests."""
++
++    def __init__(self, graph: Graph) -> None:
++        self._graph = graph
++        self.get = cache(graph.get)
++        self.head_of = cache(graph.head_of)
++        self._neighbors = cache(graph.neighbors)
++        self._nodes_of_type = cache(graph.nodes_of_type)
++
++    def require(self, node_id: str) -> Node:
++        node = self.get(node_id)
++        if node is None:
++            raise GraphError("graph.node_not_found", node_id)
++        return node
++
++    def neighbors(self, *args, **kwargs) -> list[tuple]:
++        return list(self._neighbors(*args, **kwargs))
++
++    def nodes_of_type(self, *args, **kwargs) -> list[Node]:
++        return list(self._nodes_of_type(*args, **kwargs))
++
++    def lineage(self, node_id: str, *, max_depth: int = 12) -> list[dict]:
++        return Graph.lineage(self, node_id, max_depth=max_depth)
++
++    def __getattr__(self, name: str):
++        return getattr(self._graph, name)
++
++
+ class _NormalizedUsageGraph:
+     """Read-only graph view that normalizes usage payload observations."""
+ 
+@@ -130,6 +160,7 @@ class _NormalizedUsageGraph:
+ 
+ def compute(graph: Graph, mission_rows: Sequence[Mapping]) -> dict:
+     """Aggregate the graph into the cutover report. Pure read."""
++    graph = _ReportGraph(graph)
+     rows_by_id = {
+         str(row["mission_id"]): row for row in mission_rows
+         if row.get("mission_id")
+diff --git a/tests/test_scoreboard.py b/tests/test_scoreboard.py
+index 68e9adca..dec237e9 100644
+--- a/tests/test_scoreboard.py
++++ b/tests/test_scoreboard.py
+@@ -5,6 +5,7 @@ import subprocess
+ import sys
+ import tempfile
+ import unittest
++from unittest.mock import patch
+ 
+ 
+ # `python3 -m unittest tests.<module>` does not put tests/ on the path
+@@ -51,6 +52,21 @@ class ScoreboardTests(GraphCase):
+         super().setUp()
+         self.rows = []
+ 
++    def test_report_reuses_reads_but_next_report_sees_new_facts(self):
++        self._mission("codex", "FAILED")
++        with patch.object(self.graph, "nodes_of_type",
++                          wraps=self.graph.nodes_of_type) as reads:
++            first = compute(self.graph, self.rows)
++        event_scans = [call for call in reads.call_args_list
++                       if call.args == ("Event",)
++                       and call.kwargs == {"limit": 100000}]
++        self.assertEqual(len(event_scans), 1)
++        self._mission("claude", "FAILED")
++        second = compute(self.graph, self.rows)
++        self.assertEqual(first["totals"]["missions"], 1)
++        self.assertEqual(second["totals"]["missions"], 2)
++        self.assertIn("claude", second["engines"])
++
+ 
+     def _mission(self, engine, state, *, repo=None, blocked_reason=None,
+                  commands=None, tags=None, created_at=None):

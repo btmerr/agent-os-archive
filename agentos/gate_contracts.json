@@ -1,0 +1,155 @@
+{
+  "contract_version": "TEACH-1",
+  "schema_version": 1,
+  "gates": {
+    "architecture_module_map_completeness": {
+      "id": "architecture_module_map_completeness",
+      "enforcement_path": "agentos/architecture_contract.py",
+      "rule": "Every live Python module under agentos must have one complete entry in the versioned architecture module map, and stale paths or references to absent focused tests are rejected.",
+      "remedy": [
+        "1. Edit `agentos/architecture_modules.json` so every path reported after `architecture_contract.module_map_missing_modules` has one entry containing all required module-map fields.",
+        "2. Run `python3 -m unittest tests.test_architecture_contract -v` and correct any stale path, malformed field, or absent focused-test error in `agentos/architecture_modules.json` until the check passes."
+      ],
+      "failure_signature": "architecture_contract.module_map_missing_modules",
+      "activation": {
+        "new_artifact_globs": [
+          "agentos/*.py"
+        ],
+        "impact_dossier_consumer": true
+      },
+      "planning_guidance": {
+        "new_artifact": [
+          "Include `agentos/architecture_modules.json` and `tests/test_architecture_contract.py` in `writable_paths`.",
+          "Require one complete architecture-module-map entry for every new production module: run `python3 -m agentos.architecture_contract --write-module-map`, then fill in the new entry's unknown fields."
+        ],
+        "impact_dossier_consumer": [
+          "When the proposal rewrites a seam, retain every impact-dossier consumer and its covering fixture in the planning evidence and scope guidance."
+        ]
+      }
+    },
+    "canonical_lane_registration": {
+      "id": "canonical_lane_registration",
+      "enforcement_path": "tools/test_gate.py",
+      "rule": "Every discovered top-level test module must be registered exactly once in the ten canonical lanes so the deploy gate can assign the complete suite without dynamic lane drift.",
+      "remedy": [
+        "1. Edit `tests/gate_manifest.json` and add each reported test module to exactly one existing entry in `canonical_lanes`, without changing the ten-lane count.",
+        "2. Run `python3 tools/test_gate.py` and resolve every remaining missing, duplicate, or uncalibrated module reported from `tests/gate_manifest.json`."
+      ],
+      "failure_signature": "add discovered modules to the canonical lane map: "
+    },
+    "hermetic_lane_doctrine": {
+      "id": "hermetic_lane_doctrine",
+      "enforcement_path": "tests/gate_manifest.json",
+      "rule": "Contained mission verification may select only registered test modules explicitly listed in hermetic_modules, while non-hermetic modules remain deferred to the unconditional deploy gate.",
+      "remedy": [
+        "1. Edit `tests/gate_manifest.json` so `hermetic_modules` is a list of non-empty registered test-module names and only includes modules that satisfy the repository's hermetic marker doctrine.",
+        "2. Run `python3 -m unittest tests.test_test_impact.HermeticModulesMarkerScanRegressionTest -v` to verify every listed module is marker-free and present in `canonical_lanes`."
+      ],
+      "failure_signature": "malformed gate manifest "
+    },
+    "ios_proof_freshness": {
+      "id": "ios_proof_freshness",
+      "enforcement_path": "tools/verify_ios_proof.py",
+      "rule": "The checked-in native proof must retain a valid simulator manifest, required device surfaces, exact capture files and digests, and source provenance that is current for the product sources shown.",
+      "remedy": [
+        "1. Regenerate the affected simulator captures and update `docs/design/ios-proof/current/manifest.json` plus the corresponding PNG files under `docs/design/ios-proof/current/` with their exact source commit, source files, dimensions, and SHA-256 digests.",
+        "2. Run `python3 tools/verify_ios_proof.py` and correct every listed manifest, provenance, surface, dimension, blank-capture, or digest failure under `docs/design/ios-proof/current/`."
+      ],
+      "failure_signature": "Native proof: FAIL",
+      "activation": {
+        "native_product_globs": [
+          "apps/ios/**/*.swift",
+          "apps/ios/**/*.plist",
+          "apps/ios/**/*.xcassets/**",
+          "apps/ios/**/*.pbxproj"
+        ]
+      },
+      "planning_guidance": {
+        "native_product_surface": [
+          "Keep capture files under `docs/design/ios-proof/current/` out of executor `writable_paths`; an executor cannot run the iOS Simulator. Keep `docs/design/ios-proof/current/manifest.json` writable and advance its source digest with `python3 tools/verify_ios_proof.py --advance-source-digest` after the pinned-source edits.",
+          "When a capture's recorded source files change, the operator recaptures it on a qualified Mac before landing: bind a required pre_landing/host criterion obligation running `python3 -m unittest tests.test_ios_theme`. Advancing the digest never satisfies recapture."
+        ]
+      }
+    },
+    "mission_payload_get_census": {
+      "id": "mission_payload_get_census",
+      "enforcement_path": "tests/test_mission_contract.py",
+      "rule": "Production readers of the legacy Mission payload fields may not increase beyond the pinned census, preserving the ratchet toward the typed Mission contract.",
+      "remedy": [
+        "1. Run `rg -n '\\.get\\((\"|\\x27)(goal|repository|writable_paths|limits|verification_commands|criteria_coverage|success_criteria)' agentos` and replace newly introduced legacy reads in the exact reported `agentos/*.py` files with the typed Mission contract accessors.",
+        "2. Include `python3 -m unittest tests.test_mission_contract -v` in `verification_commands` and require the census to stay at or below `MISSION_GET_CEILING`. Refer to this test only as the module `tests.test_mission_contract` in success criteria, and keep the census test out of `writable_paths`. A Build cannot edit the census ceiling."
+      ],
+      "failure_signature": "test_mission_get_census_cannot_rise"
+    },
+    "prompt_registry_pin": {
+      "id": "prompt_registry_pin",
+      "enforcement_path": "tests/test_prompt_registry.py",
+      "rule": "Every registered prompt template must match the version and digest pinned in tests/test_prompt_registry.py, so a template text change is always an explicit version bump the pin records.",
+      "remedy": [
+        "1. Run `python3 -m unittest tests.test_prompt_registry -v` to identify the template whose text changed without a matching pin.",
+        "2. Include `tests/test_prompt_registry.py` in the mission's writable paths; the mission cannot advance a pin it may not edit.",
+        "3. Bump the changed template's version in its `register_prompt(` call and update the EXPECTED entry in `tests/test_prompt_registry.py` to the new version and digest the failing test reports.",
+        "4. Re-run `python3 -m unittest tests.test_prompt_registry -v` and confirm every registered template matches its pin."
+      ],
+      "failure_signature": "test_registered_templates_match_pinned_versions_and_digests"
+    },
+    "structure_growth_budget": {
+      "id": "structure_growth_budget",
+      "enforcement_path": "agentos/candidate_pipeline.py",
+      "rule": "A Build's structure growth stays within its approved, digest-bound per-file budget; verification and delivery measure it from the approved base.",
+      "remedy": [
+        "1. Read the overrun in the failure: the file, the measure, the observed delta and the approved delta.",
+        "2. Keep new logic in small functions so the measure grows as little as possible. high_cc_mass sums the size of every function above cyclomatic complexity 10, so one added line inside such a function still grows it.",
+        "3. Set structure_growth_budget for that file and measure to the observed delta rounded up, raising it by at most +50 loc and +2.0 high_cc_mass over the failed budget, and leave every other measure unchanged. A larger raise needs an owner decision: say so in the reply instead of raising it.",
+        "4. Keep tools/slopcheck_baselines.json in writable_paths and tests.test_structure_ratchet_lane in verification_commands."
+      ],
+      "failure_signature": "structure_growth_budget_exceeded: "
+    },
+    "structure_ratchet": {
+      "id": "structure_ratchet",
+      "enforcement_path": "tools/slopcheck.py",
+      "rule": "Recorded hotspot, near-clone, and deletion-counter ceilings may shrink mechanically. A hotspot's loc may exceed its ceiling by up to 50 lines per change while its high_cc_functions and high_cc_mass stay within their ceilings (owner ruling 2026-09-24); every other growth needs an exact owner-decision authorization in the bounded debt ledger.",
+      "remedy": [
+        "1. Run `python3 -m unittest tests.test_structure_ratchet -v` to identify the exact subject and measure that grew or whose recorded observation became stale.",
+        "2. Shrink the reported code measure. Line growth of up to 50 lines needs no authorization when the file's complexity measures stay within their ceilings; otherwise add the exact approved ceiling authorization to `tools/slopcheck_debt_ledger.json` when an owner decision permits growth.",
+        "3. Run `python3 tools/slopcheck.py ratchet-baselines --write` to refresh `tools/slopcheck_baselines.json` after the measure is legal.",
+        "4. Re-run `python3 -m unittest tests.test_structure_ratchet -v` and confirm the live observations and recorded ceilings agree."
+      ],
+      "failure_signature": "structure ratchet: ",
+      "activation": {
+        "writable_paths": [
+          "tools/slopcheck_baselines.json"
+        ]
+      },
+      "planning_guidance": {
+        "writable_path": [
+          "Regenerate `tools/slopcheck_baselines.json` only after all code and test changes are complete, then run `python3 -m unittest tests.test_structure_ratchet -v`. List `[\"python3\", \"-m\", \"unittest\", \"tests.test_structure_ratchet_lane\"]` in verification_commands whenever `tools/slopcheck_baselines.json` is writable: on 2026-10-31 the lane caught a hand-written partial entry that reached verification."
+        ]
+      }
+    },
+    "test_impact_reference_fanout": {
+      "id": "test_impact_reference_fanout",
+      "enforcement_path": "agentos/test_impact.py",
+      "rule": "Changed-symbol test-impact closure inspects at most MAX_REFERENCE_CANDIDATES (256) registered test modules whose static references bind to a changed callable. When more modules match, verification keeps the authored commands and runs the composition gate's own selection (plan_release_impact), calibrated-lane shards and Fly platform placement for the bound candidate, recording them under gate_fallback; any failed, timed-out or unrun shard fails verification. When that selection or placement cannot be computed, verification refuses with test_impact.reference_fanout_fallback_unavailable, whose detail names the selection cause and the fanout: the matching-module count, the cap and up to five of the widest changed symbols with their defining files.",
+      "remedy": [
+        "1. Read the test_impact.reference_fanout_fallback_unavailable detail: the parenthesized selection cause (for example `focused_proof_missing: <paths>`, `test_lane_registration`, `impact_classification_unavailable` or `gate_placement_unavailable`) is why the composition gate could not select or place checks, and the widest changed symbols follow as `<symbol> in <file>: <n> modules`.",
+        "2. Repair that selection cause within writable_paths: declare focused_test_modules for each named production module in agentos/architecture_modules.json, register each new test module once in a tests/gate_manifest.json canonical lane, or fix the named inspection failure; if the fix lies outside writable_paths, amend the mission spec to grant that path.",
+        "3. Or narrow the change instead: leave the bodies of the named widely referenced symbols unchanged and move the new logic into new functions or methods with distinctive names that no existing test references, called from one narrow call site that is not one of the named symbols.",
+        "4. Rerun the planned verification commands and confirm the test-impact plan records gate_fallback results, or no longer reports reference fanout."
+      ],
+      "failure_signature": "test_impact.reference_fanout_fallback_unavailable"
+    },
+    "writable_path_omission": {
+      "id": "writable_path_omission",
+      "enforcement_path": "agentos/executor_protocol.py",
+      "rule": "A Build whose executor admits it is Incomplete only because one repository file it needed lies outside its approved writable_paths gets at most one corrective successor per lineage that adds just that file; guarded and agent-instruction paths are never added automatically, and the successor still needs approval.",
+      "remedy": [
+        "1. Start from the failed Build's retained candidate and keep its code; do not redesign or rewrite the work it already holds.",
+        "2. Add only `{path}` to writable_paths.",
+        "3. Raise limits.max_files by one.",
+        "4. Change nothing else: the goal, outcome, scope, exclusions, success criteria, verification commands, and every other limit stay as approved."
+      ],
+      "failure_signature": "run.executor_incomplete: "
+    }
+  }
+}

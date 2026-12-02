@@ -1,0 +1,31 @@
+[project]
+name = "agentos"
+version = "1.0.0a0"
+description = "Agent OS is the verified change-control plane for AI coding agents."
+requires-python = ">=3.12"
+dependencies = ["cryptography>=42", "httpx[http2]>=0.27"]
+
+[project.optional-dependencies]
+auth = ["webauthn==3.0.1"]
+# Owner-approved shared-team migration (2026-09-07). Not loaded by SQLite serve.
+postgres = ["psycopg[binary,pool]==3.3.5", "psycopg-pool==3.3.1"]
+analytics = ["duckdb==1.5.5"]
+browser = ["playwright==1.61.0"]
+# Granted exception (owner decision 2026-07-25): the terminal cockpit only.
+# Lazy-imported by agentos/tui.py with a clean-absence install hint.
+tui = ["textual>=1.0"]
+
+[project.scripts]
+agentos = "agentos.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["agentos*"]
+
+[tool.setuptools.package-data]
+# package-data globs do NOT recurse: every web subdirectory must be listed,
+# or installed packages silently 404 those assets while dev checkouts work.
+agentos = ["web/*", "web/fonts/*", "web/vendor/*", "role_presets.json"]

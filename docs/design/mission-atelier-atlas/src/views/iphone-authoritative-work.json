@@ -1,0 +1,25 @@
+{
+  "id": "view-iphone-authoritative-work",
+  "kind": "view",
+  "name": "Native iPhone · Authoritative Work",
+  "band": "views",
+  "order": -90,
+  "figma_node": "45:248",
+  "description": "Source-projected reconciliation of the approved three-tab native shell with project focus, focused Brain access, Needs You, active missions, and Settings. Runtime and device proof remain pending.",
+  "variants": ["Source-projected · runtime pending"],
+  "surfaces": ["ios"],
+  "states": ["running", "ready", "recovery"],
+  "dimensions": "393 × 852",
+  "implementation_path": "apps/ios/AgentOS/App/RootTabView.swift",
+  "runtime_status": "Authoritative branch source projection · no build or device claim",
+  "preview": {
+    "type": "ios-authoritative-work",
+    "state": "running"
+  },
+  "related": [
+    "apple-navigation-bar",
+    "needs-you-badge",
+    "mission-status",
+    "view-iphone-recovery"
+  ]
+}

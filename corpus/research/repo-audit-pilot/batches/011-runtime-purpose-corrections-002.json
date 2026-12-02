@@ -1,0 +1,1541 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "47557bef4dc9b179f1c193c46e69eabf6e3a7a35",
+  "scope_note": "Canonical purposes and functional responsibility domains reconciled from individual source reviews in the 007 runtime/test series. Existing focused proof references remain unchanged. Exact read scope is recorded per file; these definitions do not certify runtime behavior.",
+  "records": [
+    {
+      "path": "agentos/report_graph.py",
+      "kind": "module",
+      "lifecycle": "Read-only report input boundary with disposable snapshots.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Select native export or legacy backup with no writable source fallback and close temporary resources after report reads.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/report_snapshot.py",
+          "note": "Uses native export_snapshot and report_directory for temporary report observations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/report_graph.py",
+          "symbol": "open_report_connection; snapshot_graph; open_report_graph",
+          "note": "full; ranges [[1, 135]]. Select native export or legacy backup with no writable source fallback and close temporary resources after report reads."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: full [[1, 135]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "ed6d363cb7ee8db37de16006cc63b4970782fb19012889f3b400d681e7c83fc9",
+        "meaning_sha256": "02bb30f412342d3b2e79752d7e4127739d2d0a19f8e982ea6bc40b17b49d7d20",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/repositories.py",
+      "kind": "module",
+      "lifecycle": "Durable repository registry and planning checkout management.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Validate linked origin and job identity before snapshot reuse and preserve existing linked checkout selection when registering another root.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/repo_identity.py",
+          "note": "Uses normalized GitHub slug identity when binding selected roots to registered repositories."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/repositories.py",
+          "symbol": "RepositoryRegistry.prepare_planning_snapshot; RepositoryRegistry.register; RepositoryRegistry.start_link",
+          "note": "AST inventory and excerpts; ranges [[676, 718], [782, 840]]. Validate linked origin and job identity before snapshot reuse and preserve existing linked checkout selection when registering another root."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[676, 718], [782, 840]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "dcf9fcf8857ed80001f77ca4d37df8747419f06be3a3d184b943a4bc5716e15c",
+        "meaning_sha256": "626a3e54e683be7c678675aad9bd2b25530cef85e9f6d1ecaa5bc1834d5623f9",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/repository.py",
+      "kind": "module",
+      "lifecycle": "Read-only repository policy and planning context observation.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Prefer narrow repository-authored verification declarations and summarize tree, README, manifests, test paths and commit subjects from the bound base.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/repository.py",
+          "symbol": "canonical_verification; repository_digest",
+          "note": "full; ranges [[1, 173]]. Prefer narrow repository-authored verification declarations and summarize tree, README, manifests, test paths and commit subjects from the bound base."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: full [[1, 173]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "eb1ec20729d0612dcc7bd295fdbbcec159d286893f0742a3424e60e216f91fcc",
+        "meaning_sha256": "45e36571999512719d3632b350bb64f9203e11a8b43563fcd82ccd4db1e778e0",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/repository_index.py",
+      "kind": "module",
+      "lifecycle": "Static committed-source index and derived cache.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Verify commit/tree identity before reuse and inventory imports, calls, symbols and unsupported entries for impact and verification consumers.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/git_inspection.py",
+          "note": "Uses validated revisions and object identifiers to bind facts to exact committed source."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/repository_index.py",
+          "symbol": "build_repository_index",
+          "note": "AST inventory and excerpts; ranges [[628, 686]]. Verify commit/tree identity before reuse and inventory imports, calls, symbols and unsupported entries for impact and verification consumers."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[628, 686]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "76c9b42830898aeb0bc578eb7e1d6da94ccfdc44a1d14fce86e5c39626214cbf",
+        "meaning_sha256": "475e31551c5a1cd847df3a61ab1a606387f1855fc87b65bec5a422b7bfe388af",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/review_lenses.py",
+      "kind": "module",
+      "lifecycle": "Pure review context and finding lineage primitives.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Keep lens selection non-binding while maintaining complete candidate-bound dispositions for persistent findings across binding review rounds.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/architecture_contract.py",
+          "note": "Lens selection checks supplied architecture-projection binding before interpreting protected surfaces."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/review_lenses.py",
+          "symbol": "select_lenses; build_frontier; advance_frontier",
+          "note": "AST inventory and excerpts; ranges [[468, 506], [1150, 1189], [1252, 1292]]. Keep lens selection non-binding while maintaining complete candidate-bound dispositions for persistent findings across binding review rounds."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[468, 506], [1150, 1189], [1252, 1292]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "af2f5c1fe0edb80cb7a389dd874bd3fe9d75d3f7703a12646ba9e453d427dde2",
+        "meaning_sha256": "cdc9da1dd2c431115a35b1ffdb609701510872f3327d7f9d813ab1924397bdb2",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/roles.py",
+      "kind": "module",
+      "lifecycle": "Packaged role preset loader and snapshot boundary.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Require closed preset fields and unique IDs, reject phase mismatches and return retained Mission snapshots before falling back to a default.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/role_presets.json",
+          "note": "Loads the checked-in preset definitions and hashes their canonical fields."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/roles.py",
+          "symbol": "_validated; load_role_presets; resolve_role; mission_execution_role",
+          "note": "full; ranges [[1, 104]]. Require closed preset fields and unique IDs, reject phase mismatches and return retained Mission snapshots before falling back to a default."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: full [[1, 104]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "bff082d1b900aa8898da5bab0121ada073a1cf05bbd345a74b2a75a6abe23ae3",
+        "meaning_sha256": "d7a0b58a48da981cb1b44e5f849397160bedf5d997a2e739c4adae9978577ff4",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/routing.py",
+      "kind": "module",
+      "lifecycle": "Mission routing decision composition.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Separate recommended versus selected values and record why each route won, retaining explicit owner execution effort only when valid.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/routing_ledger.py",
+          "note": "Composes existing resolve_routing output and shares the execution-effort vocabulary."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/routing.py",
+          "symbol": "compose_routing_decision",
+          "note": "AST inventory and excerpts; ranges [[423, 465]]. Separate recommended versus selected values and record why each route won, retaining explicit owner execution effort only when valid."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[423, 465]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "a10599640c6327a25a5afccb3941f3f2ebc8c33416e6c248149964f7d7913b0a",
+        "meaning_sha256": "4a5a55158bcde6bff62fe655971ac412e9d04ddc95e0e940b6bc25d3f1744363",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/routing_ledger.py",
+      "kind": "module",
+      "lifecycle": "Routing selection primitives and observational outcome ledger.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Keep evidence-backed routing resolution distinct from the read-side ledger; exclude an explicit reviewer from executors and retain engine rejection reasons.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/routing.py",
+          "note": "Returns pure resolution evidence consumed by the authoritative Mission routing record composer."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/routing_ledger.py",
+          "symbol": "resolve_routing; build_routing_ledger",
+          "note": "AST inventory and excerpts; ranges [[392, 441], [1051, 1089]]. Keep evidence-backed routing resolution distinct from the read-side ledger; exclude an explicit reviewer from executors and retain engine rejection reasons."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[392, 441], [1051, 1089]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "05268c2b721d19d8cb73a9fec6830267f5bd3df5e5223cff0ebe624bbab23c8d",
+        "meaning_sha256": "9c0fe660a3bcd614ce30817a2b2a3ff59b6274d8fe74df8020c55dd9f7fb5d3a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/__init__.py",
+      "kind": "module",
+      "lifecycle": "Python package marker.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Provide the empty import package containing adapters and process execution support.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/adapter.py",
+          "note": "The adapter contract resides within this otherwise empty package."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/__init__.py",
+          "symbol": "module (empty)",
+          "note": "full empty file; ranges []. Provide the empty import package containing adapters and process execution support."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: full empty file []. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "meaning_sha256": "4d40f55e505aa0a5935e467e679801de890ee2aee21ba80830cbb26c73f1de52",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/adapter.py",
+      "kind": "module",
+      "lifecycle": "Execution adapter contract and launch preparation utilities.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Require adapters to prepare coherent launch facts while shared helpers clean environments and refuse unavailable or unsupported containment.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/linux_sandbox.py",
+          "note": "Uses contained_argv for bubblewrap hosts and refuses the unsupported dedicated-identity egress cell."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/adapter.py",
+          "symbol": "apply_write_sandbox; _bubblewrap_argv; EngineAdapter",
+          "note": "AST inventory and excerpts; ranges [[159, 229], [260, 316]]. Require adapters to prepare coherent launch facts while shared helpers clean environments and refuse unavailable or unsupported containment."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[159, 229], [260, 316]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "ee3933d2d7c91fb552e7c4a557f4112c44b9377cf457623b34d28949b326403d",
+        "meaning_sha256": "f2eac7e014e251beea6b20d8312f685cb779babd526127d812925bc6ab1e437f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/claude.py",
+      "kind": "module",
+      "lifecycle": "Claude execution adapter.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Build safe-mode streaming argv and apply shared write containment before returning one coherent PreparedRun.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/adapter.py",
+          "note": "Uses shared apply_write_sandbox and prepare_tool_environment before launch."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/claude.py",
+          "symbol": "ClaudeAdapter.build_argv; ClaudeAdapter.prepare_run; ClaudeAdapter.environment",
+          "note": "AST inventory and excerpts; ranges [[81, 142]]. Build safe-mode streaming argv and apply shared write containment before returning one coherent PreparedRun."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[81, 142]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "ae7d2c6edf1a3816bc3deb455f7210fc9d2a03c1aee0333943bfc3a1343c67e5",
+        "meaning_sha256": "f579a7637b78a31fc9e36e6e7ebee7817cd69c96fe397dbe4c543c0a192a11b8",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/codex.py",
+      "kind": "module",
+      "lifecycle": "Codex execution adapter and session material boundary.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Consume the service-selected execution mode, reject malformed resume inputs and isolate session/tool state before returning launch facts.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/executor.py",
+          "note": "Uses package dependency environment settings for the provider shell scratch root."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/codex.py",
+          "symbol": "CodexAdapter.prepare_run",
+          "note": "AST inventory and excerpts; ranges [[226, 290]]. Consume the service-selected execution mode, reject malformed resume inputs and isolate session/tool state before returning launch facts."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[226, 290]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "fdd8d6670776bb562865a7c8eac9a67fc2903eea688179029a1865173b6f7173",
+        "meaning_sha256": "6bd5b6337839de37a0888bf4bb83d33f7d9ec687fd038409af6fdbc092402538",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/deliver.py",
+      "kind": "module",
+      "lifecycle": "GitHub delivery, integration and ratchet reconciliation.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Verify private repository/origin/base identity, retain candidate-specific PR state and enforce exact reviewed head when requesting squash merge.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/merge_attestation.py",
+          "note": "Builds squash commit provenance from the observed PR body and URL."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/deliver.py",
+          "symbol": "GitHubDraftRemote.create_or_recover; GitHubDraftRemote.merge_exact_head",
+          "note": "AST inventory and excerpts; ranges [[783, 825], [1449, 1499]]. Verify private repository/origin/base identity, retain candidate-specific PR state and enforce exact reviewed head when requesting squash merge."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[783, 825], [1449, 1499]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "583b32b421a58d0fb95af207a5940bf0ff9ce8168a5df5b47178b5fa6e5cd870",
+        "meaning_sha256": "2675f6e2fcfa862698adb3368e5ef5efd78d6d833210b1d15cdc8f9b658a8d84",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/executor.py",
+      "kind": "module",
+      "lifecycle": "Executor facade and dependency preparation.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Keep local launch/cancel delegation separate from locked dependency installation using explicit offline posture and source-preserving preparation records.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/process.py",
+          "note": "LocalExecutor forwards launch and supervisor attachment/cancellation to the existing process implementation."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/executor.py",
+          "symbol": "LocalExecutor.launch; LocalExecutor.cancel; prepare",
+          "note": "AST inventory and excerpts; ranges [[36, 81], [238, 280]]. Keep local launch/cancel delegation separate from locked dependency installation using explicit offline posture and source-preserving preparation records."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[36, 81], [238, 280]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "39aa99f3c8d78ad51720af408fa435ec84da05ffb6e4e7c361e93ff12253a329",
+        "meaning_sha256": "632c27ad2e007a4a38267fc88a1b215ab22320e1b12a1c6b73e125e8976de1fe",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/fly_gate.py",
+      "kind": "module",
+      "lifecycle": "Remote deploy-gate shard orchestration.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Register every observed Machine before further effects, retry creation only when no Machine was observed and refuse to hide remote assertion failures behind fallback.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/runner/fly_gate.py",
+          "symbol": "run_fly_gate",
+          "note": "AST inventory and excerpts; ranges [[1354, 1420]]. Register every observed Machine before further effects, retry creation only when no Machine was observed and refuse to hide remote assertion failures behind fallback."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[1354, 1420]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "f438a0ae0ed0e8ea5c91a70c2d8cf3f56437a656a49dc7a71f001084771f430e",
+        "meaning_sha256": "36a3145f487626dae9126623d8ac8a928dd67fb13a589c5ae4fc5a5a67d793a5",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/github_git.py",
+      "kind": "module",
+      "lifecycle": "GitHub Git transport environment helper.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Preserve only required gh login settings and use absolute private HOME/XDG locations so credential state does not resolve into a repository.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/runner/github_git.py",
+          "symbol": "github_credential_environment; _private_home",
+          "note": "full; ranges [[1, 68]]. Preserve only required gh login settings and use absolute private HOME/XDG locations so credential state does not resolve into a repository."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: full [[1, 68]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "1eb2176c7ee7358f4a916316d00b466341dc05a01652d9b0a54feca224bc3d76",
+        "meaning_sha256": "624bec8dff17a2440d6373ce26c5fc5dd1fbba5291e3d2fa6b604df91c20326b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/grok.py",
+      "kind": "module",
+      "lifecycle": "Grok execution adapter.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Use shared write containment and require an observed EndTurn terminal reason rather than treating text or zero exit as completion.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/adapter.py",
+          "note": "Uses shared sandbox and tool-environment preparation before provider launch."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/grok.py",
+          "symbol": "GrokAdapter.build_argv; GrokAdapter.prepare_run; GrokAdapter.parse_stream",
+          "note": "AST inventory and excerpts; ranges [[116, 168], [170, 210]]. Use shared write containment and require an observed EndTurn terminal reason rather than treating text or zero exit as completion."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[116, 168], [170, 210]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "0d0bf6175e37e2b158020274c1221e1f7bd1386c7cf0519fac8cc321c87c3bc4",
+        "meaning_sha256": "1c5009c916792351c4b351fda2f0a35fd99246e59a4ea6f39e5171cf4cb61d16",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/hermes.py",
+      "kind": "module",
+      "lifecycle": "Historical compatibility execution adapter.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Declare uncontained write/read/egress posture and leave model/network flags unsupported rather than claiming recovered capabilities.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/credentials.py",
+          "note": "Reports credential-shaped inherited environment keys for the launch transport boundary."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/hermes.py",
+          "symbol": "HermesAdapter.build_argv; HermesAdapter.prepare_run; HermesAdapter.parse_stream",
+          "note": "full; ranges [[1, 140]]. Declare uncontained write/read/egress posture and leave model/network flags unsupported rather than claiming recovered capabilities."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, provider calls or runtime actions were executed.",
+        "Read scope: full [[1, 140]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "23240655f8043556bb9d11b23e37adb4c9f18efb2166857974eaf1da20a0abbd",
+        "meaning_sha256": "e3af6752dfce7e1b4f87b598927cf1a70b5a37de2626c0f69a2fa8abb4e9d79f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/kimi.py",
+      "kind": "module",
+      "lifecycle": "Kimi execution adapter.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Build stream-json argv and return contained PreparedRun facts while parsing observed session and usage events.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/adapter.py",
+          "note": "Applies the common write sandbox and tool-state environment before launch."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/kimi.py",
+          "symbol": "KimiAdapter.build_argv; KimiAdapter.prepare_run; KimiAdapter.parse_stream",
+          "note": "AST inventory and excerpts; ranges [[61, 116]]. Build stream-json argv and return contained PreparedRun facts while parsing observed session and usage events."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, provider calls or runtime actions were executed.",
+        "Read scope: AST inventory and excerpts [[61, 116]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "9a9d47147b1b9786d0ec3a3acbecf7edfbbc337ec9689c8326c36a71e81f36f2",
+        "meaning_sha256": "07c75f98d3600f65a7b5b342093693b7e233758f77ff4828ff5757d49230c92c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/linux_cell.py",
+      "kind": "module",
+      "lifecycle": "Linux OCI specification builder.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Bind read-only image and input artifacts, unprivileged identity, resource ceilings and isolated namespaces before producing runc-shaped data.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/execution_contract.py",
+          "note": "Requires the typed JobEnvelope and uses its run/workspace/image/snapshot bindings."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/linux_cell.py",
+          "symbol": "build_launch_specification",
+          "note": "AST inventory and excerpts; ranges [[382, 454]]. Bind read-only image and input artifacts, unprivileged identity, resource ceilings and isolated namespaces before producing runc-shaped data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, provider calls or runtime actions were executed.",
+        "Read scope: AST inventory and excerpts [[382, 454]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "e85110fdd34c11c4fd6cf4803f511efcf2220dc55fe78d0e7b7f04749919280c",
+        "meaning_sha256": "b2135af42502e48849946fa1cac7136380f03e7c897f6fedf4448ce314fcca69",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/muse.py",
+      "kind": "module",
+      "lifecycle": "Muse execution adapter.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Bootstrap a private Muse configuration home and combine prompt-file/model argv with the shared PreparedRun contract.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/adapter.py",
+          "note": "Uses the outer shared sandbox after building Muse-specific argv and configuration."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/muse.py",
+          "symbol": "MuseAdapter.build_argv; MuseAdapter.environment_for_run; MuseAdapter.prepare_run",
+          "note": "AST inventory and excerpts; ranges [[128, 184]]. Bootstrap a private Muse configuration home and combine prompt-file/model argv with the shared PreparedRun contract."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, provider calls or runtime actions were executed.",
+        "Read scope: AST inventory and excerpts [[128, 184]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "9f694d657759362a335408f607dcef51e0aaef3dcfe2208c6bf919e4acfab836",
+        "meaning_sha256": "e2f3a4f1f8790784f216533575c089cf2ce878b0618bc27e13a9a587b9c7c664",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/opencode.py",
+      "kind": "module",
+      "lifecycle": "OpenCode execution adapter and configuration helper.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Disable shared plugins, updates and sharing in a private configuration while applying the shared write sandbox.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/adapter.py",
+          "note": "Returns one PreparedRun after sandbox and tool-environment preparation."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/opencode.py",
+          "symbol": "opencode_config; opencode_environment; OpenCodeAdapter.prepare_run; OpenCodeAdapter.parse_stream",
+          "note": "AST inventory and excerpts; ranges [[46, 83], [147, 183]]. Disable shared plugins, updates and sharing in a private configuration while applying the shared write sandbox."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, provider calls or runtime actions were executed.",
+        "Read scope: AST inventory and excerpts [[46, 83], [147, 183]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "dfb8d9b367e34438a6bc27bfcd16a08607b8f7e15cb955474f4d345c69aac9b6",
+        "meaning_sha256": "0d925d1d8a002e161654a5ff0d5d0c9f8323155275d7aebfb0b0bc1073b15952",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/process.py",
+      "kind": "module",
+      "lifecycle": "Local supervised process lifecycle and registry.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Reject reused supervisor artifacts and separate credentials from persisted request environment before spawning the detached controller.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/credentials.py",
+          "note": "Splits credential material out of the public request and rejects transported values embedded in argv."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/process.py",
+          "symbol": "launch; ProcessHandle; ProcessRegistry",
+          "note": "AST inventory and excerpts; ranges [[585, 640]]. Reject reused supervisor artifacts and separate credentials from persisted request environment before spawning the detached controller."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, provider calls or runtime actions were executed.",
+        "Read scope: AST inventory and excerpts [[585, 640]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "7cb3b105103d843fb4c52d5b51e7c0fcc296347b63a414a8e6d92a0d0ed7cffb",
+        "meaning_sha256": "f68a243c424948a4e68d56ee2ce5b13a0d1d388e8bfdb7debc5f175286df5407",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/remote.py",
+      "kind": "module",
+      "lifecycle": "Remote execution configuration, SSH transport and worker launch.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Prove host containment before transferring payloads and verify candidate bundle heads and ancestry before importing a remote result.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/worktrees.py",
+          "note": "Uses hardened WorktreeManager Git execution to verify and import returned candidate bundles."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/remote.py",
+          "symbol": "SSHTransport.launch; fetch_candidate",
+          "note": "AST inventory and excerpts; ranges [[879, 925], [1040, 1081]]. Prove host containment before transferring payloads and verify candidate bundle heads and ancestry before importing a remote result."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, provider calls or runtime actions were executed.",
+        "Read scope: AST inventory and excerpts [[879, 925], [1040, 1081]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "81cd2c5450c26f67d10a0927cea5269cb8acf2bebd63d65ce97a8728a3416fc2",
+        "meaning_sha256": "8b6f3edb2dfd5b7902de85727903a38fbc05a6b50e00b5446b0ae85360916f9c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/sandbox.py",
+      "kind": "module",
+      "lifecycle": "macOS containment and verification dependency helpers.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Keep reads explicitly uncontained, optionally restrict sockets to loopback and reject dependency aliases escaping the candidate copy.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/verify.py",
+          "note": "Uses verification profiles and immutable Git roots when preparing a private dependency project."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/sandbox.py",
+          "symbol": "build_profile; prepare",
+          "note": "AST inventory and excerpts; ranges [[151, 198], [321, 358]]. Keep reads explicitly uncontained, optionally restrict sockets to loopback and reject dependency aliases escaping the candidate copy."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, provider calls or runtime actions were executed.",
+        "Read scope: AST inventory and excerpts [[151, 198], [321, 358]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "83476186b5eb3cd4433925df9aa9ffddb2240b03871d59ed5289287fb70ed8c7",
+        "meaning_sha256": "1fc15c26823493552c5fb20b983537b0d8d588dce20d81b9561ac8643f529252",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/spawngate.py",
+      "kind": "module",
+      "lifecycle": "Cross-process engine spawn coordination.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Persist the successful launch timestamp under flock; hold the remaining gap if timestamp persistence fails.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/runner/spawngate.py",
+          "symbol": "gated_spawn",
+          "note": "full; ranges [[1, 58]]. Persist the successful launch timestamp under flock; hold the remaining gap if timestamp persistence fails."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, provider calls or runtime actions were executed.",
+        "Read scope: full [[1, 58]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "5176c30e615447c79a2a9b124d38218a750d422e7ea79122eb5262428f315fd9",
+        "meaning_sha256": "c4f672d9308af2446ac66eb6908de8af7a32b35f77e1033f112c3dbe834aacf0",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/supervisor.py",
+      "kind": "module",
+      "lifecycle": "Detached local provider controller.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Validate launch inputs, manage the provider process group and write exit before outcome while retaining observation-only legacy expected-duration semantics.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/egress.py",
+          "note": "Starts the manifest-defined proxy for exactly the provider lifetime and stops it in final cleanup."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/supervisor.py",
+          "symbol": "main",
+          "note": "AST inventory and excerpts; ranges [[33, 92], [135, 176]]. Validate launch inputs, manage the provider process group and write exit before outcome while retaining observation-only legacy expected-duration semantics."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[33, 92], [135, 176]]. Unselected bodies were not read line by line; this is not a complete behavioral or security audit."
+      ],
+      "review": {
+        "content_sha256": "b4fd7de9ef2ca4f52c5470b5c8a8ac28255802bdfd2e75630cba227f73c1fbd2",
+        "meaning_sha256": "b96cba502f2580fd779c1495749efc769628e10216c0e021001c2af45d2c70dc",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/usage.py",
+      "kind": "module",
+      "lifecycle": "Shared adapter token parsing.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Prefer explicit integer totals, then input/output sums, retain zero as observed and exclude booleans from token numbers.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/runner/usage.py",
+          "symbol": "numbers; usage_totals; cache_read_tokens",
+          "note": "full; ranges [[1, 73]]. Prefer explicit integer totals, then input/output sums, retain zero as observed and exclude booleans from token numbers."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live actions were executed.",
+        "Read scope: full [[1, 73]]. Unselected bodies were not read line by line; this is not a complete behavioral or security audit."
+      ],
+      "review": {
+        "content_sha256": "ece7d8664c17d2336f8ea2d7789915945998452fd7c3ddf3e5a2a6abcd144c12",
+        "meaning_sha256": "b986d6c08fa3cfaa66c6ca98e1c8ffabb9e243d814322e5e52d18beec1cdb1f6",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/verify.py",
+      "kind": "module",
+      "lifecycle": "Contained verification execution and receipt validation.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Bind clean candidate/Git/runtime facts, use private scratch and retain explicit failed receipt construction rather than promoting model claims to proof.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/seam_trace.py",
+          "note": "Collects the optional bounded verification trace into the returned observation."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/verify.py",
+          "symbol": "validate_verification_receipt; VerificationRunner.run",
+          "note": "AST inventory and excerpts; ranges [[3001, 3027], [3697, 3765], [4164, 4223]]. Bind clean candidate/Git/runtime facts, use private scratch and retain explicit failed receipt construction rather than promoting model claims to proof."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[3001, 3027], [3697, 3765], [4164, 4223]]. Unselected bodies were not read line by line; this is not a complete behavioral or security audit."
+      ],
+      "review": {
+        "content_sha256": "f31439fa78941124ab5e86fe9665612acac003da27bdb7d58975140abf0bee2f",
+        "meaning_sha256": "3caa2a655e3eef2f5ee6f224bf00822c49d87c8a8acb9ee2a60ba51c5130a92a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/worktrees.py",
+      "kind": "module",
+      "lifecycle": "Managed candidate worktrees and mechanical redelivery.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Reject unsafe allocation paths, verify post-create state and materialize only a clean exact candidate descended from the bound base.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/runner/worktrees.py",
+          "symbol": "WorktreeManager.allocate; WorktreeManager.materialize_exact_candidate; WorktreeManager.cleanup",
+          "note": "AST inventory and excerpts; ranges [[404, 443], [494, 541]]. Reject unsafe allocation paths, verify post-create state and materialize only a clean exact candidate descended from the bound base."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[404, 443], [494, 541]]. Unselected bodies were not read line by line; this is not a complete behavioral or security audit."
+      ],
+      "review": {
+        "content_sha256": "64b4ef19debe7dd88784a924ae01b0cb70cddc7d43b0396793c630b89f331f8a",
+        "meaning_sha256": "2ddee04067580487642dbe38cf0dbbe67d0cb158c134a26e0c3e3aace691a763",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/scoreboard.py",
+      "kind": "module",
+      "lifecycle": "Read-side operational outcome scoreboard.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Delegate native reads to the stored report while legacy computation derives conservative completion/cost cohorts from bundles and settlement facts.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/scoreboard_report.py",
+          "note": "Native ProjectGraph calls read the maintained scoreboard projection through its existing reader."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/scoreboard.py",
+          "symbol": "compute; _compute",
+          "note": "AST inventory and excerpts; ranges [[178, 235], [300, 328]]. Delegate native reads to the stored report while legacy computation derives conservative completion/cost cohorts from bundles and settlement facts."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[178, 235], [300, 328]]. Unselected bodies were not read line by line; this is not a complete behavioral or security audit."
+      ],
+      "review": {
+        "content_sha256": "888ba41a8c051c24a3bfcc49b668183a828b8a91466bda928552b13f263657cf",
+        "meaning_sha256": "dceef781fa3ee381c2ce95a74d1dec555f304ffa7973bf26b276076a24d77154",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/scout.py",
+      "kind": "module",
+      "lifecycle": "Scout report and primary-facts completion contract.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Revalidate at recording, override caller Mission identity and require both valid retained Evidence and observed unchanged commit/tree state.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/mission.py",
+          "note": "Uses the canonical Scout schema and report kind vocabulary."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/scout.py",
+          "symbol": "validate_report; record_report; completion",
+          "note": "full; ranges [[1, 205]]. Revalidate at recording, override caller Mission identity and require both valid retained Evidence and observed unchanged commit/tree state."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live actions were executed.",
+        "Read scope: full [[1, 205]]. Unselected bodies were not read line by line; this is not a complete behavioral or security audit."
+      ],
+      "review": {
+        "content_sha256": "c29d2bf47d51e2b6504b19626c670d552b5e7002af293661beea21ea7c854e72",
+        "meaning_sha256": "35c866f115772521386c33a6f7865b35dc50559077fae6063f05fbd5a6a20398",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/seam_trace.py",
+      "kind": "module",
+      "lifecycle": "Verification-owned diagnostic trace.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Emit only into an active sink, suppress tracing failures and expose truncation/malformed counts when constructing optional lane evidence.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/flight_recorder.py",
+          "note": "Reuses the shared recorder bounds and redaction vocabulary for trace evidence."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/seam_trace.py",
+          "symbol": "emit; lane_trace_payload; collect_sink",
+          "note": "AST inventory and excerpts; ranges [[53, 143]]. Emit only into an active sink, suppress tracing failures and expose truncation/malformed counts when constructing optional lane evidence."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[53, 143]]. Unselected bodies were not read line by line; this is not a complete behavioral or security audit."
+      ],
+      "review": {
+        "content_sha256": "1cde81dd21018e7cc431abd1c568a17e13d2fec2a7aebae91448aec8c8476700",
+        "meaning_sha256": "ba19b6dc569bd26057ef88665b978216a31baa5e7f3740e6e3840ed2b040e422",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/server.py",
+      "kind": "module",
+      "lifecycle": "HTTP control surface and service composition.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Route each authentication class explicitly, derive Agent API actor identity from credentials and reserve mutations before dispatch while background workers own execution progress.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/idempotency.py",
+          "note": "Constructs the principal-scoped RequestIdempotency store for Agent API command replay."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/server.py",
+          "symbol": "make_handler; do_GET; do_POST; serve",
+          "note": "Public entry inventory and excerpts; ranges [[1360, 1380], [3965, 4008], [4449, 4520], [4726, 4780]]. Route each authentication class explicitly, derive Agent API actor identity from credentials and reserve mutations before dispatch while background workers own execution progress."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live actions were executed.",
+        "Read scope: Public entry inventory and excerpts [[1360, 1380], [3965, 4008], [4449, 4520], [4726, 4780]]. Unselected bodies were not read line by line; this is not a complete behavioral or security audit."
+      ],
+      "review": {
+        "content_sha256": "cd9cc0595bd92a7233d4d207a5ca67a272bcc75136f67719cdd7ecbbca239a8b",
+        "meaning_sha256": "707008760834abcb51f0be6d32c3a2666621ccc6214c5203ec6d58bc9cb52c78",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/service.py",
+      "kind": "module",
+      "lifecycle": "Mission lifecycle orchestration and durable workflow effects.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Bind component services to the same graph, validate approval contracts, dispatch eligible work and reconcile attempts/effects behind the startup canary barrier.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/workflow_effects.py",
+          "note": "Delegates claim, delivery and completion of transition effects to WorkflowEffectQueue under renewable fencing."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/service.py",
+          "symbol": "MissionService; MissionService.approve; MissionService.dispatch_queued; MissionService.reconcile; rebuild_projections; MissionService.drive_workflow_effects",
+          "note": "Public entry inventory and excerpts; ranges [[1081, 1116], [1297, 1350], [5169, 5211], [7099, 7139], [11623, 11663], [14482, 14512]]. Bind component services to the same graph, validate approval contracts, dispatch eligible work and reconcile attempts/effects behind the startup canary barrier."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live actions were executed.",
+        "Read scope: Public entry inventory and excerpts [[1081, 1116], [1297, 1350], [5169, 5211], [7099, 7139], [11623, 11663], [14482, 14512]]. Unselected bodies were not read line by line; this is not a complete behavioral or security audit.",
+        "Coordinator read the a107f1d6..47557bef service diff: bounded Fly host-lease refusal requeue and recovery remain within this service purpose. No other runtime scope was inferred from that change."
+      ],
+      "review": {
+        "content_sha256": "f74f5ea987d14b99f2f61542d1c262c0d7f12050ba5b3e3738c77a1097803962",
+        "meaning_sha256": "d3dda1a708e4fb3a323a7df70da057c97be5303863385686fd3ba1d1f8ff581d",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/skillscan.py",
+      "kind": "module",
+      "lifecycle": "Skill-opportunity projection and explicit settlement.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Keep scanning read-only while recording one chosen candidate signature suppresses its future recurrence.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/graph.py",
+          "note": "Reads asserted Mission evidence links and records explicit candidate Memory lineage."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/skillscan.py",
+          "symbol": "scan; record_candidate",
+          "note": "AST inventory and excerpts; ranges [[64, 139]]. Keep scanning read-only while recording one chosen candidate signature suppresses its future recurrence."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[64, 139]]. Other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "c95a0891219b5673b7415bdad091d54ef090fdc872382af502446e0773e8c52a",
+        "meaning_sha256": "a61c95a5df179d525e3aa38a98467831e6ff582b5894eec5bb09892dca618d86",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/static_facts.py",
+      "kind": "module",
+      "lifecycle": "Read-only static catalog observation.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Centralize catalog parsing without owning consumer finding severity or silently turning missing advisory facts into evidence.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tests/gate_manifest.json",
+          "note": "Reads canonical_lanes from the gate manifest before using the legacy AST-literal fallback."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/static_facts.py",
+          "symbol": "proof_manifest_facts; load_slopcheck_baselines; gate_registered_modules",
+          "note": "AST inventory and excerpts; ranges [[52, 86], [106, 144]]. Centralize catalog parsing without owning consumer finding severity or silently turning missing advisory facts into evidence."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[52, 86], [106, 144]]. Other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "c080bcadb58c17f0668a05eadc8dd4a23aa18df11f80be13919df2a74b103db4",
+        "meaning_sha256": "7077e2c5d6a744a0bce93cd7fcc48eb58bf0958b0b7f1cda968c854dbd49ce67",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/streamview.py",
+      "kind": "module",
+      "lifecycle": "Read-only execution progress display.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Keep observation separate from authority and preserve unknown turn state when provider events are unsupported or absent.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/streamview.py",
+          "symbol": "turn_open; tail_events; render_events",
+          "note": "AST inventory and excerpts; ranges [[50, 142]]. Keep observation separate from authority and preserve unknown turn state when provider events are unsupported or absent."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[50, 142]]. Other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "defe7932217f42b90b3acdd5ac649e797d9d67dda20295e758306e9483317e4b",
+        "meaning_sha256": "4f823309ff33ca704aa5f174f3e41c7b6d0f25d2b7ab849253977684d6d07a2d",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/tool_result.py",
+      "kind": "module",
+      "lifecycle": "Dual-channel tool results and observation receipts.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Keep compact evidence derived from the existing pack and preserve candidate, transport, completeness and freshness fields in observation bindings.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/evidence.py",
+          "note": "Compact evidence packs retain the rich pack digest for later binding verification."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/tool_result.py",
+          "symbol": "create_observation_receipt; compact_evidence_pack",
+          "note": "AST inventory and excerpts; ranges [[156, 207], [455, 485]]. Keep compact evidence derived from the existing pack and preserve candidate, transport, completeness and freshness fields in observation bindings."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[156, 207], [455, 485]]. Other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "388b3ab4653ad74fe8796770bc5fef3a068a2e813d402785c4d98dbd9b785a23",
+        "meaning_sha256": "87802edf923ba155e45210cf646afd07a52061df5933fba777b7e0441db35eac",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/transitions.py",
+      "kind": "module",
+      "lifecycle": "Canonical Mission transition data and validation.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Keep lifecycle states and trigger checks in one pure table, retaining legacy trigger vocabulary for historical replay.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/transitions.py",
+          "symbol": "check_transition; legal_targets; as_table",
+          "note": "AST inventory and excerpts; ranges [[45, 99], [276, 315]]. Keep lifecycle states and trigger checks in one pure table, retaining legacy trigger vocabulary for historical replay."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[45, 99], [276, 315]]. Other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "484d7c3ef84c133c3a8642e0fd31b33240a045818f4dfd6e6ef3a2fb6b7eb6bd",
+        "meaning_sha256": "a55d486037ae5530d552b1302fbbd72301c7f6a1ad95dc64a924319b845bd5f1",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/tui.py",
+      "kind": "module",
+      "lifecycle": "Terminal cockpit logic and transport.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Offer only digest-bound approval or server-recommended recovery actions and preserve transport/JSON errors as typed API errors.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/tui_app.py",
+          "note": "The entry point lazily imports Textual widgets so optional UI dependency absence remains a clean installation hint."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/tui.py",
+          "symbol": "eligible_actions; AgentAPI",
+          "note": "AST inventory and excerpts; ranges [[179, 225], [290, 344]]. Offer only digest-bound approval or server-recommended recovery actions and preserve transport/JSON errors as typed API errors."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[179, 225], [290, 344]]. Other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "5b1483f6ceb8987cb2058f4acab957b15f2d3e26fb3b7d1afac6a3495006e340",
+        "meaning_sha256": "0cbc4946549eca7fddeb77238c7caf1e29bb4fbeac0796b6ce1d2833b68cbf92",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/tui_app.py",
+      "kind": "module",
+      "lifecycle": "Optional Textual cockpit widgets and interaction.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Populate stable keyed tables and explicit empty states while delegating nonvisual action and row logic to tui.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/tui.py",
+          "note": "Uses shared row, action and transport helpers for the terminal presentation."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/tui_app.py",
+          "symbol": "AgentOSApp.compose; AgentOSApp.on_mount; AgentOSApp.render_tables",
+          "note": "AST inventory and excerpts; ranges [[409, 454], [609, 645]]. Populate stable keyed tables and explicit empty states while delegating nonvisual action and row logic to tui."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[409, 454], [609, 645]]. Other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "74905f1c5f1b34a46b9fb2a852b501e39a22d253dbadad623e8609f9b9543ad9",
+        "meaning_sha256": "92051f56fcf5aaf8697ff74858beb988c8bc7be9a30837bad6f084bfe85c6e75",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/usage.py",
+      "kind": "module",
+      "lifecycle": "Append-only usage evidence projections.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Preserve raw provider identity separately from inferred defaults and aggregate only recorded run.usage Events into burn windows.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/graph.py",
+          "note": "Reads stored usage Events rather than treating absent measurements as observed zero."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/usage.py",
+          "symbol": "normalize_run_usage_v2; burn_report",
+          "note": "AST inventory and excerpts; ranges [[199, 240], [398, 435]]. Preserve raw provider identity separately from inferred defaults and aggregate only recorded run.usage Events into burn windows."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[199, 240], [398, 435]]. Other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "917fa0e01d9c07ed4aaec8c45bac9ca2fc08a4edb29e34a7f78ed8f2e00648bf",
+        "meaning_sha256": "efc2d19580216fb10cc7a0eada42f001e4ba6ae12f76619de05535963fd6527c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/verification_cell.py",
+      "kind": "module",
+      "lifecycle": "Transport-neutral clean-machine verification protocol.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Reject unapproved commands or destinations before creating work, then mark failed cleanup as unresolved infrastructure rather than verified.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/execution_contract.py",
+          "note": "Consumes CandidateBundle identity and reconstruction contracts for exact candidate verification."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/verification_cell.py",
+          "symbol": "VerificationCell.run",
+          "note": "AST inventory and excerpts; ranges [[286, 349]]. Reject unapproved commands or destinations before creating work, then mark failed cleanup as unresolved infrastructure rather than verified."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[286, 349]]. Other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "bea07d994787edbb2bd6bcd9d4bad60a6b4045ef6af626f9fd050f2ea7a96e81",
+        "meaning_sha256": "d31d9ec76cc90f12231d64bb401b0503c2822bbd4976e204b5428b0696e51482",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/verification_preflight.py",
+      "kind": "module",
+      "lifecycle": "Approval verification preflight.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Combine command/path checks with bound planning, browser, live, Scout and move-only findings while preserving blocking versus advisory results.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/planning_consistency.py",
+          "note": "Includes current plan consistency findings in static preflight."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/verification_preflight.py",
+          "symbol": "preflight_verification",
+          "note": "AST inventory and excerpts [[399, 448]]. Combine command/path checks with bound planning, browser, live, Scout and move-only findings while preserving blocking versus advisory results."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions.",
+        "Read ranges [[399, 448]]; unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "62c318af81650360064d416cbfed24e209f68b6454d1b9e9d254b8bd008c4cb1",
+        "meaning_sha256": "0c4ba74ca099bf4a97f628284144997b92a456aeef4532961a79811b8d1958fa",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/verification_readiness.py",
+      "kind": "module",
+      "lifecycle": "Verification runtime dependency readiness.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Resolve the selected interpreter and inspect existing imports and package declarations without importing candidate tests.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/verify.py",
+          "note": "Uses the verifier executable resolver for the intended runtime."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/verification_readiness.py",
+          "symbol": "command_findings",
+          "note": "AST inventory and excerpts [[124, 181]]. Resolve the selected interpreter and inspect existing imports and package declarations without importing candidate tests."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions.",
+        "Read ranges [[124, 181]]; unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "65624117961d8a5e4fe35cf46bb3e74ecee3856dd0fae3f67ee25936de2bf757",
+        "meaning_sha256": "10ed0b65de40ce24c0394dd14a4422638ca3b2d5cae4741b83812ee309acf4e9",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/visual_capture.py",
+      "kind": "module",
+      "lifecycle": "Opt-in post-review visual capture.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Require Work and manifest bindings, then record automatic Visual Versions against Mission, Run, head and target identity.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/visual_history.py",
+          "note": "Calls capture_automatic for each observed target."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/visual_capture.py",
+          "symbol": "capture_build_visuals",
+          "note": "AST inventory and excerpts [[596, 650]]. Require Work and manifest bindings, then record automatic Visual Versions against Mission, Run, head and target identity."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions.",
+        "Read ranges [[596, 650]]; unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "6e37bc0ab847e36744367d130aa3800b8fc7052c625b85d3f656199458fcf3cc",
+        "meaning_sha256": "e0dc8d9fa0893b4befdb68e03a8a8d0a42d2b2bf6896957128171469047f6dcd",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/visual_history.py",
+      "kind": "module",
+      "lifecycle": "Visual history and recovery requests.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Normalize captures into Evidence, supersede Known Good receipts and reject non-restorable snapshots before submitting restore specifications.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/service.py",
+          "note": "Restore uses submit_spec for the actual recovery Mission."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/visual_history.py",
+          "symbol": "VisualHistory.capture; VisualHistory.mark_known_good; VisualHistory.restore",
+          "note": "AST inventory and excerpts [[197, 248], [269, 326]]. Normalize captures into Evidence, supersede Known Good receipts and reject non-restorable snapshots before submitting restore specifications."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions.",
+        "Read ranges [[197, 248], [269, 326]]; unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "1deab6c6267b9fd0a146fb7b9f5eff1d1a7f70dc59d20eb756f3f0b83b7f4001",
+        "meaning_sha256": "274fc25a15a223e12fa6c7a9846fb171547d6febdf4df25fd54ab2c47a0a2e5a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/work_product.py",
+      "kind": "module",
+      "lifecycle": "Work product facade and revision lifecycle.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Append successor Idea revisions under expected digests and resolve existing Builds or planning jobs before proposing a new handoff.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/service.py",
+          "note": "Delegates Idea lifecycle revisions and planning eligibility to the canonical service."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/work_product.py",
+          "symbol": "WorkProduct.get; WorkProduct.revise; WorkProduct.handle_target",
+          "note": "AST/public-entry inventory and excerpts [[636, 724], [797, 856]]. Append successor Idea revisions under expected digests and resolve existing Builds or planning jobs before proposing a new handoff."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions.",
+        "Read ranges [[636, 724], [797, 856]]; unselected function bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "a0365a1e0aa0fcb5a2840619bbf884518d453abc52c8b6f297b9ab64406172fd",
+        "meaning_sha256": "2a06bbac6d361bbea3147bf7baf7c405bfeaca950f9cdbe79a6acd5a8159069f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/worker.py",
+      "kind": "module",
+      "lifecycle": "Supervised background execution plane.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Keep execution work outside HTTP request threads, publish bounded startup phases and stop when the launch parent disappears.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/server.py",
+          "note": "Starts the existing Driver after canaries, reconciliation and recovery setup."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/worker.py",
+          "symbol": "_run_worker",
+          "note": "AST/public-entry inventory and excerpts [[466, 535]]. Keep execution work outside HTTP request threads, publish bounded startup phases and stop when the launch parent disappears."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions.",
+        "Read ranges [[466, 535]]; unselected function bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "a48b172fe10afd9d9dd358544ae20869949c7167cd8a56c7610f4927bd0a5c8f",
+        "meaning_sha256": "43eb96d058c1b3c00237b23557160fba6637d96b5794540cc76f10b9f23f50b0",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/workflow_effects.py",
+      "kind": "module",
+      "lifecycle": "Workflow effect driver and SQLite outbox adapter.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Validate each effect against its causal transition Event, renew authority during callbacks and complete claims only after current ownership checks.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/graph.py",
+          "note": "Claims and completes operational outbox records within graph transactions."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/workflow_effects.py",
+          "symbol": "WorkflowEffectDriver.drive; WorkflowEffectDriver.execute; WorkflowEffectQueue.claim",
+          "note": "AST/public-entry inventory and excerpts [[45, 90], [119, 140], [146, 174]]. Validate each effect against its causal transition Event, renew authority during callbacks and complete claims only after current ownership checks."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions.",
+        "Read ranges [[45, 90], [119, 140], [146, 174]]; unselected function bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "a8d829e8be7af02fcec41a691334d604f3925f5fe9bfb066422cc543a9ca812f",
+        "meaning_sha256": "61e5ab9f104896942f76889c68305d2ed85c8f4c32f9b5ba2a2b666aca5c035e",
+        "evidence_sha256": {}
+      }
+    }
+  ]
+}

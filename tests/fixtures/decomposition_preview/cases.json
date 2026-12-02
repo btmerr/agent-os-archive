@@ -1,0 +1,201 @@
+{
+  "binding": {
+    "repository_identity": "acme/example",
+    "base_commit": "1111111111111111111111111111111111111111",
+    "tree_digest": "sha256:tree"
+  },
+  "cases": [
+    {
+      "id": "naturally_atomic",
+      "objective": "Correct retry jitter without changing retry policy",
+      "children": [
+        {
+          "identity": "retry-jitter",
+          "goal": "Retry jitter is sampled correctly and its focused test passes",
+          "writable_paths": ["agentos/retry.py", "tests/test_retry.py"],
+          "depends_on": [],
+          "partial_delivery_value": {
+            "valuable": true,
+            "rationale": "This is the complete user-visible correction."
+          },
+          "boundary_rationale": "Implementation and proof form one coherent correction.",
+          "verification_scopes": ["retry-jitter-focused"],
+          "with_dossier": false
+        }
+      ],
+      "shared_obligations": [],
+      "integration_points": [],
+      "expect": {
+        "recommendation": "keep_one_mission",
+        "order": ["retry-jitter"]
+      }
+    },
+    {
+      "id": "backend_ui_separable",
+      "objective": "Expose and render a read-only status field",
+      "children": [
+        {
+          "identity": "backend",
+          "goal": "The API exposes the status field",
+          "writable_paths": ["agentos/status_api.py", "tests/test_status_api.py"],
+          "depends_on": [],
+          "partial_delivery_value": {"valuable": true, "rationale": "API clients can consume the field."},
+          "boundary_rationale": "The API contract and its proof are cohesive.",
+          "verification_scopes": ["status-api"],
+          "with_dossier": true,
+          "max_diff_lines": 240,
+          "facts": {"public_contracts": ["api.status"]}
+        },
+        {
+          "identity": "ui",
+          "goal": "The existing status response renders in the client",
+          "writable_paths": ["agentos/web/status.js", "tests/test_status_web.py"],
+          "depends_on": [],
+          "partial_delivery_value": {"valuable": true, "rationale": "The client rendering is demonstrable with a fixture response."},
+          "boundary_rationale": "Rendering and its UI proof are cohesive.",
+          "verification_scopes": ["status-web"],
+          "with_dossier": true,
+          "max_diff_lines": 180,
+          "facts": {"public_contracts": ["web.status.fixture"]}
+        }
+      ],
+      "shared_obligations": [
+        {"identity": "status-semantics", "rationale": "Both children preserve the field meaning."}
+      ],
+      "integration_points": [
+        {"identity": "status-response", "producer": "backend", "consumer": "ui"}
+      ],
+      "expect": {
+        "recommendation": "propose_program_revision",
+        "order": ["backend", "ui"],
+        "parallel_pair": ["backend", "ui"]
+      }
+    },
+    {
+      "id": "shared_schema_dependency",
+      "objective": "Add a persisted status and expose it from the API",
+      "children": [
+        {
+          "identity": "schema",
+          "goal": "The schema defines and migrates the status field",
+          "writable_paths": ["db/schema/status.sql", "tests/test_status_schema.py"],
+          "depends_on": [],
+          "partial_delivery_value": {"valuable": true, "rationale": "The migrated schema is independently deployable."},
+          "boundary_rationale": "Schema definition, migration, and migration proof stay together.",
+          "verification_scopes": ["status-schema"],
+          "cross_cutting_invariants": [{"kind": "shared_schema", "surface": "status-schema"}],
+          "with_dossier": true,
+          "max_diff_lines": 280,
+          "facts": {"migrations": ["status-v1"]}
+        },
+        {
+          "identity": "backend",
+          "goal": "The API reads the migrated status field",
+          "writable_paths": ["agentos/status_api.py", "tests/test_status_api.py"],
+          "depends_on": ["schema"],
+          "partial_delivery_value": {"valuable": true, "rationale": "The API behavior is valuable after its declared schema prerequisite."},
+          "boundary_rationale": "API consumption and its focused proof stay together.",
+          "verification_scopes": ["status-api"],
+          "cross_cutting_invariants": [{"kind": "shared_schema", "surface": "status-schema"}],
+          "with_dossier": true,
+          "max_diff_lines": 320,
+          "facts": {"migrations": ["status-v1"]}
+        }
+      ],
+      "shared_obligations": [
+        {"identity": "status-schema", "surface": "status-schema", "kind": "shared_schema"}
+      ],
+      "integration_points": [
+        {"identity": "schema-to-api", "producer": "schema", "consumer": "backend"}
+      ],
+      "expect": {
+        "recommendation": "propose_program_revision",
+        "order": ["schema", "backend"],
+        "serialized_pair": ["backend", "schema"]
+      }
+    },
+    {
+      "id": "move_prep_then_move",
+      "objective": "Relocate the legacy formatter without behavior change",
+      "children": [
+        {
+          "identity": "prep",
+          "goal": "The formatter is self-contained at its current location",
+          "writable_paths": ["agentos/legacy_formatter.py", "tests/test_formatter.py"],
+          "depends_on": [],
+          "partial_delivery_value": {"valuable": true, "rationale": "The reduced coupling is useful before relocation."},
+          "boundary_rationale": "Only seam preparation and its behavior proof are included.",
+          "verification_scopes": ["formatter-prep"],
+          "with_dossier": true,
+          "max_diff_lines": 410,
+          "facts": {"symbols": ["legacy_formatter.format"]}
+        },
+        {
+          "identity": "move",
+          "goal": "The self-contained formatter is relocated byte-for-byte",
+          "writable_paths": ["agentos/formatting/formatter.py", "tests/test_formatter_move.py"],
+          "depends_on": ["prep"],
+          "partial_delivery_value": {"valuable": true, "rationale": "The completed relocation establishes the intended ownership boundary."},
+          "boundary_rationale": "The move-only change contains no preparatory behavior edits.",
+          "verification_scopes": ["formatter-move-proof"],
+          "with_dossier": true,
+          "max_diff_lines": 410,
+          "facts": {"symbols": ["formatting.formatter.format"]}
+        }
+      ],
+      "shared_obligations": [
+        {"identity": "formatter-behavior", "rationale": "Output remains unchanged across both children."}
+      ],
+      "integration_points": [
+        {"identity": "prepared-seam", "producer": "prep", "consumer": "move"}
+      ],
+      "expect": {
+        "recommendation": "propose_program_revision",
+        "order": ["prep", "move"],
+        "serialized_pair": ["move", "prep"]
+      }
+    },
+    {
+      "id": "unsafe_overlap_serialized",
+      "objective": "Prepare and then update a shared registry",
+      "children": [
+        {
+          "identity": "registry-prep",
+          "goal": "The registry accepts the new entry shape",
+          "writable_paths": ["agentos/registry.py", "tests/test_registry_prep.py"],
+          "depends_on": [],
+          "partial_delivery_value": {"valuable": true, "rationale": "The registry accepts both old and new entries."},
+          "boundary_rationale": "Compatibility preparation and its proof stay together.",
+          "verification_scopes": ["registry-prep"],
+          "with_dossier": true,
+          "max_diff_lines": 260,
+          "facts": {"runtime_state": ["registry.entries"]}
+        },
+        {
+          "identity": "registry-use",
+          "goal": "The registry contains and consumes the new entry",
+          "writable_paths": ["agentos/registry.py", "tests/test_registry_use.py"],
+          "depends_on": ["registry-prep"],
+          "partial_delivery_value": {"valuable": true, "rationale": "The new registered capability becomes usable."},
+          "boundary_rationale": "Registration and consumption share one post-prep outcome.",
+          "verification_scopes": ["registry-use"],
+          "with_dossier": true,
+          "max_diff_lines": 260,
+          "facts": {"runtime_state": ["registry.entries"]}
+        }
+      ],
+      "shared_obligations": [
+        {"identity": "registry-integrity", "rationale": "No consumer observes an invalid registry shape."}
+      ],
+      "integration_points": [
+        {"identity": "registry-entry-shape", "producer": "registry-prep", "consumer": "registry-use"}
+      ],
+      "expect": {
+        "recommendation": "propose_program_revision",
+        "order": ["registry-prep", "registry-use"],
+        "serialized_pair": ["registry-prep", "registry-use"],
+        "blockers": ["proven_conflict"]
+      }
+    }
+  ]
+}

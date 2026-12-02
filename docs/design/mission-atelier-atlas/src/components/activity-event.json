@@ -1,0 +1,1 @@
+{"id":"activity-event","kind":"component","name":"Activity Event","band":"mission","figma_node":"16:59","description":"Chronological state change with actor, outcome, timestamp, and retained-work meaning.","variants":["Complete","Pending","Failed","Decision"],"surfaces":["shared"],"states":["running","recovery","settled"],"related":["activity-shelf"]}

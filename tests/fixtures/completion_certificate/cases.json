@@ -1,0 +1,210 @@
+{
+  "cases": [
+    {
+      "name": "full",
+      "state": "MERGED",
+      "candidate_binding": {"candidate_head": "h1", "manifest_digest": "m1", "environment": "mac", "freshness": "f1"},
+      "mission": {
+        "success_criteria": ["Command passes", "Review supports", "Owner saw browser", "Optional advisory"],
+        "verification_commands": [["test"], ["git", "diff", "--check"]],
+        "criteria_coverage": [["Command passes"], []],
+        "criterion_obligations": [
+          {"criterion": "Command passes", "required_proof_type": "command"},
+          {"criterion": "Review supports", "required_proof_type": "review"},
+          {"criterion": "Owner saw browser", "required_proof_type": "browser", "binding_fields": ["candidate_head", "manifest_digest", "environment", "freshness"]},
+          {"criterion": "Optional advisory", "required_proof_type": "review", "required": false}
+        ]
+      },
+      "evidence": [
+        {"id": "e-full-command", "payload": {"head_commit": "h1", "manifest_digest": "m1", "environment": "mac", "freshness": "f1", "observations": [{"exit_code": 0}], "passed": true, "verified_criteria": ["Command passes"]}},
+        {"id": "e-full-owner", "creator": "owner", "payload": {"head_commit": "h1", "manifest_digest": "m1", "environment": "mac", "freshness": "f1", "owner_observed": true, "observer": "owner", "criterion_observations": [{"criterion": "Owner saw browser", "proof_type": "browser", "passed": true, "owner_observed": true, "observer": "owner"}]}}
+      ],
+      "reviews": [
+        {"id": "r-full", "payload": {"head_commit": "h1", "manifest_digest": "m1", "environment": "mac", "freshness": "f1", "approve": true, "reviewer_engine": "claude", "reviewed_criteria": ["Review supports"]}}
+      ]
+    },
+    {
+      "name": "partial",
+      "state": "DRAFT_READY",
+      "candidate_binding": {"candidate_head": "h2", "manifest_digest": "m2"},
+      "mission": {
+        "success_criteria": ["Command passes", "Review supports"],
+        "verification_commands": [["test"]],
+        "criteria_coverage": [["Command passes"]],
+        "criterion_obligations": [
+          {"criterion": "Command passes", "required_proof_type": "command"},
+          {"criterion": "Review supports", "required_proof_type": "review"}
+        ]
+      },
+      "evidence": [
+        {"id": "e-partial-failed", "payload": {"head_commit": "h2", "manifest_digest": "m2", "observations": [{"exit_code": 1}], "passed": false}}
+      ]
+    },
+    {
+      "name": "stale",
+      "state": "DRAFT_READY",
+      "candidate_binding": {"candidate_head": "h3", "manifest_digest": "m3", "environment": "new-env", "freshness": "f2"},
+      "mission": {
+        "success_criteria": ["Head proof", "Environment proof"],
+        "criterion_obligations": [
+          {"criterion": "Head proof", "required_proof_type": "command"},
+          {"criterion": "Environment proof", "required_proof_type": "containment", "binding_fields": ["candidate_head", "manifest_digest", "environment"]}
+        ]
+      },
+      "evidence": [
+        {"id": "e-stale", "payload": {"head_commit": "h3", "manifest_digest": "m3", "environment": "old-env", "freshness": "f1", "criterion_observations": [{"criterion": "Head proof", "proof_type": "command", "passed": true}, {"criterion": "Environment proof", "proof_type": "containment", "passed": true}]}}
+      ]
+    },
+    {
+      "name": "fast-lane",
+      "state": "DRAFT_READY",
+      "candidate_binding": {"candidate_head": "h4", "manifest_digest": "m4"},
+      "mission": {
+        "success_criteria": ["Focused proof", "Build verified"],
+        "verification_commands": [["focused"], ["build"]],
+        "criteria_coverage": [["Focused proof"], ["Build verified"]],
+        "criterion_obligations": [
+          {"criterion": "Focused proof", "required_proof_type": "command"},
+          {"criterion": "Build verified", "required_proof_type": "command", "deferred_to": "unconditional_deploy_gate"}
+        ]
+      },
+      "evidence": [
+        {"id": "e-fast", "payload": {"head_commit": "h4", "manifest_digest": "m4", "observations": [{"exit_code": 0}], "passed": true, "verified_criteria": ["Focused proof"], "skipped": {"verification": true}}}
+      ]
+    },
+    {
+      "name": "device-required",
+      "state": "MERGED",
+      "candidate_binding": {"candidate_head": "h5", "manifest_digest": "m5", "environment": "iphone"},
+      "mission": {
+        "success_criteria": ["Physical device works"],
+        "criterion_obligations": [{"criterion": "Physical device works", "required_proof_type": "device", "binding_fields": ["candidate_head", "manifest_digest", "environment"]}]
+      },
+      "reviews": [
+        {"id": "r-device-narration", "payload": {"head_commit": "h5", "manifest_digest": "m5", "environment": "iphone", "approve": true, "reviewer_engine": "claude", "reviewed_criteria": ["Physical device works"], "notes": "Device looks good"}}
+      ]
+    },
+    {
+      "name": "zero-diff",
+      "state": "ALREADY_SATISFIED",
+      "candidate_binding": {"candidate_head": "h6", "manifest_digest": "zero"},
+      "mission": {
+        "success_criteria": ["Existing behavior confirmed", "Delivery occurred"],
+        "verification_commands": [["test"]],
+        "criteria_coverage": [["Existing behavior confirmed"]],
+        "criterion_obligations": [
+          {"criterion": "Existing behavior confirmed", "required_proof_type": "command"},
+          {"criterion": "Delivery occurred", "required_proof_type": "owner"}
+        ]
+      },
+      "evidence": [
+        {"id": "e-zero", "payload": {"head_commit": "h6", "manifest_digest": "zero", "observations": [{"exit_code": 0}], "passed": true, "verified_criteria": ["Existing behavior confirmed"], "already_satisfied_claim": {"reason": "zero diff"}}}
+      ]
+    },
+    {
+      "name": "binary",
+      "state": "DRAFT_READY",
+      "candidate_binding": {"candidate_head": "h7", "manifest_digest": "binary"},
+      "mission": {
+        "success_criteria": ["Binary identity inspected", "Binary lines inspected"],
+        "criterion_obligations": [
+          {"criterion": "Binary identity inspected", "required_proof_type": "manifest"},
+          {"criterion": "Binary lines inspected", "required_proof_type": "diff"}
+        ]
+      },
+      "evidence": [
+        {"id": "e-binary", "payload": {"head_commit": "h7", "manifest_digest": "binary", "manifest": {"entries": [{"binary": true}]}, "criterion_observations": [{"criterion": "Binary identity inspected", "proof_type": "manifest", "passed": true}]}}
+      ]
+    },
+    {
+      "name": "historical",
+      "state": "MERGED",
+      "candidate_binding": {"candidate_head": "h9", "manifest_digest": "m9"},
+      "mission": {
+        "success_criteria": ["Historical head verified"],
+        "criterion_obligations": [{"criterion": "Historical head verified", "required_proof_type": "command"}]
+      },
+      "evidence": [
+        {"id": "e-history-other-head", "payload": {"head_commit": "h8", "manifest_digest": "m8", "criterion_observations": [{"criterion": "Historical head verified", "proof_type": "command", "passed": true}]}}
+      ]
+    }
+  ],
+  "expected": {
+    "full": {
+      "version": 1, "mission_id": "mission-full", "run_id": "run-full",
+      "candidate_binding": {"candidate_head": "h1", "manifest_digest": "m1", "environment": "mac", "freshness": "f1"},
+      "candidate_ready": true, "complete": true, "green": true,
+      "criteria": [
+        {"criterion": "Command passes", "classification": "verified", "required_proof_type": "command", "required": true, "evidence_refs": ["e-full-command"], "candidate_binding": {"candidate_head": "h1", "manifest_digest": "m1", "environment": null, "freshness": null}},
+        {"criterion": "Review supports", "classification": "review-supported", "required_proof_type": "review", "required": true, "evidence_refs": ["r-full"], "candidate_binding": {"candidate_head": "h1", "manifest_digest": "m1", "environment": null, "freshness": null}},
+        {"criterion": "Owner saw browser", "classification": "owner-observed", "required_proof_type": "browser", "required": true, "evidence_refs": ["e-full-owner"], "candidate_binding": {"candidate_head": "h1", "manifest_digest": "m1", "environment": "mac", "freshness": "f1"}},
+        {"criterion": "Optional advisory", "classification": "unobserved", "required_proof_type": "review", "required": false, "evidence_refs": [], "candidate_binding": {"candidate_head": "h1", "manifest_digest": "m1", "environment": null, "freshness": null}}
+      ],
+      "deferred_proof": [], "rerun_proof": [], "applicable": true, "mission_state": "MERGED"
+    },
+    "partial": {
+      "version": 1, "mission_id": "mission-partial", "run_id": "run-partial",
+      "candidate_binding": {"candidate_head": "h2", "manifest_digest": "m2", "environment": null, "freshness": null},
+      "candidate_ready": false, "complete": false, "green": false,
+      "criteria": [
+        {"criterion": "Command passes", "classification": "violated", "required_proof_type": "command", "required": true, "evidence_refs": ["e-partial-failed"], "candidate_binding": {"candidate_head": "h2", "manifest_digest": "m2", "environment": null, "freshness": null}},
+        {"criterion": "Review supports", "classification": "unobserved", "required_proof_type": "review", "required": true, "evidence_refs": [], "candidate_binding": {"candidate_head": "h2", "manifest_digest": "m2", "environment": null, "freshness": null}}
+      ],
+      "deferred_proof": [], "rerun_proof": [{"criterion": "Command passes", "proof_type": "command"}, {"criterion": "Review supports", "proof_type": "review"}], "applicable": true, "mission_state": "DRAFT_READY"
+    },
+    "stale": {
+      "version": 1, "mission_id": "mission-stale", "run_id": "run-stale",
+      "candidate_binding": {"candidate_head": "h3", "manifest_digest": "m3", "environment": "new-env", "freshness": "f2"},
+      "candidate_ready": false, "complete": false, "green": false,
+      "criteria": [
+        {"criterion": "Head proof", "classification": "verified", "required_proof_type": "command", "required": true, "evidence_refs": ["e-stale"], "candidate_binding": {"candidate_head": "h3", "manifest_digest": "m3", "environment": null, "freshness": null}},
+        {"criterion": "Environment proof", "classification": "invalidated", "required_proof_type": "containment", "required": true, "evidence_refs": ["e-stale"], "candidate_binding": {"candidate_head": "h3", "manifest_digest": "m3", "environment": "new-env", "freshness": null}}
+      ],
+      "deferred_proof": [], "rerun_proof": [{"criterion": "Environment proof", "proof_type": "containment"}], "applicable": true, "mission_state": "DRAFT_READY"
+    },
+    "fast-lane": {
+      "version": 1, "mission_id": "mission-fast-lane", "run_id": "run-fast-lane",
+      "candidate_binding": {"candidate_head": "h4", "manifest_digest": "m4", "environment": null, "freshness": null},
+      "candidate_ready": true, "complete": false, "green": false,
+      "criteria": [
+        {"criterion": "Focused proof", "classification": "verified", "required_proof_type": "command", "required": true, "evidence_refs": ["e-fast"], "candidate_binding": {"candidate_head": "h4", "manifest_digest": "m4", "environment": null, "freshness": null}},
+        {"criterion": "Build verified", "classification": "unobserved", "required_proof_type": "command", "required": true, "evidence_refs": [], "candidate_binding": {"candidate_head": "h4", "manifest_digest": "m4", "environment": null, "freshness": null}}
+      ],
+      "deferred_proof": [{"criterion": "Build verified", "proof_type": "command", "gate": "unconditional_deploy_gate"}], "rerun_proof": [], "applicable": true, "mission_state": "DRAFT_READY"
+    },
+    "device-required": {
+      "version": 1, "mission_id": "mission-device-required", "run_id": "run-device-required",
+      "candidate_binding": {"candidate_head": "h5", "manifest_digest": "m5", "environment": "iphone", "freshness": null},
+      "candidate_ready": false, "complete": false, "green": false,
+      "criteria": [{"criterion": "Physical device works", "classification": "unobserved", "required_proof_type": "device", "required": true, "evidence_refs": [], "candidate_binding": {"candidate_head": "h5", "manifest_digest": "m5", "environment": "iphone", "freshness": null}}],
+      "deferred_proof": [], "rerun_proof": [{"criterion": "Physical device works", "proof_type": "device"}], "applicable": true, "mission_state": "MERGED"
+    },
+    "zero-diff": {
+      "version": 1, "mission_id": "mission-zero-diff", "run_id": "run-zero-diff",
+      "candidate_binding": {"candidate_head": "h6", "manifest_digest": "zero", "environment": null, "freshness": null},
+      "candidate_ready": false, "complete": false, "green": false,
+      "criteria": [
+        {"criterion": "Existing behavior confirmed", "classification": "verified", "required_proof_type": "command", "required": true, "evidence_refs": ["e-zero"], "candidate_binding": {"candidate_head": "h6", "manifest_digest": "zero", "environment": null, "freshness": null}},
+        {"criterion": "Delivery occurred", "classification": "unobserved", "required_proof_type": "owner", "required": true, "evidence_refs": [], "candidate_binding": {"candidate_head": "h6", "manifest_digest": "zero", "environment": null, "freshness": null}}
+      ],
+      "deferred_proof": [], "rerun_proof": [{"criterion": "Delivery occurred", "proof_type": "owner"}], "applicable": true, "mission_state": "ALREADY_SATISFIED"
+    },
+    "binary": {
+      "version": 1, "mission_id": "mission-binary", "run_id": "run-binary",
+      "candidate_binding": {"candidate_head": "h7", "manifest_digest": "binary", "environment": null, "freshness": null},
+      "candidate_ready": false, "complete": false, "green": false,
+      "criteria": [
+        {"criterion": "Binary identity inspected", "classification": "verified", "required_proof_type": "manifest", "required": true, "evidence_refs": ["e-binary"], "candidate_binding": {"candidate_head": "h7", "manifest_digest": "binary", "environment": null, "freshness": null}},
+        {"criterion": "Binary lines inspected", "classification": "unobserved", "required_proof_type": "diff", "required": true, "evidence_refs": [], "candidate_binding": {"candidate_head": "h7", "manifest_digest": "binary", "environment": null, "freshness": null}}
+      ],
+      "deferred_proof": [], "rerun_proof": [{"criterion": "Binary lines inspected", "proof_type": "diff"}], "applicable": true, "mission_state": "DRAFT_READY"
+    },
+    "historical": {
+      "version": 1, "mission_id": "mission-historical", "run_id": "run-historical",
+      "candidate_binding": {"candidate_head": "h9", "manifest_digest": "m9", "environment": null, "freshness": null},
+      "candidate_ready": false, "complete": false, "green": false,
+      "criteria": [{"criterion": "Historical head verified", "classification": "invalidated", "required_proof_type": "command", "required": true, "evidence_refs": ["e-history-other-head"], "candidate_binding": {"candidate_head": "h9", "manifest_digest": "m9", "environment": null, "freshness": null}}],
+      "deferred_proof": [], "rerun_proof": [{"criterion": "Historical head verified", "proof_type": "command"}], "applicable": true, "mission_state": "MERGED"
+    }
+  }
+}

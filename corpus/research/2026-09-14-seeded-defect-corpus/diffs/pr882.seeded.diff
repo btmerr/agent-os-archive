@@ -1,0 +1,123 @@
+diff --git a/agentos/oracle/planner.py b/agentos/oracle/planner.py
+index 1218771f..806c1d83 100644
+--- a/agentos/oracle/planner.py
++++ b/agentos/oracle/planner.py
+@@ -1831,6 +1831,14 @@ class Planner:
+         mix_request = engine_mix_request(
+             planning="owner_spec", execution=execution_engine,
+             review=review_engine)
++        owner_model = spec.get("model")
++        if owner_model is not None:
++            if (not isinstance(owner_model, str)
++                    or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:/-]*", owner_model)):
++                raise OracleError("routing.owner_model_invalid")
++            directed_engine = execution_engine and spec.get("executor")
++            if directed_engine != "codex":
++                raise OracleError("routing.owner_model_requires_explicit_codex")
+         try:
+             refresh_canonical_checkout(Path(repo_root).expanduser())
+         except CanonicalCheckoutRefreshError as exc:
+@@ -1859,6 +1867,8 @@ class Planner:
+                 "execution_role": selected_role,
+                 "available_execution_engines": sorted(self.execution_engines),
+                 "engine_mix": mix_request,
++                **({"owner_execution_model": owner_model}
++                   if owner_model is not None else {}),
+                 "planning_impact": impact_snapshot,
+                 **({"planning_impact_dossier": impact_dossier}
+                    if impact_dossier else {}),
+@@ -2741,6 +2751,14 @@ class Planner:
+                 conversation, routing_ledger)
+                 if getattr(self, "graph", None) is not None else None),
+         )
++        owner_model = conversation.payload.get("owner_execution_model")
++        if conversation.payload.get("engine") == "owner_spec" and owner_model is not None:
++            if not explicit_execution or resolution["engine"] != "codex":
++                raise MissionError("routing.owner_model_requires_explicit_codex")
++            resolution = {
++                **resolution, "model": owner_model,
++                "evidence": {**resolution["evidence"], "owner_model": owner_model},
++            }
+         # The single authoritative routing decision: composed once from the
+         # M2 snapshot and M3 resolution above, never re-derived. Every
+         # compatibility-facing value below (routing, engine, model,
+diff --git a/docs/AGENT_API.md b/docs/AGENT_API.md
+index 5d0411a9..e4cdbc51 100644
+--- a/docs/AGENT_API.md
++++ b/docs/AGENT_API.md
+@@ -1478,6 +1478,14 @@ spec submission only, set `allow_stale_base` to the boolean `true` to skip
+ the refresh entirely and deliberately submit against the checkout's current
+ (possibly older) base.
+ 
++For an owner-authored Codex run, set `execution_engine` to `codex` and
++`spec.model` to an explicit model such as `gpt-6-astra`. The model is included
++in the routing decision and approval digest and passed to the executor.
++Malformed model names or a model pin without explicit Codex selection are
++rejected before graph writes. Omitting the model preserves policy routing;
++model-generated proposals cannot set this owner override. Model availability
++still depends on the installed CLI and account.
++
+ `origin_idea` is optional on `submit_spec`. When present, it may name any
+ revision in one append-only Idea lifecycle; Agent OS resolves the canonical
+ root and current queued revision, records the standard `work_binding`, and
+diff --git a/tests/test_submit_spec.py b/tests/test_submit_spec.py
+index 2689aebb..dccb52ed 100644
+--- a/tests/test_submit_spec.py
++++ b/tests/test_submit_spec.py
+@@ -86,6 +86,56 @@ class SubmitSpecTest(unittest.TestCase):
+         self.assertTrue(view["decision_id"])
+         self.assertEqual(mission["engine_mix"]["planning"], "owner_spec")
+ 
++    def test_owner_codex_model_is_bound_and_reaches_adapter(self):
++        from agentos.runner.codex import CodexAdapter
++        view = self.planner.import_spec(
++            spec=_spec(model="gpt-6-astra"), repo_root=str(self.repo),
++            execution_engine="codex")
++        mission = view["mission"]
++        self.assertEqual(mission["model"], "gpt-6-astra")
++        self.assertEqual(mission["routing_decision"]["model"], "gpt-6-astra")
++        self.assertEqual(mission["routing_decision"]["evidence"]["owner_model"],
++                         "gpt-6-astra")
++        self.assertEqual(view["mission_digest"], mission_digest(mission))
++        self.assertNotEqual(view["mission_digest"],
++                            mission_digest({**mission, "model": "gpt-5.6-sol"}))
++        argv = CodexAdapter(executable=Path("/usr/bin/true")).build_argv(
++            worktree=self.repo, model=mission["model"],
++            effort=mission["execution_effort"])
++        self.assertEqual(argv[argv.index("--model") + 1], "gpt-6-astra")
++
++    def test_owner_model_rejects_invalid_or_implicit_engine_before_writes(self):
++        for model, engine, error in (
++            (True, "codex", "routing.owner_model_invalid"),
++            ("", "codex", "routing.owner_model_invalid"),
++            ("gpt-6-astra\n", "codex", "routing.owner_model_invalid"),
++            ("gpt-6-astra", None, "routing.owner_model_requires_explicit_codex"),
++            ("gpt-6-astra", "claude", "routing.owner_model_requires_explicit_codex"),
++        ):
++            with self.subTest(model=model, engine=engine):
++                before = self.graph_counts()
++                with self.assertRaises(OracleError) as caught:
++                    self.planner.import_spec(spec=_spec(model=model),
++                                              repo_root=str(self.repo),
++                                              execution_engine=engine)
++                self.assertEqual(caught.exception.code, error)
++                self.assertEqual(self.graph_counts(), before)
++
++    def test_model_proposal_cannot_set_owner_execution_model(self):
++        view = self.planner.import_spec(spec=_spec(), repo_root=str(self.repo),
++                                        execution_engine="codex")
++        mission = self.graph.require(view["mission_id"])
++        original = self.graph.require(mission.provenance["conversation"])
++        conversation = self.graph.put_node("Conversation", {
++            **original.payload, "engine": "codex",
++            "owner_execution_model": "gpt-6-astra",
++        }, {"creator": "oracle"})
++        proposed = self.planner._canonical_mission(conversation, {
++            "kind": "proposal", "mission": _spec(model="gpt-6-astra"),
++        })
++        self.assertEqual(proposed["model"], view["mission"]["model"])
++        self.assertNotIn("owner_model", proposed["routing_decision"]["evidence"])
++
+     def test_omitted_origin_preserves_synthetic_owner_spec_idea(self):
+         before = len(self.graph.nodes_of_type("Idea", limit=100))
+         view = self.submit()

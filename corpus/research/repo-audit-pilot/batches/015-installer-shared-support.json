@@ -1,0 +1,54 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "0fcbfd6f8146ee2a098a8d124a1791e5f57f77c2",
+  "scope_note": "One new shared helper replaces repeated rollback bodies identified during the audit; this record documents its actual effects and tested limits.",
+  "records": [
+    {
+      "path": "tools/launch_agent_install.py",
+      "kind": "tool",
+      "lifecycle": "shared optional Mac installer implementation",
+      "meaning_source": "catalog",
+      "purpose": "Share replacement-plist activation and bounded prior-registration restoration across the optional Mac refresh installers, preserving the original failure and separately reporting rollback failure.",
+      "owner": "operator tooling",
+      "proofs": [
+        "test_graphmart",
+        "test_corpus",
+        "test_analytics_refresh"
+      ],
+      "supporting_role": "Replace the prepared plist and invoke the supplied bootstrap callback after caller-owned bootout; restore previous bytes and registration on returned or raised activation failure.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "called_by",
+          "path": "tools/install-factory-report.py",
+          "note": "The installer supplies the previous plist bytes and its existing bootstrap seam."
+        },
+        {
+          "type": "called_by",
+          "path": "tools/install-corpus-refresh.py",
+          "note": "The installer supplies the previous plist bytes and its existing bootstrap seam."
+        },
+        {
+          "type": "called_by",
+          "path": "tools/install-analytics-refresh.py",
+          "note": "The installer supplies the previous plist bytes and its existing bootstrap seam."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/launch_agent_install.py",
+          "symbol": "activate",
+          "note": "Coordinator authored and reviewed the complete helper; existing negative and valid installer controls pass through it. No real LaunchAgent operation was run."
+        }
+      ],
+      "limits": [
+        "The helper performs only caller-requested installation work. OS/process crashes and actual launchctl registration were not qualified by the mocked fixture checks."
+      ],
+      "review": {
+        "content_sha256": "ef4bb49d59ca7f9e95d60e34ca1b4d857dc53d27c82be66b033070bce365d45d",
+        "meaning_sha256": "c150176e4fdb79515b98c3e3125781dd5897c259039d2fb6abfa38cff6bf18c8",
+        "evidence_sha256": {}
+      }
+    }
+  ]
+}

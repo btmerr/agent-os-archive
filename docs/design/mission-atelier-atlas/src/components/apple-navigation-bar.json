@@ -1,0 +1,1 @@
+{"id":"apple-navigation-bar","kind":"component","name":"Apple Navigation Bar","band":"controls","figma_node":"56:482","description":"Native navigation that preserves the mission return path.","variants":["Inline","Large"],"surfaces":["ios","ipados"],"states":["neutral"],"related":["view-iphone-recovery","view-ipad-recovery"]}

@@ -1,0 +1,20 @@
+{
+  "id": "view-vtm-ipad",
+  "kind": "view",
+  "name": "iPad Canvas · Visual history and provenance",
+  "band": "views",
+  "order": -294,
+  "description": "Canvas stays primary while the filmstrip and causal inspector become contextual iPad tools.",
+  "variants": ["Landscape Canvas"],
+  "surfaces": ["ipados"],
+  "states": ["ready"],
+  "dimensions": "1440 × 1020",
+  "figma_node": "163:205",
+  "runtime_status": "Future implementation design authority",
+  "preview": {
+    "type": "reference-image",
+    "src": "../visual-time-machine-agent-blame/figma-proof/ipad-canvas-provenance.png",
+    "alt": "iPad Canvas with visual history and provenance inspector"
+  },
+  "related": ["view-vtm-compact-iphone", "agent-blame-attribution", "visual-version-card"]
+}

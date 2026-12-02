@@ -1,0 +1,512 @@
+diff --git a/agentos/architecture_modules.json b/agentos/architecture_modules.json
+index b20fe76e..d212fc0b 100644
+--- a/agentos/architecture_modules.json
++++ b/agentos/architecture_modules.json
+@@ -2,6 +2,18 @@
+  "schema": "agentos-architecture-modules.v1",
+  "version": 1,
+  "modules": [
++  {
++   "path": "agentos/live_proof.py",
++   "domain_owner": "verification",
++   "purpose": "Observe opt-in loopback feature checks bound to deployed merge ancestry.",
++   "allowed_dependency_direction": "Watchdog invokes observations; outcome reads their shared projection.",
++   "public_entry_points": ["validate_live_probe", "observe", "criterion_result", "check_registered", "check_state", "preflight"],
++   "artifact_schemas_read": ["Mission", "Receipt"],
++   "artifact_schemas_written": ["live.deployment", "live.probe"],
++   "platform_constraints": ["Loopback service and a local Git checkout."],
++   "generated_files": [],
++   "focused_test_modules": ["test_live_proof", "test_creator_flow"]
++  },
+   {
+    "path": "agentos/goal_acceptance.py",
+    "domain_owner": "operator-brain",
+diff --git a/agentos/live_proof.py b/agentos/live_proof.py
+new file mode 100644
+index 00000000..0df403a3
+--- /dev/null
++++ b/agentos/live_proof.py
+@@ -0,0 +1,222 @@
++"""Opt-in, read-only feature probes bound to the process serving the response."""
++
++import json
++from pathlib import Path
++import re
++import time
++from urllib.error import HTTPError
++from urllib.parse import unquote, urlsplit
++from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
++
++from .ids import content_digest, utc_now
++from .projections import canonical_mission_rows
++from .repo_identity import resolve_repository_identity
++from .runner.worktrees import WorktreeManager
++
++
++ACTOR = "agentos-live-proof"
++COMMIT_HEADER = "X-AgentOS-Commit"
++
++
++def validate_live_probe(probe) -> list[str]:
++    if not isinstance(probe, dict) or set(probe) != {"kind", "method", "path", "expect"}:
++        return ["Expected kind, method, path, and expect only"]
++    if probe["kind"] != "http" or probe["method"] != "GET":
++        return ["Only read-only HTTP GET probes are supported"]
++    path = probe["path"]
++    if not isinstance(path, str):
++        return ["Probe path must be text"]
++    try:
++        parsed = urlsplit(path)
++    except ValueError:
++        return ["Invalid API path"]
++    if (not path.startswith("/api/") or parsed.scheme or parsed.netloc or parsed.fragment
++            or ".." in unquote(parsed.path).split("/") or "readiness" in parsed.path
++            or any(c in path for c in "\r\n\0")):
++        return ["Use a same-origin feature API path, not readiness or a redirect"]
++    expect = probe["expect"]
++    if (not isinstance(expect, dict) or set(expect) - {"status", "body_contains", "json_path"}
++            or type(expect.get("status")) is not int or not 200 <= expect["status"] < 300):
++        return ["Expected status must be a successful HTTP status"]
++    contains = expect.get("body_contains")
++    paths = expect.get("json_path")
++    if contains is not None and (not isinstance(contains, str) or not contains):
++        return ["body_contains must be non-empty text"]
++    if paths is not None and (not isinstance(paths, dict) or not paths
++            or not all(isinstance(key, str) and key for key in paths)):
++        return ["json_path must map non-empty dotted paths to expected values"]
++    if not contains and not paths:
++        return ["A status alone is not a feature observation"]
++    return []
++
++
++class _NoRedirect(HTTPRedirectHandler):
++    def redirect_request(self, *args, **kwargs):
++        return None
++
++
++def fetch(path, *, port=4747, token=None):
++    """Fixed loopback destination, no proxy, redirects, or credential forwarding."""
++    headers = {"Cache-Control": "no-cache"}
++    if token:
++        headers["Authorization"] = f"Bearer {token}"
++    request = Request(f"http://127.0.0.1:{int(port)}{path}", headers=headers, method="GET")
++    opener = build_opener(ProxyHandler({}), _NoRedirect())
++    try:
++        response = opener.open(request, timeout=5)
++    except HTTPError as exc:
++        response = exc
++    with response:
++        body = response.read(1_048_577)
++        if len(body) > 1_048_576:
++            raise ValueError("Probe response exceeds one MiB")
++        return response.status, dict(response.headers), body.decode("utf-8")
++
++
++def observe(probe, commit, *, fetcher=fetch):
++    problems = validate_live_probe(probe)
++    if problems:
++        return {"signal": "unavailable", "reason": problems[0]}
++    try:
++        status, headers, body = fetcher(probe["path"])
++        observed = {key.lower(): value for key, value in headers.items()}.get(COMMIT_HEADER.lower())
++        if not re.fullmatch("[0-9a-f]{40}", str(commit)) or observed != commit:
++            return {"signal": "unavailable", "reason": "serving_commit_unproven"}
++        expect = probe["expect"]
++        passed = status == expect["status"]
++        if expect.get("body_contains"):
++            passed = passed and expect["body_contains"] in body
++        if expect.get("json_path"):
++            document = json.loads(body)
++            for path, expected in expect["json_path"].items():
++                value = document
++                try:
++                    for part in path.split("."):
++                        value = value[int(part)] if isinstance(value, list) else value[part]
++                except (KeyError, IndexError, TypeError, ValueError):
++                    passed = False
++                    continue
++                passed = passed and type(value) is type(expected) and value == expected
++        return {"signal": "passed" if passed else "failed", "http_status": status}
++    except Exception as exc:
++        # No body, URL credentials, exception text, or token enters the graph.
++        return {"signal": "unavailable", "reason": type(exc).__name__}
++
++
++def _latest(graph, kind, **equals):
++    rows = graph.events_with_kind_prefix(kind_prefix=kind, payload_equals=equals,
++                                        creator=ACTOR, limit=1, newest_first=True)
++    return rows[0] if rows else None
++
++
++def criterion_result(graph, bundle, obligation):
++    criterion = obligation["criterion"]
++    digest = content_digest(obligation.get("probe"))
++    deployment = _latest(graph, "live.deployment")
++    commit = deployment.payload.get("deployed_commit") if deployment else None
++    prior = _latest(graph, "live.probe", mission_id=bundle.mission.id, criterion=criterion)
++    classification = "unobserved"
++    if prior and commit and not validate_live_probe(obligation.get("probe")):
++        if prior.payload.get("deployed_commit") != commit or prior.payload.get("probe_digest") != digest:
++            classification = "invalidated"
++        else:
++            classification = {"passed": "verified", "failed": "violated"}.get(
++                prior.payload.get("signal"), "unobserved")
++    return {"criterion": criterion, "required_proof_type": "live",
++            "required": obligation["required"], "classification": classification,
++            "evidence_refs": [prior.id] if prior else [],
++            "candidate_binding": {"deployed_commit": commit, "probe_digest": digest}}
++
++
++def _includes_merge(graph, mission, commit, repository_root):
++    from .goal_acceptance import _binding
++    try:
++        repo, merged = _binding(graph, mission.id)
++        checkout = Path(repository_root or repo)
++        if resolve_repository_identity(repo) != resolve_repository_identity(checkout):
++            return False
++        return WorktreeManager._run_git(
++            checkout, "merge-base", "--is-ancestor", merged, commit).returncode == 0
++    except Exception:
++        return False
++
++
++def _changed_event(graph, kind, payload, *, mission_id=None, criterion=None):
++    keys = {"mission_id": mission_id, "criterion": criterion} if mission_id else {}
++    prior = _latest(graph, kind, **keys)
++    if prior and all(prior.payload.get(key) == value for key, value in payload.items()):
++        return prior
++    event = graph.put_node("Event", {"kind": kind, **payload, "observed_at": utc_now()}, {"creator": ACTOR})
++    if mission_id:
++        graph.put_edge(mission_id, event.id, "produced")
++    return event
++
++
++def check_registered(graph, *, fetcher=fetch, repository_root=None, tick=None):
++    """Retain changed results only; never alter Mission state or release gates."""
++    probes = []
++    for row in canonical_mission_rows(graph, states=("MERGED",)):
++        mission = graph.require(row["mission_id"])
++        obligations = [item for item in (mission.payload.get("criterion_obligations") or [])
++                       if isinstance(item, dict) and item.get("required_proof_type") == "live"]
++        if not obligations:
++            continue
++        repo = mission.payload.get("repository", {}).get("root")
++        if repository_root is not None:
++            try:
++                if resolve_repository_identity(repo) != resolve_repository_identity(repository_root):
++                    continue
++            except Exception:
++                continue
++        probes.extend((mission, obligation) for obligation in obligations)
++    if not probes:
++        return {"checked": 0, "results": []}
++    # At most eight requests per tick; rotate across retained checks without jobs.
++    page = int(time.time() // 120 if tick is None else tick) % ((len(probes) + 7) // 8)
++    probes = sorted(probes, key=lambda item: (item[0].id, str(item[1].get("criterion"))))[page * 8:page * 8 + 8]
++    commit = None
++    try:
++        status, _, body = fetcher("/api/v1/readiness")
++        readiness = json.loads(body)
++        build = readiness.get("build", {})
++        if status == 200 and readiness.get("status") == "ready" and build.get("exact") is True:
++            candidate = build.get("commit")
++            if re.fullmatch("[0-9a-f]{40}", str(candidate)):
++                commit = candidate
++    except Exception:
++        pass
++    _changed_event(graph, "live.deployment", {"deployed_commit": commit})
++    results = []
++    for mission, obligation in probes:
++        probe = obligation.get("probe")
++        result = {"signal": "unavailable", "reason": "readiness_unavailable"}
++        if commit:
++            result = (observe(probe, commit, fetcher=fetcher)
++                      if _includes_merge(graph, mission, commit, repository_root)
++                      else {"signal": "unavailable", "reason": "merge_not_proven_deployed"})
++        payload = {"mission_id": mission.id, "criterion": obligation.get("criterion"),
++                   "deployed_commit": commit, "probe_digest": content_digest(probe), **result}
++        event = _changed_event(graph, "live.probe", payload,
++                               mission_id=mission.id, criterion=obligation.get("criterion"))
++        results.append({"event_id": event.id, **payload})
++    return {"checked": len(results), "results": results}
++
++
++def check_state(state_root, repository_root):
++    """Watchdog entry: existing graph only; no credentials or lifecycle effects."""
++    from .graph import Graph
++    path = Path(state_root) / "graph.sqlite3"
++    if not path.is_file():
++        return {"checked": 0, "reason": "graph_missing"}
++    graph = Graph(path)
++    try:
++        return check_registered(graph, repository_root=repository_root)
++    finally:
++        graph.close()
++
++
++def preflight(payload):
++    return [{"code": "live_probe.invalid", "severity": "blocking", "message": problem}
++            for row in (payload.get("criterion_obligations") or []) if isinstance(row, dict)
++            and row.get("required_proof_type") == "live"
++            for problem in validate_live_probe(row.get("probe"))]
+diff --git a/agentos/outcome.py b/agentos/outcome.py
+index 280756f4..4b4ba83e 100644
+--- a/agentos/outcome.py
++++ b/agentos/outcome.py
+@@ -141,6 +141,7 @@ def _criterion_obligations(payload: Mapping, criteria: Sequence[str]) -> list[di
+         result.append({
+             "criterion": criterion,
+             "required_proof_type": _proof_type(proof),
++            "probe": row.get("probe"),
+             "required": row.get("required", not bool(row.get("advisory"))) is True,
+             "deferred_to": str(deferred) if deferred else None,
+             "binding": binding,
+@@ -303,6 +304,13 @@ def completion_certificate(
+     for obligation in obligations:
+         criterion = obligation["criterion"]
+         proof_type = obligation["required_proof_type"]
++        if proof_type == "live":
++            from .live_proof import criterion_result
++            live_row = criterion_result(graph, bundle, obligation)
++            rows.append(live_row)
++            if obligation["required"] and live_row["classification"] != "verified":
++                rerun_proof.append({"criterion": criterion, "proof_type": "live"})
++            continue
+         required_binding = {
+             key: ((obligation["binding"].get(key) or binding.get(key))
+                   if key in obligation["binding_fields"] else None)
+@@ -366,6 +374,7 @@ def completion_certificate(
+     ready = all(
+         row["classification"] in _SATISFIED_CLASSIFICATIONS
+         or row["criterion"] in deferred_criteria
++        or row["required_proof_type"] == "live"
+         for row in required_rows
+     )
+     complete = bool(criteria) and all(
+diff --git a/agentos/server.py b/agentos/server.py
+index c26bd635..199e9721 100644
+--- a/agentos/server.py
++++ b/agentos/server.py
+@@ -3492,6 +3492,8 @@ def make_handler(service: MissionService, jobs: Jobs, *, ts_identity: str | None
+             pass
+ 
+         def end_headers(self) -> None:
++            if served_build.get("exact") is True and served_build.get("commit"):
++                self.send_header("X-AgentOS-Commit", served_build["commit"])
+             # One emission site for security headers on every response class
+             # (static assets, API JSON, and error paths all call end_headers).
+             for name, value in SECURITY_HEADERS:
+diff --git a/agentos/verification_preflight.py b/agentos/verification_preflight.py
+index e20fc616..6b7b1cbd 100644
+--- a/agentos/verification_preflight.py
++++ b/agentos/verification_preflight.py
+@@ -417,6 +417,8 @@ def preflight_verification(
+     """
+     findings: list[dict] = _check_writable_paths(writable_paths or [])
+     if payload is not None:
++        from .live_proof import preflight as live_preflight
++        findings.extend(live_preflight(payload))
+         findings.extend(check_move_only_lane(payload, repo_root=repo_root))
+         findings.extend(check_scout_containment(payload, repo_root=repo_root))
+         findings.extend(check_impact_dossier(payload))
+diff --git a/docs/AGENT_API.md b/docs/AGENT_API.md
+index f18212c2..aa427f17 100644
+--- a/docs/AGENT_API.md
++++ b/docs/AGENT_API.md
+@@ -4,6 +4,30 @@ This is the Agent API endpoint contract: bearer token authentication, planning
+ jobs, submit-spec requests, Missions, and Decisions. Agents use `/api/agent/v1`;
+ browser clients use the separate `/api/v1` surface.
+ 
++Optional Mission `criterion_obligations` can require `required_proof_type: live`.
++Each names an approved success criterion and a `probe`, for example
++`{"kind":"http","method":"GET","path":"/api/v1/example","expect":{"status":200,"json_path":{"enabled":true}}}`.
++Only loopback GET feature observations are supported. A status alone or the
++readiness endpoint cannot prove a feature. Probes carry no credentials, follow
++no redirects, and retain neither response bodies nor raw errors. Protected
++endpoints therefore remain unavailable; this feature grants no new access.
++
++The existing infrastructure watchdog rotates through at most eight registered
++checks per tick. It checks only canonically merged Missions for its repository,
++requires the merge commit to be an ancestor of the exact ready deployment, and
++binds each feature response to its `X-AgentOS-Commit` header. Changed results
++become append-only `live.probe` Events. A changed deployment invalidates prior
++passes until rechecked. These are recorded observations, not a guarantee that
++the feature stayed healthy between checks.
++
++The shared completion certificate leaves these criteria unobserved before
++deployment: `candidate_ready` can be true while `complete` remains false.
++Only a matching passed live observation satisfies them. A failed feature
++assertion is violated; missing identity or transport evidence stays unobserved.
++There is no required failing baseline, automatic rollback, new release gate,
++automatic Mission, or change to the meaning of historical Missions that lack
++live obligations. Existing clients and reports consume the same certificate.
++
+ Mission and Decision projections add typed `mission_ref` and `decision_ref`
+ objects shaped as `{id,type,label}` while retaining identifiers, graph payloads,
+ and `blocked_reason`. Mission list/history/detail and open decisions expose an
+diff --git a/tests/gate_manifest.json b/tests/gate_manifest.json
+index 316de188..b8e72993 100644
+--- a/tests/gate_manifest.json
++++ b/tests/gate_manifest.json
+@@ -123,6 +123,7 @@
+       "test_brain",
+       "test_goal_contract",
+       "test_goal_acceptance",
++      "test_live_proof",
+       "test_brain_senses",
+       "test_brain_delegation",
+       "test_brain_autopilot",
+diff --git a/tests/test_live_proof.py b/tests/test_live_proof.py
+new file mode 100644
+index 00000000..e314935e
+--- /dev/null
++++ b/tests/test_live_proof.py
+@@ -0,0 +1,108 @@
++"""Disposable graph/Git and fake HTTP responses; no live trials."""
++
++import json
++from unittest import mock
++
++from agentos import live_proof as proof
++from agentos.bundles import collect_mission_bundle
++from agentos.ids import utc_now
++from agentos.outcome import completion_certificate
++from tests.factories import GraphCase, make_service
++from tests.support import git
++
++
++PROBE = {"kind": "http", "method": "GET", "path": "/api/v1/fixture",
++         "expect": {"status": 200, "json_path": {"feature": True}}}
++
++
++class LiveProofTest(GraphCase):
++    def setUp(self):
++        super().setUp()
++        make_service(self.graph, self.root / "state")
++        self.repo = self.root / "repo"
++        self.repo.mkdir()
++        git(self.repo, "init", "-q")
++        git(self.repo, "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
++            "commit", "--allow-empty", "-m", "fixture")
++        self.commit = git(self.repo, "rev-parse", "HEAD")
++        self.obligation = {"criterion": "feature works", "required_proof_type": "live",
++                           "required": True, "probe": PROBE}
++        self.mission = self.graph.put_node("Mission", {
++            "repository": {"root": str(self.repo)}, "success_criteria": ["feature works"],
++            "criterion_obligations": [self.obligation]}, {"creator": "test"})
++        self.run = self.graph.put_node("Run", {}, {"creator": "test"})
++        self.graph.put_edge(self.mission.id, self.run.id, "executed_as")
++        self.graph.put_node("Receipt", {"effect": "merge", "run": self.run.id, "sha": self.commit},
++                            {"creator": "agentos"})
++        with self.graph.lock, self.graph.operational() as db:
++            db.execute("INSERT INTO missions(mission_id,state,run_id,updated_at) VALUES(?,?,?,?)",
++                       (self.mission.id, "MERGED", self.run.id, utc_now()))
++        self.feature = True
++
++    def fetch(self, path):
++        document = ({"status": "ready", "build": {"exact": True, "commit": self.commit}}
++                    if path.endswith("readiness") else {"feature": self.feature})
++        return 200, {proof.COMMIT_HEADER: self.commit}, json.dumps(document)
++
++    def certificate(self):
++        return completion_certificate(self.graph, collect_mission_bundle(self.graph, self.mission.id),
++                                      mission_snapshot=("MERGED", self.run.id))
++
++    def test_live_proof_is_post_merge_not_a_pre_merge_deadlock(self):
++        before = self.certificate()
++        self.assertTrue(before["candidate_ready"])
++        self.assertFalse(before["complete"])
++        result = proof.check_registered(self.graph, fetcher=self.fetch, repository_root=self.repo)
++        self.assertEqual(result["results"][0]["signal"], "passed")
++        self.assertTrue(self.certificate()["complete"])
++        again = proof.check_registered(self.graph, fetcher=self.fetch, repository_root=self.repo)
++        self.assertEqual(result, again)
++        self.feature = False
++        proof.check_registered(self.graph, fetcher=self.fetch, repository_root=self.repo)
++        self.assertFalse(self.certificate()["complete"])
++        self.assertEqual(self.certificate()["criteria"][0]["classification"], "violated")
++
++    def test_changed_deployment_invalidates_recorded_pass(self):
++        proof.check_registered(self.graph, fetcher=self.fetch)
++        proof._changed_event(self.graph, "live.deployment", {"deployed_commit": "b" * 40})
++        self.assertEqual(self.certificate()["criteria"][0]["classification"], "invalidated")
++
++    def test_missing_merge_ancestry_does_not_probe_feature(self):
++        self.commit = "b" * 40
++        fetcher = mock.Mock(side_effect=self.fetch)
++        result = proof.check_registered(self.graph, fetcher=fetcher)
++        self.assertEqual(result["results"][0]["reason"], "merge_not_proven_deployed")
++        fetcher.assert_called_once_with("/api/v1/readiness")
++
++    def test_unbound_response_and_transport_failure_are_not_success(self):
++        for response in [(200, {}, '{"feature":true}'),
++                         (200, {proof.COMMIT_HEADER: "b" * 40}, '{"feature":true}')]:
++            self.assertEqual(proof.observe(PROBE, self.commit, fetcher=lambda _: response)["signal"],
++                             "unavailable")
++        result = proof.observe(PROBE, self.commit, fetcher=mock.Mock(side_effect=OSError("secret")))
++        self.assertEqual(result, {"signal": "unavailable", "reason": "OSError"})
++
++    def test_rejects_commands_foreign_paths_and_readiness_only_proof(self):
++        invalid = [{**PROBE, "method": "POST"}, {**PROBE, "argv": ["sh"]},
++                   {**PROBE, "expect": {"status": 200}}]
++        invalid += [{**PROBE, "path": path} for path in ["https://example.com/api/x",
++                    "//example.com/api/x", "/api/../x", "/api/%2e%2e/x", "/api/v1/readiness",
++                    "/api/x\r\nX-Test: injected"]]
++        for probe in invalid:
++            with self.subTest(probe=probe):
++                self.assertTrue(proof.validate_live_probe(probe))
++                fetcher = mock.Mock()
++                self.assertEqual(proof.observe(probe, self.commit, fetcher=fetcher)["signal"], "unavailable")
++                fetcher.assert_not_called()
++        self.assertIsNone(proof._NoRedirect().redirect_request(None, None, None, None, None, None))
++
++    def test_missing_graph_does_not_create_state(self):
++        missing = self.root / "missing"
++        self.assertEqual(proof.check_state(missing, self.repo)["reason"], "graph_missing")
++        self.assertFalse(missing.exists())
++
++    def test_preflight_validates_only_opted_in_probes(self):
++        self.assertEqual(proof.preflight({}), [])
++        self.assertEqual(proof.preflight({"criterion_obligations": [self.obligation]}), [])
++        self.assertEqual(proof.preflight({"criterion_obligations": [
++            {**self.obligation, "probe": {**PROBE, "method": "POST"}}]})[0]["severity"], "blocking")
+diff --git a/tests/test_server.py b/tests/test_server.py
+index b6ef771f..4b7f2b86 100644
+--- a/tests/test_server.py
++++ b/tests/test_server.py
+@@ -787,13 +787,14 @@ class ServerTest(unittest.TestCase):
+         self.assertEqual(report["worktrees_on_disk"]["status"], "deferred")
+ 
+     def test_readiness_is_compact_exact_and_cheap(self):
+-        status, _, body = self._request("/api/v1/readiness")
++        status, headers, body = self._request("/api/v1/readiness")
+         self.assertEqual(status, 200)
+         self.assertLess(len(body), 5 * 1024)
+         readiness = json.loads(body)
+         self.assertEqual(readiness["status"], "ready")
+         self.assertRegex(readiness["build"]["commit"], r"^[0-9a-f]{40}$")
+         self.assertTrue(readiness["build"]["exact"])
++        self.assertEqual(headers["X-AgentOS-Commit"], readiness["build"]["commit"])
+         self.assertRegex(
+             readiness["policy"]["digest"], r"^sha256:[0-9a-f]{64}$",
+         )
+diff --git a/tools/infra_watchdog.py b/tools/infra_watchdog.py
+index 9cab3b34..91fe7667 100644
+--- a/tools/infra_watchdog.py
++++ b/tools/infra_watchdog.py
+@@ -857,6 +857,15 @@ def run_tick(state_root=STATE_ROOT, now=None):
+     state_dir = os.path.join(state_root, "infra-watchdog")
+     pager = Pager(state_dir, _ntfy_topic())
+     deploy_state = _read_json(os.path.join(state_root, "continuous-deploy.json"))
++    # Opt-in feature observations do not alter lifecycle state or page the owner.
++    try:
++        repository = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++        if repository not in sys.path:
++            sys.path.insert(0, repository)
++        from agentos.live_proof import check_state
++        check_state(state_root, deploy_state.get("checkout") or CANONICAL_REPO)
++    except Exception as exc:
++        print(f"live proof unavailable: {type(exc).__name__}", file=sys.stderr)
+     heartbeat = _read_json(os.path.join(state_root, "worker-heartbeat.json"))
+     gate_running = _gate_running()
+ 

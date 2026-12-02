@@ -1,0 +1,21 @@
+{
+  "description": "Uncertain/incomplete-evidence — new violation with missing mission/decision linkage",
+  "snapshots": [
+    {
+      "label": "v1-baseline",
+      "mission_id": "01UNCERTN00000000000000001",
+      "source_file": "clean.py"
+    },
+    {
+      "label": "v2-uncertain-mission",
+      "mission_id": "01MISSINGMISSION0000000001",
+      "source_file": "violating.py"
+    },
+    {
+      "label": "v3-uncertain-decision",
+      "mission_id": "01UNCERTN00000000000000003",
+      "source_file": "violating.py",
+      "superseding_decision": "01MISSINGDECISION00000001"
+    }
+  ]
+}

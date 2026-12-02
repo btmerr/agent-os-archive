@@ -1,0 +1,45 @@
+{
+  "schema": "agentos.procedure.v1",
+  "status": "proposed",
+  "lineage": {
+    "mission_id": "fixture-mission",
+    "mission_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "runs": [
+      "fixture-run"
+    ],
+    "base_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "head_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "final_state": "MERGED"
+  },
+  "steps": {
+    "goal": "Confirm the repository has a HEAD commit",
+    "included_scope": [
+      "read HEAD"
+    ],
+    "success_criteria": [
+      "git resolves HEAD"
+    ]
+  },
+  "checks": [
+    [
+      "git",
+      "rev-parse",
+      "--verify",
+      "HEAD"
+    ]
+  ],
+  "authority": {
+    "engine": "codex",
+    "network": false,
+    "writable_paths": [
+      "README.md"
+    ],
+    "limits": {
+      "max_files": 1,
+      "max_diff_lines": 10
+    },
+    "guarded_paths": []
+  },
+  "failure_paths": [],
+  "digest": "sha256:e7e9afc17421e761541e8cdb62f26210fc80ce85335540b4ecea9593cf671fe9"
+}

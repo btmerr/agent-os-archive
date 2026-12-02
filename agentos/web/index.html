@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Agent OS is the verified change-control plane for AI coding agents.">
+<title>Agent OS</title>
+<meta name="theme-color" content="#f2efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0f0c" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Agent OS">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="command-center" aria-label="Agent OS command center">
+  <aside id="icon-rail" aria-label="Command center destinations">
+    <span class="rail-mark" aria-hidden="true">A·O</span>
+    <button type="button" data-command-view="inbox" class="active"
+      aria-label="Director" title="Director">DI</button>
+    <button type="button" data-command-view="missions"
+      aria-label="Missions" title="Missions">MI</button>
+    <button type="button" data-command-view="backlog"
+      aria-label="Backlog" title="Backlog">BL</button>
+    <button type="button" data-command-view="system"
+      aria-label="System and legacy views" title="System">SY</button>
+  </aside>
+  <aside id="inbox-spine" aria-label="Brain and Director">
+    <div class="zone-heading"><strong>DIRECTOR</strong><span>goal · conversation · outcome</span></div>
+    <div id="inbox-home"></div>
+  </aside>
+  <section id="object-surface" aria-label="Selected object">
+    <div class="zone-heading"><strong>WORK SURFACE</strong><span id="surface-context">Select work from Director</span></div>
+    <div id="surface-home"></div>
+  </section>
+  <aside id="fleet-rail" aria-label="Fleet">
+    <div class="zone-heading"><strong>FLEET</strong><span id="fleet-autonomy">loading</span></div>
+    <div id="fleet" aria-live="polite"></div>
+  </aside>
+</div>
+<header>
+  <span class="brand">Agent&nbsp;OS</span>
+  <span class="positioning-tagline">Agent OS is the verified change-control plane for AI coding agents.</span>
+  <nav>
+    <button data-view="work" class="active">Work</button>
+    <button data-view="backlog">Backlog</button>
+    <button data-view="history">History</button>
+    <button data-view="graph">Graph</button>
+    <button data-view="system">System</button>
+  </nav>
+</header>
+
+<main id="view-work" class="view">
+  <section class="panel director-panel" id="director-panel">
+    <h2>Brain <span id="brain-state" class="count"></span></h2>
+    <div class="brain-role-switch" role="group" aria-label="Brain agent">
+      <button id="brain-role-assistant" type="button"
+        aria-pressed="true" data-brain-role="assistant">Assistant</button>
+      <button id="brain-role-operator" type="button"
+        aria-pressed="false" data-brain-role="operator">Operator
+        <span id="brain-operator-attention" class="brain-role-attention hidden"></span>
+      </button>
+    </div>
+    <div id="director-summary" aria-live="polite"><p class="muted">Loading Brain…</p></div>
+    <form id="brain-compose" class="director-compose">
+      <div class="director-compose-heading">
+        <span>
+          <label id="brain-compose-label" for="brain-message">Ask Assistant</label>
+          <small id="brain-compose-help">Ask questions or send work to Operator.</small>
+        </span>
+        <button id="brain-goal-open" type="button"
+          aria-haspopup="dialog" class="hidden">Set assignment</button>
+      </div>
+      <div id="brain-delivery" class="director-delivery hidden">
+        <span>Delivery</span>
+        <select id="brain-message-mode" aria-label="Message delivery">
+          <option id="brain-delivery-now" value="message">Now</option>
+          <option value="follow_up">After current Build</option>
+          <option value="steer">Change approach after Build</option>
+        </select>
+      </div>
+      <div id="brain-branch-origin" class="director-branch-origin hidden">
+        <span>Starting from <strong id="brain-branch-origin-text"></strong></span>
+        <button id="brain-branch-origin-clear" type="button"
+          aria-label="Clear branch origin">Clear</button>
+      </div>
+      <div class="row">
+        <input id="brain-message" autocomplete="off"
+          placeholder="Ask about Agent OS">
+        <button class="primary" type="submit">Send</button>
+      </div>
+      <p id="brain-receipt" class="muted" role="status"></p>
+    </form>
+    <dialog id="brain-goal-dialog" class="capture-dialog"
+      aria-labelledby="brain-goal-title">
+      <form id="brain-goal-form" class="backlog-form">
+        <div class="dialog-heading-row">
+          <div>
+            <h3 id="brain-goal-title">Set standing goal</h3>
+            <p>Agent OS will work toward this until you change, pause, or complete it.</p>
+          </div>
+          <button id="brain-goal-close" class="dialog-close" type="button"
+            aria-label="Close goal editor">Close</button>
+        </div>
+        <label for="brain-goal-text">Goal</label>
+        <textarea id="brain-goal-text" rows="4" required
+          placeholder="What should Agent OS keep working toward?"></textarea>
+        <p class="muted">Setting a new goal makes it active. The previous goal stays in history. Setting a goal also opens one Delegate card covering the work the Brain does for it, so the Brain need not ask before each action.</p>
+        <p id="brain-goal-status" class="error-state" role="status"></p>
+        <div class="dialog-actions">
+          <button id="brain-goal-cancel" type="button">Cancel</button>
+          <button id="brain-goal-save" class="primary" type="submit">Save goal</button>
+        </div>
+      </form>
+    </dialog>
+    <details id="repo-linker">
+      <summary>Link a GitHub repository</summary>
+      <div class="row">
+        <select id="github-repo"><option value="">Load repositories…</option></select>
+        <button id="github-refresh" type="button">Refresh GitHub</button>
+        <button id="github-link" class="primary" type="button">Link</button>
+      </div>
+      <p id="repo-link-receipt" class="muted" role="status"></p>
+    </details>
+  </section>
+  <section class="panel" id="idea-panel">
+    <div class="panel-heading-row">
+      <h2>Planning</h2>
+      <button id="idea-open" class="primary" type="button"
+        aria-haspopup="dialog">New idea</button>
+    </div>
+    <p class="muted">Start an Oracle plan when an idea is ready for routing.</p>
+  </section>
+  <dialog id="idea-dialog" class="capture-dialog"
+      aria-labelledby="idea-dialog-title">
+      <div class="backlog-form">
+        <div class="dialog-heading-row">
+          <div>
+            <h3 id="idea-dialog-title">Plan a new idea</h3>
+            <p>Describe the outcome, then review how planning, execution, and review are routed.</p>
+          </div>
+          <button id="idea-close" class="dialog-close" type="button"
+            aria-label="Close new idea">Close</button>
+        </div>
+        <label for="idea-text">Idea</label>
+        <textarea id="idea-text" rows="4"
+          placeholder="Describe a rough idea in ordinary language…"></textarea>
+        <div class="engine-mixer" aria-label="Three-phase engine mixer">
+          <label><span>Plan</span><select id="idea-engine"></select><small>Oracle turn · containment shown per engine</small></label>
+          <label><span>Execute</span><select id="idea-execute"></select><small>auto uses risk + size</small></label>
+          <label><span>Review</span><select id="idea-review"></select><small>auto uses independent order</small></label>
+        </div>
+        <p id="idea-mix-error" class="mix-error" aria-live="polite"></p>
+        <label for="idea-repo">Repository</label>
+        <input id="idea-repo" list="repo-list" placeholder="/path/to/repository">
+        <label for="idea-role">Execution role</label>
+        <select id="idea-role" aria-label="Execution role"></select>
+        <p id="idea-status" class="muted" role="status"></p>
+        <div class="dialog-actions">
+          <button id="idea-cancel" type="button">Cancel</button>
+          <button id="idea-send" class="primary" type="button">Start planning</button>
+        </div>
+      </div>
+  </dialog>
+
+  <section class="panel" id="backlog-panel">
+    <div class="panel-heading-row">
+      <h2>Backlog <span id="backlog-count" class="count"></span></h2>
+      <button id="backlog-create" class="primary" type="button"
+        aria-haspopup="dialog">New idea</button>
+    </div>
+    <p id="backlog-status" class="muted" role="status"></p>
+    <div id="backlog"></div>
+    <dialog id="backlog-create-dialog" class="capture-dialog"
+      aria-labelledby="backlog-create-title">
+      <form id="backlog-create-form" class="backlog-form">
+        <div class="dialog-heading-row">
+          <div>
+            <h3 id="backlog-create-title">New backlog idea</h3>
+            <p>Capture it now. Planning can happen later.</p>
+          </div>
+          <button id="backlog-create-close" class="dialog-close" type="button"
+            aria-label="Close new idea">Close</button>
+        </div>
+        <label for="backlog-text">Idea</label>
+        <textarea id="backlog-text" rows="4" required
+          placeholder="What should Agent OS improve or build?"></textarea>
+        <label for="backlog-repo">Repository</label>
+        <input id="backlog-repo" list="repo-list" placeholder="/path/to/repository">
+        <label for="backlog-tags">Tags <span class="muted-inline">optional, comma separated</span></label>
+        <input id="backlog-tags" placeholder="ios, accessibility">
+        <p id="backlog-form-status" class="error-state" role="status"></p>
+        <div class="dialog-actions">
+          <button id="backlog-create-cancel" type="button">Cancel</button>
+          <button id="backlog-queue" class="primary" type="submit">Queue idea</button>
+        </div>
+      </form>
+    </dialog>
+  </section>
+
+  <section class="panel hidden" id="jobs-panel">
+    <h2>In flight</h2>
+    <div id="jobs"></div>
+  </section>
+
+  <section class="panel" id="planning-panel">
+    <h2>Planning</h2>
+    <div id="planning"></div>
+  </section>
+
+  <section class="panel" id="decisions-panel">
+    <h2>Needs you <span id="decision-count" class="count"></span></h2>
+    <div id="decisions"></div>
+  </section>
+
+  <section class="panel" id="missions-panel">
+    <h2>Missions</h2>
+    <div id="missions"></div>
+  </section>
+
+  <section class="panel hidden overlay-panel" id="workbench">
+    <button class="backbar" type="button" data-close="workbench">‹ back to work</button>
+    <h2 id="wb-title">Mission</h2>
+    <div id="wb-body"></div>
+  </section>
+
+  <section class="panel" id="activity-panel">
+    <h2>Activity</h2>
+    <div id="activity"></div>
+  </section>
+
+  <section class="panel hidden overlay-panel" id="conversation-panel">
+    <button class="backbar" type="button" data-close="conversation-panel">‹ back to work</button>
+    <h2>Planning conversation</h2>
+    <div id="conversation"></div>
+    <section id="oracle-planning-stream" class="oracle-stream hidden"
+      aria-live="polite" aria-atomic="false" aria-label="Live Oracle planning activity">
+      <div id="oracle-stream-heading" class="oracle-stream-heading"></div>
+      <div id="oracle-stream-events" class="stream" role="log"
+        aria-live="polite" aria-relevant="additions text"></div>
+      <p id="oracle-stream-status" class="muted"></p>
+    </section>
+    <div class="row">
+      <input id="reply-text" placeholder="Reply to the Oracle…">
+      <button id="reply-send" class="primary">Send</button>
+    </div>
+    <p id="reply-status" class="muted"></p>
+  </section>
+</main>
+
+<main id="view-backlog" class="view hidden">
+  <div id="backlog-home"></div>
+</main>
+
+<main id="view-history" class="view hidden">
+  <section class="panel history-browser" id="history-browser-panel">
+    <h2>History <span id="history-count" class="count" aria-live="polite"></span></h2>
+    <div class="history-tools">
+      <label for="history-search">Search settled missions</label>
+      <div class="history-search-row">
+        <input id="history-search" type="search" autocomplete="off"
+          placeholder="Search History">
+        <button id="history-clear" type="button" hidden disabled>Clear</button>
+      </div>
+    </div>
+    <p id="history-status" class="muted" aria-live="polite">Loading mission history…</p>
+    <div id="history" class="history-results" aria-label="History results"></div>
+  </section>
+  <section class="panel hidden overlay-panel" id="history-detail">
+    <button class="backbar" type="button" data-close="history-detail">‹ back to history</button>
+    <h2>Mission overview</h2>
+    <div id="history-detail-body"></div>
+  </section>
+  <section class="panel hidden" id="lineage-panel">
+    <h2>Provenance trail
+      <span class="lineage-toggle" role="tablist" aria-label="Provenance view mode">
+        <button id="lineage-mode-graph" type="button" aria-pressed="true">graph</button>
+        <button id="lineage-mode-list" type="button" aria-pressed="false">list</button>
+      </span></h2>
+    <div id="lineage-graph-wrap" class="lineage-graph-wrap hidden">
+      <div id="lineage-crumb" class="hidden"></div>
+      <div id="lineage-scroll"><svg id="lineage-svg" role="img"
+        aria-label="Provenance graph; use the list view for a text alternative"></svg></div>
+      <div id="lineage-detail" class="hidden" aria-live="polite"></div>
+    </div>
+    <div id="lineage"></div>
+  </section>
+</main>
+
+<main id="view-graph" class="view hidden">
+  <section class="panel" id="graph-panel">
+    <h2><span class="graph-heading-label">Graph</span>
+      <span id="graph-count" class="count" aria-live="polite"></span>
+      <span class="graph-mode-toggle" role="group" aria-label="Graph view mode">
+        <button id="graph-mode-canvas" type="button" aria-pressed="true"
+          aria-controls="graph-canvas">canvas</button>
+        <button id="graph-mode-list" type="button" aria-pressed="false"
+          aria-controls="graph-list">list</button>
+      </span>
+    </h2>
+    <div class="graph-controls">
+      <div id="graph-type-chips" class="graph-chips" role="group"
+        aria-label="Node type filters"></div>
+      <div class="graph-tools row">
+        <select id="graph-range" aria-label="Time range">
+          <option value="24h" selected>24h</option>
+          <option value="7d">7d</option>
+          <option value="30d">30d</option>
+          <option value="all">all</option>
+        </select>
+        <input id="graph-search" type="search" autocomplete="off"
+          placeholder="filter artifacts…">
+        <div class="graph-timeline" role="group" aria-label="Graph time-lapse">
+          <button id="graph-play" type="button" aria-pressed="false"
+            aria-label="Play graph history">play</button>
+          <input id="graph-scrubber" type="range" min="0" max="1000"
+            step="1" value="1000" aria-label="Graph history cutoff">
+          <output id="graph-timeline-label" for="graph-scrubber">Latest</output>
+        </div>
+        <button id="graph-derived" type="button" aria-pressed="false">derived</button>
+        <button id="graph-timeaxis" type="button" aria-pressed="false">time axis</button>
+        <button id="graph-live" type="button" aria-pressed="true">live</button>
+        <button id="graph-fit" type="button">fit</button>
+      </div>
+    </div>
+    <div id="graph-canvas-wrap">
+      <div id="graph-crumb" class="hidden"></div>
+      <div id="graph-canvas" role="img"
+        aria-label="Artifact graph canvas; switch to list view for a keyboard-accessible equivalent"></div>
+      <div id="graph-list" class="hidden" role="region"
+        aria-label="Artifacts in the current graph window"></div>
+      <aside id="graph-detail" class="hidden" aria-live="polite"></aside>
+    </div>
+    <p id="graph-status" class="muted"></p>
+  </section>
+</main>
+
+<main id="view-system" class="view hidden">
+  <section class="panel" id="scoreboard-panel">
+    <h2>Scoreboard</h2>
+    <div id="scoreboard" aria-live="polite"><p class="muted">Loading scoreboard…</p></div>
+  </section>
+  <section class="panel" id="system-panel">
+    <h2>System</h2>
+    <p class="muted"><a href="/settings">Settings</a> — policy control panel</p>
+    <div id="burn-report" aria-live="polite"><p class="muted">Loading usage…</p></div>
+    <details class="doctor-details">
+      <summary>Full doctor report</summary>
+      <pre id="doctor" class="mono"></pre>
+    </details>
+  </section>
+</main>
+
+<nav id="tabbar" aria-label="Primary">
+  <button data-command-view="inbox" class="active">Brain</button>
+  <button data-command-view="fleet">Fleet</button>
+  <button data-command-view="missions">Missions</button>
+  <button data-command-view="backlog">Backlog</button>
+  <button data-command-view="system">System</button>
+</nav>
+
+<datalist id="repo-list"></datalist>
+
+<script src="/shared.js"></script>
+<script src="/brain.js"></script>
+<script src="/graph-time-lapse.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

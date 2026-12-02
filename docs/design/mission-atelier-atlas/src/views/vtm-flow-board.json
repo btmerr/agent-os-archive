@@ -1,0 +1,20 @@
+{
+  "id": "view-vtm-flow-board",
+  "kind": "view",
+  "name": "Visual recovery · Flow board",
+  "band": "views",
+  "order": -291,
+  "description": "Five end-to-end flows with explicit bindings, preserved state, and durable outcomes.",
+  "variants": ["Recovery", "Attribution", "Protected drift", "Candidates", "Degraded replay"],
+  "surfaces": ["shared"],
+  "states": ["neutral", "ready", "recovery"],
+  "dimensions": "1800 × 1179",
+  "figma_node": "166:205",
+  "runtime_status": "Future implementation design authority",
+  "preview": {
+    "type": "reference-image",
+    "src": "../visual-time-machine-agent-blame/figma-proof/flow-board.png",
+    "alt": "Visual recovery and provenance flow board"
+  },
+  "related": ["flow-vtm-recover-known-good", "flow-vtm-ask-why", "flow-vtm-protected-drift", "flow-vtm-candidate-selection", "flow-vtm-degraded-replay"]
+}

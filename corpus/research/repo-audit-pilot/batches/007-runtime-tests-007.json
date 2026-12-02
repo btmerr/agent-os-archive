@@ -1,0 +1,856 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "a107f1d6af1a493eb01e59f67cd8278fd26aa1ca",
+  "scope_note": "Individual source-purpose review with exact read limits; no runtime proof.",
+  "records": [
+    {
+      "path": "agentos/spec_gate.py",
+      "kind": "module",
+      "lifecycle": "Planning readiness and deterministic closure.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Combine unchanged approval preflight with deterministic scope, requirement and proof-readiness checks; close mechanically determined plan obligations before approval.",
+      "supporting_features": [
+        "FEAT-002"
+      ],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/verification_preflight.py",
+          "note": "Shares hazard_evaluation_scope so coverage and preflight use one source inventory per evaluation."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/verification_preflight.py",
+          "note": "Consumes canonical approval preflight findings and shares one hazard inventory per evaluation."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/mission_contract.py",
+          "note": "Uses canonical mission views for checks and planning repair."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/planning_consistency.py",
+          "note": "Checks structured planning consistency and scope exclusions after closure."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/static_facts.py",
+          "note": "Reads source proof manifests, structure baselines, and test lane registries."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/test_impact.py",
+          "note": "Uses declared focus and repository gate selection without executing tests."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/proof_stages.py",
+          "note": "Validates and places later-stage obligations rather than letting candidate review invent future evidence."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/oracle/planner.py",
+          "note": "Produces readiness and normalized requirements for model-authored plans."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/service.py",
+          "note": "Adds readiness to active board rows and checks specs before approval."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/spec_gate.py",
+          "symbol": "close_planning_requirements; evaluate; _evaluate_readiness",
+          "note": "AST inventory and excerpts; ranges [[1842, 1857], [2186, 2248]]. Combine unchanged approval preflight with deterministic scope, requirement and proof-readiness checks; close mechanically determined plan obligations before approval."
+        },
+        {
+          "path": "agentos/spec_gate.py",
+          "symbol": "evaluate",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/spec_gate.py",
+          "symbol": "close_planning_requirements",
+          "note": "Returns a closed copy of the authored plan plus mechanical repairs."
+        },
+        {
+          "path": "agentos/spec_gate.py",
+          "symbol": "_criteria_test_coverage",
+          "note": "Distinguishes writable and host-bound modules from prose-only references."
+        },
+        {
+          "path": "tests/test_spec_gate.py",
+          "symbol": "BaseFreshnessIgnoredOverlapTest",
+          "note": "Readiness findings, explicit execution requests, excluded scope, writable test coverage and closure behavior. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/oracle/planner.py",
+          "symbol": "Planner._readiness_verdict",
+          "note": "Produces readiness and normalized requirements for model-authored plans."
+        },
+        {
+          "path": "agentos/architecture_modules.json",
+          "symbol": "modules[path='agentos/spec_gate.py']",
+          "note": "Canonical purpose, domain owner and focused proof references, bound by the resolved meaning digest rather than the whole registry."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[1842, 1857], [2186, 2248]]. Other bodies were not read line by line.",
+        "evaluate reports readiness; MissionService.approve canonical preflight remains approval authority.",
+        "close_planning_requirements returns a modified deep copy; some explicit helper APIs such as restore_execution_requests mutate their supplied proposal. Do not describe every function as pure.",
+        "Local origin/main observation does not fetch or establish remote freshness.",
+        "Named test-pass claims need a covering contained command or a matching pre-landing host-proof row under _unconfirmable_criteria. Other non-writable named-test prose can still be prose_only in _criteria_test_coverage; not every mention requires execution."
+      ],
+      "review": {
+        "content_sha256": "ff28fc05c8aa7f319189555243286f8e4a50edef444f3a088cfa0f1f26969e12",
+        "meaning_sha256": "920e1ca08a8ea260ed67ab1dd3b11a2fe340bfc2053d38d91b81198a2ee93100",
+        "evidence_sha256": {
+          "agentos/oracle/planner.py": "f3944ed6612d2bf93a44c550cd91232dddb020e2f2bd082343bd91491ebdba8c",
+          "tests/test_spec_gate.py": "93ff17c9f7d31c8ae5c7efe44422e9c21b172f62c3e1f1562731fd6e99b17e7a"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/checkpoint_upload.py",
+      "kind": "module",
+      "lifecycle": "Encrypted checkpoint remote protection and retrieval.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Encrypt and upload content-addressed sealed checkpoints, verify remote manifests and reconstruct downloaded checkpoints with digest and restore-preflight checks.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/checkpoint_delta.py",
+          "note": "Uses sealed member digests for deduplicated uploads and safe reconstruction."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/checkpoint_upload.py",
+          "symbol": "upload; download",
+          "note": "AST inventory and excerpts; ranges [[314, 356], [452, 490]]. Encrypt and upload content-addressed sealed checkpoints, verify remote manifests and reconstruct downloaded checkpoints with digest and restore-preflight checks."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[314, 356], [452, 490]]. Other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "b75d31bfbde9317b7e1d315e7f25a938584557e052454d0a43ef620a618776be",
+        "meaning_sha256": "69fba27cdf74ffae5e314d67e43623f290bb0b58ba2dd1e617ac308290eccde5",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/storage/database.py",
+      "kind": "module",
+      "lifecycle": "Scoped native database transaction boundary.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Bind workspace/principal identity and bounded timeouts to pooled PostgreSQL transactions, preserving one scope across nested calls and explicit report snapshots.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/read_budget.py",
+          "note": "Uses remaining caller budget to bound connection wait and transaction-local timeouts."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/database.py",
+          "symbol": "Database.transaction",
+          "note": "AST inventory and excerpts; ranges [[397, 474]]. Bind workspace/principal identity and bounded timeouts to pooled PostgreSQL transactions, preserving one scope across nested calls and explicit report snapshots."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[397, 474]]. Other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "66ff91318e28cc3c02d0f6ba0f4ae41f6cfbd5472d1ccecec765e8a35a797eac",
+        "meaning_sha256": "26e5271001dfe18462735c0052eb01dde95d07aa2c4b8cffb6a5861b1d00b853",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/storage/pipeline_choice_service.py",
+      "kind": "module",
+      "lifecycle": "Native pipeline recovery and verification-operation journal support.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Separate positively rolled-back journal retries from uncertain commits and bind owner recovery choices to original service epochs and atomic claims.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/pipeline_choices.py",
+          "note": "Validates and records recovery cards/claims before any resume callback runs."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/pipeline_choice_service.py",
+          "symbol": "journal_write; answer",
+          "note": "AST inventory and excerpts; ranges [[133, 180], [1524, 1582]]. Separate positively rolled-back journal retries from uncertain commits and bind owner recovery choices to original service epochs and atomic claims."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[133, 180], [1524, 1582]]. Other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "e0f3eaa0931064fb43d426df808f5c17dffa43b1e41522925dc9632d982de2b2",
+        "meaning_sha256": "fcfcfe3a7f94d0cee5a5230bbf1fa48774a3e0e919d330210cfc3164aae95525",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/storage/projections.py",
+      "kind": "module",
+      "lifecycle": "Versioned native read-projection maintenance.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Build incremental Mission and Brain read generations and activate only exact caught-up projections under a short writer barrier.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/database.py",
+          "note": "Uses StorageError to refuse mismatched or uncaught-up generations rather than changing effect authority."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/projections.py",
+          "symbol": "activate",
+          "note": "AST inventory and excerpts; ranges [[80, 117]]. Build incremental Mission and Brain read generations and activate only exact caught-up projections under a short writer barrier."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[80, 117]]. Other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "88322d51dd42fd2f3048f2091789538fdce5e878b0324706f71a8a914680cb69",
+        "meaning_sha256": "7d20c1c1609c821093c5e080a7591fe6b7a775fc645a34dd1d020e50a4297e89",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/storage/recovery_restore.py",
+      "kind": "module",
+      "lifecycle": "Local checkpoint recovery and explicit activation.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Restore verified checkpoint copies into inactive local state and require bound receipts, revalidation and sole-writer declaration before selecting that state.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/repository_recovery.py",
+          "note": "Verifies retained repository inventories before reserving and populating the restore target."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/recovery_restore.py",
+          "symbol": "_restore; activate",
+          "note": "AST inventory and excerpts; ranges [[448, 499], [550, 572]]. Restore verified checkpoint copies into inactive local state and require bound receipts, revalidation and sole-writer declaration before selecting that state."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[448, 499], [550, 572]]. Other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "78977df4a91067fc7000fd4470faa41513b776ae881bdb1f9df7d42bc1b1868c",
+        "meaning_sha256": "d10a93e99315d9a9d20ffd426657bc61fd72ab0c0e2f1905e5c2231c2666faba",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/storage/report_walks.py",
+      "kind": "module",
+      "lifecycle": "Supervised reporting plane.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Publish last-good integrity, scoreboard and factory reports from a separate child and enforce resource limits without replacing good output on failure.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/scoreboard_report.py",
+          "note": "Reports-plane scoreboard walks supply maintained report data consumed outside the service heap."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/server.py",
+          "note": "Supervisor spawns reports, enforces resource limits and respawns exited children."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/core_supervisor.py",
+          "note": "Core run_serve installs file-backed reads and retains reports child ownership in Serve."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/cli.py",
+          "note": "serve/worker/brain setup installs report-file readers on native graphs."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/storage/scoreboard_report.py",
+          "note": "Computes native scoreboard in the plane; read path consumes last-good files."
+        },
+        {
+          "type": "used_by",
+          "path": "agentos/storage/integrity_background.py",
+          "note": "Replaces in-process observation scheduling with workspace report reads."
+        },
+        {
+          "type": "calls",
+          "path": "tools/graphmart.py",
+          "note": "The spawned _refresh_factory child loads the adjacent tool and calls refresh_report under the job database budget; the plane retains status and scheduling."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/storage/runtime.py",
+          "note": "Opens the selected native graph for the reports process."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/storage/blobs.py",
+          "note": "Installs BlobStore when the native graph has no blob reader."
+        },
+        {
+          "type": "read_by",
+          "path": "tools/infra_watchdog.py",
+          "note": "Running factory status suppresses stale-report paging only within the walk time limit."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/report_walks.py",
+          "symbol": "Walker.run; enforce",
+          "note": "AST inventory and excerpts; ranges [[344, 362], [476, 516]]. Publish last-good integrity, scoreboard and factory reports from a separate child and enforce resource limits without replacing good output on failure."
+        },
+        {
+          "path": "agentos/storage/report_walks.py",
+          "symbol": "_factory_walk",
+          "note": "Spawns a fresh refresh child and reaps it; _refresh_factory performs the dated report refresh and removes the temporary mart before and after the work."
+        },
+        {
+          "path": "agentos/storage/report_walks.py",
+          "symbol": "Walker",
+          "note": "Runs due walks sequentially and preserves completion/retry scheduling through status files."
+        },
+        {
+          "path": "agentos/storage/report_walks.py",
+          "symbol": "enforce",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_report_walks.py",
+          "symbol": "ServeStartsNoWalkTest",
+          "note": "No Serve walk thread; actual fixture child stop on memory/time; last-good result retained. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tests/test_core_supervisor.py",
+          "symbol": "CoreServeTest",
+          "note": "Hosted-core wiring installs report readers and spawns reports child. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/server.py",
+          "symbol": "_WorkerSupervisor._spawn",
+          "note": "Supervisor spawns reports, enforces resource limits and respawns exited children."
+        },
+        {
+          "path": "agentos/architecture_modules.json",
+          "symbol": "modules[path='agentos/storage/report_walks.py']",
+          "note": "Canonical purpose, domain owner and focused proof references, bound by the resolved meaning digest rather than the whole registry."
+        },
+        {
+          "path": "agentos/storage/report_walks.py",
+          "symbol": "_refresh_factory",
+          "note": "Runs the factory export under job budgeting in the spawned child and removes the temporary mart before and after refresh."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[344, 362], [476, 516]]. Other bodies were not read line by line.",
+        "Native runtime and configured state root are required; legacy graphs retain prior behavior. Policy controls integrity and scoreboard; factory is always enabled in this module.",
+        "Factory refresh runs in a fresh spawned child under the job database budget; the plane owns status and restart scheduling, while the supervisor accounts for and can terminate the refresh child.",
+        "No production resource-cap adequacy or concurrent manual-refresh locking claim follows from these source references."
+      ],
+      "review": {
+        "content_sha256": "137c60b09b33b29a33ac5e51b95c7cd87211ccf74fd555d6c22a14b6bbe53399",
+        "meaning_sha256": "902d28c5b415566bc0d26a9938327886da7acd545d731c4667403316ab0b0439",
+        "evidence_sha256": {
+          "agentos/server.py": "cd9cc0595bd92a7233d4d207a5ca67a272bcc75136f67719cdd7ecbbca239a8b",
+          "tests/test_core_supervisor.py": "1504411e9c18dc241a60386ca1bc4ad9e674948ca7d253898bdd8251ca8ae9d4",
+          "tests/test_report_walks.py": "fe433396c8f83d996bb917409e1f0b394cf2f7b7119d4a24b7e355c33de7e9ca"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/schema.py",
+      "kind": "module",
+      "lifecycle": "Native PostgreSQL schema installation and migration.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Install and upgrade a verified schema-version chain with scoped runtime privileges and row security, refusing unexpected digests or privileged runtime roles.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/projections.py",
+          "note": "An already-current schema checks Brain projection startup consistency before returning."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/schema.py",
+          "symbol": "install",
+          "note": "AST inventory and excerpts; ranges [[480, 552]]. Install and upgrade a verified schema-version chain with scoped runtime privileges and row security, refusing unexpected digests or privileged runtime roles."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[480, 552]]. Other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "7d85c72443b81d6b58994d7f9e5f84ae668a304bb547f828c8018505761d1f67",
+        "meaning_sha256": "5c7e6293058dfc3556b7978b69d3f1e37851806ac26968f922645a7923a3155f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/storage/service_launch.py",
+      "kind": "module",
+      "lifecycle": "Native ordinary-Mission dispatch.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Select admissible native placement, wait on Program dependencies and bind each ordinary local/remote launch to current capacity and workflow fencing.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/program_candidates.py",
+          "note": "Uses delivered dependency candidate heads before admitting a Program child launch."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/service_launch.py",
+          "symbol": "start",
+          "note": "AST inventory and excerpts; ranges [[303, 359]]. Select admissible native placement, wait on Program dependencies and bind each ordinary local/remote launch to current capacity and workflow fencing."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[303, 359]]. Other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "65ed25b371c49dbc89d62de6e87a8d4e9671072708399d81bef5f882a7d16bde",
+        "meaning_sha256": "4682956090226262e54c4451def376bf2387c50f37ee79b13436c3302cbba345",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/system_health.py",
+      "kind": "module",
+      "lifecycle": "System-health paging and evidence retention.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Page or withdraw episode-scoped operator attention and retain technical product/repair and process-log evidence during health sweeps.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/log_signals.py",
+          "note": "The health sweep retains process-log signal Events while watchdog paging remains separate."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/system_health.py",
+          "symbol": "page_condition; SystemHealthPager.sweep",
+          "note": "AST inventory and excerpts; ranges [[714, 742], [888, 910]]. Page or withdraw episode-scoped operator attention and retain technical product/repair and process-log evidence during health sweeps."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[714, 742], [888, 910]]. Other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "04b4dafb5f8503891831897fb2d941a6b64d982cec3d9d40d9df5e5e68e5de34",
+        "meaning_sha256": "c40e791c2762ff1b74f8b27753868cf13cf46fddcede2a219716c2dd1f41ebd1",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/test_impact.py",
+      "kind": "module",
+      "lifecycle": "Candidate and release verification selection.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Close bounded changed-symbol proof gaps, execute the assembled verification plan through its supplied runner and map explicit file obligations to focused checks.",
+      "supporting_features": [
+        "FEAT-010"
+      ],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/repository_index.py",
+          "note": "Builds a base/head-bound static reference projection for changed callable names."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/manifest.py",
+          "note": "Builds the committed change manifest for release planning."
+        },
+        {
+          "type": "reads",
+          "path": "tests/gate_manifest.json",
+          "note": "Reads registered/hermetic modules from candidate Git history and disposable command proofs from the selected root."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/architecture_contract.py",
+          "note": "Loads canonical module maps; uses their focused_test_modules declarations."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/repository_index.py",
+          "note": "Indexes callable changes, references and import provenance."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/verification_preflight.py",
+          "note": "Hazard inventory vetoes otherwise allowlisted contained additions and contributes repository gate obligations."
+        },
+        {
+          "type": "reads",
+          "path": "agentos/release_checks.py",
+          "note": "Uses trusted support/safety checks and protected-path rules; candidate support additions cannot replace existing trusted mappings."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/candidate_pipeline.py",
+          "note": "Executes authored and selected commands on one manifest binding."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/spec_gate.py",
+          "note": "Uses declared_focus and repository_gates for planning mechanics."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/change_requirements.py",
+          "note": "Attaches a bounded committed-tree maintenance observation without changing selected proof or blocking decisions."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_change_requirements.py",
+          "note": "Temporary Git histories and release-plan transport verify unchanged gate behavior and advisory requirements."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/test_impact.py",
+          "symbol": "plan_test_impact; run_verification_commands; file_obligations",
+          "note": "AST inventory and excerpts; ranges [[159, 214], [383, 414], [1243, 1251]]. Close bounded changed-symbol proof gaps, execute the assembled verification plan through its supplied runner and map explicit file obligations to focused checks."
+        },
+        {
+          "path": "agentos/test_impact.py",
+          "symbol": "plan_test_impact",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/test_impact.py",
+          "symbol": "execute_impacted_verification",
+          "note": "Executes the selected commands through a supplied verifier; selection alone is not proof."
+        },
+        {
+          "path": "agentos/test_impact.py",
+          "symbol": "plan_release_impact",
+          "note": "Selects focused release obligations while preserving trusted declaration floors."
+        },
+        {
+          "path": "tests/test_test_impact.py",
+          "symbol": "ChangedSymbolTestImpactTest",
+          "note": "Changed-symbol selection, hermetic deferral, bounded fanout and binding precision. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tests/test_gate_scope_declarations.py",
+          "symbol": "ProtectedDeclarationScopeTest",
+          "note": "Candidate/trusted declaration boundaries and disposable command additions. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/candidate_pipeline.py",
+          "symbol": "module declarations",
+          "note": "Executes authored and selected commands on one manifest binding."
+        },
+        {
+          "path": "agentos/architecture_modules.json",
+          "symbol": "modules[path='agentos/test_impact.py']",
+          "note": "Canonical purpose, domain owner and focused proof references, bound by the resolved meaning digest rather than the whole registry."
+        },
+        {
+          "path": "agentos/change_requirements.py",
+          "symbol": "observe",
+          "note": "Reads explicit base/head trees and preserves base metadata and unaffected evidence in direct advisory requirements."
+        },
+        {
+          "path": "tests/test_change_requirements.py",
+          "symbol": "ChangeRequirementsIntegrationTest",
+          "note": "Fixture-backed planner and CLI transport proof; this reference itself does not execute tests."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[159, 214], [383, 414], [1243, 1251]]. Other bodies were not read line by line.",
+        "Static imports and symbol references are bounded heuristics, not a complete semantic dependency graph.",
+        "The file contains execution helpers as well as selectors; do not call it from the read-only file lookup.",
+        "Candidate and release paths intentionally use different declaration roots and trust rules.",
+        "A named selected/deferred check is not evidence that it ran or passed."
+      ],
+      "review": {
+        "content_sha256": "c37ad20ec2256fdda3b74a7d9c9a99d9f9994839ba1f80ca578f06473a987100",
+        "meaning_sha256": "80bb6189babee3447d83363f0877d0e7f07da04fd6165a52f1c0463e7048f1d7",
+        "evidence_sha256": {
+          "agentos/candidate_pipeline.py": "8d863ca81945dc0cfb7e700348b35cc838a275f573377e2841d9bd89ef9753a7",
+          "agentos/change_requirements.py": "e889f99f8c7b445f7e7328065b7680558e739e3a01cf349b7042805083fa7162",
+          "tests/test_change_requirements.py": "93e489350bbdee79825291ea1faf9d540b4f2d48864125b58b0b50f4d5a6e5e9",
+          "tests/test_gate_scope_declarations.py": "7613858f74c3c39e633a21bc9f0f6ae588b649f000dec32161e816bc7a0dd1b7",
+          "tests/test_test_impact.py": "44b5ce3cf664d0a5ba27cf64f451fae325828c386037127da399858c22e1db73"
+        }
+      }
+    },
+    {
+      "path": "agentos/web/app.js",
+      "kind": "asset",
+      "lifecycle": "Browser cockpit controller.",
+      "meaning_source": "catalog",
+      "purpose": "Drive the browser operations cockpit for Missions, Decisions, planning jobs, provenance, diagnostics and Brain roles.",
+      "owner": "product",
+      "proofs": [
+        "test_panel_parity"
+      ],
+      "supporting_role": "Preserve paginated Mission state through refresh failures and connect commands and deep links to existing API facts.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/brain.js",
+          "note": "Calls BrainDashboardUI for role markup and message semantics."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/app.js",
+          "symbol": "api; renderMissions; loadOlderMissions; renderDirector; followHash",
+          "note": "Function inventory and excerpts; ranges [[63, 101], [1201, 1242], [3370, 3392], [3640, 3689]]. Preserve paginated Mission state through refresh failures and connect commands and deep links to existing API facts."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering or tests.",
+        "Read scope: Function inventory and excerpts [[63, 101], [1201, 1242], [3370, 3392], [3640, 3689]]."
+      ],
+      "review": {
+        "content_sha256": "e35ea2232268a4b2faa00fc0323d064484f9067bca4f4520ad1bee27853a35bf",
+        "meaning_sha256": "74b054a1d91ef00faa9bf6058766478f93ee28b17c5fc4ff291a60d7823b8d71",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/brain.js",
+      "kind": "asset",
+      "lifecycle": "Browser Brain presentation.",
+      "meaning_source": "catalog",
+      "purpose": "Render Assistant and Operator dashboards and map Brain commands and follow-up modes to UI receipts.",
+      "owner": "product",
+      "proofs": [
+        "test_brain_product"
+      ],
+      "supporting_role": "Separate Assistant conversation from assignment progress, monitor coverage and owner goal actions; missing monitor audit renders unavailable.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/app.js",
+          "note": "Cockpit calls the role renderer and message helpers."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/brain.js",
+          "symbol": "BrainDashboardUI.renderRole; messageMode; sendReceipt",
+          "note": "full; ranges [[1, 246]]. Separate Assistant conversation from assignment progress, monitor coverage and owner goal actions; missing monitor audit renders unavailable."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering or tests.",
+        "Read scope: full [[1, 246]]."
+      ],
+      "review": {
+        "content_sha256": "ecf18ae50c2a3cc7037cb7ca4f4b979df595b0b2547d34f4330d69da46bdbf99",
+        "meaning_sha256": "9d40bc432634afeafe23e80f2a9c4aadf3dd6f555259698dd2188540f98d671a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/fonts/CommitMono-400.woff2",
+      "kind": "asset",
+      "lifecycle": "Vendored regular web font.",
+      "meaning_source": "catalog",
+      "purpose": "Provide the packaged Commit Mono regular browser font.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Supply the 400-weight face referenced by cockpit, settings and status styles without remote font requests.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/style.css",
+          "note": "400-weight @font-face maps directly to this file."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/fonts/CommitMono-400.woff2",
+          "symbol": "WOFF2 header: wOF2; OTTO; 47856 bytes; 11 tables",
+          "note": "Binary header and CSS consumer; ranges []. Supply the 400-weight face referenced by cockpit, settings and status styles without remote font requests."
+        },
+        {
+          "path": "agentos/web/style.css",
+          "symbol": "@font-face",
+          "note": "Read lines 1\u201314: exact file URL and corresponding font weight."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering or tests.",
+        "Read scope: Binary header and CSS consumer [].",
+        "No focused proof module is claimed for this exact asset.",
+        "Inspected header and consumers, not decoded glyph outlines or rendered appearance."
+      ],
+      "review": {
+        "content_sha256": "5d1a21c161613b8955b44c6c81aebd931d0c18d7b13f6070197f366724bce204",
+        "meaning_sha256": "a0d73e32b6431f7ba6648cdd6c8b9b7ea541980e47cc408281e6c08f51601def",
+        "evidence_sha256": {
+          "agentos/web/style.css": "d3eaaa30577b8ffd49233a5879477cb9c62dd9ebf2c481756e64b861da6321ec"
+        }
+      }
+    },
+    {
+      "path": "agentos/web/fonts/CommitMono-700.woff2",
+      "kind": "asset",
+      "lifecycle": "Vendored bold web font.",
+      "meaning_source": "catalog",
+      "purpose": "Provide the packaged Commit Mono bold browser font.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Supply the 700-weight face referenced by cockpit, settings and status styles without remote font requests.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/style.css",
+          "note": "700-weight @font-face maps directly to this file."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/fonts/CommitMono-700.woff2",
+          "symbol": "WOFF2 header: wOF2; OTTO; 47540 bytes; 11 tables",
+          "note": "Binary header and CSS consumer; ranges []. Supply the 700-weight face referenced by cockpit, settings and status styles without remote font requests."
+        },
+        {
+          "path": "agentos/web/style.css",
+          "symbol": "@font-face",
+          "note": "Read lines 1\u201314: exact file URL and corresponding font weight."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering or tests.",
+        "Read scope: Binary header and CSS consumer [].",
+        "No focused proof module is claimed for this exact asset.",
+        "Inspected header and consumers, not decoded glyph outlines or rendered appearance."
+      ],
+      "review": {
+        "content_sha256": "e3c0dde97d922988ac4e63f75245e749bb79587ff9a9066c82eb7d02166c2185",
+        "meaning_sha256": "cca5ac215754ffaf0c7c5035adc9720e63d054a924f018621656666eced2aa3f",
+        "evidence_sha256": {
+          "agentos/web/style.css": "d3eaaa30577b8ffd49233a5879477cb9c62dd9ebf2c481756e64b861da6321ec"
+        }
+      }
+    },
+    {
+      "path": "agentos/web/fonts/LICENSE-CommitMono.txt",
+      "kind": "reference",
+      "lifecycle": "Third-party font license notice.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the SIL Open Font License notice shipped with vendored browser Commit Mono fonts.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Keep the font distribution notice beside the packaged WOFF2 files; no legal compliance conclusion is claimed.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/fonts/CommitMono-400.woff2",
+          "note": "Notice is colocated with the browser font assets."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/fonts/LICENSE-CommitMono.txt",
+          "symbol": "SIL OPEN FONT LICENSE Version 1.1",
+          "note": "full; ranges [[1, 90]]. Keep the font distribution notice beside the packaged WOFF2 files; no legal compliance conclusion is claimed."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering or tests.",
+        "Read scope: full [[1, 90]].",
+        "No focused proof module is claimed for this exact asset."
+      ],
+      "review": {
+        "content_sha256": "2e2dc937707819086e7631d02e6183fbe52316a89da0a611d9b09d3be7d4bd72",
+        "meaning_sha256": "298b9a1a9aae467e46bb9533a999d64096179c4e9df9785260d01c0a9bc3c76e",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/web/governance-auth.css",
+      "kind": "asset",
+      "lifecycle": "Authentication page stylesheet.",
+      "meaning_source": "catalog",
+      "purpose": "Style the isolated passkey sign-in and recovery page across light, dark and narrow layouts.",
+      "owner": "product",
+      "proofs": [
+        "test_governance_http",
+        "test_product_smoke"
+      ],
+      "supporting_role": "Provide access forms, focus states, recovery-code lists, status/errors and reduced-motion behavior through the private auth asset routes.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/web/governance-auth.html",
+          "note": "Styles the isolated page through /auth/auth.css."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/governance-auth.css",
+          "symbol": "@font-face; .panel; .code-list; :focus-visible; media rules",
+          "note": "full; ranges [[1, 6]]. Provide access forms, focus states, recovery-code lists, status/errors and reduced-motion behavior through the private auth asset routes."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no browser rendering or tests.",
+        "Read scope: full [[1, 6]]."
+      ],
+      "review": {
+        "content_sha256": "d250f92c89b4fe61dc154a12f3ef82b76352b2325b16009f87c352de9e030fe6",
+        "meaning_sha256": "4d32d8bdb9b96f491a073e02d12d800a9a530ccd2a8ce659ac796c77bd8e0841",
+        "evidence_sha256": {}
+      }
+    }
+  ]
+}

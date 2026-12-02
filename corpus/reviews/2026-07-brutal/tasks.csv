@@ -1,0 +1,101 @@
+id,title,epic,priority,phase,status,dependencies,findings
+AOSV1-001,Adopt the canonical product positioning,E00,P0,0,proposed,,F01 F24 F25
+AOSV1-002,Write the formal Agent OS threat model,E00,P0,0,proposed,AOSV1-001,F05 F06 F07 F08 F09 F15 F26
+AOSV1-003,Create a precise security and integrity claim lexicon,E00,P0,0,proposed,AOSV1-002,F03 F05 F06 F07 F08 F15 F39
+AOSV1-004,Codify non-regression invariants,E00,P0,0,proposed,AOSV1-002,F02 F03 F04 F25
+AOSV1-005,Enforce the feature freeze and release-gate process,E00,P0,0,proposed,AOSV1-002 AOSV1-003 AOSV1-004,F38 F39
+AOSV1-006,Define the RuntimeProvider interface,E01,P0,1,proposed,AOSV1-002 AOSV1-004,F05 F17 F26
+AOSV1-007,Implement the first OCI sandbox runtime,E01,P0,1,proposed,AOSV1-006,F05 F09 F26 F34
+AOSV1-008,Implement explicit readable and writable mount policy,E01,P0,1,proposed,AOSV1-006 AOSV1-007,F05 F07 F26 F39
+AOSV1-009,Enforce default-deny network egress,E01,P0,1,proposed,AOSV1-006 AOSV1-007,F06 F26 F39
+AOSV1-010,Build the model API and secrets broker,E01,P0,1,proposed,AOSV1-008 AOSV1-009,F07 F17 F26
+AOSV1-011,Enforce non-root execution and resource quotas,E01,P0,1,proposed,AOSV1-007 AOSV1-008 AOSV1-009,F09 F26
+AOSV1-012,Bound logs and guarantee process-tree cleanup,E01,P0,1,proposed,AOSV1-007 AOSV1-011,F09 F26 F27
+AOSV1-013,Move verification into the isolated runtime,E01,P0,1,proposed,AOSV1-007 AOSV1-008 AOSV1-009 AOSV1-010 AOSV1-011 AOSV1-012,F09 F26 F39
+AOSV1-014,Define and enforce the Grok containment policy,E01,P0,1,proposed,AOSV1-006 AOSV1-007,F08 F17 F26
+AOSV1-015,Define and enforce the Hermes containment policy,E01,P0,1,proposed,AOSV1-006 AOSV1-007,F08 F17 F26
+AOSV1-016,Implement explicit trusted-host and isolated operating modes,E01,P0,1,proposed,AOSV1-002 AOSV1-003 AOSV1-006 AOSV1-007,F03 F05 F08 F39
+AOSV1-017,Create the runtime conformance and escape test suite,E01,P0,1,proposed,AOSV1-007 AOSV1-008 AOSV1-009 AOSV1-010 AOSV1-011 AOSV1-012 AOSV1-013 AOSV1-014 AOSV1-015 AOSV1-016,F05 F06 F07 F08 F09 F26 F39
+AOSV1-018,Define the engine capability manifest schema,E02,P0,1,proposed,AOSV1-003 AOSV1-006,F17 F18
+AOSV1-019,Add capability-based mission admission,E02,P0,1,proposed,AOSV1-018,F05 F17 F31
+AOSV1-020,Implement the ACP client foundation,E02,P0,1,proposed,AOSV1-018,F17 F18
+AOSV1-021,Add structured ACP integrations for primary engines,E02,P0,1,proposed,AOSV1-020,F18 F34
+AOSV1-022,Harden the legacy CLI fallback contract,E02,P0,1,proposed,AOSV1-018,F17 F18 F34
+AOSV1-023,Normalize structured run and permission events,E02,P0,1,proposed,AOSV1-020 AOSV1-021 AOSV1-022,F04 F17 F18 F33
+AOSV1-024,"Verify provider, model, auth, and reviewer independence",E02,P0,1,proposed,AOSV1-018 AOSV1-023,F17 F18 F25 F28
+AOSV1-025,Classify usage completeness and add adapter conformance diagnostics,E02,P0,1,proposed,AOSV1-017 AOSV1-018 AOSV1-021 AOSV1-022 AOSV1-023 AOSV1-024,F17 F19 F23 F35
+AOSV1-026,Define the legal mission transition table,E03,P0,1,proposed,AOSV1-004,F10 F27
+AOSV1-027,Implement the transactional workflow reducer,E03,P0,1,proposed,AOSV1-026,F10 F11 F27 F39
+AOSV1-028,Add mission ownership epochs and worker leases,E03,P0,1,proposed,AOSV1-027,F10 F11 F27
+AOSV1-029,"Make admission, lease acquisition, and run creation atomic",E03,P0,1,proposed,AOSV1-027 AOSV1-028,F11 F27
+AOSV1-030,Persist durable path leases and engine quotas,E03,P0,1,proposed,AOSV1-029,F11 F27
+AOSV1-031,Implement a durable transactional outbox,E03,P0,1,proposed,AOSV1-027,F12 F27
+AOSV1-032,Build restart-safe effect workers and persistent idempotency,E03,P0,1,proposed,AOSV1-031,F12 F27
+AOSV1-033,Rebuild startup reconciliation and pipeline recovery,E03,P0,1,proposed,AOSV1-027 AOSV1-028 AOSV1-030 AOSV1-031 AOSV1-032,F10 F11 F12 F27
+AOSV1-034,"Add concurrency, race, and crash-fuzz testing",E03,P0,1,proposed,AOSV1-029 AOSV1-030 AOSV1-031 AOSV1-032 AOSV1-033,F10 F11 F12 F27 F39
+AOSV1-035,Migrate mutable operational tables to rebuildable projections,E03,P0,1,proposed,AOSV1-027 AOSV1-033,F03 F10 F16 F27
+AOSV1-036,Decompose MissionService into explicit domains,E03,P0,1,proposed,AOSV1-026 AOSV1-027 AOSV1-029 AOSV1-031 AOSV1-033 AOSV1-035,F16 F27
+AOSV1-037,Generate a complete changed-file manifest,E04,P0,1,proposed,AOSV1-004 AOSV1-013,F13 F14 F28
+AOSV1-038,Hash file contents and handle binary/generated artifacts,E04,P0,1,proposed,AOSV1-037,F13 F28 F30
+AOSV1-039,Make Git inspection fail closed,E04,P0,1,proposed,AOSV1-037,F14 F28 F39
+AOSV1-040,Implement deterministic complete diff chunking,E04,P0,1,proposed,AOSV1-037 AOSV1-038 AOSV1-039,F13 F28
+AOSV1-041,Define file-anchored and chunk-anchored reviewer verdicts,E04,P0,1,proposed,AOSV1-040,F13 F28
+AOSV1-042,Aggregate complete review coverage before approval,E04,P0,1,proposed,AOSV1-040 AOSV1-041,F13 F28 F39
+AOSV1-043,Bind review receipts to exact evidence and identities,E04,P0,1,proposed,AOSV1-024 AOSV1-037 AOSV1-038 AOSV1-042,F02 F15 F25 F28 F30
+AOSV1-044,Add deterministic policy checks before model review,E04,P0,1,proposed,AOSV1-037 AOSV1-038,F05 F28 F31
+AOSV1-045,Attest the verification environment and command execution,E04,P0,1,proposed,AOSV1-013 AOSV1-037 AOSV1-038,F09 F28 F30
+AOSV1-046,Enforce reviewer tiers and fallback semantics at runtime,E04,P0,1,proposed,AOSV1-024 AOSV1-041 AOSV1-042 AOSV1-043,F17 F25 F28
+AOSV1-047,Build the complete-review operator experience,E04,P0,1,proposed,AOSV1-037 AOSV1-038 AOSV1-040 AOSV1-041 AOSV1-042 AOSV1-043 AOSV1-044 AOSV1-045 AOSV1-046,F04 F13 F25 F28
+AOSV1-048,Define the evaluation record and metric schema,E05,P1,2,proposed,AOSV1-004,F23 F29 F35
+AOSV1-049,Build a representative real-task corpus,E05,P1,2,proposed,AOSV1-048,F23 F29
+AOSV1-050,Add adversarial repository and planted-defect evaluations,E05,P1,2,proposed,AOSV1-048,F05 F09 F13 F14 F29 F39
+AOSV1-051,Run repeated stochastic trials,E05,P1,2,proposed,AOSV1-049 AOSV1-050,F23 F29 F35
+AOSV1-052,Establish direct-agent baselines and system ablations,E05,P1,2,proposed,AOSV1-051,F23 F24 F29
+AOSV1-053,Measure human attention and post-merge outcomes,E05,P1,2,proposed,AOSV1-048 AOSV1-049,F04 F23 F29
+AOSV1-054,"Standardize cost, latency, reliability, and policy metrics",E05,P1,2,proposed,AOSV1-025 AOSV1-048 AOSV1-051,F19 F23 F29 F35
+AOSV1-055,Create release thresholds and continuous evaluation CI,E05,P1,2,proposed,AOSV1-051 AOSV1-052 AOSV1-053 AOSV1-054,F23 F29 F38 F39
+AOSV1-056,Commit the complete artifact envelope,E06,P1,2,proposed,AOSV1-004,F15 F30
+AOSV1-057,Commit asserted edges and relationship metadata,E06,P1,2,proposed,AOSV1-056,F03 F15 F30
+AOSV1-058,Add Merkle checkpoints and a compatibility migration,E06,P1,2,proposed,AOSV1-056 AOSV1-057,F15 F30
+AOSV1-059,Sign and externally anchor checkpoints,E06,P1,2,proposed,AOSV1-058,F15 F30 F39
+AOSV1-060,Build the standalone evidence verifier,E06,P1,2,proposed,AOSV1-056 AOSV1-057 AOSV1-058 AOSV1-059,F15 F25 F30 F39
+AOSV1-061,Define evidence-pack v2 and stable schemas,E06,P1,2,proposed,AOSV1-056 AOSV1-057 AOSV1-060,F02 F15 F25 F30
+AOSV1-062,"Add selective disclosure, redaction, and secret scanning",E06,P1,2,proposed,AOSV1-061,F07 F15 F30
+AOSV1-063,Create provenance tampering tests and claims guidance,E06,P1,2,proposed,AOSV1-056 AOSV1-057 AOSV1-058 AOSV1-059 AOSV1-060 AOSV1-061 AOSV1-062,F03 F15 F30 F39
+AOSV1-064,Define the repository-owned policy schema,E07,P1,2,proposed,AOSV1-002 AOSV1-004,F17 F31
+AOSV1-065,"Implement policy loading, validation, and explanation",E07,P1,2,proposed,AOSV1-064,F17 F31
+AOSV1-066,Make repository policy authoritative over missions,E07,P1,2,proposed,AOSV1-065,F02 F05 F31
+AOSV1-067,Implement protected-path and evidence-based risk rules,E07,P1,2,proposed,AOSV1-064 AOSV1-065,F19 F31 F35
+AOSV1-068,Bind effective policy and exceptions into mission authority,E07,P1,2,proposed,AOSV1-064 AOSV1-065 AOSV1-066 AOSV1-067,F02 F25 F31
+AOSV1-069,Replace the static risk and routing shortcut safely,E07,P1,2,proposed,AOSV1-067,F19 F35
+AOSV1-070,Publish Agent OS evidence as a native GitHub check,E07,P1,2,proposed,AOSV1-031 AOSV1-032 AOSV1-043 AOSV1-060 AOSV1-061 AOSV1-068,F25 F30 F31
+AOSV1-071,"Add branch-protection, policy-lint, and approval integration",E07,P1,2,proposed,AOSV1-064 AOSV1-065 AOSV1-066 AOSV1-068 AOSV1-070,F31 F37
+AOSV1-072,Design parent intent and child-mission relationships within the taxonomy cap,E08,P2,3,proposed,AOSV1-004 AOSV1-026,F02 F03 F32
+AOSV1-073,Add the decomposition planner contract,E08,P2,3,proposed,AOSV1-072,F02 F32
+AOSV1-074,"Validate DAG dependencies, path conflicts, and integration assumptions",E08,P2,3,proposed,AOSV1-030 AOSV1-072 AOSV1-073,F11 F32
+AOSV1-075,"Implement child approval, DAG scheduling, and failure propagation",E08,P2,3,proposed,AOSV1-027 AOSV1-029 AOSV1-030 AOSV1-031 AOSV1-072 AOSV1-073 AOSV1-074,F27 F32
+AOSV1-076,Create the explicit integration mission,E08,P2,3,proposed,AOSV1-037 AOSV1-042 AOSV1-043 AOSV1-073 AOSV1-074 AOSV1-075,F25 F28 F32
+AOSV1-077,"Build DAG supervision, evidence, and evaluation",E08,P2,3,proposed,AOSV1-048 AOSV1-052 AOSV1-072 AOSV1-073 AOSV1-074 AOSV1-075 AOSV1-076,F23 F24 F29 F32
+AOSV1-078,Define the intervention artifact and command model,E09,P2,3,proposed,AOSV1-004 AOSV1-027 AOSV1-031,F03 F33
+AOSV1-079,"Implement pause, resume, terminate, and preserve-worktree controls",E09,P2,3,proposed,AOSV1-012 AOSV1-028 AOSV1-032 AOSV1-033 AOSV1-078,F27 F33
+AOSV1-080,Implement append-only steering and agent question answering,E09,P2,3,proposed,AOSV1-023 AOSV1-027 AOSV1-078,F02 F33
+AOSV1-081,Implement request-evidence and checkpoint controls,E09,P2,3,proposed,AOSV1-023 AOSV1-037 AOSV1-045 AOSV1-078,F04 F33
+AOSV1-082,"Implement fork, executor change, and reviewer escalation",E09,P2,3,proposed,AOSV1-019 AOSV1-024 AOSV1-028 AOSV1-043 AOSV1-046 AOSV1-078,F17 F33
+AOSV1-083,Build candidate-run comparison and selection,E09,P2,3,proposed,AOSV1-037 AOSV1-043 AOSV1-048 AOSV1-052 AOSV1-078 AOSV1-082,F23 F24 F29 F33
+AOSV1-084,"Upgrade attention, mobile parity, and intervention evidence",E09,P2,3,proposed,AOSV1-031 AOSV1-032 AOSV1-047 AOSV1-078 AOSV1-079 AOSV1-080 AOSV1-081 AOSV1-082 AOSV1-083,F04 F12 F33
+AOSV1-085,Remove personal-machine assumptions and define configuration layering,E10,P1,3,proposed,AOSV1-002,F34
+AOSV1-086,Support portable macOS and Linux isolated runtimes,E10,P1,3,proposed,AOSV1-006 AOSV1-007 AOSV1-008 AOSV1-009 AOSV1-085,F05 F26 F34
+AOSV1-087,Ship Homebrew and uvx installation paths,E10,P1,3,proposed,AOSV1-085 AOSV1-086,F34
+AOSV1-088,"Detect engines, versions, authentication, and capabilities on first run",E10,P1,3,proposed,AOSV1-018 AOSV1-021 AOSV1-022 AOSV1-024 AOSV1-025 AOSV1-085,F17 F18 F34
+AOSV1-089,Build a scratch-repository demo mission and sub-fifteen-minute onboarding,E10,P1,3,proposed,AOSV1-017 AOSV1-025 AOSV1-047 AOSV1-055 AOSV1-087 AOSV1-088,F25 F34
+AOSV1-090,"Make operating mode, telemetry, support, and doctor behavior explicit",E10,P1,3,proposed,AOSV1-003 AOSV1-016 AOSV1-017 AOSV1-025 AOSV1-085 AOSV1-088,F03 F05 F34 F39
+AOSV1-091,"Complete backup, restore, signed updates, release docs, and public-alpha gating",E10,P1,3,proposed,AOSV1-055 AOSV1-063 AOSV1-070 AOSV1-085 AOSV1-086 AOSV1-087 AOSV1-088 AOSV1-089 AOSV1-090,F30 F34 F38 F39
+AOSV1-092,Rename static routing and enforce hard mission budgets,E11,P2,4,proposed,AOSV1-025 AOSV1-054 AOSV1-069,F19 F23 F35
+AOSV1-093,Build calibrated outcome-driven routing,E11,P2,4,proposed,AOSV1-048 AOSV1-049 AOSV1-051 AOSV1-052 AOSV1-053 AOSV1-054 AOSV1-055 AOSV1-092,F19 F23 F29 F35
+AOSV1-094,"Upgrade memory into sourced, contradiction-aware organizational facts",E11,P2,4,proposed,AOSV1-048 AOSV1-055 AOSV1-063,F20 F29 F36
+AOSV1-095,Create the skill promotion pipeline from successful work,E11,P2,4,proposed,AOSV1-048 AOSV1-052 AOSV1-055 AOSV1-094,F21 F29 F36
+AOSV1-096,Separate artifact lineage impact from code and runtime blast radius,E11,P2,4,proposed,AOSV1-037 AOSV1-048 AOSV1-055 AOSV1-067,F22 F29 F36
+AOSV1-097,Separate operational telemetry from the outcome scoreboard,E11,P2,4,proposed,AOSV1-048 AOSV1-053 AOSV1-054 AOSV1-055,F23 F29 F35 F36
+AOSV1-098,"Add multi-user identity, RBAC, approval groups, and separation of duties",E12,P3,5,proposed,AOSV1-059 AOSV1-061 AOSV1-064 AOSV1-066 AOSV1-070 AOSV1-071,F30 F31 F37
+AOSV1-099,"Add remote runners, enterprise secrets, SSO, organization policy, and retention",E12,P3,5,proposed,AOSV1-010 AOSV1-017 AOSV1-059 AOSV1-064 AOSV1-071 AOSV1-098,F26 F30 F31 F37
+AOSV1-100,"Add enterprise audit export, quotas, high availability, and deployment operations",E12,P3,5,proposed,AOSV1-055 AOSV1-059 AOSV1-060 AOSV1-061 AOSV1-070 AOSV1-091 AOSV1-098 AOSV1-099,F23 F30 F37

@@ -1,0 +1,22 @@
+{
+  "id": "flow-vtm-protected-drift",
+  "kind": "flow",
+  "name": "Protected visual drift",
+  "band": "visual-memory-flows",
+  "order": -98,
+  "figma_node": "166:205",
+  "description": "Compare under a declared protocol, interrupt only for owner judgment, preserve both directions, and resume from a receipt.",
+  "variants": ["No interruption", "Needs you", "Stale", "Resolved"],
+  "surfaces": ["shared", "web", "mobile-web", "ios", "ipados", "push"],
+  "states": ["ready", "recovery"],
+  "steps": [
+    {"label": "Protected quality", "note": "Known Good reference", "tone": "proof"},
+    {"label": "New Version", "note": "Capture same context", "tone": "active"},
+    {"label": "Assess drift", "note": "Evidence and declared policy", "tone": "attention"},
+    {"label": "Needs you", "note": "Both directions preserved", "tone": "attention"},
+    {"label": "Compare", "note": "Open exact Canvas state", "tone": "active"},
+    {"label": "Decide", "note": "Keep, restore, correct", "tone": "attention"},
+    {"label": "Resume Build", "note": "Receipt recorded", "tone": "proof"}
+  ],
+  "related": ["protected-quality", "view-vtm-divergence"]
+}

@@ -1,0 +1,2357 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "a107f1d6af1a493eb01e59f67cd8278fd26aa1ca",
+  "scope_note": "Individual responsibilities of native Swift sources, contract and UI tests, registered binary assets, benchmark inputs, rewrite data and operating shell/image configuration. Source-purpose review is distinct from rendered, device, runtime and destructive-action proof.",
+  "records": [
+    {
+      "path": "apps/ios/.gitignore",
+      "kind": "data",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Exclude generated Xcode projects, build products, per-user Xcode state and DerivedData from the native app's tracked sources.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Exclude generated Xcode projects, build products, per-user Xcode state and DerivedData from the native app's tracked sources.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "apps/ios/.gitignore",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "d4abec37930047b51aa8497ccb345de1c7f4eee12bceebd0705bd5d499000098",
+        "meaning_sha256": "d99f597c17127fb312e46d8d69c7b6b5e4e4f3b8c09c5d5c399766e2e057a24c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS.entitlements",
+      "kind": "data",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Declare the development APNs entitlement used by the explicitly configured physical-device signing path.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Declare the development APNs entitlement used by the explicitly configured physical-device signing path.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS.entitlements",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "7bf8e813b39b5382f98ced7ed4953167133f1549202cfa1583ac9ec795151059",
+        "meaning_sha256": "fe04b6c7041c0c3919b20ff68b696f79a392bb71f673832ce8ae20a3bea671e6",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/API/APIClient.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Implement bearer-authenticated Agent and Product API transport, typed errors, deterministic request encoding, mutation idempotency and mission/event streaming for the native client.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines APIError, APIClient, Namespace, decoder, encoder, url, run, ErrorBody, describe, decode, get, getList, post, longPollEvents, missionStream, EmptyBody.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/API/APIClient.swift",
+          "symbol": "APIError; APIClient; Namespace; decoder; encoder; url; run; ErrorBody; describe; decode; get; getList; post; longPollEvents; missionStream; EmptyBody",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "d73d3d16fdb8d4668b461c4add3dff5e9c304605bdbe2f00bde6df90f555f05d",
+        "meaning_sha256": "53b5263f5bc47e5a9d9a79207a2e1c4dabd9493ff998f9bc45c5bc4c09bd7ddc",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/API/Keychain.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Read, replace and delete the native app's nonsynchronized bearer token in the device Keychain after first unlock.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines Keychain, readToken, writeToken, deleteToken.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/API/Keychain.swift",
+          "symbol": "Keychain; readToken; writeToken; deleteToken",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "8fa1b0e34304dd72c8817623d9b305145a5040624ffb68ebc4e04f7ca3824339",
+        "meaning_sha256": "a21f30f112f9762389e824795a5e82d45ef70c4b8695acde78d9506caff982d0",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/API/MutationKeys.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Persist one idempotency key per pending route/body intent so retries after ambiguous responses reuse the same server mutation identity.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines PendingMutationKeys, Entry, intent, key, resolve, isPending, load, save.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/API/MutationKeys.swift",
+          "symbol": "PendingMutationKeys; Entry; intent; key; resolve; isPending; load; save",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "8f35f68d8bafc7baf7897da0eaabe53e0bf05524e41f072a8c97375f746fc466",
+        "meaning_sha256": "8160b8f3a1f909a0512127b2a0d4dee8b99f743d793603c804e757511dc1925f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/App/AgentOSApp.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Compose native settings, application state, push registration and the root shell, and connect app lifecycle and incoming links to the store.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines AgentOSApp, RootShell.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/App/AgentOSApp.swift",
+          "symbol": "AgentOSApp; RootShell",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "d5d474f66ac7308ee027ca0f99ecde2cfe458d7f909f62e4feceefcf7805969f",
+        "meaning_sha256": "f9303e7f4d4eb37e5403ddf3b8d69c7fcfc81de13ede74adba9f2875ee6d651a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/App/RootTabView.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Present the native Work, Builds and Library tabs, route incoming decisions to Builds and show connection settings when first-run configuration is missing.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines AppTab, RootTabView.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/App/RootTabView.swift",
+          "symbol": "AppTab; RootTabView",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "e7c6ebd48c804ed90b58f3d76ebd98a71d5a9ccb8242c460745e073f9149b698",
+        "meaning_sha256": "f4f90ea4f88504b49453d870a103884f9117e78505e2be1b4f3e4d8c8eb7e0b1",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Assets.xcassets/AppIcon.appiconset/AppIcon1024.png",
+      "kind": "asset",
+      "lifecycle": "generated source",
+      "meaning_source": "catalog",
+      "purpose": "Supply the generated 1024-pixel application icon referenced by the iOS AppIcon asset set.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Supply the generated 1024-pixel application icon referenced by the iOS AppIcon asset set.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "used_by",
+          "path": "apps/ios/AgentOS/Assets.xcassets/AppIcon.appiconset/Contents.json",
+          "note": "This checked-in declaration registers the asset in the native bundle."
+        },
+        {
+          "type": "generated_by",
+          "path": "tools/gen_ios_icon.py",
+          "note": "Icon generation or font redistribution provenance remains attached to the asset."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Assets.xcassets/AppIcon.appiconset/AppIcon1024.png",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review.",
+        "Asset format/header and bundle registration were inspected; this record is not a new visual-design or font-rendering acceptance receipt."
+      ],
+      "review": {
+        "content_sha256": "1fc254aeca13654f2e8fffe93a60d70f3f7f1bbd3ed65c3d406ffff67c93ef87",
+        "meaning_sha256": "08b4ae273241e35de9a43510925a9241a4ae390ff999990193b2a04689d0eb44",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "kind": "data",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Bind AppIcon1024.png to the universal iOS 1024x1024 app-icon slot in the Xcode asset catalog.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Bind AppIcon1024.png to the universal iOS 1024x1024 app-icon slot in the Xcode asset catalog.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Assets.xcassets/AppIcon.appiconset/Contents.json",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "130c54fe4f4a91cd260df3618aa2411a5460e9b771be9375377a38717429cd62",
+        "meaning_sha256": "975ba1e32eaca081636377ada68219929fbdf69a0cbf829142d7d9911d0b6e54",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Assets.xcassets/Contents.json",
+      "kind": "data",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Declare the Xcode asset-catalog container metadata for the native app's asset set.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Declare the Xcode asset-catalog container metadata for the native app's asset set.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Assets.xcassets/Contents.json",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b",
+        "meaning_sha256": "102d86bab973a5dccb5048f8017d0d8303a241270508c078e4f8073aed0e0121",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Info.plist",
+      "kind": "data",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Supply native bundle metadata, the agentos URL scheme, bundled fonts, local-network transport policy, iPad orientations and build-resolved APNs settings.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Supply native bundle metadata, the agentos URL scheme, bundled fonts, local-network transport policy, iPad orientations and build-resolved APNs settings.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Info.plist",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "11938d46bc16e6be1652016c13db5c2c03f683289d231066bbe384d3d38cc4f6",
+        "meaning_sha256": "997e92b2a3078e638ea76d954c0c091fe14e606640bc2d41558c99b6b3d558a6",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Models/Format.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Format repository identities, dates, labels, token and currency amounts and shortened identifiers for native presentation, including repository-choice normalization.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines Format, shorteningULIDs, repoName, indexRepositorySlugs, repositoryChoices, digestShort, parseISO, timeHM, dateTime, knowledgeSourceType, creator, humanLabel, relative, tok, trimmed, usd.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Models/Format.swift",
+          "symbol": "Format; shorteningULIDs; repoName; indexRepositorySlugs; repositoryChoices; digestShort; parseISO; timeHM; dateTime; knowledgeSourceType; creator; humanLabel; relative; tok; trimmed; usd; RepositorySlugIndex; slug; replace; RepositoryChoice",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "3cfd88738a57b381f5a5fde631646afde1925fe682f84e067029ba21a18c5f08",
+        "meaning_sha256": "ff56d34f6a969203017a76a275e85760ea69cdabc8783a65bbc64f25904ff59c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Models/Models.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Define Sendable Codable Agent API, mission, decision, Brain, event, notification and deep-link models, including tolerant payload handling and pagination merging.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines JSONValue, encode, LossyArray, PolicyEntry, CodingKeys, BrainGoal, BrainEntry, BrainBranch, BrainThread, BrainRoleThread, BrainPreviousHistory, Repository, MissionLimits, ExecutionRole, EngineMix, parseEngineMix.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Models/Models.swift",
+          "symbol": "JSONValue; encode; LossyArray; PolicyEntry; CodingKeys; BrainGoal; BrainEntry; BrainBranch; BrainThread; BrainRoleThread; BrainPreviousHistory; Repository; MissionLimits; ExecutionRole; EngineMix; parseEngineMix; EngineMixOptions; MissionPayload; commandLines; EvidenceSkipSummary; VerificationEvidenceState; EvidenceSummary; NodeReference; Admission",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "b1feaa25dd089e04adfe47aed74e9fe0605a7c0c019b52c474ef8c1cb0a53765",
+        "meaning_sha256": "08569e22ef7c749e851ab2c011e08ad82804d694e411ba5324c7366c62239ab5",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Models/ProductModels.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Define the typed Product API request and response contracts for Work, Canvas, Builds, intent/proof traces, recovery, knowledge and visual Library content.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines ProductRepository, ProductWorkPage, ProductCursorPagination, ProductWorkCreateBody, ProductWork, ProductWorkDetail, ProductWorkSourceRef, ProductWorkSuggestion, ProductAcceptedSuggestion, ProductWorkSuggestionBody, ProductWorkSuggestionAcceptance, ProductWorkHandoff, ProductWorkHandleBody, ProductWorkHandleResponse, ProductWorkRevision, ProductWorkContent.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Models/ProductModels.swift",
+          "symbol": "ProductRepository; ProductWorkPage; ProductCursorPagination; ProductWorkCreateBody; ProductWork; ProductWorkDetail; ProductWorkSourceRef; ProductWorkSuggestion; ProductAcceptedSuggestion; ProductWorkSuggestionBody; ProductWorkSuggestionAcceptance; ProductWorkHandoff; ProductWorkHandleBody; ProductWorkHandleResponse; ProductWorkRevision; ProductWorkContent; ProductCanvasChanges; ProductWorkSection; ProductWorkCanvas; ProductWorkCanvasItem; ProductWorkRevisionContent; ProductWorkRevisionBody; ProductRelatedBuild; ProductBuildPage",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "1933046b0600aefdbd27153ea68fa08815554e629104cacd389e4db281738241",
+        "meaning_sha256": "021e110fabea724193e3653ce008c203ad5cbdb71baa0ce171f7276a1a7074f2",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Push/PushRegistration.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Register eligible native devices for APNs when enabled by bundle configuration, retain registration state and route notification actions to exact deep links without answering decisions.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines PushDeviceRequest, PushDeviceResponse, PushRegistration, configure, userNotificationCenter, userNotificationCenter, application, application, stableDeviceID.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Push/PushRegistration.swift",
+          "symbol": "PushDeviceRequest; PushDeviceResponse; PushRegistration; configure; userNotificationCenter; userNotificationCenter; application; application; stableDeviceID",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review.",
+        "The checked-in signing configuration enables APNs; historical off-by-default prose needs reconciliation. No signing, entitlement or provider setting was changed by this record."
+      ],
+      "review": {
+        "content_sha256": "c925706fffd40f395677d6437d0740330729b87c832262a67c160da52cc54c9f",
+        "meaning_sha256": "5ad80b25cad4d4c3e4dfc1386f84e2b1e584e52c17a1ac52c0b191031155bbde",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Resources/Fonts/CommitMonoV142-400Regular.otf",
+      "kind": "asset",
+      "lifecycle": "retained asset or fixture",
+      "meaning_source": "catalog",
+      "purpose": "Bundle the regular Commit Mono font resolved by AppFont and registered through the native Info.plist font list.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Bundle the regular Commit Mono font resolved by AppFont and registered through the native Info.plist font list.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "used_by",
+          "path": "apps/ios/AgentOS/Info.plist",
+          "note": "This checked-in declaration registers the asset in the native bundle."
+        },
+        {
+          "type": "documented_by",
+          "path": "apps/ios/AgentOS/Resources/Fonts/LICENSE.txt",
+          "note": "Icon generation or font redistribution provenance remains attached to the asset."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Resources/Fonts/CommitMonoV142-400Regular.otf",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review.",
+        "Asset format/header and bundle registration were inspected; this record is not a new visual-design or font-rendering acceptance receipt."
+      ],
+      "review": {
+        "content_sha256": "0283fa3bbdb5cb2cb695946a60ea4aa2a0ceb872079304fe548188ab82ee58b2",
+        "meaning_sha256": "122c1784ba2f00916ccd37454b8886f4ccd74072e207633d5d689de1215927d6",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Resources/Fonts/CommitMonoV142-700Regular.otf",
+      "kind": "asset",
+      "lifecycle": "retained asset or fixture",
+      "meaning_source": "catalog",
+      "purpose": "Bundle the bold Commit Mono font resolved by AppFont and registered through the native Info.plist font list.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Bundle the bold Commit Mono font resolved by AppFont and registered through the native Info.plist font list.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "used_by",
+          "path": "apps/ios/AgentOS/Info.plist",
+          "note": "This checked-in declaration registers the asset in the native bundle."
+        },
+        {
+          "type": "documented_by",
+          "path": "apps/ios/AgentOS/Resources/Fonts/LICENSE.txt",
+          "note": "Icon generation or font redistribution provenance remains attached to the asset."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Resources/Fonts/CommitMonoV142-700Regular.otf",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review.",
+        "Asset format/header and bundle registration were inspected; this record is not a new visual-design or font-rendering acceptance receipt."
+      ],
+      "review": {
+        "content_sha256": "3450c73e1119cd712d7968adb066394afe2fec6dfa4649cf613d889b10f0a3cc",
+        "meaning_sha256": "d00a8b320da5709f02cc955f5fd76bc8528411801d529f915f448de48c5a0132",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Resources/Fonts/LICENSE.txt",
+      "kind": "reference",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Retain the SIL Open Font License notice that accompanies the bundled native Commit Mono font files.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Retain the SIL Open Font License notice that accompanies the bundled native Commit Mono font files.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Resources/Fonts/LICENSE.txt",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "2e2dc937707819086e7631d02e6183fbe52316a89da0a611d9b09d3be7d4bd72",
+        "meaning_sha256": "a78465b81b50299b7793aad9b74aee973a951713360559847a40048ecef36b95",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Screens/BacklogView.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Present the operator's queued Ideas with repository/engine choices, creation, planning, retirement and feedback that preserves list context.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines BacklogView, enginePicker, backlogRow, ideaDetail, meta, repositoryLabel, adoptDefaultRepo, adoptFocusedRepo, submit, plan, retireSelectedIdea, showListNote, receiptLabel.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Screens/BacklogView.swift",
+          "symbol": "BacklogView; enginePicker; backlogRow; ideaDetail; meta; repositoryLabel; adoptDefaultRepo; adoptFocusedRepo; submit; plan; retireSelectedIdea; showListNote; receiptLabel",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "bbdf2f58557787f54eaa403e9b6aed858ff7d6286df15fac059aa5c835827dc4",
+        "meaning_sha256": "533cdef58324a21260eb5e8777fa5396eca86cdcbd325ba36e9ef8473ac56cce",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Screens/BrainView.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Present separate Assistant and Operator Brain conversations, assignment and Goal actions, repository switching, branching and linked owner decisions.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines BrainView, Role, setReceipt, showSpeaker, canBranch, openDecision, relativeDate, send, sendAccessible, saveGoal, updateGoal, refresh, BrainTurnRow.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Screens/BrainView.swift",
+          "symbol": "BrainView; Role; setReceipt; showSpeaker; canBranch; openDecision; relativeDate; send; sendAccessible; saveGoal; updateGoal; refresh; BrainTurnRow",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "b070e226200ffb79c869f329ba8ae37f63ac8d73cd7e14a75232491dac818684",
+        "meaning_sha256": "b51ccbca04aefb004b75af5ed951046ff84c518bc3afe998f3d847328773368c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Implement native Work, Canvas, Builds, intent/proof and recovery views, Library details and operator navigation, including revision-bound editing, suggestions and explicit result confirmation.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines BuildListScope, createProductWork, reviseProductCanvas, reviseProductNote, acceptProductSuggestion, undoProductSuggestion, handleProductWork, ProductLoad, productErrorMessage, ProductFailureView, ConsumerWorkView, load, loadOlderWork, filtered, open, ProductWorkCreateView.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+          "symbol": "BuildListScope; createProductWork; reviseProductCanvas; reviseProductNote; acceptProductSuggestion; undoProductSuggestion; handleProductWork; ProductLoad; productErrorMessage; ProductFailureView; ConsumerWorkView; load; loadOlderWork; filtered; open; ProductWorkCreateView; chooseDefaultRepository; resetRetryIdentity; save; ProductWorkDetailView; detail; noteDetail; noteComposer; noteStatus",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "2c9cc910d949d12430b1e120b34de7641df7b1353e7f21863367cb3917fa1d82",
+        "meaning_sha256": "1eed2eb087b295889e1e01d550630e2630c12646b9a04e02e91b526a716ac776",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Screens/DecisionCardView.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Render owner decision scope, evidence, costs and supported choices, and submit the selected answer through the native store with recoverable feedback.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines DecisionCardView, OverridePrompt, packTable, touchesLine, boundsLine, roleLine, oracleDisclosure, prLink, openMissionOrDecisionDetail, actionButtons, displayTitle, verb, submit.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Screens/DecisionCardView.swift",
+          "symbol": "DecisionCardView; OverridePrompt; packTable; touchesLine; boundsLine; roleLine; oracleDisclosure; prLink; openMissionOrDecisionDetail; actionButtons; displayTitle; verb; submit",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "fe7bbfbc52c10fec41e36ec0cdefd126ab70eaf6fd31ba202ae058782d7f4d80",
+        "meaning_sha256": "e169423f2a1fc7a951f3cfdac67b28910b2eaa2b76d490206f33cc6e3e28887a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Screens/HistoryView.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Display terminal Mission history and navigate to inspected Mission details while leaving unsettled draft-ready work in the attention flow.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines HistoryView, row, meta.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Screens/HistoryView.swift",
+          "symbol": "HistoryView; row; meta",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "b8f830da281e8ff1ef5e87e99d14eabc5a19dd842d15c83fc685ba2a2fc641eb",
+        "meaning_sha256": "e360256759135bf17e03c23a65afa2dd7efb7ed8ffaf48d80df5e4f176eac2d9",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Screens/MissionDetailView.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Display a Mission's fields, evidence, outcome, recovery options and event stream, exposing state-appropriate actions through the native store.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines MissionDetailView, failedState, content, header, story, fieldTable, outcomeReceipt, reviewLine, repoLine, copyableRow, engineLine, preflightList, hasActions, actionsRow, evidencePresentation, waitingDecision.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Screens/MissionDetailView.swift",
+          "symbol": "MissionDetailView; failedState; content; header; story; fieldTable; outcomeReceipt; reviewLine; repoLine; copyableRow; engineLine; preflightList; hasActions; actionsRow; evidencePresentation; waitingDecision; draftURL; recoveryAction; approve; run; handle; logSection; eventRow; eventTime",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "69b935a8436fabc8c71cc1fa8924785bb3d2d3e6ab71dc0c205ff10d08c46372",
+        "meaning_sha256": "36c24eb2e0d56b1c0663c0e9770c1108a1f2e687f61f80862325fad15608f99e",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Screens/SettingsView.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Manage native connection drafts, policy controls, Brain settings and repository linking, preserving save and error feedback until the user changes the draft.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines SettingsView, ConnectionField, Section, policySettings, policyRow, policyControl, controlLabel, policyOptionLabel, stringBinding, policyMinimum, policyMaximum, loadPolicyIfNeeded, resetPolicyFeedback, reloadPolicy, applyPolicy, policyLabel.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Screens/SettingsView.swift",
+          "symbol": "SettingsView; ConnectionField; Section; policySettings; policyRow; policyControl; controlLabel; policyOptionLabel; stringBinding; policyMinimum; policyMaximum; loadPolicyIfNeeded; resetPolicyFeedback; reloadPolicy; applyPolicy; policyLabel; policyHelp; loadGitHubRepositories; linkSelectedRepository; save; submitConnectionDraft; fieldLabel; field",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "4d78db7cb6d516f08b38d03b4d91a284961bed5b78742a1965743ec9c97a5d90",
+        "meaning_sha256": "9f43cf109268a1de8269a0773b4fe13cb67c25287d7e877753d8dd13138aafde",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Screens/WorkView.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Present the operator attention view of decisions, planning jobs and active Missions and consume incoming object links inside operator navigation.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines WorkView, brainToken, brainModeLabel, brainReachabilityReason, consume, JobRow, handle, MissionRow.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Screens/WorkView.swift",
+          "symbol": "WorkView; brainToken; brainModeLabel; brainReachabilityReason; consume; JobRow; handle; MissionRow",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "5ffd70ed9dc730891a9e1538d320768f83e916d75d9f4ecd9065d4eb6b544114",
+        "meaning_sha256": "042442a257bb98163555ccedba7f6acc9a9a57be46a83e65037b9ca37bf83164",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Store/AppStore.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Own observable native Agent API state, scoped repository selection, refresh and event loops, typed Mission detail loading and explicit operator mutations with pending-intent handling.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines AppError, MissionDetailState, AppStore, BrainReachability, mission, missionDetail, missionRepositoryRoot, canonicalRepositoryIdentity, canonicalRepositoryRoot, repairRepositorySelection, repositoryRootForSubmission, becomeActive, resignActive, restart, refreshAll, fetchList.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Store/AppStore.swift",
+          "symbol": "AppError; MissionDetailState; AppStore; BrainReachability; mission; missionDetail; missionRepositoryRoot; canonicalRepositoryIdentity; canonicalRepositoryRoot; repairRepositorySelection; repositoryRootForSubmission; becomeActive; resignActive; restart; refreshAll; fetchList; fetchListResult; fetchRepositoryList; fetchMissionPage; loadMoreMissions; retryMissionPagination; focusRepository; pageErrorMessage; refreshMission",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "898e291fd4e8652aae77bdd6e4529955e8db199ea4b48026f3adc8961fc2fd33",
+        "meaning_sha256": "9e09d8d648b7d38f39e0ca475f5073c4a32e9e2f5ad4d89efb7e4c21f7a4a57f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Store/SettingsStore.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Retain the native server URL and Keychain-backed token, validate connection settings, construct clients and expose connection and push-registration state.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines SettingsStore, Connection, PushRegistrationStatus, validatedBaseURL, setToken, makeClient, testConnection, hint.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Store/SettingsStore.swift",
+          "symbol": "SettingsStore; Connection; PushRegistrationStatus; validatedBaseURL; setToken; makeClient; testConnection; hint",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "91332c9cc9346bd2888f410e68f6a4addb56973038897b92c396199c679db5d7",
+        "meaning_sha256": "815038f49db30d761be0575ab6e13a02e1141a8282e0e398ac5b91b784503672",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Theme/Components.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Provide reusable native status tokens, reference chips, evidence rows, cards, action buttons, errors and empty-state components using the shared theme vocabulary.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines R, StateStyle, ColorRole, stateStyle, StatusToken, Style, StateGlyphText, NodeReferenceChip, PackRow, PackTextRow, CardView, ActionButton, Verb, ErrorBanner, EmptyStateRow, SectionHeader.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Theme/Components.swift",
+          "symbol": "R; StateStyle; ColorRole; stateStyle; StatusToken; Style; StateGlyphText; NodeReferenceChip; PackRow; PackTextRow; CardView; ActionButton; Verb; ErrorBanner; EmptyStateRow; SectionHeader",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "5a638025bbb844381cedf628349e3053c60bf9df0663f8b471abd104415fe822",
+        "meaning_sha256": "58edb03bab56b21928b8a0f9ddc1b743bfecdd509a92598f7a869a23f5572e36",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Theme/Fonts.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Resolve regular and bold Commit Mono with the sanctioned monospaced fallback and expose the font-load fallback state to native presentation.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines AppFont, ui, swiftUI.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Theme/Fonts.swift",
+          "symbol": "AppFont; ui; swiftUI",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "04fbc4b3c4db332a6ca8cd252d19c7d18d76bb925b3f8932f6da44c5c32749e1",
+        "meaning_sha256": "34b8e979a1d415c620179d3f374d990fc6c590ae524f6a51f65084b87422c345",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Theme/Grid.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Compute the native character-cell and row spacing grid from scaled font metrics and expose it through the SwiftUI environment.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines DSGrid.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Theme/Grid.swift",
+          "symbol": "DSGrid",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "d5537b699076b2fbe002e194b1772ed274acd6878df2a9910e11bc13c21f8e29",
+        "meaning_sha256": "04c9009524fb7fa81f603cb68602a122a6c00cd6a3fda39a4e187c0952b6d7cc",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Theme/GridModifiers.swift",
+      "kind": "module",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Apply shared grid-based padding, row sizing and hairline dividers to native views through reusable SwiftUI modifiers.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines GridPad, body, RowFrame, body, gridPad, rowFrame, HairlineDivider.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Theme/GridModifiers.swift",
+          "symbol": "GridPad; body; RowFrame; body; gridPad; rowFrame; HairlineDivider",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "65c4b78d11c43802da49578976bd6a53dbc83c6a97c89ecb164deca636e16fe7",
+        "meaning_sha256": "c6dc9f94670a470c89953c9a3178ee3659f86925f9e539579bef1547f4d0b54a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOS/Theme/Tokens.swift",
+      "kind": "module",
+      "lifecycle": "generated source",
+      "meaning_source": "catalog",
+      "purpose": "Contain generated native color, grid and typography tokens derived from the named iOS tables in the design-system authority.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines DS, dyn, DSType, Voice, Role.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        },
+        {
+          "type": "generated_by",
+          "path": "tools/gen_ios_tokens.py",
+          "note": "Generate this file from the named native design token tables rather than hand-editing it."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOS/Theme/Tokens.swift",
+          "symbol": "DS; dyn; DSType; Voice; Role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "df574f10e816b942093548e300207f2dbf90e17a46e6ba294a7713e5c0a8ee1c",
+        "meaning_sha256": "d6feb9ac5708a5550692f22f25e52878c9e0f02bdfb7bd31eb9c906452a894ce",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOSContractTests/ContractDecodeTests.swift",
+      "kind": "test",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Exercise real Swift wire models and transport behavior using valid and malformed fixtures, actor-isolated decoding, namespace routing, mutation-key retries, event cursors and repository labels.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines ContractURLProtocol, func, func, startLoading, stopLoading, makeSnakeCaseDecoder, ContractDecodeTests, fixtureData, assertKeyNotFound, testValidMissionsFixtureDecodesThroughMissionPage, testValidDecisionsFixtureDecodesThroughDecisionArray, testShapeBrokenMissionsFixtureFailsWithATypedDecodingError, testShapeBrokenDecisionsFixtureFailsWithATypedDecodingError, func, testDecisionArrayDecodesUnderBackgroundActorIsolation, testValidProductPageAndDetailFixturesDecode.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOSContractTests/ContractDecodeTests.swift",
+          "symbol": "ContractURLProtocol; func; func; startLoading; stopLoading; makeSnakeCaseDecoder; ContractDecodeTests; fixtureData; assertKeyNotFound; testValidMissionsFixtureDecodesThroughMissionPage; testValidDecisionsFixtureDecodesThroughDecisionArray; testShapeBrokenMissionsFixtureFailsWithATypedDecodingError; testShapeBrokenDecisionsFixtureFailsWithATypedDecodingError; func; testDecisionArrayDecodesUnderBackgroundActorIsolation; testValidProductPageAndDetailFixturesDecode; testValidLibraryAndVisualFixtureDecodes; testRequiredProductKeyFailureNamesTheWorkContract; testGetDefaultsToAgentAndSelectsProductNamespace; testErrorEnvelopeAndMalformedEnvelopeRemainTyped; testValidNotificationPayloadJSONDecodesThroughNotificationPayload; testShapeBrokenNotificationPayloadJSONFailsWithATypedDecodingError; makePendingKeys; makeClient",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "031e1f44605e1b6a0fd95a866183f4bed28f32a92e795ec5abd8897bcff07797",
+        "meaning_sha256": "436803976da4327e19862c626e0829c6006639b21421689c6f6bf844870df875",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOSContractTests/Fixtures/decisions_shape_broken.json",
+      "kind": "data",
+      "lifecycle": "retained asset or fixture",
+      "meaning_source": "catalog",
+      "purpose": "Retain a deliberately malformed decision response used to verify typed native decoding rejection rather than silent loss of required fields.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Retain a deliberately malformed decision response used to verify typed native decoding rejection rather than silent loss of required fields.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "tested_by",
+          "path": "apps/ios/AgentOSContractTests/ContractDecodeTests.swift",
+          "note": "The native decode suite consumes this exact valid or deliberately invalid fixture."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOSContractTests/Fixtures/decisions_shape_broken.json",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "45500dca0a9798038df4919da3af3b5c302071886e4300c2e78dcf47a5ca5630",
+        "meaning_sha256": "84d989275c743ceada2bb16e5768644c14ec5e6d3f2c095661527cbda6373a25",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOSContractTests/Fixtures/decisions_valid.json",
+      "kind": "data",
+      "lifecycle": "retained asset or fixture",
+      "meaning_source": "catalog",
+      "purpose": "Retain the versioned valid decision response consumed by native and cross-client response-contract tests.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Retain the versioned valid decision response consumed by native and cross-client response-contract tests.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "tested_by",
+          "path": "apps/ios/AgentOSContractTests/ContractDecodeTests.swift",
+          "note": "The native decode suite consumes this exact valid or deliberately invalid fixture."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOSContractTests/Fixtures/decisions_valid.json",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "19990e4e624924d905157eddb7629ea62d9327f7b26e354213aed63185ea65f1",
+        "meaning_sha256": "8c80efb5d2b5fb522df2fcfd7a7eae18a207dbe4577806fc96c92084cf19bf02",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOSContractTests/Fixtures/missions_shape_broken.json",
+      "kind": "data",
+      "lifecycle": "retained asset or fixture",
+      "meaning_source": "catalog",
+      "purpose": "Retain a deliberately malformed Mission collection response used to verify typed native decoding rejection.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Retain a deliberately malformed Mission collection response used to verify typed native decoding rejection.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "tested_by",
+          "path": "apps/ios/AgentOSContractTests/ContractDecodeTests.swift",
+          "note": "The native decode suite consumes this exact valid or deliberately invalid fixture."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOSContractTests/Fixtures/missions_shape_broken.json",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "5ba44007c469550f420738022403a7e36ec1c61d2c31cd85931a734fa0b17741",
+        "meaning_sha256": "ac4ed3d47585e28567b2a38ea1b71c4db12a06039bc31513bab66c887a653144",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOSContractTests/Fixtures/missions_valid.json",
+      "kind": "data",
+      "lifecycle": "retained asset or fixture",
+      "meaning_source": "catalog",
+      "purpose": "Retain the versioned valid Mission collection response, including pagination and integrity fields, consumed by native and cross-client contract tests.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Retain the versioned valid Mission collection response, including pagination and integrity fields, consumed by native and cross-client contract tests.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "tested_by",
+          "path": "apps/ios/AgentOSContractTests/ContractDecodeTests.swift",
+          "note": "The native decode suite consumes this exact valid or deliberately invalid fixture."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOSContractTests/Fixtures/missions_valid.json",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "387224aa16eed249b41e1ccaf9ffad28652418f1e1c84ca218793af4864f0f75",
+        "meaning_sha256": "cd582ed9490b89910ff244d66db0695c8c8a89db5672c79d2e7a509ef6a71592",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOSUITests/BacklogRetirementUITests.swift",
+      "kind": "test",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Exercise native Backlog cancellation, failed retirement and retry while retaining context, and capture fixture-backed screenshots.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines BacklogRetirementUITests, setUpWithError, testCancelFailureAndRetryPreserveContext, capture.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        },
+        {
+          "type": "uses",
+          "path": "tools/verify_work_browser.py",
+          "note": "The test source identifies the scripted native UI fixture; additional named fixture modules remain in the test itself."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOSUITests/BacklogRetirementUITests.swift",
+          "symbol": "BacklogRetirementUITests; setUpWithError; testCancelFailureAndRetryPreserveContext; capture",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "5e2582cba7605115126e53043c2ab9276980361522a9ec296282e515120f71b6",
+        "meaning_sha256": "2610ec809d28c4b4549180b08b664baeeeaeaa5297f553fdcd9e7d7513d35569",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOSUITests/BrainReachabilityUITests.swift",
+      "kind": "test",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Distinguish an unreachable Brain server from a reachable disabled Brain in the native interface and capture the corresponding fixture states.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines BrainReachabilityUITests, setUpWithError, testUnreachableServerIsNotReportedAsBrainOff, testFreshStatusReadsLive, launchApp, capture.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        },
+        {
+          "type": "uses",
+          "path": "tools/verify_work_browser.py",
+          "note": "The test source identifies the scripted native UI fixture; additional named fixture modules remain in the test itself."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOSUITests/BrainReachabilityUITests.swift",
+          "symbol": "BrainReachabilityUITests; setUpWithError; testUnreachableServerIsNotReportedAsBrainOff; testFreshStatusReadsLive; launchApp; capture",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "654a0b601c93e2a398782036813e433b3e6c471a7b93f692d9cfa9012298be82",
+        "meaning_sha256": "4976a4be8abcab1f566ddd67d955b0405e8eb3e0f813c5df63d1899717966999",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOSUITests/BrainRepositorySwitchUITests.swift",
+      "kind": "test",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Verify that a repository-switch reply changes native Brain context without dismissing the Brain screen.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines BrainRepositorySwitchUITests, setUpWithError, testRepositorySwitchKeepsBrainScreenUp, capture.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        },
+        {
+          "type": "uses",
+          "path": "tools/verify_work_browser.py",
+          "note": "The test source identifies the scripted native UI fixture; additional named fixture modules remain in the test itself."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOSUITests/BrainRepositorySwitchUITests.swift",
+          "symbol": "BrainRepositorySwitchUITests; setUpWithError; testRepositorySwitchKeepsBrainScreenUp; capture",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "ec63daae277bd2fd622fea1ca3e1e7347e38b8093f6cb9a08dfd6c18fe470ca9",
+        "meaning_sha256": "52dc19fa4c80050615252bf0ab5d417a6541778b9f0ac89f09be47b070072604",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOSUITests/BuildDecisionUITests.swift",
+      "kind": "test",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Exercise native Build decision disclosures, answer failure/retry, explicit quota-watchdog choices and accessible decision controls against scripted fixtures.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines BuildDecisionUITests, setUpWithError, testDisclosuresFailureRetryAndResultingBuildState, testQuotaWatchdogRequiresOneExplicitChoice, testDecisionReviewAtAccessibilitySizeKeepsChoicesReachable, launchApp, scrollTo, decisionRequests, json, capture.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        },
+        {
+          "type": "uses",
+          "path": "tools/verify_work_browser.py",
+          "note": "The test source identifies the scripted native UI fixture; additional named fixture modules remain in the test itself."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOSUITests/BuildDecisionUITests.swift",
+          "symbol": "BuildDecisionUITests; setUpWithError; testDisclosuresFailureRetryAndResultingBuildState; testQuotaWatchdogRequiresOneExplicitChoice; testDecisionReviewAtAccessibilitySizeKeepsChoicesReachable; launchApp; scrollTo; decisionRequests; json; capture",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "bbfb5c68a31e4405e5d737648306557242497ccc3b5fb2e4e568e38a206943a1",
+        "meaning_sha256": "d6b0a140ef5ae695b4238eaab18ab5fa5740c032e84f55d233cdaef0dbd7d34f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOSUITests/BuildRecoveryUITests.swift",
+      "kind": "test",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Exercise failed-Build recovery links and outcome disclosures at standard and accessibility text sizes.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines BuildRecoveryUITests, setUpWithError, testFailedBuildRecoveryOpensItsSourceWork, testFailedBuildRecoveryReflowsAtAccessibilitySize, testFailedBuildKeepsOutcomeDisclosureAtStandardSize, launchFailedBuild, capture.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        },
+        {
+          "type": "uses",
+          "path": "tools/verify_work_browser.py",
+          "note": "The test source identifies the scripted native UI fixture; additional named fixture modules remain in the test itself."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOSUITests/BuildRecoveryUITests.swift",
+          "symbol": "BuildRecoveryUITests; setUpWithError; testFailedBuildRecoveryOpensItsSourceWork; testFailedBuildRecoveryReflowsAtAccessibilitySize; testFailedBuildKeepsOutcomeDisclosureAtStandardSize; launchFailedBuild; capture",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "d3ef81a758e3429f625355f1f65eb2f9cca20a2c336097ff0ab4798366246d30",
+        "meaning_sha256": "dcfdd6314a6c41db50f095bb74c3c18735c2d8aaf6294467df822565bf470999",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOSUITests/CanvasInteractionUITests.swift",
+      "kind": "test",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Exercise native Canvas drag and keyboard movement, note persistence, landscape layout and revision comparison/undo with the named simulator fixtures.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines CanvasInteractionUITests, setUpWithError, testDragAndArrowKeyPersistWithReducedMotion, testCanvasNoteSurvivesSaveAndRelaunch, testLandscapeCanvasUsesTheNativeSplitWorkspace, testCompareAndUndoCanvasRevision, button, latestCanvasItem, capture.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        },
+        {
+          "type": "uses",
+          "path": "tools/verify_work_browser.py",
+          "note": "The test source identifies the scripted native UI fixture; additional named fixture modules remain in the test itself."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOSUITests/CanvasInteractionUITests.swift",
+          "symbol": "CanvasInteractionUITests; setUpWithError; testDragAndArrowKeyPersistWithReducedMotion; testCanvasNoteSurvivesSaveAndRelaunch; testLandscapeCanvasUsesTheNativeSplitWorkspace; testCompareAndUndoCanvasRevision; button; latestCanvasItem; capture",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "0bdca0b46ec4b786baebe8943f90adf125a2839cab9847cc86089b4e2c306114",
+        "meaning_sha256": "51ca2db83a68abbb374125e4f72b1880a3a51113c2f069ff76423c0e46813950",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOSUITests/DecisionDeepLinkUITests.swift",
+      "kind": "test",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Exercise cold, warm, foreground and stale-target decision deep links, verifying native navigation and review-sheet behavior.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines DecisionDeepLinkUITests, setUpWithError, testColdLaunchRoutesToOwningBuildDecisionSheet, testWarmArrivalDismissesSheetAndRoutesToSecondaryBuild, testForegroundWithoutArrivalPreservesNavigationStack, testStaleDecisionShowsNoLongerAvailableEmptyState, launchApp, assertReviewSheet, assertOpenDecision, json, capture.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        },
+        {
+          "type": "uses",
+          "path": "tools/verify_work_browser.py",
+          "note": "The test source identifies the scripted native UI fixture; additional named fixture modules remain in the test itself."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOSUITests/DecisionDeepLinkUITests.swift",
+          "symbol": "DecisionDeepLinkUITests; setUpWithError; testColdLaunchRoutesToOwningBuildDecisionSheet; testWarmArrivalDismissesSheetAndRoutesToSecondaryBuild; testForegroundWithoutArrivalPreservesNavigationStack; testStaleDecisionShowsNoLongerAvailableEmptyState; launchApp; assertReviewSheet; assertOpenDecision; json; capture",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "158d10d940e14922597423cbef1d291bf9499b7b9358eff6231e34438b637310",
+        "meaning_sha256": "a97935f246c85135a7e78a866c0fe84d724275d8975695bd75eb2aa527f05f10",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOSUITests/IntentTraceUITests.swift",
+      "kind": "test",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Exercise native pre-approval proof requirements, execution proof status, missing-review followups and result-confirmation failure/retry against the intent-trace fixture.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines IntentTraceUITests, testProofRequirementsBeforeApproval, testBrowserProofRequirementDuringExecution, testMissingReviewCreatesFollowupWithoutClaimingCompletion, testConfirmationFailureRetryAndRefreshedResult, capture.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        },
+        {
+          "type": "uses",
+          "path": "tools/verify_work_browser.py",
+          "note": "The test source identifies the scripted native UI fixture; additional named fixture modules remain in the test itself."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOSUITests/IntentTraceUITests.swift",
+          "symbol": "IntentTraceUITests; testProofRequirementsBeforeApproval; testBrowserProofRequirementDuringExecution; testMissingReviewCreatesFollowupWithoutClaimingCompletion; testConfirmationFailureRetryAndRefreshedResult; capture",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "e4f89e933d4ac25bb452c8171f792eecca11bd080565cfbe78000ff05029fdfc",
+        "meaning_sha256": "57d04a7cc24a34849943cee15a157b3aae92f121f4843d52ee9307361200c02b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOSUITests/RemainingNativeInteractionsUITests.swift",
+      "kind": "test",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Exercise native settings, project focus, Mission history, pagination, Library provenance, Brain decisions, Work handoff and attention behavior at standard and accessibility sizes.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines RemainingNativeInteractionsUITests, setUpWithError, testSettingsSaveStateTracksDraftWithoutExpiring, testAccessibilityProjectFocusDoesNotCollapseIntoToolbarOverflow, testHistoryMissionOpensInsideOperatorNavigation, testMissionDetailTimelineReflowsAtAccessibilitySize, testSettingsResetUsesServerDefaultAndRemovesResetAction, testNewIdeaCreationAndLongFormScrolling, testWorkAndBuildPaginationAppendOlderRows, testIntentTraceAtAccessibilitySize, testIntentTraceKeepsCompactRowsAtStandardSize, testLibrarySourceLinksOpenCanonicalWorkAndBuild, testLibraryVisualDetailAtAccessibilitySize, testLibraryKnowledgeDetailAtAccessibilitySize, testLibraryKnowledgeKeepsCompactProvenanceAtStandardSize, testBrainReviewDecisionStaysInsideOperatorNavigation.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        },
+        {
+          "type": "uses",
+          "path": "tools/verify_work_browser.py",
+          "note": "The test source identifies the scripted native UI fixture; additional named fixture modules remain in the test itself."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOSUITests/RemainingNativeInteractionsUITests.swift",
+          "symbol": "RemainingNativeInteractionsUITests; setUpWithError; testSettingsSaveStateTracksDraftWithoutExpiring; testAccessibilityProjectFocusDoesNotCollapseIntoToolbarOverflow; testHistoryMissionOpensInsideOperatorNavigation; testMissionDetailTimelineReflowsAtAccessibilitySize; testSettingsResetUsesServerDefaultAndRemovesResetAction; testNewIdeaCreationAndLongFormScrolling; testWorkAndBuildPaginationAppendOlderRows; testIntentTraceAtAccessibilitySize; testIntentTraceKeepsCompactRowsAtStandardSize; testLibrarySourceLinksOpenCanonicalWorkAndBuild; testLibraryVisualDetailAtAccessibilitySize; testLibraryKnowledgeDetailAtAccessibilitySize; testLibraryKnowledgeKeepsCompactProvenanceAtStandardSize; testBrainReviewDecisionStaysInsideOperatorNavigation; testBrainDashboardKeepsGoalActionsSecondary; testWorkHandoffStartsPlanningFromExactRevision; testWorkHandoffRemainsReachableAtAccessibilitySize; testWorkAttentionCardRendersPayloadAndControlRoutesToBuild; launchApp; ideaField; scrollTo; json",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "6e821d3e2d3bc51e57ff366b78a13e1d3a5dc3b15e29560176d1561ca7a9c1cf",
+        "meaning_sha256": "a6ecd93b1d36b6882f5531a9b475c2353f37d951e9e052b3677c3452ad944f6f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOSUITests/WorkCreationUITests.swift",
+      "kind": "test",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Exercise native Work creation validation, cancel, retry and shared projection, including preservation of drafts after authentication or offline failures.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines WorkCreationUITests, setUpWithError, testValidationCancelFailureRetryAndSharedProjection, testAuthenticationFailurePreservesDraft, testOfflineFailurePreservesDraft, launchApp, openNewWork, json, capture.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        },
+        {
+          "type": "uses",
+          "path": "tools/verify_work_browser.py",
+          "note": "The test source identifies the scripted native UI fixture; additional named fixture modules remain in the test itself."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOSUITests/WorkCreationUITests.swift",
+          "symbol": "WorkCreationUITests; setUpWithError; testValidationCancelFailureRetryAndSharedProjection; testAuthenticationFailurePreservesDraft; testOfflineFailurePreservesDraft; launchApp; openNewWork; json; capture",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "a2f1ff960be6d7304c4fe59cbd221891c3bd9ea013fd1e773f1ef1ef9388f206",
+        "meaning_sha256": "98f12a8178e263d9ee38e273babdac9c6a9aab0420c7ba7461da660d4bf12917",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOSUITests/WorkNoteEditingUITests.swift",
+      "kind": "test",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Exercise revision-bound Work note saving, relaunch persistence, conflict/read-only recovery and saving a draft before planning handoff.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines WorkNoteEditingUITests, setUpWithError, testDraftSurvivesRelaunchAndSavesExactRevision, testConflictKeepsDraftAndOffersReload, testReadOnlyFailureKeepsDraftWithoutRetrying, testHandleItSavesDraftBeforePlanning, launchApp, noteField, json, capture.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        },
+        {
+          "type": "uses",
+          "path": "tools/verify_work_browser.py",
+          "note": "The test source identifies the scripted native UI fixture; additional named fixture modules remain in the test itself."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOSUITests/WorkNoteEditingUITests.swift",
+          "symbol": "WorkNoteEditingUITests; setUpWithError; testDraftSurvivesRelaunchAndSavesExactRevision; testConflictKeepsDraftAndOffersReload; testReadOnlyFailureKeepsDraftWithoutRetrying; testHandleItSavesDraftBeforePlanning; launchApp; noteField; json; capture",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "d8315627f736e1863ff4c66f3c8e9aeb845b01404f1fd52753087778bc0855a4",
+        "meaning_sha256": "fd139a6e5074b9b1de22f1215dbd46a892297fb941506d41431d2819548b2424",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/AgentOSUITests/WorkSuggestionUITests.swift",
+      "kind": "test",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Exercise asking about, accepting and undoing Work suggestions with exact revisions, preserving drafts and refusing automatic repetition after conflict or read-only responses.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Defines WorkSuggestionUITests, setUpWithError, testAskAddsQuestionToUnsavedDraftWithoutUsingSuggestion, testUseAndUndoAppendExactNativeRevisions, testConflictStopsWithoutRepeatingAndOffersReload, testReadOnlyStopsWithoutOfferingRetry, launchApp, cleanupLocalDraft, revealButton, proofState, dismissKeyboard, capture.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "apps/ios/project.yml",
+          "note": "XcodeGen source membership and target configuration define how this native source is built."
+        },
+        {
+          "type": "uses",
+          "path": "tools/verify_work_browser.py",
+          "note": "The test source identifies the scripted native UI fixture; additional named fixture modules remain in the test itself."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "apps/ios/AgentOSUITests/WorkSuggestionUITests.swift",
+          "symbol": "WorkSuggestionUITests; setUpWithError; testAskAddsQuestionToUnsavedDraftWithoutUsingSuggestion; testUseAndUndoAppendExactNativeRevisions; testConflictStopsWithoutRepeatingAndOffersReload; testReadOnlyStopsWithoutOfferingRetry; launchApp; cleanupLocalDraft; revealButton; proofState; dismissKeyboard; capture",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "2e81c6bfffccb291f7a806cdbe0b530d082b8a79f2b383867066bca1b9dc54f0",
+        "meaning_sha256": "f5d9aae20db1f2eac2d6ddb90da48118ab0cb69f36827325861fd5244356bbb7",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/README.md",
+      "kind": "procedure",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Document native app architecture, generated project and proof workflow, simulator and device setup, signing and APNs operation; active setup claims must follow the current checked-in app and configuration.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Document native app architecture, generated project and proof workflow, simulator and device setup, signing and APNs operation; active setup claims must follow the current checked-in app and configuration.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "apps/ios/README.md",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review.",
+        "The checked-in signing configuration enables APNs; historical off-by-default prose needs reconciliation. No signing, entitlement or provider setting was changed by this record."
+      ],
+      "review": {
+        "content_sha256": "97a1ebb1258f355a11ac1fed0e1c0181a57487f66dc3d0ae681502c9f32dbb92",
+        "meaning_sha256": "17f4eaabae72c636772bac034368e7c290e5da51be97a0f75d544cd713329c84",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/Signing.xcconfig",
+      "kind": "data",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Retain the native signing-team and code-sign settings plus explicit APNs enablement, environment and device entitlement selection across Xcode project regeneration.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Retain the native signing-team and code-sign settings plus explicit APNs enablement, environment and device entitlement selection across Xcode project regeneration.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "apps/ios/Signing.xcconfig",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review.",
+        "The checked-in signing configuration enables APNs; historical off-by-default prose needs reconciliation. No signing, entitlement or provider setting was changed by this record."
+      ],
+      "review": {
+        "content_sha256": "e44286cde9c021bb0f2ff495c70c078bac2ac7bfcd1772835148b40d9a70fece",
+        "meaning_sha256": "4c6244847af5f0fc09adf3e4280beb4f6f2d671ba67a039a33b82aa58a86b60c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/ios/project.yml",
+      "kind": "data",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Define the generated native application, UI-test and logic-only contract-test targets, source membership, build settings and schemes for XcodeGen.",
+      "owner": "native client",
+      "proofs": [],
+      "supporting_role": "Define the generated native application, UI-test and logic-only contract-test targets, source membership, build settings and schemes for XcodeGen.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "apps/ios/project.yml",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "9059d566db0c1cdebdb582e079af5a645e1178f390d2e9c0d72c178c460e95dc",
+        "meaning_sha256": "c9aed2514ede549f6dffacc180de9365408de1d0e90a6b9a13469eb1347f5f33",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "benchmarks/sweqb/fixed_specs.json",
+      "kind": "data",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Retain fixed task specifications for the selected public SWEQB task IDs, including accepted scope, exclusions and declared verification commands for paired evaluation.",
+      "owner": "evaluation",
+      "proofs": [],
+      "supporting_role": "Retain fixed task specifications for the selected public SWEQB task IDs, including accepted scope, exclusions and declared verification commands for paired evaluation.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "used_by",
+          "path": "tools/software_eval.py",
+          "note": "The benchmark harness validates and consumes this pinned task input."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "benchmarks/sweqb/fixed_specs.json",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "4d0e64298d838765b88560e970a412bbd616126d4e420239f685edf9265585cf",
+        "meaning_sha256": "5d8ad0132ff172309a46e72543e03e755b04334a183fd77dde3f304eee1a4903",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "benchmarks/sweqb/manifest.json",
+      "kind": "data",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Pin the selected public software-evaluation tasks, dataset/evaluator revisions, task base commits, images and allowlisted commands behind the manifest digest.",
+      "owner": "evaluation",
+      "proofs": [],
+      "supporting_role": "Pin the selected public software-evaluation tasks, dataset/evaluator revisions, task base commits, images and allowlisted commands behind the manifest digest.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "used_by",
+          "path": "tools/software_eval.py",
+          "note": "The benchmark harness validates and consumes this pinned task input."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "benchmarks/sweqb/manifest.json",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "f8c219ebad39423d2cf348ce1017f71fb58e340ebe261a498f5fad5ecb3f6aa9",
+        "meaning_sha256": "d1cd642ac7b9db9062e14efe5ad62768c4a2fcdc3b6230664d3178e37f82e362",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/agent-tmux.sh",
+      "kind": "tool",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Create or reconcile a persistent local agents tmux session with Claude, Codex, Grok, log-tail and shell windows while preserving existing windows.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Create or reconcile a persistent local agents tmux session with Claude, Codex, Grok, log-tail and shell windows while preserving existing windows.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/agent-tmux.sh",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "a136c6b64ddfcde265e301bf2c23ec834c51abe3c1d7e0cbaeb808265652ec4b",
+        "meaning_sha256": "e8986f7d7e8ded6edd1fb6e00ebe724a23af141de33dff2f5c2625acb809a755",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/core_image_proof.sh",
+      "kind": "tool",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Build the core container image and check its non-root supervisor plan and PostgreSQL startup in a disposable Docker container without passing credentials.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Build the core container image and check its non-root supervisor plan and PostgreSQL startup in a disposable Docker container without passing credentials.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/core_image_proof.sh",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "c6e7bc2cbee593d54bb515ef73e58d89326ff124f39b6b6487651c962228e63e",
+        "meaning_sha256": "3132503f17403957fd24818a4ec26be330373dce09b36a0528bf4bb9da12a512",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/deploy.sh",
+      "kind": "tool",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Prepare the Mac login-session deployment environment and checked-in posture, then delegate to the existing deploy-once authority for the managed deployment checkout.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Prepare the Mac login-session deployment environment and checked-in posture, then delegate to the existing deploy-once authority for the managed deployment checkout.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/deploy.sh",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "73ed35ce43c1a619186c66f4d4d9a70abcb1bed7fa4571783d8451045f41e9bf",
+        "meaning_sha256": "42f18e07b579b2dd76d834a20ad05a37f777972c5ee761c99fc741d625712d3b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/deploy_posture.env",
+      "kind": "data",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Provide checked-in default engine, repository-slot and Fly-gate environment settings while allowing explicit invoking-environment values to take precedence.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provide checked-in default engine, repository-slot and Fly-gate environment settings while allowing explicit invoking-environment values to take precedence.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/deploy_posture.env",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "7411eabb378a61e8d0e10d542b780243089585ec308dfd9c36dfafb7eb557fe6",
+        "meaning_sha256": "716e26e6fb7979632600c8a059cee08bb5a18ef9e093decbf6ea3214bfb338da",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/fly-gate/Dockerfile",
+      "kind": "data",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Build a Linux proof-shard image with the candidate tree, required runtimes and PostgreSQL 18, then run the test gate as an unprivileged user with explicit candidate identity.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Build a Linux proof-shard image with the candidate tree, required runtimes and PostgreSQL 18, then run the test gate as an unprivileged user with explicit candidate identity.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/fly-gate/Dockerfile",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "413bdac272317f967d98489025466961a2bf5cb02e7a27c47152a88fff8db5b9",
+        "meaning_sha256": "b8ed2177a57533cd44bdb7f10b15a146d7c69c4f6faa21db85935787203276ed",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/fly-stage1/Dockerfile",
+      "kind": "data",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Build the pinned Stage-1 containment-drill image with an unprivileged payload user and included attack checklist; runtime namespace, capability and mount confinement comes from the launcher.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Build the pinned Stage-1 containment-drill image with an unprivileged payload user and included attack checklist; runtime namespace, capability and mount confinement comes from the launcher.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/fly-stage1/Dockerfile",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "c44203d16627dfc880a7abca5ebbc51fe4b0b5320d1fc517013a4373ac11bf97",
+        "meaning_sha256": "11edddcc243cb1cab111e1349515e4366d19b320baf959d3280f20bdee981cab",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/fly-stage1/README.md",
+      "kind": "procedure",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Explain the Stage-1 execution-cell image, OCI launcher and discriminating containment drill, preserving the scope and authorized observation requirements of that experiment.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Explain the Stage-1 execution-cell image, OCI launcher and discriminating containment drill, preserving the scope and authorized observation requirements of that experiment.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/fly-stage1/README.md",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "964f7c5624d2ebfa59c7c10f021432a818d9b85441447e50ea0954211a9c50fb",
+        "meaning_sha256": "f0fa3907fcc0c943f0bfe068faee2b95f593e2dc14c01ff44c9e219cbdc50b6b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/fly-stage1/attack_checklist.sh",
+      "kind": "tool",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Probe the declared Stage-1 filesystem, identity, privilege, namespace, network and resource boundaries and report whether each required observation supports containment.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Probe the declared Stage-1 filesystem, identity, privilege, namespace, network and resource boundaries and report whether each required observation supports containment.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/fly-stage1/attack_checklist.sh",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review.",
+        "The original IPv4 probe used /bin/sh with Bash-only /dev/tcp syntax; its separately tested repair must be reconciled into this record before closure."
+      ],
+      "review": {
+        "content_sha256": "cede6b12d693ca69af17fc0b8139dd372c3d386dc288c6011710615010cae104",
+        "meaning_sha256": "744b85cd8d64efa08cf98e2d86f4055ed5af9231f13ec339e9a3ac898183aaa1",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/setup-jamburgr-linux-vm.sh",
+      "kind": "tool",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Reconcile the declared Lima Linux guest and dispatch-key authorization on jamburgr without activating Agent OS dispatch capacity or destructively replacing existing guest data.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Reconcile the declared Lima Linux guest and dispatch-key authorization on jamburgr without activating Agent OS dispatch capacity or destructively replacing existing guest data.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/setup-jamburgr-linux-vm.sh",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "1804c6631585ce88db60f566c8419c61833e21740f2776a43d5aaa1429795602",
+        "meaning_sha256": "7ad94054bea648dee594b417a170a55c1f32786c7872bc0dec8adbbf2308b26a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/slop-rules/assign-then-return.yml",
+      "kind": "data",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Define the deterministic Python rewrite that inlines a final assigned expression into the immediately following return while preserving preceding statements.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Define the deterministic Python rewrite that inlines a final assigned expression into the immediately following return while preserving preceding statements.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "used_by",
+          "path": "tools/slopfix.py",
+          "note": "The rewrite runner distinguishes automatically enabled rules from advisory-only examples."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/slop-rules/assign-then-return.yml",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "baeee57ebe4ad935830f7b0ad356e856c4ffe361491ded6c441fe367962539df",
+        "meaning_sha256": "279f2dda01619436dd46cf93a57868b4d538d49f5c0c04a98ff049c53ba10234",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/slop-rules/boolean-return-ladder.yml",
+      "kind": "data",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Define Python rewrites from complementary Boolean-return branches to bool(condition) or not(condition), preserving one condition evaluation and a Boolean result.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Define Python rewrites from complementary Boolean-return branches to bool(condition) or not(condition), preserving one condition evaluation and a Boolean result.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "used_by",
+          "path": "tools/slopfix.py",
+          "note": "The rewrite runner distinguishes automatically enabled rules from advisory-only examples."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/slop-rules/boolean-return-ladder.yml",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "7d6d80a395dd957bd94ac6fb72205f63b072ae827dc457e5ea6363b3117d17ce",
+        "meaning_sha256": "e8afe672b4cb4dd9d2f29fb55f952d9cfcce22b94c09a32bf05e7eca09c436d1",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/slop-rules/compare-to-bool-literal.yml",
+      "kind": "data",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Retain advisory Boolean-comparison rewrite examples for manual review; automatic application is disabled because non-Boolean operand semantics can differ.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Retain advisory Boolean-comparison rewrite examples for manual review; automatic application is disabled because non-Boolean operand semantics can differ.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "used_by",
+          "path": "tools/slopfix.py",
+          "note": "The rewrite runner distinguishes automatically enabled rules from advisory-only examples."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/slop-rules/compare-to-bool-literal.yml",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "383f5d55b518395da1a16a3d341835c175039aac7b71fd458feda43f05272f97",
+        "meaning_sha256": "181a2b2bdada75d9d3d7d2f1622fe60cccba5b630876f0a7387321d2e3e5b991",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/slop-rules/identity-comprehension.yml",
+      "kind": "data",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Define the deterministic list/set identity-comprehension rewrites to the corresponding collection constructors.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Define the deterministic list/set identity-comprehension rewrites to the corresponding collection constructors.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "used_by",
+          "path": "tools/slopfix.py",
+          "note": "The rewrite runner distinguishes automatically enabled rules from advisory-only examples."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/slop-rules/identity-comprehension.yml",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "1bacffda2593840705af8549e0771f9abfc383ebdc340d275c148b64a05df2c8",
+        "meaning_sha256": "cde0e4db03db9576c949a6ec7edda23aa9ef93dcd9217879a524c57e05ed491e",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/slop-rules/len-zero-check.yml",
+      "kind": "data",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Retain advisory length-versus-truthiness rewrite examples for manual review; automatic application is disabled because __len__ and __bool__ can differ.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Retain advisory length-versus-truthiness rewrite examples for manual review; automatic application is disabled because __len__ and __bool__ can differ.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "used_by",
+          "path": "tools/slopfix.py",
+          "note": "The rewrite runner distinguishes automatically enabled rules from advisory-only examples."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/slop-rules/len-zero-check.yml",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "ed31a8c4babf5696b22337b2531743281ab30ab09a410d54748444033c98dd2a",
+        "meaning_sha256": "6eb275d4097db08c1d06ae453e8682c08b2116859bff347041da1e8143c19afe",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/slopcheck_baselines.json",
+      "kind": "data",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Retain the current structure-ratchet ceiling measurements and reconciliation metadata consumed by slopcheck; it is a measured baseline rather than permission to raise a ceiling.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Retain the current structure-ratchet ceiling measurements and reconciliation metadata consumed by slopcheck; it is a measured baseline rather than permission to raise a ceiling.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "tools/slopcheck.py",
+          "note": "The structure measurement and ceiling comparison code reads this declaration."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/slopcheck_baselines.json",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review.",
+        "The reconciliation section is historical evidence for its named commits; current enforcement reads ceilings. Historical reconciliation numbers are not current ceilings."
+      ],
+      "review": {
+        "content_sha256": "dc96082ead834ccb5ddd0b54379bc1ad5573ee4a81f5b49ead930228a25d2f02",
+        "meaning_sha256": "f00a3b10fa02ca880392bfd805507c4ee2e1c0099dc2460abfa411a73a015f98",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/slopcheck_debt_ledger.json",
+      "kind": "data",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Retain the matching recorded authorizations and narrowly scoped exceptions used when evaluating structure-ratchet ceiling growth.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Retain the matching recorded authorizations and narrowly scoped exceptions used when evaluating structure-ratchet ceiling growth.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "read_by",
+          "path": "tools/slopcheck.py",
+          "note": "The structure measurement and ceiling comparison code reads this declaration."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/slopcheck_debt_ledger.json",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "f4d12f9600a6e921cd6254b463d11b3f651e656685048c897b999e937effa5ec",
+        "meaning_sha256": "3a7c481017085909254c221ebc0e8d9917db057ad1c975b260afe91d0704d2df",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/tui.sh",
+      "kind": "tool",
+      "lifecycle": "retained source or operator reference",
+      "meaning_source": "catalog",
+      "purpose": "Resolve the repository and optional local-server flag, then launch the existing Agent OS terminal cockpit while forwarding its remaining arguments.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Resolve the repository and optional local-server flag, then launch the existing Agent OS terminal cockpit while forwarding its remaining arguments.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/tui.sh",
+          "symbol": "file structure and declared role",
+          "note": "Reviewed specific declarations, entry points, fixture schema or binary format and their stated consumer role. Large source files were reviewed through structural indexes and selected excerpts, not claimed as complete line-by-line audits."
+        }
+      ],
+      "limits": [
+        "Purpose review from declared structure, selected implementation/fixture excerpts and explicit registration or generator references. No simulator, deployment, provisioning, benchmark or containment drill ran during this review."
+      ],
+      "review": {
+        "content_sha256": "4dc1f0a0260f435089dc90ceb0850eda9af0fe93b14f9679f20630e47adb0223",
+        "meaning_sha256": "9a884a1b64af1e6ca5606230e1b6a39a56d51a5f90c474bb4adfb2e3fccf2354",
+        "evidence_sha256": {}
+      }
+    }
+  ]
+}

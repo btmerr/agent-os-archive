@@ -1,0 +1,1165 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "c28ae47b30b70bb59dbbdc4de2c29d5e14b5f2bf",
+  "scope_note": "Agent-instructions shard of batch 001: 20 of the first batch's 51 reviewed paths (50 regular files plus one intentional alias). This shard covers all 15 .claude files plus .gitignore, AGENTS.md, CLAUDE.md, README.md and pyproject.toml: 19 regular-file records and the separately reviewed Git symlink CLAUDE.md -> AGENTS.md. All assigned text was read in full; relevant implementation and test sources were inspected selectively. The source review began at reviewed_base_commit; bindings include the subsequently reviewed documentation-only corrections and optional audit-data pointer described in 001-agent-instructions-review.md. Owner values are inferred functional maintenance domains, not newly assigned individuals or an ownership registry. Existing feature associations remain in feature_registry.py; no supplemental feature link is asserted. No skill instruction was executed as an action, no behavioral proof was run by this shard, and no live system or external vendor source was queried. Matching hashes establish reviewed-byte agreement, not complete semantic correctness or live state. Assistance is optional; this batch adds no blocking rule, automatic freshness requirement or runtime gate.",
+  "records": [
+    {
+      "path": ".claude/launch.json",
+      "kind": "data",
+      "lifecycle": "Tracked opt-in development launch configuration.",
+      "meaning_source": "catalog",
+      "purpose": "Configure the optional Claude development-server entry named dev-cockpit to launch tools/dev_cockpit.py with port 4747 and automatic port selection.",
+      "owner": "Developer tooling",
+      "proofs": [
+        "test_dev_cockpit"
+      ],
+      "supporting_role": "Launch a disposable cockpit backed by stub providers, separate from the canonical service.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/dev_cockpit.py",
+          "note": "Descriptive launches link; normalized to uses without inferring a stronger contract. runtimeArgs names the dev-only server script; the launcher supplies PORT when choosing a port."
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".claude/launch.json",
+          "symbol": "configurations[name=dev-cockpit]",
+          "note": "Complete assigned text read; describes this file's intended role, not proof of runtime behavior."
+        },
+        {
+          "path": "tools/dev_cockpit.py",
+          "symbol": "construct_harness; main",
+          "note": "Creates temporary repository/state and stub providers; main reads PORT."
+        },
+        {
+          "path": "tests/test_dev_cockpit.py",
+          "symbol": "DevCockpitHarnessTests",
+          "note": "Existing harness source checks; not run."
+        }
+      ],
+      "limits": [
+        "External Claude launcher behavior and whether this entry is used were not exercised.",
+        "The script defaults to 4747 if PORT is absent. A reachable stub is not canonical service or live-product evidence."
+      ],
+      "review": {
+        "content_sha256": "c7fc78ac3d7a51b62e79ce2443acd9eb7d9998f788c004461989d2901244f50b",
+        "meaning_sha256": "113e39d5d5809d084e5e52c75b39510ac005a44890b3fb22493893af95b311e9",
+        "evidence_sha256": {
+          "tests/test_dev_cockpit.py": "3d12219bd52c7adea10c1e0e446aa5d232f742b1176086d37d66a4b58805dde2",
+          "tools/dev_cockpit.py": "78d61f5aeb09c81c160773476e1b63e1421829f1b5a99bf75d635d5bbd0f0606"
+        }
+      }
+    },
+    {
+      "path": ".claude/settings.json",
+      "kind": "data",
+      "lifecycle": "Tracked Claude project hook configuration.",
+      "meaning_source": "catalog",
+      "purpose": "Register a Claude PreToolUse hook for Bash that runs the repository session guard with a ten-second hook timeout.",
+      "owner": "Repository safety tooling",
+      "proofs": [
+        "test_session_guard"
+      ],
+      "supporting_role": "Route interactive Bash commands through the existing narrow shared-checkout, landing and proof-environment checks.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/hooks/session_guard.py",
+          "note": "Descriptive invokes link; normalized to uses without inferring a stronger contract. The hook command resolves this script through CLAUDE_PROJECT_DIR."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_session_guard.py",
+          "note": "Covers the hook script behavior, not every external Claude integration detail."
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".claude/settings.json",
+          "symbol": "hooks.PreToolUse[matcher=Bash]",
+          "note": "Complete assigned text read; describes this file's intended role, not proof of runtime behavior."
+        },
+        {
+          "path": "tools/hooks/session_guard.py",
+          "symbol": "main",
+          "note": "Reads the hook payload; blocks selected command forms, warns on ambient unittest, and is deliberately not a general shell parser."
+        }
+      ],
+      "limits": [
+        "The matcher applies to Bash in a customization-enabled Claude session; it is not a universal command or OS containment boundary.",
+        "The Agent OS Claude adapter uses safe-mode and suppresses project customizations; actual external hook installation was not tested."
+      ],
+      "review": {
+        "content_sha256": "5779a327a1ac7233c37e4b400985998098fed8a574f4d53687c63012283afc03",
+        "meaning_sha256": "a2d5f6936998484218fd1af19b1ee373add20fd4f3f1fc4cee62b54dce91e786",
+        "evidence_sha256": {
+          "tools/hooks/session_guard.py": "c13a663ad72e9fab806e89741e176c74c16e08a1c1af919ebbf468a324709d08"
+        }
+      }
+    },
+    {
+      "path": ".claude/skills/agentos-babysit/SKILL.md",
+      "kind": "procedure",
+      "lifecycle": "Operator procedure with dated incident notes; current landing and reviewer-profile distinctions have been reconciled.",
+      "meaning_source": "catalog",
+      "purpose": "Guide authorized mission submission, approval, observation and recovery through the Agent API/MCP helpers, including interpretation of terminal states and retained-candidate recovery.",
+      "owner": "Mission operations",
+      "proofs": [
+        "test_engine_mixer",
+        "test_remote_lifecycle"
+      ],
+      "supporting_role": "Help a supervising operator use existing mission and recovery authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "tools/mcpcall.py",
+          "note": "Descriptive describes link; normalized to documents without inferring a stronger contract. Programmatic MCP helper used throughout the recipe."
+        },
+        {
+          "type": "documents",
+          "path": "tools/fastlane.py",
+          "note": "Descriptive describes link; normalized to documents without inferring a stronger contract. Submission, watch and landing helper names."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/service.py",
+          "note": "Mission and reviewer/recovery behavior comes from the service, not this guide."
+        },
+        {
+          "type": "uses",
+          "path": "AGENTS.md",
+          "note": "Descriptive governed_by link; normalized to uses without inferring a stronger contract. Current scope, authorization and focused-proof rules outrank historical operating notes."
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".claude/skills/agentos-babysit/SKILL.md",
+          "symbol": "The loop; Terminal-state diagnosis tree; Reviewer chain facts",
+          "note": "Complete assigned text read; describes this file's intended role, not proof of runtime behavior."
+        },
+        {
+          "path": "agentos/service.py",
+          "symbol": "MissionService._review_transports; MissionService.retry_pipeline",
+          "note": "Source confirms eligible-reviewer ordering and existing recovery entry point; only relevant definitions were reviewed."
+        }
+      ],
+      "limits": [
+        "Procedure text is guidance. Proof names are source references; this audit ran none of them and did not review every test body.",
+        "Live posture, host eligibility, login state and old engine-version incidents were not verified.",
+        "Finding F09 was corrected to describe existing focused landing checks and preserve the main-push rail. Normal reviewer fallback remains distinct from high assurance."
+      ],
+      "review": {
+        "content_sha256": "9845d63ad882d8b59a23603e068d69eaf91940ad9a618beb39db787fa8a9d839",
+        "meaning_sha256": "da266fb8ae91c6afc9bbf5693f2d3fde0746f09d01e18d611ff19705c8e9011a",
+        "evidence_sha256": {
+          "agentos/service.py": "f74f5ea987d14b99f2f61542d1c262c0d7f12050ba5b3e3738c77a1097803962"
+        }
+      }
+    },
+    {
+      "path": ".claude/skills/agentos-deploy/SKILL.md",
+      "kind": "procedure",
+      "lifecycle": "Mac deployment procedure with configured Fly fallback wording reconciled to source.",
+      "meaning_source": "catalog",
+      "purpose": "Describe manual and scheduled Mac deployment through the canonical deploy-once driver, its environment and evidence, release proof, startup checks and recovery observations.",
+      "owner": "Release operations",
+      "proofs": [
+        "test_continuous_deploy",
+        "test_deploy_env",
+        "test_docs_consistency"
+      ],
+      "supporting_role": "Explain release/deployment authority and host-specific operating requirements.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "agentos/deploy.py",
+          "note": "Canonical Mac deployment driver and configured Fly preparation."
+        },
+        {
+          "type": "documents",
+          "path": "tools/deploy.sh",
+          "note": "Descriptive describes link; normalized to documents without inferring a stronger contract. Manual wrapper delegates to deploy-once."
+        },
+        {
+          "type": "documents",
+          "path": "tools/install-continuous-deploy.py",
+          "note": "Descriptive describes link; normalized to documents without inferring a stronger contract. Mac LaunchAgent installer and environment contract."
+        },
+        {
+          "type": "uses",
+          "path": "agentos/core_release.py",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. The Linux core has a separate self-release implementation; this Mac procedure is not its complete runbook."
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".claude/skills/agentos-deploy/SKILL.md",
+          "symbol": "Manual cycle: one command; Continuous deployment; Fly gate offload",
+          "note": "Complete assigned text read; describes this file's intended role, not proof of runtime behavior."
+        },
+        {
+          "path": "agentos/deploy.py",
+          "symbol": "Deployer._fly_gate_fallback; Deployer._prepare_fly_gate",
+          "note": "Configured preparation failure defers unless explicit local fallback is enabled."
+        },
+        {
+          "path": "tests/test_continuous_deploy.py",
+          "symbol": "test_fly_preparation_failure_defers_unless_owner_allows_fallback",
+          "note": "Existing refusal and explicit fallback controls; not run."
+        }
+      ],
+      "limits": [
+        "Procedure text is guidance. Proof names are source references; this audit ran none of them and did not review every test body.",
+        "Finding F04 was corrected: configured Fly preparation failures defer unless the existing explicit fallback setting permits local proof.",
+        "Mac process/keychain/LaunchAgent instructions are not evidence of the active production host. No deploy, restart or live environment inspection occurred."
+      ],
+      "review": {
+        "content_sha256": "092dad71cc15aaa62d8e8e7cbfb8efad4f72b78b8882a34d17662c55e9565f48",
+        "meaning_sha256": "6a7d1184038eb99aec2729bb2cc11a470e81788b7761ca69886357b1c9c53b43",
+        "evidence_sha256": {
+          "agentos/deploy.py": "766deed22da7127f43e7211c59012cfb2751e0f33ea4239e979d546bacbc2c9f",
+          "tests/test_continuous_deploy.py": "6eec489becef59c3512e91de58c37e6db99bcac91d76e74c52b126aa775aa93a"
+        }
+      }
+    },
+    {
+      "path": ".claude/skills/agentos-fly-gate/SKILL.md",
+      "kind": "procedure",
+      "lifecycle": "Operator procedure for the existing Fly gate subsystem; empirical transport and cost notes are dated.",
+      "meaning_source": "catalog",
+      "purpose": "Guide configured Fly release-test offload, exact-candidate images, required remote execution or explicit fallback, Machine cleanup/reconciliation, and interpretation of shard evidence.",
+      "owner": "Release infrastructure",
+      "proofs": [
+        "test_continuous_deploy",
+        "test_fly_gate_unit"
+      ],
+      "supporting_role": "Operate and diagnose remote test infrastructure without changing proof meaning.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "agentos/runner/fly_gate.py",
+          "note": "Machine transport, shard results and terminal cleanup."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/deploy.py",
+          "note": "Prepares and binds candidate images and handles required-offload failures."
+        },
+        {
+          "type": "uses",
+          "path": "tools/deploy_posture.env",
+          "note": "Descriptive configured_by link; normalized to uses without inferring a stronger contract. Checked-in offload defaults, including fallback disabled."
+        },
+        {
+          "type": "uses",
+          "path": "tools/fly-gate/Dockerfile",
+          "note": "Image recipe named by the procedure."
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".claude/skills/agentos-fly-gate/SKILL.md",
+          "symbol": "The arming contract; Reading a verdict; Machine pool and sweep",
+          "note": "Complete assigned text read; describes this file's intended role, not proof of runtime behavior."
+        },
+        {
+          "path": "agentos/deploy.py",
+          "symbol": "Deployer._fly_gate_fallback",
+          "note": "Explicit opt-in is required for local fallback."
+        },
+        {
+          "path": "tools/deploy_posture.env",
+          "symbol": "AGENTOS_FLY_GATE_ALLOW_LOCAL_FALLBACK",
+          "note": "Default is zero; caller override remains explicit."
+        }
+      ],
+      "limits": [
+        "Procedure text is guidance. Proof names are source references; this audit ran none of them and did not review every test body.",
+        "No token, Fly Machine, registry, current cost or host availability was inspected.",
+        "The sibling software-evaluation exec notes are historical context, not proof that the gate and benchmark subsystems share all behavior."
+      ],
+      "review": {
+        "content_sha256": "ac5f190ef54452dc7b5a178d109b0c0d99fd422cbc61b3e5875413f325bb264b",
+        "meaning_sha256": "859d6d3d52b2bd48b481bc37d5186ef8a849c36ae51b5e93f044b8b773b15f98",
+        "evidence_sha256": {
+          "agentos/deploy.py": "766deed22da7127f43e7211c59012cfb2751e0f33ea4239e979d546bacbc2c9f",
+          "tools/deploy_posture.env": "7411eabb378a61e8d0e10d542b780243089585ec308dfd9c36dfafb7eb557fe6"
+        }
+      }
+    },
+    {
+      "path": ".claude/skills/agentos-operator-process/SKILL.md",
+      "kind": "procedure",
+      "lifecycle": "Small procedure index; intentionally delegates policy instead of duplicating it.",
+      "meaning_source": "catalog",
+      "purpose": "Provide a short index of optional operator helper commands while delegating scope, authority, proof and completion rules to AGENTS.md.",
+      "owner": "Developer tooling",
+      "proofs": [
+        "test_operator_tool"
+      ],
+      "supporting_role": "Navigate existing prove, land, drain, audit, answer, inspect and preflight helpers.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "AGENTS.md",
+          "note": "Descriptive governed_by link; normalized to uses without inferring a stronger contract. Explicitly says it adds no operating rules."
+        },
+        {
+          "type": "documents",
+          "path": "tools/operator.py",
+          "note": "Optional helper command implementation."
+        },
+        {
+          "type": "uses",
+          "path": ".claude/skills/agentos-deploy/SKILL.md",
+          "note": "Descriptive refers_to link; normalized to uses without inferring a stronger contract. Deployment is a separate requested procedure."
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".claude/skills/agentos-operator-process/SKILL.md",
+          "symbol": "Agent OS operator tools",
+          "note": "Complete assigned text read; describes this file's intended role, not proof of runtime behavior."
+        },
+        {
+          "path": "AGENTS.md",
+          "symbol": "Completion and verification",
+          "note": "Primary proof/landing authority; operator helper index is subordinate."
+        }
+      ],
+      "limits": [
+        "Procedure text is guidance. Proof names are source references; this audit ran none of them and did not review every test body.",
+        "The index is not an exhaustive CLI reference. Unlike neighboring skills it has no YAML name/description frontmatter; provider discovery behavior was not tested.",
+        "Finding F02 was corrected to preserve the current bounded LOC exception in AGENTS.md."
+      ],
+      "review": {
+        "content_sha256": "f852d2f4b24957e7847c0309f6ccb637a08cf4580ad798108c8c0bc251758ec3",
+        "meaning_sha256": "d39b140e30eef7a9414a06296e52e2a03c4a9b3ea2f684b59c1f68b587c3de9f",
+        "evidence_sha256": {
+          "AGENTS.md": "e2588069366b3041012894416477cad61b34353af68f2f5e2ad0e78a817d2370"
+        }
+      }
+    },
+    {
+      "path": ".claude/skills/agentos-research-refresh/SKILL.md",
+      "kind": "procedure",
+      "lifecycle": "Recurring research procedure; execution and external sources require an explicitly invoked research task.",
+      "meaning_source": "catalog",
+      "purpose": "Specify a bounded weekly research-delta workflow: verify primary sources, reconcile existing proposals, update harness digests and a dated research note, and prepare one unmerged PR.",
+      "owner": "Research knowledge maintenance",
+      "proofs": [
+        "test_corpus"
+      ],
+      "supporting_role": "Maintain source-linked research without treating research suggestions as production authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "tools/corpus.py",
+          "note": "Descriptive describes link; normalized to documents without inferring a stronger contract. Build and doctor commands validate corpus metadata/index health."
+        },
+        {
+          "type": "uses",
+          "path": "corpus/harness/README.md",
+          "note": "Descriptive updates link; normalized to uses without inferring a stronger contract. Harness digest collection entry point."
+        },
+        {
+          "type": "uses",
+          "path": "corpus/plans/future-ideas/README.md",
+          "note": "Descriptive consults link; normalized to uses without inferring a stronger contract. Duplicate-proposal check and brief index."
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".claude/skills/agentos-research-refresh/SKILL.md",
+          "symbol": "Evidence standard; What to write; Delivery",
+          "note": "Complete assigned text read; describes this file's intended role, not proof of runtime behavior."
+        },
+        {
+          "path": "tools/corpus.py",
+          "symbol": "main",
+          "note": "CLI defines build, doctor and retrieval/evaluation commands; no commands were invoked from this skill."
+        }
+      ],
+      "limits": [
+        "Procedure text is guidance. Proof names are source references; this audit ran none of them and did not review every test body.",
+        "External searches, quoted market facts, scheduled-job installation and PR delivery were not performed.",
+        "The daily corpus-index refresher is a different operation from this weekly research-authoring workflow; no active cloud schedule was verified."
+      ],
+      "review": {
+        "content_sha256": "e243d8a56780c1f87bc4f711c4fd0cd3859b0a5e6ebd84fd14423d5dd322a70d",
+        "meaning_sha256": "2372c8fdaa47bf2e7043e0a82200346e32be86b6c08bfaa8a5aaba485c9dc653",
+        "evidence_sha256": {
+          "tools/corpus.py": "b12cb2921f8e180c800d076b102fa6eba9b406f5871ef289f5b9446fd9cfb0f6"
+        }
+      }
+    },
+    {
+      "path": ".claude/skills/agentos-spec-authoring/SKILL.md",
+      "kind": "procedure",
+      "lifecycle": "Mission-authoring guide with size, ratchet and inventory instructions reconciled to current implementation.",
+      "meaning_source": "catalog",
+      "purpose": "Guide authoring and reviewing complete mission specifications: scope, proof, guarded paths, execution selection, special move-only work and known failure patterns.",
+      "owner": "Planning and mission contracts",
+      "proofs": [
+        "test_architecture_contract",
+        "test_mission_envelopes",
+        "test_prompt_registry",
+        "test_spec_gate",
+        "test_structure_ratchet"
+      ],
+      "supporting_role": "Help authors bind outcomes to writable scope and real evidence before approval.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "agentos/spec_gate.py",
+          "note": "Readiness and criterion/proof closure authority."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/verification_preflight.py",
+          "note": "Verification admission and containment checks."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/overseer.py",
+          "note": "Current envelope classification and review authority."
+        },
+        {
+          "type": "uses",
+          "path": "AGENTS.md",
+          "note": "Descriptive governed_by link; normalized to uses without inferring a stronger contract. Repository execution contract and current growth exception."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_prompt_registry.py",
+          "note": "Existing PINNED_SOURCE_PASSAGES checks selected skill wording verbatim and pins its digest; the Brain doctrine version is checked in the same module."
+        },
+        {
+          "type": "used_by",
+          "path": "corpus/brain-doctrine.md",
+          "note": "Descriptive cited_by link; normalized to used_by without inferring a stronger contract. The curated repository doctrine carries selected verification and baseline guidance into Brain prompts; it does not load the entire skill verbatim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".claude/skills/agentos-spec-authoring/SKILL.md",
+          "symbol": "Sizing rules; Verification rules; Obligations added 2026-08-29",
+          "note": "Complete assigned text read; describes this file's intended role, not proof of runtime behavior."
+        },
+        {
+          "path": "agentos/overseer.py",
+          "symbol": "assess_envelope",
+          "note": "Sub-2x overage is advisory; the old 125-percent size-decision band is gone."
+        },
+        {
+          "path": "tests/test_structure_ratchet.py",
+          "symbol": "test_reduction_passes_without_rerecording",
+          "note": "Source control contradicts mandatory rerecording for reductions."
+        },
+        {
+          "path": "tests/test_architecture_contract.py",
+          "symbol": "test_map_covers_inventory_and_detailed_domains_are_concrete",
+          "note": "The total is derived from inventory; there is no fixed module-count pin to bump."
+        },
+        {
+          "path": "tests/test_prompt_registry.py",
+          "symbol": "PINNED_SOURCE_PASSAGES['spec_hermetic']; PINNED_SOURCE_PASSAGES['spec_baseline']; PromptRegistryDriftGateTest.test_brain_doctrine_source_passages_are_pinned",
+          "note": "Source inspection confirms the existing selected-passage consumer and drift proof. This audit did not execute the tests."
+        },
+        {
+          "path": "corpus/brain-doctrine.md",
+          "symbol": "2. Hermetic-lane law; 3. Measured baselines",
+          "note": "The repository-authored doctrine cites this skill and now states current focused-release and reduction rules; historical incident text is subordinate."
+        }
+      ],
+      "limits": [
+        "Procedure text is guidance. Proof names are source references; this audit ran none of them and did not review every test body.",
+        "Findings F01-F03 were corrected against the current envelope, ratchet and inventory implementations. Hash agreement is not a complete semantic audit.",
+        "No mission was submitted, approved, corrected or executed; external benchmark numbers and live posture claims remain unverified.",
+        "Selected passages have an existing prompt-registry pin and a curated Brain-doctrine consumer. Coordinating those references preserves an existing contract; the catalog adds no new gate and does not assert that every skill sentence is enforced."
+      ],
+      "review": {
+        "content_sha256": "cd359ba29659bbdf36ad96e12296effb635dbcf450e9473c47359ae493ed4912",
+        "meaning_sha256": "e28c462667f2398c6b21fa04a0984b34795812b002ec8896e169c9ce806ddadd",
+        "evidence_sha256": {
+          "agentos/overseer.py": "212a64e870063e4821430920c2cdc6e5d09d3e1b7572bc3ba02a93ce9ab7e0dd",
+          "corpus/brain-doctrine.md": "dbcacb63f384ef898adc334c68513affdaee3a807c3b18bcf04d90fda329c503",
+          "tests/test_architecture_contract.py": "6dee4c4c0c3b4c8706952e4a963e2723d1ca11d3c83f6ebe86c845a8630d005a",
+          "tests/test_prompt_registry.py": "362ce148682164d8babf9a84207c557d3733f4041c8271ac4b1c98963b95a187",
+          "tests/test_structure_ratchet.py": "9541701cc3f6c7cd6afa2e185e8ab6403e83d55dbfe8be3fcfb5acc73ac63e76"
+        }
+      }
+    },
+    {
+      "path": ".claude/skills/corpus-search/SKILL.md",
+      "kind": "procedure",
+      "lifecycle": "Optional evidence-retrieval procedure; not a required session-start ritual.",
+      "meaning_source": "catalog",
+      "purpose": "Describe selective corpus retrieval for uncertain decisions, bounded evidence packets, opt-in shadow measurements and corpus health checks while keeping retrieved content separate from authority.",
+      "owner": "Knowledge retrieval",
+      "proofs": [
+        "test_corpus"
+      ],
+      "supporting_role": "Reuse relevant repository knowledge and preserve source/currentness/provenance limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "tools/corpus.py",
+          "note": "Descriptive describes link; normalized to documents without inferring a stronger contract. Search, packet, shadow, eval, build and doctor CLI surfaces."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/corpus_trigger_policy.py",
+          "note": "Eligibility and bounded request/packet policy."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/corpus.py",
+          "note": "Tracked source indexing and local mirror handling."
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".claude/skills/corpus-search/SKILL.md",
+          "symbol": "Shadow before opt-in use; Retrieval workflow; Corpus health and architecture gate",
+          "note": "Complete assigned text read; describes this file's intended role, not proof of runtime behavior."
+        },
+        {
+          "path": "agentos/corpus.py",
+          "symbol": "_tracked_markdown; _selected_paths",
+          "note": "Indexes tracked .claude skill sources and compares ignored .agents mirrors without indexing them."
+        },
+        {
+          "path": "tests/test_corpus.py",
+          "symbol": "test_tracked_claude_skills_are_canonical_and_local_agent_mirrors_are_ignored",
+          "note": "Source-reference evidence for canonical skill-root handling."
+        }
+      ],
+      "limits": [
+        "Procedure text is guidance. Proof names are source references; this audit ran none of them and did not review every test body.",
+        "Search/packet can rebuild a missing or stale local index; shadow writes evidence. The procedure is not wholly side-effect free when invoked.",
+        "No corpus command, model packet injection or current corpus-health check was run."
+      ],
+      "review": {
+        "content_sha256": "22edbf4745f7768d9f1e515f8129ab12c998d6f1659f7582fa2d3e344a1bd9b5",
+        "meaning_sha256": "6fe8db60317cddf213e9327d2cbe77026772084443fb70f5cf320d282de1fb97",
+        "evidence_sha256": {
+          "agentos/corpus.py": "29c2de1e72f544b578d97b1aff9f46ce1383a099538a58d87699002cff1e3c69",
+          "tests/test_corpus.py": "1faf56b9b0000dddac9bf211de07881c8264ae8ea014d231d1c790f27f0b5d02"
+        }
+      }
+    },
+    {
+      "path": ".claude/skills/ios-liquid-glass-design/SKILL.md",
+      "kind": "procedure",
+      "lifecycle": "Version-stamped platform guidance subordinate to the current approved product design.",
+      "meaning_source": "catalog",
+      "purpose": "Summarize version-stamped iOS material, hierarchy, geometry and accessibility guidance while pointing Agent OS work to the current approved product design.",
+      "owner": "iOS product design",
+      "proofs": [
+        "test_ios_contract",
+        "test_ios_theme"
+      ],
+      "supporting_role": "Inform iOS visual decisions subject to approved Work/Canvas/Builds design and proportional proof.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": ".claude/skills/ios-swiftui-craft/SKILL.md",
+          "note": "Descriptive companion link; normalized to uses without inferring a stronger contract. Implementation guidance for the same platform."
+        },
+        {
+          "type": "uses",
+          "path": "docs/design/DESIGN_SYSTEM.md",
+          "note": "Descriptive governed_by link; normalized to uses without inferring a stronger contract. Current approved product design, not the three historical candidate directions."
+        },
+        {
+          "type": "uses",
+          "path": ".claude/skills/ui-surface-parity/SKILL.md",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Current cross-surface vocabulary and proof expectations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".claude/skills/ios-liquid-glass-design/SKILL.md",
+          "symbol": "For the Agent OS product; Ties",
+          "note": "Complete assigned text read; describes this file's intended role, not proof of runtime behavior."
+        },
+        {
+          "path": "docs/design/DESIGN_SYSTEM.md",
+          "symbol": "Approved direction; Authority order",
+          "note": "Names Work / Canvas / Builds and retires former design directions."
+        }
+      ],
+      "limits": [
+        "Procedure text is guidance. Proof names are source references; this audit ran none of them and did not review every test body.",
+        "Finding F06 was corrected: the historical A/B/C alternatives do not reopen the approved repository design authority.",
+        "Apple APIs, accessibility thresholds and dated external design claims were not revalidated against current vendor documentation or a rendered app."
+      ],
+      "review": {
+        "content_sha256": "524bde155358a5aba393b830d5a89c8ae5b0b434b4ec995ecb8e815ac9f84e0b",
+        "meaning_sha256": "c5335eb0e8cf74e81b07d9be26f1d3a859a4ef2c1f0d8fb8ae7c7875325393d1",
+        "evidence_sha256": {
+          "docs/design/DESIGN_SYSTEM.md": "e3cea3c189cabef27043f72aac0490e5a941f313c4ef8c5ad5fd23a7bee292e0"
+        }
+      }
+    },
+    {
+      "path": ".claude/skills/ios-swiftui-craft/SKILL.md",
+      "kind": "procedure",
+      "lifecycle": "Implementation guidance for native client work, with external SDK facts requiring version-aware use.",
+      "meaning_source": "catalog",
+      "purpose": "Provide version-stamped SwiftUI implementation guidance for Observation, concurrency, native materials, transport, push, performance, accessibility, tests and XcodeGen project setup.",
+      "owner": "iOS client maintenance",
+      "proofs": [
+        "test_ios_contract",
+        "test_ios_theme"
+      ],
+      "supporting_role": "Support native code changes without replacing the app configuration or behavioral contracts.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": ".claude/skills/ios-liquid-glass-design/SKILL.md",
+          "note": "Descriptive companion link; normalized to uses without inferring a stronger contract. Design/material guidance is separate from implementation details."
+        },
+        {
+          "type": "documents",
+          "path": "apps/ios/project.yml",
+          "note": "Actual XcodeGen targets, Swift 6 settings and iOS 18 deployment floor."
+        },
+        {
+          "type": "uses",
+          "path": "apps/ios/.gitignore",
+          "note": "Descriptive related_to link; normalized to uses without inferring a stronger contract. Generated Xcode project and build output are intentionally ignored."
+        },
+        {
+          "type": "uses",
+          "path": "corpus/research/2026-07-ios-world-class-design.md",
+          "note": "Descriptive references link; normalized to uses without inferring a stronger contract. Dated cited research behind the guide."
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".claude/skills/ios-swiftui-craft/SKILL.md",
+          "symbol": "State & architecture; Testing; Tooling & distribution",
+          "note": "Complete assigned text read; describes this file's intended role, not proof of runtime behavior."
+        },
+        {
+          "path": "apps/ios/project.yml",
+          "symbol": "settings.base; targets",
+          "note": "Source confirms Swift 6 configuration, iOS 18 floor, and native contract/UI test targets."
+        }
+      ],
+      "limits": [
+        "Procedure text is guidance. Proof names are source references; this audit ran none of them and did not review every test body.",
+        "No Swift compiler, simulator, device, accessibility or performance proof was run.",
+        "The guide is not a mandate to rewrite unchanged legacy code; SDK advice must preserve the actual deployment floor and current product design."
+      ],
+      "review": {
+        "content_sha256": "649848581db77d02d74f1a4e9376b11c9f60ef46353efa1ed903b24b46b3ff70",
+        "meaning_sha256": "3dbbf99ce95864d42dd96b05acf9f15afb1d4ffa9b97bead3801c6b9404530bc",
+        "evidence_sha256": {
+          "apps/ios/project.yml": "9059d566db0c1cdebdb582e079af5a645e1178f390d2e9c0d72c178c460e95dc"
+        }
+      }
+    },
+    {
+      "path": ".claude/skills/muse-code/SKILL.md",
+      "kind": "procedure",
+      "lifecycle": "Version-stamped provider recipe aligned with the checked-in Muse adapter; access and pricing are not current observations.",
+      "meaning_source": "catalog",
+      "purpose": "Document the Muse CLI adapter operating recipe, harness-owned containment flags, stream/exit interpretation, isolated settings home and explicit model-tier overrides.",
+      "owner": "Execution adapters",
+      "proofs": [
+        "test_adapters",
+        "test_muse_oracle"
+      ],
+      "supporting_role": "Explain how Muse runs fit the existing harness rather than authorizing standalone uncontained execution.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "agentos/runner/muse.py",
+          "note": "Adapter owns CLI construction, outer containment requirements and default model."
+        },
+        {
+          "type": "uses",
+          "path": "docs/COST_MODEL.md",
+          "note": "Descriptive references link; normalized to uses without inferring a stronger contract. Cost/model assertions have a separate documented basis."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_muse_oracle.py",
+          "note": "Existing oracle transport fixtures, not a live provider check."
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".claude/skills/muse-code/SKILL.md",
+          "symbol": "Headless recipe; Hermetic engine home; Tier rule",
+          "note": "Complete assigned text read; describes this file's intended role, not proof of runtime behavior."
+        },
+        {
+          "path": "agentos/runner/muse.py",
+          "symbol": "MUSE_DEFAULT_MODEL; MUSE_FALLBACK_MODEL; MUSE_CONTAINMENT_ARGV",
+          "note": "Constants match the documented explicit fallback and outer-harness assumptions."
+        }
+      ],
+      "limits": [
+        "Procedure text is guidance. Proof names are source references; this audit ran none of them and did not review every test body.",
+        "No provider CLI, login, canary, model availability, contributor data-use status or price was checked.",
+        "Disabling an inner sandbox in the recipe presumes the existing outer harness; this file does not grant permission to bypass containment."
+      ],
+      "review": {
+        "content_sha256": "f1d04491f877419fbdd9557e23665c0e3c598936ace62092648ba858f8473e33",
+        "meaning_sha256": "19336f4d39c0ce397dc0b4fc671e8fb18749cd1d778c178da9f4fb0b634665f1",
+        "evidence_sha256": {
+          "agentos/runner/muse.py": "9f694d657759362a335408f607dcef51e0aaef3dcfe2208c6bf919e4acfab836"
+        }
+      }
+    },
+    {
+      "path": ".claude/skills/notification-design/SKILL.md",
+      "kind": "procedure",
+      "lifecycle": "Notification design guidance with implemented APNs and hold-down behavior distinguished from review expectations.",
+      "meaning_source": "catalog",
+      "purpose": "Describe notification semantics, interruption tiers, copy budgets, single-attempt receipts, safe actions and deep-link/parity review expectations.",
+      "owner": "Notifications and attention",
+      "proofs": [
+        "test_attention",
+        "test_state_notifications"
+      ],
+      "supporting_role": "Keep notifications actionable and grounded in existing decision/receipt state.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "agentos/attention.py",
+          "note": "Payload, channel selection, scheduling and fire-time decision checks."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/notification_decision.py",
+          "note": "Hold-down, quiet-hour and routine-digest support."
+        },
+        {
+          "type": "uses",
+          "path": ".claude/skills/ui-surface-parity/SKILL.md",
+          "note": "Descriptive companion link; normalized to uses without inferring a stronger contract. Notification meaning is a shared product contract."
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".claude/skills/notification-design/SKILL.md",
+          "symbol": "Where truth lives; The three pipes; The answer-race rule",
+          "note": "Complete assigned text read; describes this file's intended role, not proof of runtime behavior."
+        },
+        {
+          "path": "agentos/attention.py",
+          "symbol": "default_channels; Notifier.flush_due_digests",
+          "note": "APNs is the production channel and hold-down/fire-time checks are implemented."
+        },
+        {
+          "path": "tests/test_attention.py",
+          "symbol": "test_answered_during_hold_down_produces_no_push_receipt",
+          "note": "Existing behavioral source control for answered-decision suppression."
+        }
+      ],
+      "limits": [
+        "Procedure text is guidance. Proof names are source references; this audit ran none of them and did not review every test body.",
+        "Finding F05 was corrected to describe configured APNs and implemented hold-down. Broader design expectations are not asserted as complete mechanical coverage.",
+        "No notification was sent, no live channel was inspected, and external interruption-budget doctrine was not independently revalidated."
+      ],
+      "review": {
+        "content_sha256": "fab9a4c6da5e62d50a7d91cc578da6475998b8095a64886a138f42289db2d6a8",
+        "meaning_sha256": "a9f8a1b3c5e29836c9a963b09269b2e85dce9f5c215f03c290490b216cd18877",
+        "evidence_sha256": {
+          "agentos/attention.py": "f8ec185e41cfb4fb172a6c6efcaabea734983c9a8c6fe34bb4c113196b078fc8",
+          "tests/test_attention.py": "47c123899eb3ec7b16c3c63a98740502e68162a0dc43b28c6981ce2242c9dbc9"
+        }
+      }
+    },
+    {
+      "path": ".claude/skills/slop-check/SKILL.md",
+      "kind": "procedure",
+      "lifecycle": "Optional measurement/review procedure with dated empirical results and the current bounded LOC exception.",
+      "meaning_source": "catalog",
+      "purpose": "Guide code-quality review by measuring structural deltas, inspecting localized complexity/duplication findings, and using the existing ratchet baseline and debt-ledger machinery.",
+      "owner": "Code quality tooling",
+      "proofs": [
+        "test_structure_ratchet"
+      ],
+      "supporting_role": "Distinguish advisory metric signals from actual structure-ceiling enforcement.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "tools/slopcheck.py",
+          "note": "Descriptive describes link; normalized to documents without inferring a stronger contract. Measurement, baseline generation and ratchet comparisons."
+        },
+        {
+          "type": "uses",
+          "path": "tools/slopcheck_baselines.json",
+          "note": "Descriptive references link; normalized to uses without inferring a stronger contract. Generated numeric observations and ceilings."
+        },
+        {
+          "type": "uses",
+          "path": "tools/slopcheck_debt_ledger.json",
+          "note": "Descriptive references link; normalized to uses without inferring a stronger contract. Existing authorization and explanation records."
+        },
+        {
+          "type": "uses",
+          "path": "AGENTS.md",
+          "note": "Descriptive governed_by link; normalized to uses without inferring a stronger contract. Current small-LOC-growth exception is stated in the execution contract."
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".claude/skills/slop-check/SKILL.md",
+          "symbol": "Step 4 \u2014 judge, with these overrides; Ratchet machinery",
+          "note": "Complete assigned text read; describes this file's intended role, not proof of runtime behavior."
+        },
+        {
+          "path": "tools/slopcheck.py",
+          "symbol": "loc_growth_allowed; ceiling_growth_failures",
+          "note": "Current code permits the bounded LOC exception when complexity stays within ceilings."
+        },
+        {
+          "path": "tests/test_structure_ratchet.py",
+          "symbol": "test_reduction_passes_without_rerecording",
+          "note": "Decreases pass without baseline churn."
+        }
+      ],
+      "limits": [
+        "Procedure text is guidance. Proof names are source references; this audit ran none of them and did not review every test body.",
+        "Finding F02 was corrected to retain the existing bounded LOC exception and reduction behavior; no new authorization rule was added.",
+        "Paper statistics, historical measurements and whole-repository quality were not rerun or revalidated."
+      ],
+      "review": {
+        "content_sha256": "3fe872126d2ef204dd3c3ee2fd693034619f4794baf27e50efb64625ff8ea2c8",
+        "meaning_sha256": "c289c780af9fe51962467a1ccbde55b4543eeb4319e6516e698f90a2f15a1822",
+        "evidence_sha256": {
+          "tests/test_structure_ratchet.py": "9541701cc3f6c7cd6afa2e185e8ab6403e83d55dbfe8be3fcfb5acc73ac63e76",
+          "tools/slopcheck.py": "e108c6e30851995503ec838410b5305f79fdde07f7a3f0839b1e6d2a0c0e429f"
+        }
+      }
+    },
+    {
+      "path": ".claude/skills/ui-surface-parity/SKILL.md",
+      "kind": "procedure",
+      "lifecycle": "Current repository procedure tied to approved design references; not itself executable enforcement.",
+      "meaning_source": "catalog",
+      "purpose": "Define current Work/Builds/Library vocabulary, shared state/action semantics and proportional rendered-proof expectations across web, native and push surfaces.",
+      "owner": "Product experience and client contracts",
+      "proofs": [
+        "test_ios_contract",
+        "test_ios_theme"
+      ],
+      "supporting_role": "Coordinate affected consumers without forcing unrelated surfaces or modalities into every change.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "docs/design/DESIGN_SYSTEM.md",
+          "note": "Descriptive governed_by link; normalized to uses without inferring a stronger contract. Current design entry point and authority order."
+        },
+        {
+          "type": "uses",
+          "path": "docs/design/work-canvas-builds/reference-manifest.json",
+          "note": "Descriptive references link; normalized to uses without inferring a stronger contract. Approved surfaces, states, frames and responsive targets."
+        },
+        {
+          "type": "uses",
+          "path": "docs/design/work-canvas-builds/tokens.json",
+          "note": "Descriptive references link; normalized to uses without inferring a stronger contract. Shared visual tokens."
+        },
+        {
+          "type": "uses",
+          "path": ".claude/skills/notification-design/SKILL.md",
+          "note": "Descriptive companion link; normalized to uses without inferring a stronger contract. Push-specific semantics and actions."
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".claude/skills/ui-surface-parity/SKILL.md",
+          "symbol": "Current authority; Semantic invariant; Required parity and proof workflow",
+          "note": "Complete assigned text read; describes this file's intended role, not proof of runtime behavior."
+        },
+        {
+          "path": "docs/design/DESIGN_SYSTEM.md",
+          "symbol": "Product model; Product vocabulary",
+          "note": "Corroborates current navigation and retirement of older directions."
+        }
+      ],
+      "limits": [
+        "Procedure text is guidance. Proof names are source references; this audit ran none of them and did not review every test body.",
+        "No Figma file, browser, physical device, accessibility tool or rendered surface was opened.",
+        "Named tests cover selected native/theme contracts, not every behavioral and visual obligation in this procedure."
+      ],
+      "review": {
+        "content_sha256": "c514ba944bd222afd6e82e75d2f26fb47d30566f6f95c604af1d21f17bb8cdc8",
+        "meaning_sha256": "9888e64eecbcb68041013e5daae6c3f653d68c170cdeacabe72b9695d3f591d0",
+        "evidence_sha256": {
+          "docs/design/DESIGN_SYSTEM.md": "e3cea3c189cabef27043f72aac0490e5a941f313c4ef8c5ad5fd23a7bee292e0"
+        }
+      }
+    },
+    {
+      "path": ".gitignore",
+      "kind": "data",
+      "lifecycle": "Tracked ignore rules; do not remove already tracked files or define runtime access policy.",
+      "meaning_source": "catalog",
+      "purpose": "Exclude local Python/build caches, virtual environments, macOS metadata, machine-local .agents mirrors and gate log artifacts from normal Git discovery.",
+      "owner": "Repository tooling",
+      "proofs": [
+        "test_corpus"
+      ],
+      "supporting_role": "Keep generated and local-only working artifacts out of routine additions.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "pyproject.toml",
+          "note": "Descriptive supports link; normalized to uses without inferring a stronger contract. Python build/package metadata explains several generated artifact patterns."
+        },
+        {
+          "type": "read_by",
+          "path": "agentos/corpus.py",
+          "note": "Corpus selection treats .agents as a local mirror and tracked .claude skills as canonical."
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".gitignore",
+          "symbol": "ignore patterns; gate*.log comment",
+          "note": "Complete assigned text read; describes this file's intended role, not proof of runtime behavior."
+        },
+        {
+          "path": "agentos/corpus.py",
+          "symbol": "_selected_paths",
+          "note": "Explains the ignored mirror and canonical tracked-skill distinction."
+        }
+      ],
+      "limits": [
+        "Ignore rules are not a security boundary or a complete inventory of generated artifacts.",
+        "Existing Git behavior was inspected only; no ignore-pattern mutation or cleanup was performed."
+      ],
+      "review": {
+        "content_sha256": "ada262bda9fb8a9fdf8cbef6013d63992a8f36d3e79bc7af6cdd86b7eeeedee2",
+        "meaning_sha256": "1b485fb29bfcd03f28d4dab7bf3fb7b594c95c3157141e602461fe7ac68ab62e",
+        "evidence_sha256": {
+          "agentos/corpus.py": "29c2de1e72f544b578d97b1aff9f46ce1383a099538a58d87699002cff1e3c69"
+        }
+      }
+    },
+    {
+      "path": "AGENTS.md",
+      "kind": "procedure",
+      "lifecycle": "Primary tracked agent instruction text; CLAUDE.md intentionally aliases it through a Git symlink.",
+      "meaning_source": "catalog",
+      "purpose": "State the repository execution contract for authority, outcome completion, worktree coordination, focused proof, landing, deployment claims and task-specific source references.",
+      "owner": "Repository governance",
+      "proofs": [
+        "test_docs_consistency",
+        "test_posture_consistency",
+        "test_hygiene_audit"
+      ],
+      "supporting_role": "Provide governing repository guidance and navigation without duplicating implementation authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/operator.py",
+          "note": "Descriptive refers_to link; normalized to uses without inferring a stronger contract. Existing proof and landing helpers are linked as procedures."
+        },
+        {
+          "type": "uses",
+          "path": "agentos/spec_gate.py",
+          "note": "Descriptive refers_to link; normalized to uses without inferring a stronger contract. Readiness/criterion checks are implementation authority."
+        },
+        {
+          "type": "uses",
+          "path": "agentos/overseer.py",
+          "note": "Descriptive refers_to link; normalized to uses without inferring a stronger contract. Binding review and delivery checks are implementation authority."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_docs_consistency.py",
+          "note": "Checks referenced repository paths, not every instruction semantically."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "AGENTS.md",
+          "symbol": "Agent OS execution contract; Completion and verification",
+          "note": "Complete assigned text read; describes this file's intended role, not proof of runtime behavior."
+        },
+        {
+          "path": "tests/test_docs_consistency.py",
+          "symbol": "AgentsMapPathsTest",
+          "note": "Existing source checks for navigational references."
+        }
+      ],
+      "limits": [
+        "These instructions are not a new runtime gate and do not supersede current user authorization.",
+        "CLAUDE.md is accepted only as the exact tracked instruction alias to the present tracked regular AGENTS.md.",
+        "Purpose lookup and change advice are optional and add no blocking rule."
+      ],
+      "review": {
+        "content_sha256": "e2588069366b3041012894416477cad61b34353af68f2f5e2ad0e78a817d2370",
+        "meaning_sha256": "4d32699e767663568487d145af964bf50d86c28519bb96885125e21ba16b4f48",
+        "evidence_sha256": {
+          "tests/test_docs_consistency.py": "411c419a9a9de62c29b8b470e6717adfd1d3e570edeac76eb04637a2de8f70bd"
+        }
+      }
+    },
+    {
+      "path": "README.md",
+      "kind": "reference",
+      "lifecycle": "Primary product overview with reviewer-fallback and taxonomy statements corrected against source.",
+      "meaning_source": "catalog",
+      "purpose": "Orient readers to Agent OS product positioning, mission/review flow, role presets, core layout, verification paths and provider-specific acceptance limits.",
+      "owner": "Product documentation",
+      "proofs": [
+        "test_docs_consistency",
+        "test_positioning"
+      ],
+      "supporting_role": "Introduce the system and route readers to canonical implementation and operating references.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "docs/POSITIONING.md",
+          "note": "Descriptive governed_by link; normalized to uses without inferring a stronger contract. Canonical product positioning source."
+        },
+        {
+          "type": "uses",
+          "path": "docs/CLAIM_LEXICON.md",
+          "note": "Descriptive refers_to link; normalized to uses without inferring a stronger contract. Claim vocabulary and assurance limits."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/graph.py",
+          "note": "Legacy artifact graph implementation named by the layout."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/service.py",
+          "note": "Mission/reviewer behavior behind the overview."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "README.md",
+          "symbol": "The loop; Principles; Anti-goals; Layout; Test gate",
+          "note": "Complete assigned text read; describes this file's intended role, not proof of runtime behavior."
+        },
+        {
+          "path": "agentos/graph.py",
+          "symbol": "NODE_TYPES",
+          "note": "The declared legacy graph node set has twelve entries, including Memory."
+        },
+        {
+          "path": "agentos/service.py",
+          "symbol": "MissionService._review_transports",
+          "note": "Normal review may fall back to the execution provider; high assurance passes allow_same_vendor=False."
+        },
+        {
+          "path": "tests/test_positioning.py",
+          "symbol": "PositioningTest",
+          "note": "Existing public-copy overclaim check is narrow and does not validate every product statement."
+        }
+      ],
+      "limits": [
+        "Findings F07-F08 were corrected to distinguish reviewer profiles and reference the canonical graph type sets.",
+        "No live workflow, deployment or provider acceptance was checked; the overview is not a complete current runtime map."
+      ],
+      "review": {
+        "content_sha256": "c26e9c2ab489e3805004c3bd8f977a3afd5c05c1b968a8629ce8ff5c6208817e",
+        "meaning_sha256": "3b5e806896ceb4ee75529e2b545774786d661bc8294b3e2e5cfa76ba45053a8a",
+        "evidence_sha256": {
+          "agentos/graph.py": "e5256bb64c12aad4aa44d47526d6416d925805400aad8b04557af639e769a54f",
+          "agentos/service.py": "f74f5ea987d14b99f2f61542d1c262c0d7f12050ba5b3e3738c77a1097803962",
+          "tests/test_positioning.py": "a633419b7373264ecf736fff95476171db3a9893d8016a3274992f7fc4a53096"
+        }
+      }
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "data",
+      "lifecycle": "Hand-maintained build/install manifest; dependency constraints are not a resolved lockfile.",
+      "meaning_source": "catalog",
+      "purpose": "Declare Python distribution identity and floor, base and optional dependencies, the agentos console entry point, setuptools package discovery and selected packaged web/preset assets.",
+      "owner": "Python packaging and runtime dependencies",
+      "proofs": [
+        "test_core_fly",
+        "test_graph_window",
+        "test_positioning"
+      ],
+      "supporting_role": "Supply install/build metadata used by CLI packaging and runtime images.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/cli.py",
+          "note": "Descriptive defines_entry_point link; normalized to uses without inferring a stronger contract. project.scripts maps agentos to cli.main."
+        },
+        {
+          "type": "uses",
+          "path": "agentos/role_presets.json",
+          "note": "Descriptive packages link; normalized to uses without inferring a stronger contract. Explicit packaged preset resource."
+        },
+        {
+          "type": "used_by",
+          "path": "containers/core/Dockerfile",
+          "note": "Core image consumes the declared project/extras."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_graph_window.py",
+          "note": "Pins vendor/font package-data entries."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "pyproject.toml",
+          "symbol": "project; project.optional-dependencies; project.scripts; tool.setuptools.package-data",
+          "note": "Complete assigned text read; describes this file's intended role, not proof of runtime behavior."
+        },
+        {
+          "path": "tests/test_graph_window.py",
+          "symbol": "test_vendor_file_present_and_documented",
+          "note": "Checks the vendor/font package-data declarations."
+        },
+        {
+          "path": "tests/test_core_fly.py",
+          "symbol": "REQUIRED_EXTRAS",
+          "note": "Source checks keep image requirements aligned with declared extras."
+        }
+      ],
+      "limits": [
+        "No package was built or installed, dependency resolution was not attempted, and wheel/resource completeness was not proved.",
+        "The optional postgres and analytics declarations describe installation requirements, not current server state."
+      ],
+      "review": {
+        "content_sha256": "98e8758f088a027b357c019556e2a22d6d6ca90a14a66eda1427e9dcd970b7e6",
+        "meaning_sha256": "c1a754486840390e309e4620e75f2d200bba8d32d25e9d2dd5e80009c3d53cb2",
+        "evidence_sha256": {
+          "tests/test_core_fly.py": "6060b68bfc007e068a20c1d5d33b4bbaa145ffb69a55e59df7f6b4ad61e083ae",
+          "tests/test_graph_window.py": "bfb0b2963f9a6f08f533251a966bac7e0fccd54a85858abf7f736d164f47c43d"
+        }
+      }
+    }
+  ]
+}

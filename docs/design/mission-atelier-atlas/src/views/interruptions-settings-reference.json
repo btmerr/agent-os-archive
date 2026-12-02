@@ -1,0 +1,29 @@
+{
+  "id": "view-interruptions-settings-reference",
+  "kind": "view",
+  "name": "Interruptions & focused Settings",
+  "band": "views",
+  "order": -211,
+  "description": "Actionable push and in-product notifications plus human-facing automation, model, repository, and notification settings.",
+  "variants": ["Push", "Compact web", "Desktop", "iPhone"],
+  "surfaces": ["push", "web", "ios"],
+  "states": ["ready", "recovery", "empty"],
+  "dimensions": "1536 × 1024",
+  "figma_node": "95:62",
+  "figma_nodes": [
+    { "label": "Compact Settings", "node": "95:62" },
+    { "label": "iPad Settings", "node": "95:118" },
+    { "label": "Push Needs you", "node": "95:150" },
+    { "label": "Push Ready to review", "node": "95:157" },
+    { "label": "Push Finished", "node": "95:164" },
+    { "label": "Push Couldn’t finish", "node": "95:171" }
+  ],
+  "implementation_path": "agentos/web/ · apps/ios/",
+  "runtime_status": "Published design reference. Web and native surfaces have scoped retained proof in docs/design/work-web-proof/ and docs/design/ios-proof/current/manifest.json. These captures do not establish complete design parity or current live behavior.",
+  "preview": {
+    "type": "reference-image",
+    "src": "../work-canvas-builds/references/interruptions-and-settings.png",
+    "alt": "Actionable notifications and focused settings contact sheet"
+  },
+  "related": ["view-component-contact-sheet-reference", "push-decision-card", "needs-you-badge"]
+}

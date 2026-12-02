@@ -1,0 +1,162 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "a107f1d6af1a493eb01e59f67cd8278fd26aa1ca",
+  "scope_note": "Individual source-purpose review; exact read limits recorded, no runtime proof.",
+  "records": [
+    {
+      "path": "agentos/runner/egress.py",
+      "kind": "module",
+      "lifecycle": "Executor scoped-network proxy.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Run an authenticated per-run CONNECT allowlist proxy with explicit manifest and log lifetime alongside the kernel loopback-only boundary.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/adapter.py",
+          "note": "Adapter preparation writes the manifest that the launch-side cell consumes."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/egress.py",
+          "symbol": "AllowlistProxy.permits; AllowlistProxy.environment; start_cell; run_cell",
+          "note": "AST inventory and excerpts; ranges [[271, 301], [471, 501]]. Run an authenticated per-run CONNECT allowlist proxy with explicit manifest and log lifetime alongside the kernel loopback-only boundary."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[271, 301], [471, 501]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "91429447a2c4c041d385ca00f624e6563d333d687d919ca9679c9549ece910f1",
+        "meaning_sha256": "15ad1c1827bb6c2d6628e9b05acd8796c5b18f1d37b8407105288f5ed80b1b82",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/fly_exec.py",
+      "kind": "module",
+      "lifecycle": "Fly worker execution transport and lifecycle.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Enforce Fly placement/cost/lease bounds and durable request identity for Mission and Oracle execution while transferring verified candidate artifacts.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/oracle/remote_turn.py",
+          "note": "Planning turn launch shares input limits and request/snapshot identity with remote_turn."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/fly_exec.py",
+          "symbol": "FlyExecTransport.placement_guard; FlyExecTransport.launch; FlyPlanningTurns.launch",
+          "note": "AST inventory and excerpts; ranges [[659, 686], [1019, 1034], [1538, 1593]]. Enforce Fly placement/cost/lease bounds and durable request identity for Mission and Oracle execution while transferring verified candidate artifacts."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[659, 686], [1019, 1034], [1538, 1593]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "137bef5ec7efeeb63a362333850e744ccfd1ffa695c39d480dbee63dbc7f0b90",
+        "meaning_sha256": "a3a4085140993aa8bd140b6169c553381cc87f761105cecd18966827a0bf158e",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/fly_verify.py",
+      "kind": "module",
+      "lifecycle": "Fly contained verification and trusted collection.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Run exact candidate verification in a disposable credential-free check cell and validate returned observation, output, containment and candidate bindings.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/verify.py",
+          "note": "Runs the real VerificationRunner under the check-cell run user and validates its receipt contract."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/fly_verify.py",
+          "symbol": "FlyVerificationRunner.run; validate_cell_receipt; _run",
+          "note": "AST inventory and excerpts; ranges [[369, 390], [656, 690], [909, 943]]. Run exact candidate verification in a disposable credential-free check cell and validate returned observation, output, containment and candidate bindings."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[369, 390], [656, 690], [909, 943]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "7c7aa4748ece68e8ca920c20954dca4f8ad37161d2eb130fea76e5c4820dd056",
+        "meaning_sha256": "95d5060c15def408bc49c91ac4c82dd2745e6bc2919ab8c1c80ddfd412d86104",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/runner/linux_sandbox.py",
+      "kind": "module",
+      "lifecycle": "Linux containment preparation and qualified launch support.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Construct Linux write and network boundaries, establish observed containment on workers and manage identity-bound execution and verification rules.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/remote.py",
+          "note": "Reuses remote launch-profile bindings and returns typed containment refusal before payload transfer."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/linux_sandbox.py",
+          "symbol": "contained_argv; self_test; verification_network; establish_fly_containment",
+          "note": "AST inventory and excerpts; ranges [[184, 242], [540, 566], [951, 995]]. Construct Linux write and network boundaries, establish observed containment on workers and manage identity-bound execution and verification rules."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, provider calls or runtime actions were executed.",
+        "Read scope: AST inventory and excerpts [[184, 242], [540, 566], [951, 995]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "c807af9a45668742af534da4718f3e7abd338afb6dedad09b59b7d7cc198024d",
+        "meaning_sha256": "05803184edd76ab208547d8f2c76191c3be95d6b079542903e88f9101f8231a5",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/scoreboard_autonomy.py",
+      "kind": "module",
+      "lifecycle": "Read-only autonomy scoreboard section.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Summarize capped recent Mission outcomes, owner touches, delivery latency, nightly gates and estimated Fly costs in 24-hour and seven-day windows.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/oracle/planner.py",
+          "note": "Uses the shared ROUTING_HISTORY_MISSIONS cap for recent Mission observations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/scoreboard_autonomy.py",
+          "symbol": "autonomy_summary",
+          "note": "AST inventory and excerpts; ranges [[486, 530]]. Summarize capped recent Mission outcomes, owner touches, delivery latency, nightly gates and estimated Fly costs in 24-hour and seven-day windows."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[486, 530]]. Unselected bodies were not read line by line; this is not a complete behavioral or security audit."
+      ],
+      "review": {
+        "content_sha256": "13ea63ea3ea4f003f48f3633b47c3c460112a7fd256335891cebba3d1cd2557e",
+        "meaning_sha256": "7a68218b3b783e7f29a78321d85c1a838473287ecdbb76df725ab1077dd6a649",
+        "evidence_sha256": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "screenshots": [
+    {
+      "surface": "wide-builds",
+      "terminal": "100x32",
+      "svg": "wide-builds.svg",
+      "png": "wide-builds.png"
+    },
+    {
+      "surface": "compact-builds",
+      "terminal": "72x24",
+      "svg": "compact-builds.svg",
+      "png": "compact-builds.png"
+    },
+    {
+      "surface": "compact-needs-you",
+      "terminal": "72x24",
+      "svg": "compact-needs-you.svg",
+      "png": "compact-needs-you.png"
+    },
+    {
+      "surface": "compact-history",
+      "terminal": "72x24",
+      "svg": "compact-history.svg",
+      "png": "compact-history.png"
+    },
+    {
+      "surface": "compact-operator",
+      "terminal": "72x24",
+      "svg": "compact-operator.svg",
+      "png": "compact-operator.png"
+    }
+  ],
+  "checks": {
+    "100_build_columns": true,
+    "100_status_primary": true,
+    "wide-builds_shortcut": true,
+    "72_build_columns": true,
+    "72_status_primary": true,
+    "compact_status_omits_secondary": true,
+    "compact-builds_shortcut": true,
+    "compact-needs-you_shortcut": true,
+    "compact-history_shortcut": true,
+    "compact-operator_shortcut": true
+  }
+}

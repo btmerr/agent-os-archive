@@ -1,0 +1,20 @@
+{
+  "id": "view-component-contact-sheet-reference",
+  "kind": "view",
+  "name": "Work / Canvas / Builds · Contact sheet",
+  "band": "views",
+  "order": -216,
+  "description": "Shared visual vocabulary for foundations, navigation, Work, Canvas, Builds, controls, system states, and push.",
+  "variants": ["Canonical visual system"],
+  "surfaces": ["shared"],
+  "states": ["neutral"],
+  "dimensions": "1487 × 1058",
+  "figma_node": "85:2",
+  "runtime_status": "Figma authority published and inspected · 53 variables · 11 component families",
+  "preview": {
+    "type": "reference-image",
+    "src": "../work-canvas-builds/references/component-contact-sheet.png",
+    "alt": "Agent OS component contact sheet"
+  },
+  "related": ["view-work-note-desktop-reference", "view-canvas-desktop-reference", "view-interruptions-settings-reference"]
+}

@@ -1,0 +1,219 @@
+{
+  "schema": "program-product-cases.v1",
+  "note": "Shared owner-view fixtures. Inputs contain durable Program facts only; expectations name product-visible states and are client-neutral.",
+  "cases": [
+    {
+      "id": "all_child_states_partial_proof_and_cost",
+      "last_seen_rank": null,
+      "program": {
+        "identity": "program-all-states",
+        "title": "Release the calm Program view",
+        "outcome": "Owners can understand the whole Program at a glance.",
+        "required_postconditions": ["owner_view_live"],
+        "final_proof": "owner-view-proof",
+        "children": [
+          {"identity": "pending-part", "depends_on": ["running-part"]},
+          {"identity": "ready-part"},
+          {"identity": "running-part"},
+          {"identity": "blocked-part", "preconditions": ["approval_recorded"]},
+          {"identity": "invalidated-part"},
+          {"identity": "integrated-part"},
+          {"identity": "verified-part"},
+          {"identity": "settled-part"}
+        ],
+        "facts": [
+          {"kind": "run", "child": "running-part", "run_id": "run-running", "state": "RUNNING", "sequence": 1, "cost_usd": 1.25, "hypothesis": "The shared projection can stay surface-neutral.", "assumptions": [{"statement": "Reducer facts are authoritative.", "state": "current"}], "recovery_options": [{"label": "Re-run the failed proof"}]},
+          {"kind": "integration", "child": "invalidated-part", "sequence": 2},
+          {"kind": "integration", "child": "integrated-part", "sequence": 3},
+          {"kind": "verification", "child": "verified-part", "sequence": 4, "claims": {"candidate": {"status": "confirmed"}, "verified": {"status": "confirmed"}, "deployed": {"status": "not_recorded"}}},
+          {"kind": "settlement", "child": "settled-part", "sequence": 5},
+          {"kind": "change", "change_kind": "candidate", "child": "invalidated-part", "sequence": 6, "reason": "The candidate changed."}
+        ]
+      },
+      "expect": {
+        "child_states": ["pending", "ready", "running", "blocked", "invalidated", "integrated", "verified", "settled"],
+        "evidence_state": "partially_verified",
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact", "missing_precondition_fact"],
+        "cost_state": "partial",
+        "changed_state": "unknown"
+      }
+    },
+    {
+      "id": "stale_and_invalidated_facts_are_named",
+      "last_seen_rank": 3,
+      "program": {
+        "identity": "program-stale",
+        "outcome": "The release remains valid after a base change.",
+        "required_postconditions": ["release_live"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "release", "preconditions": ["base_pinned"]}
+        ],
+        "facts": [
+          {"kind": "condition", "condition": "base_pinned", "holds": true, "sequence": 1},
+          {"kind": "condition", "condition": "release_live", "holds": true, "sequence": 2},
+          {"kind": "verification", "child": "release", "sequence": 3},
+          {"kind": "final_proof", "proof": "release-proof", "verdict": "pass", "sequence": 4},
+          {"kind": "change", "change_kind": "base", "sequence": 5, "reason": "The approved base moved.", "owner_summary": "The approved base changed."}
+        ]
+      },
+      "expect": {
+        "child_states": ["invalidated"],
+        "evidence_state": "stale",
+        "failure_kinds": ["stale_final_proof", "stale_postcondition_fact", "stale_precondition_fact"],
+        "cost_state": "absent",
+        "changed_state": "changed"
+      }
+    },
+    {
+      "id": "failed_run_and_final_proof_are_visible",
+      "last_seen_rank": 9,
+      "program": {
+        "identity": "program-failed",
+        "outcome": "The release passes its owner proof.",
+        "required_postconditions": ["release_live"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "release", "preconditions": ["base_pinned"]}
+        ],
+        "facts": [
+          {"kind": "condition", "condition": "base_pinned", "holds": true, "sequence": 1},
+          {"kind": "condition", "condition": "release_live", "holds": true, "sequence": 2},
+          {"kind": "run", "child": "release", "run_id": "run-release", "state": "FAILED", "sequence": 3},
+          {"kind": "final_proof", "proof": "release-proof", "verdict": "fail", "sequence": 4}
+        ]
+      },
+      "expect": {
+        "child_states": ["blocked"],
+        "evidence_state": "unverified",
+        "failure_kinds": ["failed_final_proof", "run_failed"],
+        "cost_state": "absent",
+        "changed_state": "unchanged"
+      }
+    },
+    {
+      "id": "verified_program_with_complete_cost_and_away_delta",
+      "last_seen_rank": 2,
+      "program": {
+        "identity": "program-complete",
+        "outcome": "The owner view is live and verified.",
+        "required_postconditions": ["owner_view_live"],
+        "final_proof": "owner-view-proof",
+        "children": [
+          {"identity": "projection"},
+          {"identity": "fixtures", "depends_on": ["projection"]}
+        ],
+        "facts": [
+          {"kind": "run", "child": "projection", "run_id": "run-projection", "state": "ENDED", "sequence": 1, "cost_usd": 2.0},
+          {"kind": "verification", "child": "projection", "sequence": 2},
+          {"kind": "run", "child": "fixtures", "run_id": "run-fixtures", "state": "ENDED", "sequence": 3, "cost_usd": 1.5},
+          {"kind": "settlement", "child": "fixtures", "sequence": 4, "claims": {"candidate": {"status": "confirmed"}, "merged": {"status": "confirmed"}, "deployed": {"status": "confirmed"}, "verified": {"status": "confirmed"}, "independently_reviewed": {"status": "confirmed"}, "owner_accepted": {"status": "confirmed"}}},
+          {"kind": "condition", "condition": "owner_view_live", "holds": true, "sequence": 5, "owner_summary": "The owner view became live."},
+          {"kind": "final_proof", "proof": "owner-view-proof", "verdict": "pass", "sequence": 6, "owner_summary": "The owner proof passed."}
+        ]
+      },
+      "expect": {
+        "child_states": ["verified", "settled"],
+        "evidence_state": "verified",
+        "failure_kinds": [],
+        "cost_state": "present",
+        "changed_state": "changed"
+      }
+    },
+    {
+      "id": "unknown_evidence_with_missing_facts_only",
+      "last_seen_rank": null,
+      "program": {
+        "identity": "program-unknown",
+        "outcome": "The owner can see the Program before any evidence is recorded.",
+        "required_postconditions": ["thing_live"],
+        "final_proof": "thing-proof",
+        "children": [
+          {"identity": "solo-part"}
+        ],
+        "facts": []
+      },
+      "expect": {
+        "child_states": ["ready"],
+        "evidence_state": "unknown",
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "cost_state": "absent",
+        "changed_state": "unknown"
+      }
+    },
+    {
+      "id": "invalidated_evidence_without_prior_proof",
+      "last_seen_rank": 0,
+      "program": {
+        "identity": "program-invalidated-only",
+        "outcome": "The single part stays current with the Program.",
+        "required_postconditions": ["thing_live"],
+        "final_proof": "thing-proof",
+        "children": [
+          {"identity": "solo-part"}
+        ],
+        "facts": [
+          {"kind": "run", "child": "solo-part", "run_id": "run-solo", "state": "ENDED", "sequence": 1},
+          {"kind": "change", "change_kind": "candidate", "child": "solo-part", "sequence": 2, "reason": "The candidate changed."}
+        ]
+      },
+      "expect": {
+        "child_states": ["invalidated"],
+        "evidence_state": "invalidated",
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "cost_state": "absent",
+        "changed_state": "changed"
+      }
+    },
+    {
+      "id": "recovery_options_and_stop_future_launches",
+      "last_seen_rank": null,
+      "program": {
+        "identity": "program-recovery",
+        "outcome": "The Program keeps completed evidence visible while future parts wait.",
+        "required_postconditions": ["release_confirmed"],
+        "final_proof": "release-recovery-proof",
+        "children": [
+          {"identity": "done-part"},
+          {"identity": "queued-part"},
+          {"identity": "later-part", "depends_on": ["queued-part"]}
+        ],
+        "facts": [
+          {"kind": "run", "child": "done-part", "run_id": "run-done", "state": "ENDED", "sequence": 1, "cost_usd": 3.0, "hypothesis": "Recovery options survive projection.", "assumptions": [{"statement": "Facts are authoritative.", "state": "current"}], "recovery_options": [{"label": "Re-run the failed proof"}]},
+          {"kind": "settlement", "child": "done-part", "sequence": 2}
+        ]
+      },
+      "expect": {
+        "child_states": ["pending", "ready", "settled"],
+        "evidence_state": "unknown",
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "cost_state": "partial",
+        "changed_state": "unknown"
+      }
+    },
+    {
+      "id": "attention_order_priority_beats_staleness",
+      "last_seen_rank": null,
+      "program": {
+        "identity": "program-attention-order",
+        "outcome": "Owners see the highest-priority item first.",
+        "required_postconditions": ["release_confirmed"],
+        "final_proof": "release-attention-proof",
+        "children": [
+          {"identity": "blocked-part", "preconditions": ["approval_recorded"]},
+          {"identity": "queued-part"}
+        ],
+        "facts": [
+          {"kind": "run", "child": "blocked-part", "run_id": "run-blocked", "state": "FAILED", "sequence": 1}
+        ]
+      },
+      "expect": {
+        "child_states": ["blocked", "ready"],
+        "evidence_state": "unknown",
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact", "missing_precondition_fact", "run_failed"],
+        "cost_state": "absent",
+        "changed_state": "unknown"
+      }
+    }
+  ]
+}

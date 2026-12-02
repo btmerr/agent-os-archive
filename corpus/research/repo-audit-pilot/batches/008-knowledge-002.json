@@ -1,0 +1,3729 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "a107f1d6af1a493eb01e59f67cd8278fd26aa1ca",
+  "scope_note": "Knowledge shard 002: 100 individual records covering responsive/accessibility audit evidence, parked iPad research, divergence-only concepts and retired native captures. Document reads are scoped. Every raster image was format-checked and visually inspected; filenames alone were not used as evidence. Historical and divergent material is explicitly distinguished from current product authority. No behavior tests or live calls; optional metadata only.",
+  "records": [
+    {
+      "path": "corpus/design/audits/2026-08-01-ipad-work-view-control/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document the bounded iPad Note/Canvas switch that avoids a page-spanning mode banner while retaining compact full-width controls.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document the bounded iPad Note/Canvas switch that avoids a page-spanning mode banner while retaining compact full-width controls.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-ipad-work-view-control/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "92c7688abde3d2566cfcc7772871ce30a6660a60392fa306ac4b826596983bd1",
+        "meaning_sha256": "c5054ad315cc37b4cd49f9d913db250aaa91cc7b2fda4f14d0897de9251b2704",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-ipad-work-view-control/README.md": "92c7688abde3d2566cfcc7772871ce30a6660a60392fa306ac4b826596983bd1"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-01-iphone-work-canvas/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document iPhone Canvas as readable stacked cards sharing Work revision state without claiming spatial editing parity.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document iPhone Canvas as readable stacked cards sharing Work revision state without claiming spatial editing parity.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-iphone-work-canvas/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "0d2a89544dbaec748467c2f0621221a6feacbfee294719ead281698a992116c1",
+        "meaning_sha256": "97d651ac2f902fee30a0b521281ce493d088bc66131c9493c8ab31ef9952921b",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-iphone-work-canvas/README.md": "0d2a89544dbaec748467c2f0621221a6feacbfee294719ead281698a992116c1"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-01-library-pagination/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document Library truncation reporting and recovery of older Knowledge through the existing bounded API.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document Library truncation reporting and recovery of older Knowledge through the existing bounded API.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-library-pagination/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "9737f808772cb33e58171dcab6cfd47047e44db38eba2ddb849a8eb267b37eef",
+        "meaning_sha256": "a8ec8fe7e36dac18f8618ad1e37c3cb9274550fef743eccbeecde1c0a56a7466",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-library-pagination/README.md": "9737f808772cb33e58171dcab6cfd47047e44db38eba2ddb849a8eb267b37eef"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-01-library-provenance-labels/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document human provenance labels and source-Build navigation while retaining exact Knowledge originals.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document human provenance labels and source-Build navigation while retaining exact Knowledge originals.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-library-provenance-labels/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "58f67e67542f3f08a17d11c111d8d11c119983cb9445c2215d6bf9fce3dc2f2d",
+        "meaning_sha256": "5abae07e72359ca8051705bc001f35c0250d7eb620d053cb204dc5fa10777169",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-library-provenance-labels/README.md": "58f67e67542f3f08a17d11c111d8d11c119983cb9445c2215d6bf9fce3dc2f2d"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-01-library-record-hierarchy/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document concise Knowledge-first hierarchy with exact source text under an Original record disclosure.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document concise Knowledge-first hierarchy with exact source text under an Original record disclosure.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-library-record-hierarchy/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "135a6e3755e2b09855e32889a80d0ab9d251dd1eb2842cb882a56c513bc06532",
+        "meaning_sha256": "be0d19edd096af67286933fd2b32ef33742accfcab590a2e7a58bbd00d22529c",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-library-record-hierarchy/README.md": "135a6e3755e2b09855e32889a80d0ab9d251dd1eb2842cb882a56c513bc06532"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-01-library-visual-navigation/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document accepted Visual selection and source Work/Build navigation across native and web Library surfaces.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document accepted Visual selection and source Work/Build navigation across native and web Library surfaces.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-library-visual-navigation/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "5561e637e3b203f4c03c11315451ac1d885caf920c34f6ccb4c49f3b43ab2dee",
+        "meaning_sha256": "6f9a12c7a68400576ecbd16b68ae200d147c0f1fe365eb080aa3c67680a837d2",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-library-visual-navigation/README.md": "5561e637e3b203f4c03c11315451ac1d885caf920c34f6ccb4c49f3b43ab2dee"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-01-tui-responsive/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document responsive terminal cockpit hierarchy and keyboard fixture evidence at wide and compact sizes.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document responsive terminal cockpit hierarchy and keyboard fixture evidence at wide and compact sizes.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-tui-responsive/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "1a5c618fc2cb2024c96fa940a72ed63ab5b5e81b20fc7c0961b3cee357732ddf",
+        "meaning_sha256": "4ba91bb9d6ea6eaacf35463ff4588d5f7946778f5e70526195d5ae5d668a8653",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-tui-responsive/README.md": "1a5c618fc2cb2024c96fa940a72ed63ab5b5e81b20fc7c0961b3cee357732ddf"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-01-web-backlog-scanability/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document scan-first web Backlog rows, focused New Idea creation and disclosure-based actions.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document scan-first web Backlog rows, focused New Idea creation and disclosure-based actions.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-web-backlog-scanability/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "e230713fa765839225cad604aa530e8535e087c97aff2a3d28ca6ed0ffc58d81",
+        "meaning_sha256": "4e3c446a676719674e1f6568b796529d3444b5da874a704b6b39fbe5e3f75246",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-web-backlog-scanability/README.md": "e230713fa765839225cad604aa530e8535e087c97aff2a3d28ca6ed0ffc58d81"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-01-web-brain/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document standalone web Brain conversation hierarchy, goal editing, review actions and delivery selection.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document standalone web Brain conversation hierarchy, goal editing, review actions and delivery selection.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-web-brain/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "03c6adb09c373a910c6bc507dd617910b6ab8167e2bfd77065250f0eada62873",
+        "meaning_sha256": "36de20ee8257c2ce73c908f4f902de7bd2770b351d97c80c351dd325d0fd2e09",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-web-brain/README.md": "03c6adb09c373a910c6bc507dd617910b6ab8167e2bfd77065250f0eada62873"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-01-web-canvas-mobile/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document mobile Canvas reflow from clipped absolute positions to contained reading-order cards while preserving desktop geometry.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document mobile Canvas reflow from clipped absolute positions to contained reading-order cards while preserving desktop geometry.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-web-canvas-mobile/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "c6b31d7841009f33500ed5eff66bd2b5c82fcaab692fd1ab7b2babab0d701082",
+        "meaning_sha256": "c87c79b56f847778cd5e853b5f796b47db1076c6867df0b801c432629431b54c",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-web-canvas-mobile/README.md": "c6b31d7841009f33500ed5eff66bd2b5c82fcaab692fd1ab7b2babab0d701082"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-01-web-canvas-mobile/after-desktop-1440x900.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the desktop spatial Canvas after the responsive repair, with all three section cards in its board.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the desktop spatial Canvas after the responsive repair, with all three section cards in its board.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-01-web-canvas-mobile/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-web-canvas-mobile/after-desktop-1440x900.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 64224 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-01-web-canvas-mobile/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "206dc08da0cb3d6dcaf6d3a18bef99936d8aef2a831c8fea9a5dacd6c183ff37",
+        "meaning_sha256": "e7e1266ecf49a355139526128eb202822def6b3e908f6b0299f5287d9ebbcaff",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-web-canvas-mobile/README.md": "c6b31d7841009f33500ed5eff66bd2b5c82fcaab692fd1ab7b2babab0d701082",
+          "corpus/design/audits/2026-08-01-web-canvas-mobile/after-desktop-1440x900.png": "206dc08da0cb3d6dcaf6d3a18bef99936d8aef2a831c8fea9a5dacd6c183ff37"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-01-web-canvas-mobile/after-mobile-390x844.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the repaired compact Canvas with three fully contained reading-order cards.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the repaired compact Canvas with three fully contained reading-order cards.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-01-web-canvas-mobile/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-web-canvas-mobile/after-mobile-390x844.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 53812 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-01-web-canvas-mobile/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "92db010f18d144ee9746f1759ce16a562e7c71f81a92826b87807fa49bb20ff4",
+        "meaning_sha256": "744160c7c3a3b498e668398f1b932000e28226814aa57f8b93bba690d10e9255",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-web-canvas-mobile/README.md": "c6b31d7841009f33500ed5eff66bd2b5c82fcaab692fd1ab7b2babab0d701082",
+          "corpus/design/audits/2026-08-01-web-canvas-mobile/after-mobile-390x844.png": "92db010f18d144ee9746f1759ce16a562e7c71f81a92826b87807fa49bb20ff4"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-01-web-canvas-mobile/before-mobile-390x844.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the pre-repair compact Canvas showing an offscreen card sliver from desktop absolute positions.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the pre-repair compact Canvas showing an offscreen card sliver from desktop absolute positions.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-01-web-canvas-mobile/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-web-canvas-mobile/before-mobile-390x844.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 47875 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-01-web-canvas-mobile/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "04cad0a68919f244b62c0178545190a78c4195cbdd4997dbe5d3efdbdae8b431",
+        "meaning_sha256": "473bdf0dfdbf22e6f0c3840e087a608687d8ef5fe4ea0c8a08f2fe4f80943fff",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-web-canvas-mobile/README.md": "c6b31d7841009f33500ed5eff66bd2b5c82fcaab692fd1ab7b2babab0d701082",
+          "corpus/design/audits/2026-08-01-web-canvas-mobile/before-mobile-390x844.png": "04cad0a68919f244b62c0178545190a78c4195cbdd4997dbe5d3efdbdae8b431"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-01-web-control-symbols/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document replacing typographic pseudo-icons with clear web controls and contextual status treatments.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document replacing typographic pseudo-icons with clear web controls and contextual status treatments.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-web-control-symbols/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "6139193f8f3f27a7e25e3e8cd17d2bb3f0a64923044bc97e412172640c0ff4b4",
+        "meaning_sha256": "9ab52c0490dc5f3f23e77fb17cbf5c073a33df79a2cf71dfc02616c49d47da5a",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-web-control-symbols/README.md": "6139193f8f3f27a7e25e3e8cd17d2bb3f0a64923044bc97e412172640c0ff4b4"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-01-web-graph-focus/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document focused Graph explorer navigation and localized timestamp presentation in graph and history surfaces.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document focused Graph explorer navigation and localized timestamp presentation in graph and history surfaces.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-web-graph-focus/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "68a2a2d028cb1e928046bf25516176d61a29536e555191baf4d57a50a87aebb5",
+        "meaning_sha256": "c68a19686f635d9d7a3cb496a0b662a7dd2a1207f3c96bf9ceaff6998c367fe7",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-web-graph-focus/README.md": "68a2a2d028cb1e928046bf25516176d61a29536e555191baf4d57a50a87aebb5"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-01-web-history-navigation/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document command-center History list/detail/lineage navigation and keyboard reachability repairs.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document command-center History list/detail/lineage navigation and keyboard reachability repairs.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-web-history-navigation/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "ba632a0dcd2905d83b0d694ae6e51bf9c7749a17eb58691e4e3228c74658119c",
+        "meaning_sha256": "a476a794a761b7163cf1851847cf496937045e1bf54c89132ead79b036800048",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-web-history-navigation/README.md": "ba632a0dcd2905d83b0d694ae6e51bf9c7749a17eb58691e4e3228c74658119c"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-01-web-history-search/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document hiding the compact History Clear action until a search query gives it work to do.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document hiding the compact History Clear action until a search query gives it work to do.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-web-history-search/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "9712ea63af0b09be6caf9975f65ffc773013e97cf752be6862d7538c3103a75e",
+        "meaning_sha256": "04ce6f3b621bdfe98c94e8fbc57ccc012e3c3638d96722092123c8bb58b5fe01",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-web-history-search/README.md": "9712ea63af0b09be6caf9975f65ffc773013e97cf752be6862d7538c3103a75e"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-01-web-library-sections/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document web Library populated-category parity and recovery of older Knowledge without false empty sections.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document web Library populated-category parity and recovery of older Knowledge without false empty sections.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-web-library-sections/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "384961b17db9ddf32d4e7a830c71a32abfd00da94aa1a320f1f84ee1657b4c59",
+        "meaning_sha256": "d3a0df6563ef7590c3c5eb5e45a33753103078c04921b53326f9955bfed8d01d",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-web-library-sections/README.md": "384961b17db9ddf32d4e7a830c71a32abfd00da94aa1a320f1f84ee1657b4c59"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-01-web-library-sections/after-mobile-390x844.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the Knowledge-first compact Library fixture without a redundant empty Visuals category.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the Knowledge-first compact Library fixture without a redundant empty Visuals category.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-01-web-library-sections/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-web-library-sections/after-mobile-390x844.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 48856 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-01-web-library-sections/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "3cfa891d29376fa33e36d72887464489762e10115caf58e1df2a7f4480158213",
+        "meaning_sha256": "b961eb990a69b3f9d920a7071d97f89acefe0170a3e0b58c62dd9742258778a6",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-web-library-sections/README.md": "384961b17db9ddf32d4e7a830c71a32abfd00da94aa1a320f1f84ee1657b4c59",
+          "corpus/design/audits/2026-08-01-web-library-sections/after-mobile-390x844.png": "3cfa891d29376fa33e36d72887464489762e10115caf58e1df2a7f4480158213"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-01-web-library-visual-scanability/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document collapsed accepted-Visual summaries that keep Knowledge visible while preserving detailed provenance on demand.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document collapsed accepted-Visual summaries that keep Knowledge visible while preserving detailed provenance on demand.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-web-library-visual-scanability/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "14abaa3ff4a3a0731abbe26a90130bb9bfc142fb10de04ec367de12722f4339d",
+        "meaning_sha256": "0acbc8fe5bd035aed2479ea2de0a4ac40c6967e40e4789f4bc97c7506ac0337e",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-web-library-visual-scanability/README.md": "14abaa3ff4a3a0731abbe26a90130bb9bfc142fb10de04ec367de12722f4339d"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-01-web-settings-compact/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document compact Settings hierarchy and isolated policy-service interaction evidence without claiming live deployment.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document compact Settings hierarchy and isolated policy-service interaction evidence without claiming live deployment.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-web-settings-compact/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "04ff45067b031affabe3adbb22f42f61916607702c5cd219ec90fd4bf7fe82df",
+        "meaning_sha256": "07009a70f5c17eaf5eb57251deba534f954689e01a3c5b76081a549be34a00eb",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-web-settings-compact/README.md": "04ff45067b031affabe3adbb22f42f61916607702c5cd219ec90fd4bf7fe82df"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-01-work-overview/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document removal of duplicate Work overview/repository sections and correction of browser proof capture timing.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document removal of duplicate Work overview/repository sections and correction of browser proof capture timing.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-work-overview/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "5d7d9f5d1c60495e704ae560bafffcc0e62e600b7efad8ce9fe5394b072dad01",
+        "meaning_sha256": "23d5b67694e87c73da9adc06684de439134a755bbe49490d96861b439ec6449f",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-work-overview/README.md": "5d7d9f5d1c60495e704ae560bafffcc0e62e600b7efad8ce9fe5394b072dad01"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-01-work-overview/web-after-mobile-390x844.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain repaired compact Note detail with constraints and suggestion content rather than duplicate overview sections.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain repaired compact Note detail with constraints and suggestion content rather than duplicate overview sections.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-01-work-overview/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-01-work-overview/web-after-mobile-390x844.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 63550 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-01-work-overview/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "841ff2099ebb104d4034f817848b5b740d7f4a77fe52dd1ca8b254d186dbfc27",
+        "meaning_sha256": "f0be2ebcaaad9fac6e4fabe40cfb096246051ff2f5916cb90cca688c72923b73",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-01-work-overview/README.md": "5d7d9f5d1c60495e704ae560bafffcc0e62e600b7efad8ce9fe5394b072dad01",
+          "corpus/design/audits/2026-08-01-work-overview/web-after-mobile-390x844.png": "841ff2099ebb104d4034f817848b5b740d7f4a77fe52dd1ca8b254d186dbfc27"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-backlog-persistent-receipt/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document persistent native Backlog receipts with explicit dismissal instead of a three-second disappearance timer.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document persistent native Backlog receipts with explicit dismissal instead of a three-second disappearance timer.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-backlog-persistent-receipt/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "a93e1635c9b10bda6342b5db82178e095421f50fb61b9b1af2050f91b471bc8b",
+        "meaning_sha256": "cea6e18490adecbd738e3a01f9fcf817d9002e892ddd8e9a0b663c2cdd6f9cf1",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-backlog-persistent-receipt/README.md": "a93e1635c9b10bda6342b5db82178e095421f50fb61b9b1af2050f91b471bc8b"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-backlog-persistent-receipt/dismissed.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the accessibility Backlog after explicit receipt dismissal, with queued Idea content still present.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the accessibility Backlog after explicit receipt dismissal, with queued Idea content still present.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-backlog-persistent-receipt/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-backlog-persistent-receipt/dismissed.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 447515 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-backlog-persistent-receipt/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "e0be7173e5a28b99872395d87c72fbc765004d3dd6a710b730839ef46b9989e5",
+        "meaning_sha256": "b91852ff169ea5992b805e32212ac3bf3bebee2cb2f116a5f17f094b059d9367",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-backlog-persistent-receipt/README.md": "a93e1635c9b10bda6342b5db82178e095421f50fb61b9b1af2050f91b471bc8b",
+          "corpus/design/audits/2026-08-02-ios-backlog-persistent-receipt/dismissed.png": "e0be7173e5a28b99872395d87c72fbc765004d3dd6a710b730839ef46b9989e5"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-backlog-persistent-receipt/receipt.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the persistent Idea queued receipt and reachable Dismiss action at accessibility size.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the persistent Idea queued receipt and reachable Dismiss action at accessibility size.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-backlog-persistent-receipt/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-backlog-persistent-receipt/receipt.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 416525 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-backlog-persistent-receipt/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "92f8ff46ccde0aa58cdb69edff7b6f98fb8a674e5c557ffae7daa12394f8e578",
+        "meaning_sha256": "150ea0b0a9464de47a861a6077427161fbccd41a0f42a2fe796046ac3ee3b407",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-backlog-persistent-receipt/README.md": "a93e1635c9b10bda6342b5db82178e095421f50fb61b9b1af2050f91b471bc8b",
+          "corpus/design/audits/2026-08-02-ios-backlog-persistent-receipt/receipt.png": "92f8ff46ccde0aa58cdb69edff7b6f98fb8a674e5c557ffae7daa12394f8e578"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-brain-accessible-composer/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document the dedicated accessibility Brain composer that preserves conversation context when the keyboard is present.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document the dedicated accessibility Brain composer that preserves conversation context when the keyboard is present.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-brain-accessible-composer/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "eff4cd0a6eae5a5ef9f52d03322bc453218411e72c87bb050c68aaeb64e51817",
+        "meaning_sha256": "1838977738ff81a61115563a38d5509b1f9ecfb51fc96d7a69b6a2f25d19700b",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-brain-accessible-composer/README.md": "eff4cd0a6eae5a5ef9f52d03322bc453218411e72c87bb050c68aaeb64e51817"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-brain-accessible-composer/composer.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the large-text Message Brain sheet with multiline entry, delivery settings and explicit Cancel/Send controls.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the large-text Message Brain sheet with multiline entry, delivery settings and explicit Cancel/Send controls.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-brain-accessible-composer/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-brain-accessible-composer/composer.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 222484 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-brain-accessible-composer/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "2d5d7ef8945894baa780c173c72220e7b975c6b07b8f8935b24c4fdd7b4afc5f",
+        "meaning_sha256": "11a989f78c2ed25225f35617a5003677563d945dc788b93410580338f986307d",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-brain-accessible-composer/README.md": "eff4cd0a6eae5a5ef9f52d03322bc453218411e72c87bb050c68aaeb64e51817",
+          "corpus/design/audits/2026-08-02-ios-brain-accessible-composer/composer.png": "2d5d7ef8945894baa780c173c72220e7b975c6b07b8f8935b24c4fdd7b4afc5f"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-brain-accessible-composer/thread.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the accessibility Brain thread with visible pending Decision and failure context outside the dedicated composer.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the accessibility Brain thread with visible pending Decision and failure context outside the dedicated composer.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-brain-accessible-composer/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-brain-accessible-composer/thread.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 335342 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-brain-accessible-composer/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "f9ae1f205154dd685bfd30a824282cbc6329d8e64d33b43106904240482eae9b",
+        "meaning_sha256": "e3e623979fc6b013bc18a5bcbd5c5dfd145460535c45d7f3107340a3fb9aab31",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-brain-accessible-composer/README.md": "eff4cd0a6eae5a5ef9f52d03322bc453218411e72c87bb050c68aaeb64e51817",
+          "corpus/design/audits/2026-08-02-ios-brain-accessible-composer/thread.png": "f9ae1f205154dd685bfd30a824282cbc6329d8e64d33b43106904240482eae9b"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-build-detail-accessibility/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document inline full requested-outcome text for failed Build detail at Accessibility XXL.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document inline full requested-outcome text for failed Build detail at Accessibility XXL.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-build-detail-accessibility/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "864034ef4ce181a4699d2211ef02438321226bfa92cb33102150a3f00c81fdef",
+        "meaning_sha256": "20eeb97dd8df94a3f3e30991cc6f7818a14a659b26d052b1b8e7d55c433eea4e",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-build-detail-accessibility/README.md": "864034ef4ce181a4699d2211ef02438321226bfa92cb33102150a3f00c81fdef"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-build-detail-accessibility/after.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain repaired large-text Build requested outcome without truncation or an extra full-outcome navigation step.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain repaired large-text Build requested outcome without truncation or an extra full-outcome navigation step.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-build-detail-accessibility/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-build-detail-accessibility/after.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 481252 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-build-detail-accessibility/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "f695bdc8d85a62419dfb0039880775283f63ef129e3fd781d697b08fa12dd510",
+        "meaning_sha256": "a9458a22dea4e4b6be81f10cdbdea27a20922f34e766725aea1e3e63c5b9ab1b",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-build-detail-accessibility/README.md": "864034ef4ce181a4699d2211ef02438321226bfa92cb33102150a3f00c81fdef",
+          "corpus/design/audits/2026-08-02-ios-build-detail-accessibility/after.png": "f695bdc8d85a62419dfb0039880775283f63ef129e3fd781d697b08fa12dd510"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-build-detail-accessibility/before.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the pre-repair truncated requested outcome and Read full outcome disclosure at Accessibility XXL.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the pre-repair truncated requested outcome and Read full outcome disclosure at Accessibility XXL.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-build-detail-accessibility/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-build-detail-accessibility/before.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 460619 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-build-detail-accessibility/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "e71e260e19af127214201708d75b03621eec627d86fd2dc6eee327f6602442ad",
+        "meaning_sha256": "f5098296cebf0fb1deca9a2d599002805cff621f8b7ade3fcf947f416f945ec5",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-build-detail-accessibility/README.md": "864034ef4ce181a4699d2211ef02438321226bfa92cb33102150a3f00c81fdef",
+          "corpus/design/audits/2026-08-02-ios-build-detail-accessibility/before.png": "e71e260e19af127214201708d75b03621eec627d86fd2dc6eee327f6602442ad"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-decision-review-accessibility/01-build-hierarchy-before-after.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the comparison of summary-first and repaired action-first Build hierarchy at accessibility size.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the comparison of summary-first and repaired action-first Build hierarchy at accessibility size.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-decision-review-accessibility/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-decision-review-accessibility/01-build-hierarchy-before-after.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 537864 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-decision-review-accessibility/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "121330c95e003115a71084e00d61321d06dc3b9be6521493274025a6af117ed4",
+        "meaning_sha256": "eae38bd930c97fa5467975699a3c143c61178a2d53c5d26d59ebd4206d33c7af",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-decision-review-accessibility/01-build-hierarchy-before-after.png": "121330c95e003115a71084e00d61321d06dc3b9be6521493274025a6af117ed4",
+          "corpus/design/audits/2026-08-02-ios-decision-review-accessibility/README.md": "24ecbdbb472b5f137e1ecd7701013e0ea21ab3bd23d2ff51c152482db1a4fbb3"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-decision-review-accessibility/02-decision-question.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the large-text Review decision question, risk and paused consequence before scrolling to actions.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the large-text Review decision question, risk and paused consequence before scrolling to actions.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-decision-review-accessibility/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-decision-review-accessibility/02-decision-question.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 227878 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-decision-review-accessibility/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "3fc26d5c3038eac5186dd6139a2299afe50aaddcf79c1e496bdeb0c06c54784c",
+        "meaning_sha256": "8a8202398b3be3d9da32b26ee29486a1aef46489268016fb398108650d88aeae",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-decision-review-accessibility/02-decision-question.png": "3fc26d5c3038eac5186dd6139a2299afe50aaddcf79c1e496bdeb0c06c54784c",
+          "corpus/design/audits/2026-08-02-ios-decision-review-accessibility/README.md": "24ecbdbb472b5f137e1ecd7701013e0ea21ab3bd23d2ff51c152482db1a4fbb3"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-decision-review-accessibility/03-decision-actions.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain reachable large-text approval and revision actions with their concrete effects.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain reachable large-text approval and revision actions with their concrete effects.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-decision-review-accessibility/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-decision-review-accessibility/03-decision-actions.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 378784 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-decision-review-accessibility/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "15313bf960a65683add532c8d1522e2e56302bf0c0111ce7e708193c526069b2",
+        "meaning_sha256": "c122060a2fb726bb7c2f4d8302e4c5ab6286ee3847851ac30b2f02f7d9553335",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-decision-review-accessibility/03-decision-actions.png": "15313bf960a65683add532c8d1522e2e56302bf0c0111ce7e708193c526069b2",
+          "corpus/design/audits/2026-08-02-ios-decision-review-accessibility/README.md": "24ecbdbb472b5f137e1ecd7701013e0ea21ab3bd23d2ff51c152482db1a4fbb3"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-decision-review-accessibility/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document accessibility decision-review hierarchy, reachable choices and simulator interaction limits.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document accessibility decision-review hierarchy, reachable choices and simulator interaction limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-decision-review-accessibility/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "24ecbdbb472b5f137e1ecd7701013e0ea21ab3bd23d2ff51c152482db1a4fbb3",
+        "meaning_sha256": "d4009d6d9b595410edd129141d24e0d61ce7fe578f3ac8d41a15acf279e3b5a8",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-decision-review-accessibility/README.md": "24ecbdbb472b5f137e1ecd7701013e0ea21ab3bd23d2ff51c152482db1a4fbb3"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-history-mission-navigation/01-before.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the History screen where tapping a settled Mission failed to navigate to its record.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the History screen where tapping a settled Mission failed to navigate to its record.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-history-mission-navigation/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-history-mission-navigation/01-before.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 387962 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-history-mission-navigation/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "f534896583befd7a7ac6a19a955198b69b804716e20f267b4255347338dad549",
+        "meaning_sha256": "e3d20a773c6014b073bbfff65bbbc0d425a485e4073e629ee3e70a7bdf6a4d66",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-history-mission-navigation/01-before.png": "f534896583befd7a7ac6a19a955198b69b804716e20f267b4255347338dad549",
+          "corpus/design/audits/2026-08-02-ios-history-mission-navigation/README.md": "6d50bdfaeb671265fe5f953a506be541e6570c795e08a11465d777dbdedf122b"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-history-mission-navigation/02-after.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the subsequently opened settled Mission detail as navigation-repair evidence before later reflow work.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the subsequently opened settled Mission detail as navigation-repair evidence before later reflow work.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-history-mission-navigation/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-history-mission-navigation/02-after.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 225072 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-history-mission-navigation/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "9c3e831291ada0505096c8e9e1327a4c4ce257f169aa8d28a6f646ac9b2251ed",
+        "meaning_sha256": "91178cfde0e0e5501e61966fb4d84c9d82557b772fcf7b3146f7b6f542450afd",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-history-mission-navigation/02-after.png": "9c3e831291ada0505096c8e9e1327a4c4ce257f169aa8d28a6f646ac9b2251ed",
+          "corpus/design/audits/2026-08-02-ios-history-mission-navigation/README.md": "6d50bdfaeb671265fe5f953a506be541e6570c795e08a11465d777dbdedf122b"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-history-mission-navigation/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document restoring History-to-Mission navigation within native hierarchy at Accessibility XXL.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document restoring History-to-Mission navigation within native hierarchy at Accessibility XXL.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-history-mission-navigation/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "6d50bdfaeb671265fe5f953a506be541e6570c795e08a11465d777dbdedf122b",
+        "meaning_sha256": "a0d35394c81912ec4708b02f9946067210102fb8114b7256181dee600e2b80d3",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-history-mission-navigation/README.md": "6d50bdfaeb671265fe5f953a506be541e6570c795e08a11465d777dbdedf122b"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-intent-trace-accessibility/01-before-interpretation.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the pre-repair Intent Trace with oversized labels and pale long-form values.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the pre-repair Intent Trace with oversized labels and pale long-form values.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-intent-trace-accessibility/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-intent-trace-accessibility/01-before-interpretation.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 340096 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-intent-trace-accessibility/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "f16f3406addd6f8848bc7a1af523e932ed5361323c55486e308424ff924e75ca",
+        "meaning_sha256": "394b57677f3c6fc6f893547eac7ce2b4ecb44491bcb20ec283f92e1ded6a5bf9",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-intent-trace-accessibility/01-before-interpretation.png": "f16f3406addd6f8848bc7a1af523e932ed5361323c55486e308424ff924e75ca",
+          "corpus/design/audits/2026-08-02-ios-intent-trace-accessibility/README.md": "20f6bacce776d556a8e2b401d0904d57be06dad7680fefc57b6fdf1bbc63e80c"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-intent-trace-accessibility/02-after-interpretation.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain repaired full-width accepted-goal and recorded-source hierarchy in large-text Intent Trace.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain repaired full-width accepted-goal and recorded-source hierarchy in large-text Intent Trace.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-intent-trace-accessibility/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-intent-trace-accessibility/02-after-interpretation.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 386443 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-intent-trace-accessibility/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "57c40b03a98b2e22196fc495e68887ffc800d8a51cbc6cb80853696bc451edf3",
+        "meaning_sha256": "8f5665aebbaac924e46886146680f28e07a7492da3b3360de6e5d0f6a9685391",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-intent-trace-accessibility/02-after-interpretation.png": "57c40b03a98b2e22196fc495e68887ffc800d8a51cbc6cb80853696bc451edf3",
+          "corpus/design/audits/2026-08-02-ios-intent-trace-accessibility/README.md": "20f6bacce776d556a8e2b401d0904d57be06dad7680fefc57b6fdf1bbc63e80c"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-intent-trace-accessibility/03-after-criterion-proof.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain expanded exact file paths and stacked criterion claim states after accessibility reflow.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain expanded exact file paths and stacked criterion claim states after accessibility reflow.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-intent-trace-accessibility/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-intent-trace-accessibility/03-after-criterion-proof.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 484252 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-intent-trace-accessibility/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "d159ca8268bd14d715e53be954bf4366b64ef12e5c931609ad29cc2b12d000ef",
+        "meaning_sha256": "1cfbe1ded281fa7960f8902928bf0a42f3d00329afb1c996925f85dcbdf6877f",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-intent-trace-accessibility/03-after-criterion-proof.png": "d159ca8268bd14d715e53be954bf4366b64ef12e5c931609ad29cc2b12d000ef",
+          "corpus/design/audits/2026-08-02-ios-intent-trace-accessibility/README.md": "20f6bacce776d556a8e2b401d0904d57be06dad7680fefc57b6fdf1bbc63e80c"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-intent-trace-accessibility/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document Intent Trace large-text label/value hierarchy and exact path readability with explicit evidence limits.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document Intent Trace large-text label/value hierarchy and exact path readability with explicit evidence limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-intent-trace-accessibility/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "20f6bacce776d556a8e2b401d0904d57be06dad7680fefc57b6fdf1bbc63e80c",
+        "meaning_sha256": "a8d7461835ee99d924909e96bddfa1814551456a4bf4f97d71cd1efc0b185319",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-intent-trace-accessibility/README.md": "20f6bacce776d556a8e2b401d0904d57be06dad7680fefc57b6fdf1bbc63e80c"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-knowledge-detail-accessibility/01-before-source.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain pre-repair Knowledge Source fields with oversized labels and awkwardly wrapped Build navigation.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain pre-repair Knowledge Source fields with oversized labels and awkwardly wrapped Build navigation.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-knowledge-detail-accessibility/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-knowledge-detail-accessibility/01-before-source.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 450550 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-knowledge-detail-accessibility/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "fe69d3c910dfc24dff16962ef173e1ad943cb9ad6a4b7083c6aaae9bed0f1b68",
+        "meaning_sha256": "f20250b700111ad2edfaef75250bcb67e790313d09ca8e1dff03460958e79c79",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-knowledge-detail-accessibility/01-before-source.png": "fe69d3c910dfc24dff16962ef173e1ad943cb9ad6a4b7083c6aaae9bed0f1b68",
+          "corpus/design/audits/2026-08-02-ios-knowledge-detail-accessibility/README.md": "c1e587cb78fd3731a33e2212d2e832733826d968325ce5f6ab867512ed886abe"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-knowledge-detail-accessibility/02-after-source.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain repaired Knowledge Source hierarchy and source-Build action at Accessibility XXL.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain repaired Knowledge Source hierarchy and source-Build action at Accessibility XXL.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-knowledge-detail-accessibility/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-knowledge-detail-accessibility/02-after-source.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 447914 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-knowledge-detail-accessibility/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "a44483b445e6d52f5c797afb610c5e2226f143b448791fc935c76655d546f3cb",
+        "meaning_sha256": "4555cfa29e5d4deec8afade40d89700273fe05ccfe2863ee4d52c3699dc5a5b8",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-knowledge-detail-accessibility/02-after-source.png": "a44483b445e6d52f5c797afb610c5e2226f143b448791fc935c76655d546f3cb",
+          "corpus/design/audits/2026-08-02-ios-knowledge-detail-accessibility/README.md": "c1e587cb78fd3731a33e2212d2e832733826d968325ce5f6ab867512ed886abe"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-knowledge-detail-accessibility/03-after-technical-and-original.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain readable exact source identifier, localized date and expanded Original record in Knowledge detail.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain readable exact source identifier, localized date and expanded Original record in Knowledge detail.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-knowledge-detail-accessibility/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-knowledge-detail-accessibility/03-after-technical-and-original.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 485531 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-knowledge-detail-accessibility/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "4818e0a3f4866108481f68602c4492a6daa35f0ff0a4a74a9d9f68214af189f8",
+        "meaning_sha256": "df584f7018a2dc6b5ca500ec7832f3a234351300238398fc14344031bdb02d2d",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-knowledge-detail-accessibility/03-after-technical-and-original.png": "4818e0a3f4866108481f68602c4492a6daa35f0ff0a4a74a9d9f68214af189f8",
+          "corpus/design/audits/2026-08-02-ios-knowledge-detail-accessibility/README.md": "c1e587cb78fd3731a33e2212d2e832733826d968325ce5f6ab867512ed886abe"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-knowledge-detail-accessibility/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document accessible Knowledge provenance and source navigation while preserving exact technical identifiers.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document accessible Knowledge provenance and source navigation while preserving exact technical identifiers.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-knowledge-detail-accessibility/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "c1e587cb78fd3731a33e2212d2e832733826d968325ce5f6ab867512ed886abe",
+        "meaning_sha256": "ebbaf8134a5f49c5322b2e5ce01bc5d7cd16a5be4e445c0aa39e904ebb9ddbf7",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-knowledge-detail-accessibility/README.md": "c1e587cb78fd3731a33e2212d2e832733826d968325ce5f6ab867512ed886abe"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-library-detail-accessibility/01-before-proof.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain pre-repair Visual proof levels broken into narrow columns at accessibility size.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain pre-repair Visual proof levels broken into narrow columns at accessibility size.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-library-detail-accessibility/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-library-detail-accessibility/01-before-proof.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 430517 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-library-detail-accessibility/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "16f543c1a036b437b72ef6fbad10574ed637a2703f4206509cafc424416aafc7",
+        "meaning_sha256": "aa9b9dd2510066708c565d55ec3f52958a2618acc63773a7781b05e7fe1fb9d3",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-library-detail-accessibility/01-before-proof.png": "16f543c1a036b437b72ef6fbad10574ed637a2703f4206509cafc424416aafc7",
+          "corpus/design/audits/2026-08-02-ios-library-detail-accessibility/README.md": "84e02e1d2f4c6bddeb58a944eea6bf82daac35220c690402375013b355a744b6"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-library-detail-accessibility/02-after-sources.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain repaired Visual source Work and Build labels/titles arranged as readable stacked content.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain repaired Visual source Work and Build labels/titles arranged as readable stacked content.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-library-detail-accessibility/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-library-detail-accessibility/02-after-sources.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 465646 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-library-detail-accessibility/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "995981079f1c87cc788714a6d348e39f5977f7add0c7d6d8f9c1cc2a01ba9a09",
+        "meaning_sha256": "0fe364cb3b4cfed9e3348fee57bc0e2011b1fbc13750ef3ca558854a0506fdef",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-library-detail-accessibility/02-after-sources.png": "995981079f1c87cc788714a6d348e39f5977f7add0c7d6d8f9c1cc2a01ba9a09",
+          "corpus/design/audits/2026-08-02-ios-library-detail-accessibility/README.md": "84e02e1d2f4c6bddeb58a944eea6bf82daac35220c690402375013b355a744b6"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-library-detail-accessibility/03-after-proof.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain repaired Visual proof statuses with full Merged, Deployed and Verified labels.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain repaired Visual proof statuses with full Merged, Deployed and Verified labels.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-library-detail-accessibility/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-library-detail-accessibility/03-after-proof.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 445644 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-library-detail-accessibility/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "d7121938a75e3045961ba873d34c540d8920a83c8d649e5194cea5d1213e2b46",
+        "meaning_sha256": "11683c801754b3461f9f2525cc6f5e0a1fdab967b9961c9da60776718585be20",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-library-detail-accessibility/03-after-proof.png": "d7121938a75e3045961ba873d34c540d8920a83c8d649e5194cea5d1213e2b46",
+          "corpus/design/audits/2026-08-02-ios-library-detail-accessibility/README.md": "84e02e1d2f4c6bddeb58a944eea6bf82daac35220c690402375013b355a744b6"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-library-detail-accessibility/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document accessible accepted-Visual provenance navigation and proof-level reflow.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document accessible accepted-Visual provenance navigation and proof-level reflow.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-library-detail-accessibility/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "84e02e1d2f4c6bddeb58a944eea6bf82daac35220c690402375013b355a744b6",
+        "meaning_sha256": "dfcba88dca48611b3e7c424872a06a5e4aad6e3ce227b9b9ff8def7beb354b17",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-library-detail-accessibility/README.md": "84e02e1d2f4c6bddeb58a944eea6bf82daac35220c690402375013b355a744b6"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-mission-detail-reflow/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document native Mission Detail navigation and event-timeline reflow at Accessibility XXL.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document native Mission Detail navigation and event-timeline reflow at Accessibility XXL.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-mission-detail-reflow/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "502bb3a2a67bb099632c7103a03f0189cc9ec5af4c6dd93981cc556db19c27cc",
+        "meaning_sha256": "c4031533e96efcf05c2186c920b85b16cd8b81c19242f8f54a70213a58db27e3",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-mission-detail-reflow/README.md": "502bb3a2a67bb099632c7103a03f0189cc9ec5af4c6dd93981cc556db19c27cc"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-mission-detail-reflow/after-accessibility-xxl.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the repaired Mission navigation and complete event summary composite at accessibility size.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the repaired Mission navigation and complete event summary composite at accessibility size.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-mission-detail-reflow/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-mission-detail-reflow/after-accessibility-xxl.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 393339 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-mission-detail-reflow/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "5baa2f44b3aebffa75e2f2c19cf4e1a2cbaaa9324e153c98eff35ead7fb90601",
+        "meaning_sha256": "722b80ec63092c816f9154c010f8db435797082b7e334a6d76d77750d8500d4d",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-mission-detail-reflow/README.md": "502bb3a2a67bb099632c7103a03f0189cc9ec5af4c6dd93981cc556db19c27cc",
+          "corpus/design/audits/2026-08-02-ios-mission-detail-reflow/after-accessibility-xxl.png": "5baa2f44b3aebffa75e2f2c19cf4e1a2cbaaa9324e153c98eff35ead7fb90601"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-mission-detail-reflow/before-accessibility-xxl.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the pre-repair Mission header clipping and truncated event summary composite.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the pre-repair Mission header clipping and truncated event summary composite.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-mission-detail-reflow/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-mission-detail-reflow/before-accessibility-xxl.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 231855 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-mission-detail-reflow/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "c3a35f5dd91142d8e35c60615b576d3ec3c1aa47853ef02e0b9725532a9d5374",
+        "meaning_sha256": "f594d7d6227e7b5ed4b2aee70a46539bac7b79a8509b15c94026558daf94a0e6",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-mission-detail-reflow/README.md": "502bb3a2a67bb099632c7103a03f0189cc9ec5af4c6dd93981cc556db19c27cc",
+          "corpus/design/audits/2026-08-02-ios-mission-detail-reflow/before-accessibility-xxl.png": "c3a35f5dd91142d8e35c60615b576d3ec3c1aa47853ef02e0b9725532a9d5374"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-operations-project-focus/01-before.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain Operations before the large-text Project picker and Settings controls were moved out of ambiguous overflow.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain Operations before the large-text Project picker and Settings controls were moved out of ambiguous overflow.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-operations-project-focus/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-operations-project-focus/01-before.png",
+          "symbol": "image content and format metadata",
+          "note": "JPEG signature and 74989 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-operations-project-focus/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "95d65635dbcbb803c5ad43365cbd7dc53c92402889bb3ffc5322fdeedf24ce18",
+        "meaning_sha256": "a1ede89b95b9f75cbe0a46f31fdcce2e1e5b8793e14c5b35a2e36e033999eb08",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-operations-project-focus/01-before.png": "95d65635dbcbb803c5ad43365cbd7dc53c92402889bb3ffc5322fdeedf24ce18",
+          "corpus/design/audits/2026-08-02-ios-operations-project-focus/README.md": "abd471ca76d804fdde0ec46af63960b0680e609f9e6dc2dbfad5dae16bed8795"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-operations-project-focus/02-after.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the wrapping in-content Project picker and visible Settings control after the Operations repair.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the wrapping in-content Project picker and visible Settings control after the Operations repair.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-operations-project-focus/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-operations-project-focus/02-after.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 249070 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-operations-project-focus/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "d59c7cec2ad2e12229e17efb7820aa61cf5a7a5dda5ea3afdde548ae82eb0d2e",
+        "meaning_sha256": "d7f6e77e16f4dde99b4847394ea24dc8c6c2540da01a6e120a48a1b1539c5099",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-operations-project-focus/02-after.png": "d59c7cec2ad2e12229e17efb7820aa61cf5a7a5dda5ea3afdde548ae82eb0d2e",
+          "corpus/design/audits/2026-08-02-ios-operations-project-focus/README.md": "abd471ca76d804fdde0ec46af63960b0680e609f9e6dc2dbfad5dae16bed8795"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-operations-project-focus/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document readable Operations project identity and reachable scope/Settings controls at accessibility size.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document readable Operations project identity and reachable scope/Settings controls at accessibility size.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-operations-project-focus/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "abd471ca76d804fdde0ec46af63960b0680e609f9e6dc2dbfad5dae16bed8795",
+        "meaning_sha256": "19588cbc6f84676c9b4b8ba1e73eb69d01c6460480ad41ab156015639e18a4c7",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-operations-project-focus/README.md": "abd471ca76d804fdde0ec46af63960b0680e609f9e6dc2dbfad5dae16bed8795"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-settings-stable-save/README.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Document stable native Settings Saved state derived from matching drafts rather than an expiring confirmation timer.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Document stable native Settings Saved state derived from matching drafts rather than an expiring confirmation timer.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-settings-stable-save/README.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "1ced145d6bd0cd91d4a735a9e94be2c773454ab409135a9d550d3d1d33e6b7bb",
+        "meaning_sha256": "9afffc84cf36bed222f146340ef5f0bc77e80e5e7012146c6a806d37e0a9a648",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-settings-stable-save/README.md": "1ced145d6bd0cd91d4a735a9e94be2c773454ab409135a9d550d3d1d33e6b7bb"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-settings-stable-save/edited.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain edited connection drafts exposing the active Save action while preserving independent Test Connection.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain edited connection drafts exposing the active Save action while preserving independent Test Connection.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-settings-stable-save/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-settings-stable-save/edited.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 204795 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-settings-stable-save/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "0fdc4cf8c350325b74a853b23f6f817b824d03d50af25c4ab421389e1654e123",
+        "meaning_sha256": "c8e7d964d6481ea51284230fe1c216bef4a7dd9721bc9daa80b6874412745204",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-settings-stable-save/README.md": "1ced145d6bd0cd91d4a735a9e94be2c773454ab409135a9d550d3d1d33e6b7bb",
+          "corpus/design/audits/2026-08-02-ios-settings-stable-save/edited.png": "0fdc4cf8c350325b74a853b23f6f817b824d03d50af25c4ab421389e1654e123"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/audits/2026-08-02-ios-settings-stable-save/saved-accessibility.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain persistent Saved feedback and Test Connection at accessibility size after drafts match stored values.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain persistent Saved feedback and Test Connection at accessibility size after drafts match stored values.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/audits/2026-08-02-ios-settings-stable-save/README.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-settings-stable-save/saved-accessibility.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 181838 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/audits/2026-08-02-ios-settings-stable-save/README.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "632a18248c854a217ab1c4d4ec68b10e8825dfbe17475d6b6016e3c8f8c1a6ab",
+        "meaning_sha256": "43d7b6b8087ffe4366a31847b4ab09bb626b8751abe74e7b9f73095e19b06f96",
+        "evidence_sha256": {
+          "corpus/design/audits/2026-08-02-ios-settings-stable-save/README.md": "1ced145d6bd0cd91d4a735a9e94be2c773454ab409135a9d550d3d1d33e6b7bb",
+          "corpus/design/audits/2026-08-02-ios-settings-stable-save/saved-accessibility.png": "632a18248c854a217ab1c4d4ec68b10e8825dfbe17475d6b6016e3c8f8c1a6ab"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/ipad/CRITIQUE.md",
+      "kind": "reference",
+      "lifecycle": "Parked July 2026 research snapshot with explicit historical or divergence-only applicability limits.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the adversarial critique and provenance of four explicitly unvalidated iPad divergence boards and their known fabrications.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Preserve the adversarial critique and provenance of four explicitly unvalidated iPad divergence boards and their known fabrications.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/ipad/CRITIQUE.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "5b9a3df42f68d779df7822cf0c9c45407f38226f0959ca7a12bceb2e2bea8892",
+        "meaning_sha256": "07f77972fc9a00a041da1d6c84da4d08619e5e359bcb3a9faad39d64a189305e",
+        "evidence_sha256": {
+          "corpus/design/ipad/CRITIQUE.md": "5b9a3df42f68d779df7822cf0c9c45407f38226f0959ca7a12bceb2e2bea8892"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/ipad/SYNTHESIS.md",
+      "kind": "reference",
+      "lifecycle": "Parked July 2026 research snapshot with explicit historical or divergence-only applicability limits.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the parked iPad research synthesis and geometry hypotheses with retired vocabulary mapped to the current product model.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Preserve the parked iPad research synthesis and geometry hypotheses with retired vocabulary mapped to the current product model.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/ipad/SYNTHESIS.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "4317709030727274a7d1880304fa04fe031299b182ef030c1fa5cb0b4efefce8",
+        "meaning_sha256": "085263827eb280d63b2a75660b0da2aa8ae9f98ea0970339b933a92128059fad",
+        "evidence_sha256": {
+          "corpus/design/ipad/SYNTHESIS.md": "4317709030727274a7d1880304fa04fe031299b182ef030c1fa5cb0b4efefce8"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/ipad/anti-exemplars/web-cockpit-on-ipad-2026-07-21.md",
+      "kind": "reference",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Explain the dated iPad Safari cockpit anti-exemplar through density, hierarchy, touch and readability failures.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Explain the dated iPad Safari cockpit anti-exemplar through density, hierarchy, touch and readability failures.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/ipad/anti-exemplars/web-cockpit-on-ipad-2026-07-21.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "6cfcf210fde808d8dc705976aa3ccc8c825a22724cefba1d6c962694772a208e",
+        "meaning_sha256": "bc8b642f9e08457f665cbe6a98491c14a81c90e627a463177918e65faaa36176",
+        "evidence_sha256": {
+          "corpus/design/ipad/anti-exemplars/web-cockpit-on-ipad-2026-07-21.md": "6cfcf210fde808d8dc705976aa3ccc8c825a22724cefba1d6c962694772a208e"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/ipad/anti-exemplars/web-cockpit-on-ipad-2026-07-21.png",
+      "kind": "asset",
+      "lifecycle": "Retained historical audit or research evidence, not a current delivery verdict.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the historical iPad Safari cockpit screenshot criticized for narrow text columns and competing panes.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the historical iPad Safari cockpit screenshot criticized for narrow text columns and competing panes.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/ipad/anti-exemplars/web-cockpit-on-ipad-2026-07-21.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/ipad/anti-exemplars/web-cockpit-on-ipad-2026-07-21.png",
+          "symbol": "image content and format metadata",
+          "note": "JPEG signature and 321343 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/ipad/anti-exemplars/web-cockpit-on-ipad-2026-07-21.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "b1670b13d4c7733e9e4ac43a1c7bdeb1382031c7cd534c3cb3ac2c55ecde73dd",
+        "meaning_sha256": "f746b2652b028e87eb96315f32a2b9aba23650f9bef6fced72a5e927beadd93a",
+        "evidence_sha256": {
+          "corpus/design/ipad/anti-exemplars/web-cockpit-on-ipad-2026-07-21.md": "6cfcf210fde808d8dc705976aa3ccc8c825a22724cefba1d6c962694772a208e",
+          "corpus/design/ipad/anti-exemplars/web-cockpit-on-ipad-2026-07-21.png": "b1670b13d4c7733e9e4ac43a1c7bdeb1382031c7cd534c3cb3ac2c55ecde73dd"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/ipad/apple-ipados26-rulebook.md",
+      "kind": "reference",
+      "lifecycle": "Parked July 2026 research snapshot with explicit historical or divergence-only applicability limits.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the parked iPadOS 26 Apple-guidance research covering layout, windows, menus, keyboard and Pencil behavior.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Preserve the parked iPadOS 26 Apple-guidance research covering layout, windows, menus, keyboard and Pencil behavior.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/ipad/apple-ipados26-rulebook.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "e6570cfd3eb8832715602725702cc9b2c871fc574d2c305b3e66eadf1ad09019",
+        "meaning_sha256": "ab9fd3d444a0c28f6058ca0ca18d893f023a13e1c3e9f70364379085ef22aca9",
+        "evidence_sha256": {
+          "corpus/design/ipad/apple-ipados26-rulebook.md": "e6570cfd3eb8832715602725702cc9b2c871fc574d2c305b3e66eadf1ad09019"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/ipad/best-ipad-apps-teardown.md",
+      "kind": "reference",
+      "lifecycle": "Parked July 2026 research snapshot with explicit historical or divergence-only applicability limits.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the dated iPad app teardown and transferable interaction hypotheses for agent-supervision design.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Preserve the dated iPad app teardown and transferable interaction hypotheses for agent-supervision design.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/ipad/best-ipad-apps-teardown.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "cc880be4838f1318e330a72965e1ff9ec245d2ed507327949202d2a6d448d8d7",
+        "meaning_sha256": "464d09ac854069cfc0c30aac81ac0643d92d0a0d2e56b6f6ea410eba197eaf5b",
+        "evidence_sha256": {
+          "corpus/design/ipad/best-ipad-apps-teardown.md": "cc880be4838f1318e330a72965e1ff9ec245d2ed507327949202d2a6d448d8d7"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/ipad/divergence-only/ipad-decision-desk.png",
+      "kind": "asset",
+      "lifecycle": "Parked divergence-only generated concept; known fabrications are documented and it is not approved product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the divergence-only Decision Desk board as an unvalidated list/detail hypothesis with the critique's MDM-console and approval-evidence defects.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the divergence-only Decision Desk board as an unvalidated list/detail hypothesis with the critique's MDM-console and approval-evidence defects.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/ipad/CRITIQUE.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/ipad/divergence-only/ipad-decision-desk.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 1455011 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/ipad/CRITIQUE.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "43ac4064f582783bd4a0b32cd363a099e9dec02d7c4f153a74e3c02e07f66bc7",
+        "meaning_sha256": "6d0475ed2d5f9c5c082996a9fafa855539367f43ab491198c014d65e2ecb49d8",
+        "evidence_sha256": {
+          "corpus/design/ipad/CRITIQUE.md": "5b9a3df42f68d779df7822cf0c9c45407f38226f0959ca7a12bceb2e2bea8892",
+          "corpus/design/ipad/divergence-only/ipad-decision-desk.png": "43ac4064f582783bd4a0b32cd363a099e9dec02d7c4f153a74e3c02e07f66bc7"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/ipad/divergence-only/ipad-flight-deck.png",
+      "kind": "asset",
+      "lifecycle": "Parked divergence-only generated concept; known fabrications are documented and it is not approved product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the divergence-only Flight Deck board for stage-lane critique, including inconsistent counts and unsupported auto-merge claims.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the divergence-only Flight Deck board for stage-lane critique, including inconsistent counts and unsupported auto-merge claims.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/ipad/CRITIQUE.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/ipad/divergence-only/ipad-flight-deck.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 1389298 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/ipad/CRITIQUE.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "d34a58661aeae56ef81d6daa6603567f4d5146c8053135e5aec4a37a583f170b",
+        "meaning_sha256": "93a66c3b84e720959d960112867e985b26a68e89f3fa603a880a1570ec34bcd6",
+        "evidence_sha256": {
+          "corpus/design/ipad/CRITIQUE.md": "5b9a3df42f68d779df7822cf0c9c45407f38226f0959ca7a12bceb2e2bea8892",
+          "corpus/design/ipad/divergence-only/ipad-flight-deck.png": "d34a58661aeae56ef81d6daa6603567f4d5146c8053135e5aec4a37a583f170b"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/ipad/divergence-only/ipad-perspective-flip.png",
+      "kind": "asset",
+      "lifecycle": "Parked divergence-only generated concept; known fabrications are documented and it is not approved product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the divergence-only perspective board for per-engine focus critique, not as evidence of costs, identities or product truth.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the divergence-only perspective board for per-engine focus critique, not as evidence of costs, identities or product truth.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/ipad/CRITIQUE.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/ipad/divergence-only/ipad-perspective-flip.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 1488666 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/ipad/CRITIQUE.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "3940c96bec8621aee77b43f2e06b5d046867d4f5add9dc682f65fd00be596e2f",
+        "meaning_sha256": "3b71e1049f63d5348e8929695b2936cc84be7c8e2cbda4bbcb7b9de730c08381",
+        "evidence_sha256": {
+          "corpus/design/ipad/CRITIQUE.md": "5b9a3df42f68d779df7822cf0c9c45407f38226f0959ca7a12bceb2e2bea8892",
+          "corpus/design/ipad/divergence-only/ipad-perspective-flip.png": "3940c96bec8621aee77b43f2e06b5d046867d4f5add9dc682f65fd00be596e2f"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/ipad/divergence-only/ipad-provenance-canvas.png",
+      "kind": "asset",
+      "lifecycle": "Parked divergence-only generated concept; known fabrications are documented and it is not approved product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the divergence-only provenance board for lineage/time-scrub critique, with fabricated hashes and event ordering explicitly untrusted.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the divergence-only provenance board for lineage/time-scrub critique, with fabricated hashes and event ordering explicitly untrusted.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/ipad/CRITIQUE.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/ipad/divergence-only/ipad-provenance-canvas.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 1482465 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        },
+        {
+          "path": "corpus/design/ipad/CRITIQUE.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "da2a6e6b50f382f99c525aae3ae0592f961e90c8be82c56f4ad7f2886d6f7c91",
+        "meaning_sha256": "9f1e98d96c25d66bc8a73677b820e19203d0756775b5b9c3a8d5ce5e8970551c",
+        "evidence_sha256": {
+          "corpus/design/ipad/CRITIQUE.md": "5b9a3df42f68d779df7822cf0c9c45407f38226f0959ca7a12bceb2e2bea8892",
+          "corpus/design/ipad/divergence-only/ipad-provenance-canvas.png": "da2a6e6b50f382f99c525aae3ae0592f961e90c8be82c56f4ad7f2886d6f7c91"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/ipad/grok-agents-on-ipad-market.md",
+      "kind": "reference",
+      "lifecycle": "Parked July 2026 research snapshot with explicit historical or divergence-only applicability limits.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the dated market-discourse scan about iPad agent supervision, companion products and reported willingness-to-pay signals.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Preserve the dated market-discourse scan about iPad agent supervision, companion products and reported willingness-to-pay signals.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/ipad/grok-agents-on-ipad-market.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "284e5422356d8f89e9769315173af17bc4eda4fbb3dd4d1bfe5bce64ad1addcf",
+        "meaning_sha256": "0ddbda514340acf4669d9101e8279f915d966e0e0a986fdc3c33cdd0b69c8b84",
+        "evidence_sha256": {
+          "corpus/design/ipad/grok-agents-on-ipad-market.md": "284e5422356d8f89e9769315173af17bc4eda4fbb3dd4d1bfe5bce64ad1addcf"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/ipad/grok-best-designed-discourse.md",
+      "kind": "reference",
+      "lifecycle": "Parked July 2026 research snapshot with explicit historical or divergence-only applicability limits.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the dated designer/developer discourse review of admired iPad apps and native platform craft patterns.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Preserve the dated designer/developer discourse review of admired iPad apps and native platform craft patterns.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/ipad/grok-best-designed-discourse.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "28d3d0889e7c8ca3f0c9836db238ba0f553f3e2f11b9830a5a002ae0fe928c69",
+        "meaning_sha256": "17cfc7aeeb6ef3894b4e34be060983f8b257461e04c77ccdc77318c98b3206e1",
+        "evidence_sha256": {
+          "corpus/design/ipad/grok-best-designed-discourse.md": "28d3d0889e7c8ca3f0c9836db238ba0f553f3e2f11b9830a5a002ae0fe928c69"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/ipad/grok-ipados26-dev-reactions.md",
+      "kind": "reference",
+      "lifecycle": "Parked July 2026 research snapshot with explicit historical or divergence-only applicability limits.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the dated iPadOS 26 windowing/menu-bar developer reaction synthesis and its source limitations.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Preserve the dated iPadOS 26 windowing/menu-bar developer reaction synthesis and its source limitations.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/ipad/grok-ipados26-dev-reactions.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "4626834c3d61fd698a928d4f2d1f639dea6fbd659284111b9d8baff86903462a",
+        "meaning_sha256": "fe56c5a669421ffb508103cf63650da9be6ca4424169c0487683b928e10aa70e",
+        "evidence_sha256": {
+          "corpus/design/ipad/grok-ipados26-dev-reactions.md": "4626834c3d61fd698a928d4f2d1f639dea6fbd659284111b9d8baff86903462a"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/ipad/ipad-app-comp.html",
+      "kind": "reference",
+      "lifecycle": "Divergence-only illustrative HTML comp; unvalidated and not an implementation specification.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the explicitly divergence-only HTML iPad hypothesis comp with illustrative data and light/dark presentation, not approved implementation guidance.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the explicitly divergence-only HTML iPad hypothesis comp with illustrative data and light/dark presentation, not approved implementation guidance.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/design/ipad/CRITIQUE.md",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/ipad/ipad-app-comp.html",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Read HTML title, token/layout structure, illustrative content markers and theme-switch script; critique manifest explicitly identifies this comp."
+        },
+        {
+          "path": "corpus/design/ipad/CRITIQUE.md",
+          "symbol": "scope and artifact references",
+          "note": "Read the companion source defining this artifact role and its evidence limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "486d787433d86462c2c250fd7c405554b4d5e78dd506d563d4e0d4db54af1978",
+        "meaning_sha256": "64a8c31dc495f2c1c18267bdb9a5d1c27e53d935282941f441b9f5f4fc010e4a",
+        "evidence_sha256": {
+          "corpus/design/ipad/CRITIQUE.md": "5b9a3df42f68d779df7822cf0c9c45407f38226f0959ca7a12bceb2e2bea8892",
+          "corpus/design/ipad/ipad-app-comp.html": "486d787433d86462c2c250fd7c405554b4d5e78dd506d563d4e0d4db54af1978"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/ipad/kimi-design-consult.md",
+      "kind": "reference",
+      "lifecycle": "Parked July 2026 research snapshot with explicit historical or divergence-only applicability limits.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the Kimi consultation transcript on iPad geometry, Pencil, keyboard and supervision patterns using its historical vocabulary.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Preserve the Kimi consultation transcript on iPad geometry, Pencil, keyboard and supervision patterns using its historical vocabulary.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/ipad/kimi-design-consult.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "4cc5b89d1995ca86e6bc3b5b2cab566ec4e0e476643c090362ab5b875fbf500c",
+        "meaning_sha256": "672ca1c29aeb76ca114d3017e3d0cbee37053c9ea0525533cfe4abd28fa67bf5",
+        "evidence_sha256": {
+          "corpus/design/ipad/kimi-design-consult.md": "4cc5b89d1995ca86e6bc3b5b2cab566ec4e0e476643c090362ab5b875fbf500c"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/CLAUDE_TUI_HANDOFF.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly retired handoff or redirection document; historical commands and branches must not start new work.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the retired PR-258 TUI integration handoff and its historical Work/Builds/Library alignment requirements.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Preserve the retired PR-258 TUI integration handoff and its historical Work/Builds/Library alignment requirements.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/CLAUDE_TUI_HANDOFF.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "59b1a5f8c87fe0c23151e4fb90ac16595218f9176ea512115328c2afa3252794",
+        "meaning_sha256": "a2100011f9cab9eecf9e7499306f475e90580e1d1142e8b4ad0367c1e77527ab",
+        "evidence_sha256": {
+          "corpus/design/retired/CLAUDE_TUI_HANDOFF.md": "59b1a5f8c87fe0c23151e4fb90ac16595218f9176ea512115328c2afa3252794"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/UX2_PROPOSAL.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly retired handoff or redirection document; historical commands and branches must not start new work.",
+      "meaning_source": "catalog",
+      "purpose": "Redirect the retired UX2 proposal to current design authority while preserving why the old navigation model is not implementation guidance.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Redirect the retired UX2 proposal to current design authority while preserving why the old navigation model is not implementation guidance.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/UX2_PROPOSAL.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "9931828f54d1b13f5637befe4ac04f3b99d7e78b7f7dd37ccdfd73c8b6ce5ecc",
+        "meaning_sha256": "2ea710ce900b26f754e50dc36d5adce924449e9bd4368d4c3fb2dc2eb77a5fde",
+        "evidence_sha256": {
+          "corpus/design/retired/UX2_PROPOSAL.md": "9931828f54d1b13f5637befe4ac04f3b99d7e78b7f7dd37ccdfd73c8b6ce5ecc"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-proof-epoch1/01-work-dense-dark.png",
+      "kind": "asset",
+      "lifecycle": "Retired epoch-1 native screenshot retained for historical comparison; not current product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the retired native dark dense Work view with an expanded Decision and mission list for historical design comparison.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the retired native dark dense Work view with an expanded Decision and mission list for historical design comparison.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/inventory.v1.json",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-proof-epoch1/01-work-dense-dark.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 340819 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "18f61c3fdc88a3b482999cec7bf201673c157eb2d7461befb5489dc0bbeecbef",
+        "meaning_sha256": "773a7bb12446d0dea248fcb9c93c310ee2aaf29a06a4372bf975b3f9f36ac437",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-proof-epoch1/01-work-dense-dark.png": "18f61c3fdc88a3b482999cec7bf201673c157eb2d7461befb5489dc0bbeecbef"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-proof-epoch1/02-work-dense-light.png",
+      "kind": "asset",
+      "lifecycle": "Retired epoch-1 native screenshot retained for historical comparison; not current product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the corresponding retired light dense Work view to preserve its appearance comparison.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the corresponding retired light dense Work view to preserve its appearance comparison.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/inventory.v1.json",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-proof-epoch1/02-work-dense-light.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 342175 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "69fc0f4ce8767c18f07169d4941ec1b449697191b0f993bf831185021b8c947b",
+        "meaning_sha256": "f3d92ecbaea4d095c30fd992b7c594c62775be5130840b0d65cc8076bb80eaa3",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-proof-epoch1/02-work-dense-light.png": "69fc0f4ce8767c18f07169d4941ec1b449697191b0f993bf831185021b8c947b"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-proof-epoch1/03-mission-running-dark.png",
+      "kind": "asset",
+      "lifecycle": "Retired epoch-1 native screenshot retained for historical comparison; not current product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the retired dark running-Mission detail with cancel action and recorded run log.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the retired dark running-Mission detail with cancel action and recorded run log.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/inventory.v1.json",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-proof-epoch1/03-mission-running-dark.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 276344 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "1da7b5c80538d690cbe8ab0a60b1b864040b0748148f31ecc3fa978b5bfaed9e",
+        "meaning_sha256": "d42a9c96f8378c2bf2543a03d9dd2e44f37a7d727c3d179fa186e6f9021e6b13",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-proof-epoch1/03-mission-running-dark.png": "1da7b5c80538d690cbe8ab0a60b1b864040b0748148f31ecc3fa978b5bfaed9e"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-proof-epoch1/04-mission-running-light.png",
+      "kind": "asset",
+      "lifecycle": "Retired epoch-1 native screenshot retained for historical comparison; not current product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the corresponding retired light running-Mission detail for appearance comparison.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the corresponding retired light running-Mission detail for appearance comparison.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/inventory.v1.json",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-proof-epoch1/04-mission-running-light.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 276069 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "9905ced7d749facfc3b36b6d1a05a540816aa3f6f87f00f0aa5908a488b92d8c",
+        "meaning_sha256": "15c986338332efa5e56f3cb0d10be7e64d23e1585098a8044054d37492eee244",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-proof-epoch1/04-mission-running-light.png": "9905ced7d749facfc3b36b6d1a05a540816aa3f6f87f00f0aa5908a488b92d8c"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-proof-epoch1/05-mission-recovery-dark.png",
+      "kind": "asset",
+      "lifecycle": "Retired epoch-1 native screenshot retained for historical comparison; not current product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the retired dark recovery-Mission detail with delivery failure and retry/resume controls.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the retired dark recovery-Mission detail with delivery failure and retry/resume controls.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/inventory.v1.json",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-proof-epoch1/05-mission-recovery-dark.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 298877 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "81d874f11c046e0d6f09f78a434c09e60c0b7ffe128f5c7b775616daecc4f22b",
+        "meaning_sha256": "2c3da1c661d6026ccbd5bedf027be8264bf109609e73b5b8944bc1a415d13c5e",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-proof-epoch1/05-mission-recovery-dark.png": "81d874f11c046e0d6f09f78a434c09e60c0b7ffe128f5c7b775616daecc4f22b"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-proof-epoch1/06-mission-recovery-light.png",
+      "kind": "asset",
+      "lifecycle": "Retired epoch-1 native screenshot retained for historical comparison; not current product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the corresponding retired light recovery-Mission detail for appearance comparison.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the corresponding retired light recovery-Mission detail for appearance comparison.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/inventory.v1.json",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-proof-epoch1/06-mission-recovery-light.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 299554 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "7cf9dfd30345e1a570f25729e9d3d6674f7278185ea8865f929761dc1279ee0c",
+        "meaning_sha256": "996c038dccd761d1feba1146e9567e60e12eb952e465b1a7698eab39898320b9",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-proof-epoch1/06-mission-recovery-light.png": "7cf9dfd30345e1a570f25729e9d3d6674f7278185ea8865f929761dc1279ee0c"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-proof-epoch1/07-backlog-dark.png",
+      "kind": "asset",
+      "lifecycle": "Retired epoch-1 native screenshot retained for historical comparison; not current product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the retired dark Backlog capture form and queued Idea actions.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the retired dark Backlog capture form and queued Idea actions.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/inventory.v1.json",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-proof-epoch1/07-backlog-dark.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 172864 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "b680eaa7e3daca62cfb867b91391188ca2fe8817134aef33124b26ba461f1c07",
+        "meaning_sha256": "c51f08050d553b371ed7ec62718fec3f2458fa0314c24569b8068cbacb508b64",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-proof-epoch1/07-backlog-dark.png": "b680eaa7e3daca62cfb867b91391188ca2fe8817134aef33124b26ba461f1c07"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-proof-epoch1/08-backlog-light.png",
+      "kind": "asset",
+      "lifecycle": "Retired epoch-1 native screenshot retained for historical comparison; not current product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the corresponding retired light Backlog capture and queued list.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the corresponding retired light Backlog capture and queued list.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/inventory.v1.json",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-proof-epoch1/08-backlog-light.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 171750 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "4930ac460767ee6b901ea4df3a810ba79231f9b677f8d29138d2ba4868c5549b",
+        "meaning_sha256": "228e7e500c57609f9836ac46b8a98aceaf8b35cf1f42b27b5042cbed860e455b",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-proof-epoch1/08-backlog-light.png": "4930ac460767ee6b901ea4df3a810ba79231f9b677f8d29138d2ba4868c5549b"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-proof-epoch1/09-history-dark.png",
+      "kind": "asset",
+      "lifecycle": "Retired epoch-1 native screenshot retained for historical comparison; not current product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the retired dark History list showing cancelled, merged and failed Mission rows.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the retired dark History list showing cancelled, merged and failed Mission rows.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/inventory.v1.json",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-proof-epoch1/09-history-dark.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 166126 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "620eb4f2dac451b80969762829541e81592b4548c069888e854132bc984ad665",
+        "meaning_sha256": "982749330373ea3159f5d0df792d2c4744f9d9f4655811ebd5a389a94322863c",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-proof-epoch1/09-history-dark.png": "620eb4f2dac451b80969762829541e81592b4548c069888e854132bc984ad665"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-proof-epoch1/10-history-light.png",
+      "kind": "asset",
+      "lifecycle": "Retired epoch-1 native screenshot retained for historical comparison; not current product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the corresponding retired light settled-Mission History list.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the corresponding retired light settled-Mission History list.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/inventory.v1.json",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-proof-epoch1/10-history-light.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 166157 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "1852e5fb4fdb6813a618bc68947901930a1468cc215074b7535d7355dd2a23df",
+        "meaning_sha256": "48200087a89963b914e57c8604da6529a98a579c2d8fcd494b39200a2fa2412e",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-proof-epoch1/10-history-light.png": "1852e5fb4fdb6813a618bc68947901930a1468cc215074b7535d7355dd2a23df"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-proof-epoch1/11-system-dark.png",
+      "kind": "asset",
+      "lifecycle": "Retired epoch-1 native screenshot retained for historical comparison; not current product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the retired dark System doctor and empty usage view as historical native composition evidence.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the retired dark System doctor and empty usage view as historical native composition evidence.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/inventory.v1.json",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-proof-epoch1/11-system-dark.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 197264 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "3fee1181759b44160b210bc92066cb5c694acb38ee3ae56ced5f4203e96a823b",
+        "meaning_sha256": "337a021aff8f424798b9c5570f7544ec9cf4bd3871392bb2124fe520ec5589be",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-proof-epoch1/11-system-dark.png": "3fee1181759b44160b210bc92066cb5c694acb38ee3ae56ced5f4203e96a823b"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-proof-epoch1/12-system-light.png",
+      "kind": "asset",
+      "lifecycle": "Retired epoch-1 native screenshot retained for historical comparison; not current product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the corresponding retired light System doctor and usage view.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the corresponding retired light System doctor and usage view.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/inventory.v1.json",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-proof-epoch1/12-system-light.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 198366 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "b92573bb26a834adf020bb40c7ed0d79a8d73021f62224ba37bfb24f6a8b7808",
+        "meaning_sha256": "8c165c9fa71956a9ef62449399bd742d703300bbc3963e175d8e04bbd96f6ca1",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-proof-epoch1/12-system-light.png": "b92573bb26a834adf020bb40c7ed0d79a8d73021f62224ba37bfb24f6a8b7808"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-proof-epoch1/13-settings-firstrun-dark.png",
+      "kind": "asset",
+      "lifecycle": "Retired epoch-1 native screenshot retained for historical comparison; not current product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the retired dark first-run Settings form with server URL, token placeholder and Save/Test controls.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the retired dark first-run Settings form with server URL, token placeholder and Save/Test controls.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/inventory.v1.json",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-proof-epoch1/13-settings-firstrun-dark.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 141142 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "fafbd16b8187dd968a755cb23baee42344ff558d4c7b9f6eaaa870c897ce4b5d",
+        "meaning_sha256": "d4313ecc6134f14e560634b4ee01e29f23dc66e0fc8e356d03bbf8c2c00c0415",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-proof-epoch1/13-settings-firstrun-dark.png": "fafbd16b8187dd968a755cb23baee42344ff558d4c7b9f6eaaa870c897ce4b5d"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-proof-epoch1/14-settings-firstrun-light.png",
+      "kind": "asset",
+      "lifecycle": "Retired epoch-1 native screenshot retained for historical comparison; not current product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the corresponding retired light first-run Settings form.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the corresponding retired light first-run Settings form.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/inventory.v1.json",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-proof-epoch1/14-settings-firstrun-light.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 141895 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "67f44203440b4207d846a545e4ef1ca78631c9bdd6c03dbac54b2baa32d11360",
+        "meaning_sha256": "41c651435baa9bc9180c7706165d3aa6f9d8f9430697c9877c6ce63e7b5f3852",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-proof-epoch1/14-settings-firstrun-light.png": "67f44203440b4207d846a545e4ef1ca78631c9bdd6c03dbac54b2baa32d11360"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-proof-epoch1/15-work-empty-dark.png",
+      "kind": "asset",
+      "lifecycle": "Retired epoch-1 native screenshot retained for historical comparison; not current product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the retired dark Work empty state with no pending attention or active Missions.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the retired dark Work empty state with no pending attention or active Missions.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/inventory.v1.json",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-proof-epoch1/15-work-empty-dark.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 112271 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "6ae9ff752715fcf495efbbdda324e597d1034c4ce8dbce7d3faf2743aad79494",
+        "meaning_sha256": "566a4d569915e590abdf1ea3e3e674a687450eb3ab7528a1379a10a05ed732b9",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-proof-epoch1/15-work-empty-dark.png": "6ae9ff752715fcf495efbbdda324e597d1034c4ce8dbce7d3faf2743aad79494"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-proof-epoch1/16-work-empty-light.png",
+      "kind": "asset",
+      "lifecycle": "Retired epoch-1 native screenshot retained for historical comparison; not current product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the corresponding retired light Work empty state.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the corresponding retired light Work empty state.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/inventory.v1.json",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-proof-epoch1/16-work-empty-light.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 111787 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "52e72ad26bbc45604f4c57b5759019cce1bdfb47b0496eba8972b74738a855a5",
+        "meaning_sha256": "23a0d4ccbac49b573efb71724ff5dc289b69aec59498a5cfd6f81c1b6cd52e3f",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-proof-epoch1/16-work-empty-light.png": "52e72ad26bbc45604f4c57b5759019cce1bdfb47b0496eba8972b74738a855a5"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-proof-epoch1/17-arrival-highlight-dark.png",
+      "kind": "asset",
+      "lifecycle": "Retired epoch-1 native screenshot retained for historical comparison; not current product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the retired dark arrival-highlight Decision treatment in the dense Work screen.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the retired dark arrival-highlight Decision treatment in the dense Work screen.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/inventory.v1.json",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-proof-epoch1/17-arrival-highlight-dark.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 340626 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "ca7c11fd189b371c8d61b583aec40ce2dd19a606048d735e95fabaefbc9eaf21",
+        "meaning_sha256": "2d6129e26539bd172f1a0b41dd0f008706afda70ba79c2e85c079dc115519bef",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-proof-epoch1/17-arrival-highlight-dark.png": "ca7c11fd189b371c8d61b583aec40ce2dd19a606048d735e95fabaefbc9eaf21"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-proof-epoch1/18-work-dynamic-type-xxxl-dark.png",
+      "kind": "asset",
+      "lifecycle": "Retired epoch-1 native screenshot retained for historical comparison; not current product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the retired extra-large Dynamic Type Work screenshot showing severe decision and tab-label wrapping.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the retired extra-large Dynamic Type Work screenshot showing severe decision and tab-label wrapping.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/inventory.v1.json",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-proof-epoch1/18-work-dynamic-type-xxxl-dark.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 201143 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "6303381c269a6494e4ddc8a480a2ceed8a2d3a8212a91f895c24474dca4372f1",
+        "meaning_sha256": "9bb803fa41eda2342434ef518c4fb65568ef4888c7f626fe2462ab9f8272f71c",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-proof-epoch1/18-work-dynamic-type-xxxl-dark.png": "6303381c269a6494e4ddc8a480a2ceed8a2d3a8212a91f895c24474dca4372f1"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-proof-epoch1/19-live-work-dark.png",
+      "kind": "asset",
+      "lifecycle": "Retired epoch-1 native screenshot retained for historical comparison; not current product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the historical dark Work capture containing real-looking queued/running Mission rows as recorded visual evidence only.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the historical dark Work capture containing real-looking queued/running Mission rows as recorded visual evidence only.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/inventory.v1.json",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-proof-epoch1/19-live-work-dark.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 298349 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "79d1ddbad98b99002c9f84ad6a681c1b94ac36587e1575a9c4ac452c0b66a1bf",
+        "meaning_sha256": "08e72e258161aba3c4fee89b68784a8410e25c3e76aeb72225e406f8642d0039",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-proof-epoch1/19-live-work-dark.png": "79d1ddbad98b99002c9f84ad6a681c1b94ac36587e1575a9c4ac452c0b66a1bf"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-proof-epoch1/20-live-system-dark.png",
+      "kind": "asset",
+      "lifecycle": "Retired epoch-1 native screenshot retained for historical comparison; not current product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the historical dark System capture with graph-health and engine usage rows, without revalidating their values.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the historical dark System capture with graph-health and engine usage rows, without revalidating their values.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/inventory.v1.json",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-proof-epoch1/20-live-system-dark.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 337565 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "1346795640e3e1b9001c800a032e51d7797c2c5f52424610cd1012ee7723303c",
+        "meaning_sha256": "f64a7c530dd0d2aa35aa706573e5af62ffe20fa652caabdcfc2d559aa2411880",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-proof-epoch1/20-live-system-dark.png": "1346795640e3e1b9001c800a032e51d7797c2c5f52424610cd1012ee7723303c"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-proof-epoch1/21-live-history-dark.png",
+      "kind": "asset",
+      "lifecycle": "Retired epoch-1 native screenshot retained for historical comparison; not current product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the historical dark History capture with multiple merged and cancelled records as recorded visual evidence only.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the historical dark History capture with multiple merged and cancelled records as recorded visual evidence only.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/inventory.v1.json",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-proof-epoch1/21-live-history-dark.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 335040 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "1551a025505cb8ffc2ecc828c94f7976e82dfbb3237ff90cc1d5e9d4fa40c539",
+        "meaning_sha256": "a7639593f9cc7415cd587a62756ecbd6af8c8ef178c34d444cc8b9307ff7d422",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-proof-epoch1/21-live-history-dark.png": "1551a025505cb8ffc2ecc828c94f7976e82dfbb3237ff90cc1d5e9d4fa40c539"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-proof-epoch1/22-live-backlog-dark.png",
+      "kind": "asset",
+      "lifecycle": "Retired epoch-1 native screenshot retained for historical comparison; not current product authority.",
+      "meaning_source": "catalog",
+      "purpose": "Retain the historical dark Backlog capture of queued enterprise work and its capture form.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Retain the historical dark Backlog capture of queued enterprise work and its capture form.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/inventory.v1.json",
+          "note": "Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-proof-epoch1/22-live-backlog-dark.png",
+          "symbol": "image content and format metadata",
+          "note": "PNG signature and 280254 bytes checked; decoded visual content inspected in the labeled contact sheet."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "acb120bfd5d03247d119c32f2792fd093721f0dd1f381575319e0f5e215ca63e",
+        "meaning_sha256": "42b1a9669367ca2bde5b91ab8f183e0a4059381455f71be0e6d64ebbcfd2f37b",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-proof-epoch1/22-live-backlog-dark.png": "acb120bfd5d03247d119c32f2792fd093721f0dd1f381575319e0f5e215ca63e"
+        }
+      }
+    },
+    {
+      "path": "corpus/design/retired/ios-redesign-handoff.md",
+      "kind": "reference",
+      "lifecycle": "Explicitly retired handoff or redirection document; historical commands and branches must not start new work.",
+      "meaning_source": "catalog",
+      "purpose": "Preserve the retired iOS branch-recovery handoff, superseded tab model and historical integration milestones without restarting them.",
+      "owner": "product",
+      "proofs": [],
+      "supporting_role": "Preserve the retired iOS branch-recovery handoff, superseded tab model and historical integration milestones without restarting them.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "corpus/README.md",
+          "note": "Descriptive organized_by link; normalized to uses without inferring a stronger contract. Companion audit, manifest or corpus structure identifies this retained material."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "corpus/design/retired/ios-redesign-handoff.md",
+          "symbol": "title, scope, structure and applicability status",
+          "note": "Scoped read of title, opening findings, section structure, screenshot references and closing limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Historical test and device claims were not rerun. Concept images are not implementation or authorization evidence."
+      ],
+      "review": {
+        "content_sha256": "fa25c2e95c59591cadc649284057fa529a92a42c8a9e95d4132874c019e85e75",
+        "meaning_sha256": "2b7e29409b22e919451dc6da66ef6620a882311bc676d16f70b166d17a130b45",
+        "evidence_sha256": {
+          "corpus/design/retired/ios-redesign-handoff.md": "fa25c2e95c59591cadc649284057fa529a92a42c8a9e95d4132874c019e85e75"
+        }
+      }
+    }
+  ]
+}

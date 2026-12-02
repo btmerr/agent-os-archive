@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIVERGENCE-ONLY — Agent OS iPad hypothesis exercise</title>
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --ground:#0b0e0c; --s1:#12160f; --s2:#171c14; --s3:#1d2318;
+    --glass:rgba(20,25,17,.72); --glass-line:rgba(120,132,96,.16);
+    --line:#262d21; --line-bright:#343d2b;
+    --ink:#e9eee2; --ink2:#99a288; --ink3:#626a55;
+    --green:#7ba05b; --amber:#f0a63f; --red:#cc5540;
+    --add-bg:rgba(96,150,64,.16); --add-ink:#9fce77;
+    --del-bg:rgba(184,72,56,.15); --del-ink:#dc8b7c;
+    --sans:-apple-system,system-ui,"SF Pro Text",Segoe UI,sans-serif;
+    --mono:ui-monospace,"SF Mono","Commit Mono",Menlo,monospace;
+    --radius:12px; --radius-s:8px;
+    color-scheme:dark;
+  }
+  @media (prefers-color-scheme:light){
+    :root{
+      --ground:#eceadf; --s1:#f7f5ec; --s2:#fdfcf5; --s3:#fffffb;
+      --glass:rgba(247,245,236,.74); --glass-line:rgba(80,90,60,.18);
+      --line:#dad8c7; --line-bright:#c6c4b1;
+      --ink:#1a1e13; --ink2:#5a604f; --ink3:#8a907b;
+      --green:#537d34; --amber:#b3760f; --red:#b23c29;
+      --add-bg:rgba(96,150,64,.18); --add-ink:#3f6d1f;
+      --del-bg:rgba(184,72,56,.13); --del-ink:#9c3324;
+      color-scheme:light;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#0b0e0c; --s1:#12160f; --s2:#171c14; --s3:#1d2318;
+    --glass:rgba(20,25,17,.72); --glass-line:rgba(120,132,96,.16);
+    --line:#262d21; --line-bright:#343d2b;
+    --ink:#e9eee2; --ink2:#99a288; --ink3:#626a55;
+    --green:#7ba05b; --amber:#f0a63f; --red:#cc5540;
+    --add-bg:rgba(96,150,64,.16); --add-ink:#9fce77;
+    --del-bg:rgba(184,72,56,.15); --del-ink:#dc8b7c; color-scheme:dark;
+  }
+  :root[data-theme="light"]{
+    --ground:#eceadf; --s1:#f7f5ec; --s2:#fdfcf5; --s3:#fffffb;
+    --glass:rgba(247,245,236,.74); --glass-line:rgba(80,90,60,.18);
+    --line:#dad8c7; --line-bright:#c6c4b1;
+    --ink:#1a1e13; --ink2:#5a604f; --ink3:#8a907b;
+    --green:#537d34; --amber:#b3760f; --red:#b23c29;
+    --add-bg:rgba(96,150,64,.18); --add-ink:#3f6d1f;
+    --del-bg:rgba(184,72,56,.13); --del-ink:#9c3324; color-scheme:light;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--ground); color:var(--ink);
+    font-family:var(--sans); font-size:14px; line-height:1.45;
+    -webkit-font-smoothing:antialiased; letter-spacing:-.006em;
+  }
+  .divergence-note{
+    width:min(1180px,100%); margin:0 auto 12px; padding:10px 14px;
+    border:1px solid var(--amber); border-radius:var(--radius-s);
+    background:color-mix(in srgb,var(--amber) 12%,var(--ground));
+    color:var(--ink); font-family:var(--mono); font-size:12px;
+    letter-spacing:.02em; display:flex; align-items:center; gap:10px;
+  }
+  .divergence-note strong{color:var(--amber); letter-spacing:.08em}
+  .divergence-note span{color:var(--ink2)}
+  .mono{font-family:var(--mono); font-variant-numeric:tabular-nums; letter-spacing:0}
+  .caption{font-size:11px; color:var(--ink3); font-family:var(--mono); letter-spacing:.02em}
+
+  /* EXPLORATORY DEVICE FRAME — NOT A SELECTED PATTERN */
+  .stage{padding:22px; min-height:100%; display:flex; justify-content:center}
+  .ipad{
+    width:min(1180px,100%); aspect-ratio:auto; background:var(--ground);
+    border:1px solid var(--line); border-radius:22px; overflow:hidden;
+    box-shadow:0 24px 80px rgba(0,0,0,.5), inset 0 0 0 8px rgba(0,0,0,.18);
+    display:grid; grid-template-rows:auto 1fr; min-height:760px;
+  }
+
+  /* ============ UNVALIDATED TOOLBAR TREATMENT ============ */
+  .toolbar{
+    display:flex; align-items:center; gap:14px; height:52px; padding:0 16px 0 84px;
+    background:var(--glass); backdrop-filter:blur(24px) saturate(1.4);
+    -webkit-backdrop-filter:blur(24px) saturate(1.4);
+    border-bottom:1px solid var(--glass-line); position:relative; z-index:5;
+  }
+  .winctl{position:absolute; left:16px; top:50%; transform:translateY(-50%); display:flex; gap:8px}
+  .winctl i{width:12px;height:12px;border-radius:50%;background:var(--line-bright);display:block}
+  .tb-title{font-weight:600; font-size:15px; letter-spacing:-.01em}
+  .tb-sub{color:var(--ink3); font-size:11px}
+  .tb-spacer{flex:1}
+  .tb-btn{
+    font-family:var(--mono); font-size:11px; color:var(--ink2);
+    border:1px solid var(--line-bright); background:transparent; border-radius:7px;
+    padding:5px 10px; cursor:default; display:inline-flex; align-items:center; gap:6px;
+  }
+  .tb-btn.live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);
+    box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 24%,transparent)}
+
+  /* ============ SPLIT VIEW ============ */
+  .split{display:grid; grid-template-columns:212px minmax(300px,360px) 1fr; min-height:0}
+  @media(max-width:940px){ .split{grid-template-columns:64px 300px 1fr} .side-label,.side-foot-full{display:none} .side{align-items:center} }
+
+  /* sidebar (glass) */
+  .side{
+    background:var(--glass); backdrop-filter:blur(24px) saturate(1.3);
+    -webkit-backdrop-filter:blur(24px) saturate(1.3);
+    border-right:1px solid var(--glass-line); padding:14px 10px;
+    display:flex; flex-direction:column; gap:3px;
+  }
+  .side-h{font-size:10px; text-transform:uppercase; letter-spacing:.11em; color:var(--ink3);
+    padding:8px 10px 6px; font-weight:600}
+  .nav{display:flex; align-items:center; gap:11px; padding:8px 10px; border-radius:var(--radius-s);
+    color:var(--ink2); font-weight:500; font-size:13.5px; position:relative}
+  .nav .gl{width:19px; text-align:center; font-size:15px; color:var(--ink3); flex:none}
+  .nav.sel{background:var(--s2); color:var(--ink)}
+  .nav.sel .gl{color:var(--ink)}
+  .nav .badge{margin-left:auto; font-family:var(--mono); font-size:11px; min-width:19px; height:19px;
+    display:inline-flex; align-items:center; justify-content:center; padding:0 5px;
+    border-radius:10px; background:var(--s3); color:var(--ink2)}
+  .nav .badge.amber{background:var(--amber); color:#1a1204; font-weight:700;
+    box-shadow:0 0 0 3px color-mix(in srgb,var(--amber) 22%,transparent)}
+  .side-foot{margin-top:auto; padding:10px; border-top:1px solid var(--glass-line);
+    display:flex; flex-direction:column; gap:7px}
+  .kv{display:flex; justify-content:space-between; align-items:baseline; gap:8px}
+  .kv .k{font-size:11px; color:var(--ink3)}
+  .kv .v{font-family:var(--mono); font-size:12px; color:var(--ink2); font-variant-numeric:tabular-nums}
+  .dot{width:7px;height:7px;border-radius:50%;display:inline-block;vertical-align:middle}
+  .dot.g{background:var(--green)} .dot.a{background:var(--amber)} .dot.r{background:var(--red)}
+  .dot.d{background:var(--ink3)}
+
+  /* ============ LIST COLUMN (Inbox) ============ */
+  .list{background:var(--s1); border-right:1px solid var(--line); overflow:hidden; display:flex; flex-direction:column}
+  .list-h{padding:14px 16px 10px; display:flex; align-items:baseline; gap:8px; border-bottom:1px solid var(--line)}
+  .list-h h2{font-size:16px; font-weight:600; letter-spacing:-.01em}
+  .list-h .count{font-family:var(--mono); font-size:11px; color:var(--ink3); margin-left:auto}
+  .group-h{padding:12px 16px 5px; font-size:10px; text-transform:uppercase; letter-spacing:.1em;
+    color:var(--ink3); font-weight:600; display:flex; align-items:center; gap:7px}
+  .group-h.needs{color:var(--amber)}
+  .group-h .rule{flex:1; height:1px; background:var(--line)}
+
+  /* UNVALIDATED HYPOTHESIS: denser rows may reduce scanning cost */
+  .row{display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:10px;
+    padding:9px 16px; border-bottom:1px solid var(--line); position:relative}
+  .row .eng{font-family:var(--mono); font-size:10.5px; color:var(--ink3); width:52px; flex:none;
+    text-transform:uppercase; letter-spacing:.04em}
+  .row .mid{min-width:0; display:block}
+  .row .title{display:block; font-size:13px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:500}
+  .row .meta{font-family:var(--mono); font-size:10.5px; color:var(--ink3); margin-top:2px; display:flex; gap:10px}
+  .row .right{display:flex; flex-direction:column; align-items:flex-end; gap:3px}
+  .statebadge{font-family:var(--mono); font-size:10.5px; letter-spacing:.02em; display:inline-flex;
+    align-items:center; gap:5px; color:var(--ink2)}
+  .statebadge .g{font-size:9px}
+  .elapsed{font-family:var(--mono); font-size:10.5px; color:var(--ink3); font-variant-numeric:tabular-nums}
+  /* micro stage rail */
+  .rail{display:flex; gap:2px; margin-top:4px}
+  .rail i{height:3px; width:16px; border-radius:2px; background:var(--line-bright); display:block}
+  .rail i.done{background:var(--green)} .rail i.now{background:var(--green); box-shadow:0 0 6px color-mix(in srgb,var(--green) 60%,transparent)}
+  .rail i.block{background:var(--amber)}
+
+  .row.sel{background:var(--s2)}
+  .row.needs{background:color-mix(in srgb,var(--amber) 7%,var(--s1))}
+  .row.needs::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--amber)}
+  .row.needs.sel{background:color-mix(in srgb,var(--amber) 11%,var(--s2))}
+
+  /* ============ INSPECTOR (Decision, diff-first) ============ */
+  .insp{overflow:auto; background:var(--ground); position:relative}
+  .insp-rail{position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--amber)}
+  .insp-in{padding:20px 26px 40px}
+  .crumb{font-family:var(--mono); font-size:11px; color:var(--ink3); display:flex; gap:7px; align-items:center; margin-bottom:12px}
+  .crumb .amber{color:var(--amber)}
+  .d-title{font-size:20px; font-weight:650; letter-spacing:-.015em; line-height:1.25; margin-bottom:6px}
+  .d-sub{color:var(--ink2); font-size:13px; margin-bottom:4px}
+  .d-sub .mono{color:var(--ink2)}
+
+  .section{margin-top:22px}
+  .sec-h{font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--ink3);
+    font-weight:600; margin-bottom:9px; display:flex; align-items:center; gap:8px}
+  .sec-h .n{font-family:var(--mono); color:var(--ink3)}
+
+  /* UNVALIDATED HYPOTHESIS: emphasizing the diff may improve review */
+  .diff{background:var(--s1); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+  .diff-file{display:flex; align-items:center; gap:8px; padding:8px 12px; border-bottom:1px solid var(--line);
+    font-family:var(--mono); font-size:11.5px; color:var(--ink2); background:var(--s2)}
+  .diff-file .stat{margin-left:auto; font-size:10.5px}
+  .diff-file .stat .a{color:var(--add-ink)} .diff-file .stat .d{color:var(--del-ink)}
+  .diff-body{font-family:var(--mono); font-size:11.5px; line-height:1.65; overflow-x:auto; padding:6px 0}
+  .diff-body .ln{display:grid; grid-template-columns:38px 1fr; white-space:pre; color:var(--ink2)}
+  .diff-body .ln .g{color:var(--ink3); text-align:right; padding-right:12px; user-select:none}
+  .diff-body .ln.add{background:var(--add-bg)} .diff-body .ln.add .g{color:var(--add-ink)}
+  .diff-body .ln.add .t{color:var(--add-ink)}
+  .diff-body .ln.del{background:var(--del-bg)} .diff-body .ln.del .g{color:var(--del-ink)}
+  .diff-body .ln.del .t{color:var(--del-ink)}
+  .diff-body .ln.hunk .t{color:var(--ink3)}
+  .diff-more{padding:7px 12px; border-top:1px solid var(--line); font-family:var(--mono);
+    font-size:11px; color:var(--ink3); background:var(--s2)}
+
+  /* bounded facts grid */
+  .facts{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line);
+    border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+  .fact{background:var(--s1); padding:11px 13px}
+  .fact .l{font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--ink3); margin-bottom:5px}
+  .fact .val{font-family:var(--mono); font-size:12px; color:var(--ink); font-variant-numeric:tabular-nums}
+  .fact .val.path{font-size:11px; color:var(--ink2); display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .fact .ok{color:var(--green)} .fact .muted{color:var(--ink3)}
+  .fact.wide{grid-column:1/-1}
+
+  /* EXPLORATORY COPY: distinguish integrity from review */
+  .integrity{margin-top:14px; background:var(--s1); border:1px solid var(--line);
+    border-left:2px solid var(--green); border-radius:var(--radius-s); padding:12px 14px}
+  .integrity .top{display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--ink); font-weight:600}
+  .integrity .top .chk{color:var(--green)}
+  .integrity .hash{font-family:var(--mono); font-size:11px; color:var(--ink2); margin:7px 0; word-break:break-all}
+  .integrity .disc{font-size:12px; color:var(--ink2); line-height:1.5}
+  .integrity .disc b{color:var(--ink); font-weight:600}
+
+  /* UNVALIDATED HYPOTHESIS: separate consequential and reversible actions */
+  .actions{position:sticky; bottom:0; margin-top:22px; margin-left:-26px; margin-right:-26px;
+    padding:14px 26px; background:var(--glass); backdrop-filter:blur(24px);
+    -webkit-backdrop-filter:blur(24px); border-top:1px solid var(--glass-line);
+    display:flex; align-items:center; gap:12px}
+  .approve{font-family:var(--sans); font-size:14px; font-weight:600; color:var(--ground);
+    background:var(--ink); border:none; border-radius:9px; padding:11px 22px; cursor:default;
+    display:inline-flex; flex-direction:column; align-items:flex-start; line-height:1.2}
+  .approve small{font-family:var(--mono); font-size:9.5px; font-weight:400; opacity:.7; margin-top:2px}
+  .ghost{font-family:var(--sans); font-size:13.5px; color:var(--ink2); background:transparent;
+    border:1px solid var(--line-bright); border-radius:9px; padding:11px 18px; cursor:default}
+  .act-note{margin-left:auto; text-align:right; font-size:11px; color:var(--ink3); max-width:230px; line-height:1.4}
+  .act-note .mono{color:var(--ink3)}
+
+  .pill{font-family:var(--mono); font-size:10px; padding:2px 7px; border-radius:20px;
+    border:1px solid var(--line-bright); color:var(--ink3)}
+  .pill.indep{border-color:color-mix(in srgb,var(--green) 40%,var(--line)); color:var(--green)}
+
+  .foot-note{max-width:1180px; margin:14px auto 0; padding:0 8px; color:var(--ink3);
+    font-size:11.5px; line-height:1.6}
+  .foot-note b{color:var(--ink2)}
+  .legend{display:flex; flex-wrap:wrap; gap:14px; margin-top:8px; font-family:var(--mono); font-size:10.5px; color:var(--ink3)}
+  .legend span{display:inline-flex; align-items:center; gap:6px}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="ipad-wrap" style="width:min(1180px,100%)">
+  <div class="divergence-note" role="note" aria-label="Divergence-only reference warning">
+    <strong>DIVERGENCE-ONLY</strong>
+    <span>Reference exercise with fabricated data · no claim, pattern, or element is approved or validated</span>
+  </div>
+
+  <div class="ipad">
+    <!-- EXPLORATORY TOOLBAR TREATMENT — NOT A PRODUCT REQUIREMENT -->
+    <div class="toolbar">
+      <div class="winctl"><i></i><i></i><i></i></div>
+      <div>
+        <div class="tb-title">Inbox</div>
+      </div>
+      <div class="tb-sub mono">1 needs you · 3 watching</div>
+      <div class="tb-spacer"></div>
+      <button class="tb-btn live">live</button>
+      <button class="tb-btn">⌘ direct Agent OS</button>
+    </div>
+
+    <div class="split">
+      <!-- SIDEBAR -->
+      <nav class="side">
+        <div class="side-h side-label">Spaces</div>
+        <div class="nav sel"><span class="gl">◧</span><span class="side-label">Inbox</span><span class="badge amber">1</span></div>
+        <div class="nav"><span class="gl">▤</span><span class="side-label">Fleet</span><span class="badge">4</span></div>
+        <div class="nav"><span class="gl">◇</span><span class="side-label">Missions</span><span class="badge">28</span></div>
+        <div class="nav"><span class="gl">◉</span><span class="side-label">System</span></div>
+
+        <div class="side-foot side-foot-full">
+          <div class="kv"><span class="k"><span class="dot g"></span> engines</span><span class="v">4 ok · 1 stale</span></div>
+          <div class="kv"><span class="k">spend today</span><span class="v">$4.18</span></div>
+          <div class="kv"><span class="k">suite</span><span class="v ok" style="color:var(--green)">301 ✓ 47s</span></div>
+        </div>
+      </nav>
+
+      <!-- LIST (Inbox) -->
+      <section class="list">
+        <div class="list-h"><h2>Inbox</h2><span class="count">updated 6s ago</span></div>
+
+        <!-- UNVALIDATED COLOR HYPOTHESIS: reserve amber for this sample state -->
+        <div class="group-h needs"><span>Needs you</span><span class="rule" style="background:color-mix(in srgb,var(--amber) 30%,var(--line))"></span></div>
+        <div class="row needs sel">
+          <span class="eng">codex</span>
+          <span class="mid">
+            <span class="title">Approve merge — bound /missions with pagination</span>
+            <span class="meta"><span>m_01KY2Y8F</span><span>btmerr/agent-os-v1</span></span>
+          </span>
+          <span class="right">
+            <span class="statebadge"><span class="g" style="color:var(--amber)">■</span> DECISION</span>
+            <span class="rail"><i class="done"></i><i class="done"></i><i class="block"></i><i></i></span>
+          </span>
+        </div>
+
+        <!-- UNVALIDATED DENSITY HYPOTHESIS: one compact sample row per item -->
+        <div class="group-h"><span>Watching</span><span class="rule"></span></div>
+        <div class="row">
+          <span class="eng">claude</span>
+          <span class="mid">
+            <span class="title">Events long-poll: SQL-side cursor + bounded limit</span>
+            <span class="meta"><span>m_01KY2QRA</span><span>tests running</span></span>
+          </span>
+          <span class="right">
+            <span class="statebadge"><span class="g" style="color:var(--green)">●</span> VERIFY</span>
+            <span class="rail"><i class="done"></i><i class="now"></i><i></i><i></i></span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="eng">codex</span>
+          <span class="mid">
+            <span class="title">Durable workflow-effect outbox + reconciliation</span>
+            <span class="meta"><span>m_01KY2QW1</span><span>12m elapsed</span></span>
+          </span>
+          <span class="right">
+            <span class="statebadge"><span class="g" style="color:var(--green)">●</span> RUN</span>
+            <span class="rail"><i class="now"></i><i></i><i></i><i></i></span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="eng">grok</span>
+          <span class="mid">
+            <span class="title">Research: GitHub App token rotation patterns</span>
+            <span class="meta"><span>r_01KY2R0T</span><span>read-only</span></span>
+          </span>
+          <span class="right">
+            <span class="statebadge"><span class="g" style="color:var(--ink3)">◐</span> RUN</span>
+            <span class="elapsed">3m12s</span>
+          </span>
+        </div>
+
+        <div class="group-h"><span>Idle</span><span class="rule"></span></div>
+        <div class="row" style="opacity:.62">
+          <span class="eng">opencode</span>
+          <span class="mid">
+            <span class="title">no active mission</span>
+            <span class="meta"><span class="dot d" style="width:6px;height:6px"></span><span>heartbeat 41m ago — stale</span></span>
+          </span>
+          <span class="right"><span class="statebadge"><span style="color:var(--ink3)">·</span> IDLE</span></span>
+        </div>
+      </section>
+
+      <!-- EXPLORATORY DECISION INSPECTOR — NOT A SELECTED DIRECTION -->
+      <section class="insp">
+        <div class="insp-rail"></div>
+        <div class="insp-in">
+          <div class="crumb"><span class="amber">■ needs you</span><span>·</span><span>m_01KY2Y8FZH</span><span>·</span><span>digest c4f7a1e3</span></div>
+          <div class="d-title">Merge this change into btmerr/agent-os-v1?</div>
+          <div class="d-sub">Mission <span class="mono">m_01KY2Y8F</span> — “Bound web mission collections with explicit pagination and failure states.” Written by <b>codex</b>, reviewed by <b>claude</b>.</div>
+
+          <!-- HYPOTHESIS UNDER TEST: emphasize the changed bytes -->
+          <div class="section">
+            <div class="sec-h"><span class="n">1</span> What changes <span style="margin-left:auto;font-family:var(--mono);color:var(--ink3);text-transform:none;letter-spacing:0">3 files · +34 −9</span></div>
+            <div class="diff">
+              <div class="diff-file"><span>▚</span> agentos/server.py <span class="stat"><span class="a">+21</span> <span class="d">−7</span></span></div>
+              <div class="diff-body">
+                <div class="ln hunk"><span class="g"> </span><span class="t">@@ _agent_missions(self, req)  L438 @@</span></div>
+                <div class="ln"><span class="g">438</span><span class="t">     graph = self._graph_snapshot()</span></div>
+                <div class="ln del"><span class="g">439</span><span class="t">-    rows = [self._summary(m) for m in graph.missions()]</span></div>
+                <div class="ln del"><span class="g">440</span><span class="t">-    return json_response(rows)</span></div>
+                <div class="ln add"><span class="g">439</span><span class="t">+    page = paginate(graph.missions(), req.cursor, limit=50)</span></div>
+                <div class="ln add"><span class="g">440</span><span class="t">+    return json_response({</span></div>
+                <div class="ln add"><span class="g">441</span><span class="t">+      "missions": [self._summary(m) for m in page.items],</span></div>
+                <div class="ln add"><span class="g">442</span><span class="t">+      "pagination": {"next_cursor": page.next,</span></div>
+                <div class="ln add"><span class="g">443</span><span class="t">+                     "truncated": page.truncated},</span></div>
+                <div class="ln add"><span class="g">444</span><span class="t">+      "integrity": {"digest": page.digest},</span></div>
+                <div class="ln add"><span class="g">445</span><span class="t">+    })</span></div>
+              </div>
+              <div class="diff-more">＋ agentos/web/app.js (+9 −2) · tests/test_server.py (+4 −0) — tap to expand</div>
+            </div>
+          </div>
+
+          <!-- 2. HOW IT'S BOUNDED -->
+          <div class="section">
+            <div class="sec-h"><span class="n">2</span> How it's bounded</div>
+            <div class="facts">
+              <div class="fact wide">
+                <div class="l">Writable paths (nothing outside these could change)</div>
+                <div class="val path">agentos/server.py · agentos/web/app.js · tests/test_server.py</div>
+              </div>
+              <div class="fact">
+                <div class="l">Illustrative verification</div>
+                <div class="val"><span class="ok">sample: 301 passed</span> <span class="muted">/ fabricated · 47s</span></div>
+                <div class="caption" style="margin-top:4px">python3 -m unittest discover -s tests</div>
+              </div>
+              <div class="fact">
+                <div class="l">Illustrative independent review</div>
+                <div class="val"><span class="ok">sample: approve</span> <span class="muted">· fabricated</span></div>
+                <div style="margin-top:5px"><span class="pill indep">claude ⟂ codex</span></div>
+              </div>
+              <div class="fact">
+                <div class="l">Illustrative base commit</div>
+                <div class="val">720af81</div>
+              </div>
+              <div class="fact">
+                <div class="l">Delivery</div>
+                <div class="val muted">draft PR → your review</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- EXPLORATORY INTEGRITY COPY — THIS SAMPLE PROVES NOTHING -->
+          <div class="section">
+            <div class="sec-h"><span class="n">3</span> Illustrative claim wording</div>
+            <div class="integrity">
+              <div class="top"><span class="chk">◇</span> Illustrative integrity copy — no receipt</div>
+              <div class="hash">fabricated sha256  c4f7a1e39b2d6c05a8f41e77b0932ad5e1c48f6ba299d370f5be1c2a6d84f019</div>
+              <div class="disc">This sample hash is fabricated for layout testing and proves nothing. <b>Hypothesis under test:</b> if a real decision were bound to a matching digest, the interface could explain byte identity separately from correctness. This comp does not validate that explanation.</div>
+            </div>
+          </div>
+
+          <!-- UNVALIDATED ACTION HYPOTHESIS — NOT IMPLEMENTATION GUIDANCE -->
+          <div class="actions">
+            <button class="approve">Approve &amp; merge<small>illustrative action · not live</small></button>
+            <button class="ghost">Revise…</button>
+            <button class="ghost">Defer</button>
+            <div class="act-note">Unvalidated interaction hypothesis: opening evidence might precede approval. This sample action is inert and establishes no policy.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="foot-note">
+    <b>DIVERGENCE-ONLY — exploratory exercise using fabricated, non-live content.</b> This single landscape comp tests several critics' proposals; it does not establish that they are corrections, requirements, or the current direction. Every visual, interaction, and copy choice remains unvalidated.
+    <div class="legend">
+      <span><span class="dot a"></span> sample hypothesis: amber for attention</span>
+      <span><span class="dot g"></span> illustrative green state</span>
+      <span><span class="dot r"></span> illustrative red state</span>
+      <span><span class="dot d"></span> illustrative dim state</span>
+      <span>sample type treatment · not accessibility validated</span>
+    </div>
+  </div>
+
+</div>
+</div>
+<script>
+  // Optional ?theme=dark|light override (else follows the viewer's OS theme).
+  var t = new URLSearchParams(location.search).get('theme');
+  if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+</script>
+</body>
+</html>

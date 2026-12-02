@@ -1,0 +1,21 @@
+{
+  "description": "Stable sequence — no new violations vs baseline",
+  "snapshots": [
+    {
+      "label": "v1-baseline",
+      "mission_id": "01STABLE000000000000000001",
+      "source_file": "clean.py"
+    },
+    {
+      "label": "v2-no-drift",
+      "mission_id": "01STABLE000000000000000002",
+      "source_file": "clean.py"
+    },
+    {
+      "label": "v3-still-clean",
+      "mission_id": "01STABLE000000000000000003",
+      "source_file": "clean.py"
+    }
+  ],
+  "expected_trend": "stable"
+}

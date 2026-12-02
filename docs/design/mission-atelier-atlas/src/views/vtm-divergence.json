@@ -1,0 +1,20 @@
+{
+  "id": "view-vtm-divergence",
+  "kind": "view",
+  "name": "Autopilot · Protected visual divergence",
+  "band": "views",
+  "order": -292,
+  "description": "Durable Needs you decision and interruption lifecycle for a materially changed protected visual.",
+  "variants": ["Active", "Stale", "Resolved"],
+  "surfaces": ["web", "mobile-web", "ios", "ipados", "push"],
+  "states": ["recovery", "ready"],
+  "dimensions": "1440 × 1024",
+  "figma_node": "165:214",
+  "runtime_status": "Future implementation design authority",
+  "preview": {
+    "type": "reference-image",
+    "src": "../visual-time-machine-agent-blame/figma-proof/autopilot-divergence.png",
+    "alt": "Protected visual divergence in Needs you with active, stale, and resolved interruption states"
+  },
+  "related": ["protected-quality", "flow-vtm-protected-drift"]
+}

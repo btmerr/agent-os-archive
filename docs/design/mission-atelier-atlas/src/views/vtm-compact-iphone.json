@@ -1,0 +1,20 @@
+{
+  "id": "view-vtm-compact-iphone",
+  "kind": "view",
+  "name": "Visual history · Compact web and iPhone",
+  "band": "views",
+  "order": -295,
+  "description": "One Version and recovery contract recomposed for compact web and a focused native iPhone sheet.",
+  "variants": ["Compact web", "iPhone"],
+  "surfaces": ["mobile-web", "ios"],
+  "states": ["ready"],
+  "dimensions": "1440 × 1040",
+  "figma_node": "162:205",
+  "runtime_status": "Future implementation design authority",
+  "preview": {
+    "type": "reference-image",
+    "src": "../visual-time-machine-agent-blame/figma-proof/compact-iphone-visual-history.png",
+    "alt": "Compact web and iPhone visual history designs"
+  },
+  "related": ["view-vtm-desktop-timeline", "view-vtm-ipad", "visual-version-card"]
+}

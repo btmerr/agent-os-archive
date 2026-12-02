@@ -1,0 +1,44 @@
+# Agent OS engine worker: a template for the six agentos-exec-<engine> apps
+# (claude, codex, grok, kimi, opencode, muse). The app name and the engine
+# are passed at deploy time, never written here:
+#
+#   fly deploy --config fly.exec.toml --app agentos-exec-codex --env AGENTOS_EXEC_ENGINE=codex
+#
+# There is deliberately no [http_service] and no [[services]] block: Fly
+# allocates no public address and opens no port. The core starts the Machine
+# on demand through the Machines API and stops it when idle. Credentials are
+# app secrets (`fly secrets import --stage`) or device-login state on the
+# volume, never here or in the image. docs/OPERATIONS.md, "Fly engine
+# workers", has the full procedure.
+
+primary_region = "lax"
+kill_signal = "SIGTERM"
+kill_timeout = "30s"
+
+[build]
+  dockerfile = "containers/worker/Dockerfile"
+
+[env]
+  AGENTOS_VOLUME = "/data"
+
+# One small volume per app: that engine's login state under /data/home plus
+# the run user's TMPDIR. Each app has its own volume namespace, so every app
+# uses the same volume name.
+[[mounts]]
+  source = "engine_home"
+  destination = "/data"
+  initial_size = "5gb"
+
+# performance-4x with 8 GB since 2026-11-21. Engine CLIs are Node or native
+# processes of 0.5-2 GB each, and a run also builds and tests the candidate.
+# On shared CPUs those tests ran about ten times slower than on a Mac once
+# Fly's burst allowance ran out.
+[[vm]]
+  size = "performance-4x"
+  memory = "8gb"
+
+# The core owns the lifecycle: it starts the Machine for work and stops it
+# when idle. A Machine that stops on its own stays stopped until the core
+# starts it again.
+[[restart]]
+  policy = "never"

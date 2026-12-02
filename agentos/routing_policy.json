@@ -1,0 +1,217 @@
+{
+  "version": 6,
+  "note": "Default model routing per mission class. Eligibility and selection order at planning: the engine-health gate determines eligible execution engines; an owner-directed executor is accepted only when eligible; ordinary automatic routing then applies bounded predecessor-failure escalation, cold-start exploration, the qualified routing ledger (>=5 merged missions per cell), this class policy, and deterministic fallback. Research basis: corpus/notes/model-routing-proposal.md + 2026-07 benchmark sweep + corpus/notes/2026-07-27-backlog-routing-guideline.md. Doctrine (owner, 2026-07-20): execution uses frontier agentic models only (codex line, opus tier, k3, current Grok frontier); sonnet/haiku/deepseek tier is for docs/review-audition/classification, never agentic coding. Amendment (owner, 2026-07-27): claude execution cells name claude-opus-5 explicitly; claude-fable-5 is reserved for Oracle planning of P0/enforcement missions, the hardest-design class, and the Brain conversation voice. Codex CLI carries -m model selection: the GPT-5.6 line (sol/terra/luna) is reachable via the existing subscription without the Zen gateway. Amendment (owner, 2026-08-21): un-routed opencode runs and the cheap docs/test cells pin opencode/deepseek-v4-pro as a hang-proof executor-only model. Amendment (owner, 2026-09-05): gpt-6-astra ranks frontier in the capability tiers; the Codex Oracle and Brain transports pin it (CODEX_ORACLE_MODEL). Amendment (owner, 2026-10-02, superseded 2026-10-06): the five direct Codex execution classes named gpt-6-astra explicitly and new Codex selections that permit a default requested gpt-6-astra. Amendment (owner, 2026-10-06): those five classes name gpt-6.1-sol, and new Codex selections that permit a default request gpt-6.1-sol (CODEX_DEFAULT_MODEL). This note was corrected on 2026-10-07 to match the file: the class table, agentos/routing_ledger.py, the Codex Oracle default, and docs/COST_MODEL.md all agree on gpt-6.1-sol, and only this note still said gpt-6-astra. Explicit owner models and historical null selections stay unchanged. The frontier classification is routing doctrine, not a benchmark claim. Reviewer defaults stay on their existing pins; the Oracle and Brain defaults moved to Anthropic on 2026-10-07 (see notes).",
+  "classes": {
+    "service-core": {
+      "engine": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "fallback": {
+        "engine": "grok",
+        "model": null
+      }
+    },
+    "enforcement-core": {
+      "engine": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "fallback": {
+        "engine": "grok",
+        "model": null
+      }
+    },
+    "product-surface": {
+      "engine": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "fallback": {
+        "engine": "grok",
+        "model": null
+      }
+    },
+    "analytics-read-side": {
+      "engine": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "fallback": {
+        "engine": "grok",
+        "model": null
+      }
+    },
+    "hardest-design": {
+      "engine": "claude",
+      "model": "claude-fable-5-1",
+      "effort": "high",
+      "fallback": {
+        "engine": "codex",
+        "model": null
+      }
+    },
+    "adapter": {
+      "engine": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "fallback": {
+        "engine": "grok",
+        "model": null
+      }
+    },
+    "graph-module": {
+      "engine": "kimi",
+      "model": null,
+      "effort": "high",
+      "fallback": {
+        "engine": "claude",
+        "model": "claude-opus-5-5"
+      }
+    },
+    "ui-proofed": {
+      "engine": "kimi",
+      "model": null,
+      "effort": "high",
+      "fallback": {
+        "engine": "claude",
+        "model": "claude-opus-5-5"
+      }
+    },
+    "docs-sweep": {
+      "engine": "grok",
+      "model": null,
+      "effort": "low",
+      "fallback": {
+        "engine": "opencode",
+        "model": "opencode/deepseek-v4-pro"
+      }
+    },
+    "test-infra": {
+      "engine": "kimi",
+      "model": "kimi-code/k3",
+      "effort": "medium",
+      "fallback": {
+        "engine": "grok",
+        "model": null
+      }
+    },
+    "bounded-fix": {
+      "engine": "inherit",
+      "model": null,
+      "effort": "low",
+      "fallback": null
+    },
+    "research": {
+      "engine": "grok",
+      "model": null,
+      "effort": "medium",
+      "fallback": {
+        "engine": "muse",
+        "model": null
+      }
+    }
+  },
+  "review": {
+    "retired_shadow_candidates": [
+      {
+        "model": "opencode/gemini-3.5-flash",
+        "verdict": "not promoted (owner decision 2026-07-20): 21% agreement over 29 paired verdicts, 23 would-be misses (approved what the binding gate blocked), 0 false blocks \u2014 too lenient to bind"
+      },
+      {
+        "model": "opencode/claude-sonnet-5",
+        "verdict": "audition closed early (owner redirect 2026-07-20): 31.6% per-cycle agreement over 38 pairs, but the metric compares against a 74%-block-rate binding gate across every fix cycle \u2014 strictness mismatch, not proven quality; may re-audition under final-verdict-only scoring"
+      },
+      {
+        "model": "gpt-5.6-luna",
+        "verdict": "audition ended by structural retirement (2026-08-17): the shadow-review machinery itself was retired before this candidate reached the 10-mission promotion threshold; no agreement/precision verdict was ever reached"
+      }
+    ]
+  },
+  "capability_tiers": {
+    "note": "Ordered, coarse capability taxonomy consumed by predecessor-failure escalation, which may move an ordinary route exactly one tier upward. Derived from this file's doctrine notes and docs/COST_MODEL.md's rate-tier table \u2014 deliberately NOT a benchmarked ranking. Tiers ascend bulk < light < mid < agentic < frontier: bulk = deepseek-class docs/classification models; light = haiku-class historical review; mid = sonnet/gemini-flash class (docs/review-audition, never agentic coding per the 2026-07-20 doctrine); agentic = the frontier agentic execution line (codex GPT-5.6, claude-opus-5, k3, grok 4.6/4.7, muse-wonder-contributor); frontier = claude-fable-5, direct claude-fable-5-1, direct claude-opus-5-5, direct gpt-6-astra, and direct gpt-6.1-sol. The 2026-10-01 direct-route entries and the direct Codex gpt-6-astra selection are routing doctrine, not benchmark results. An absent model resolves to its engine's default; opencode's default is conservatively light because its underlying provider is host-configured and unobservable (docs/COST_MODEL.md). Computed by agentos/routing.py and consumed by agentos/routing_ledger.py's predecessor-failure escalation. The guarded-core allocation floor (agentos/routing_ledger.py _subscription_allocation) is the lower of the tiers that claude and codex would actually request for the class, so a guarded-core mission only reaches engines whose class model meets that floor.",
+    "order": [
+      "bulk",
+      "light",
+      "mid",
+      "agentic",
+      "frontier"
+    ],
+    "engines": {
+      "codex": {
+        "default": "agentic",
+        "models": {
+          "gpt-5.6-luna": "agentic",
+          "gpt-6-astra": "frontier",
+          "gpt-6.1-sol": "frontier"
+        }
+      },
+      "claude": {
+        "default": "agentic",
+        "models": {
+          "claude-opus-5": "agentic",
+          "claude-opus-5-5": "frontier",
+          "claude-fable-5-1": "frontier"
+        }
+      },
+      "kimi": {
+        "default": "agentic",
+        "models": {
+          "kimi-code/k3": "agentic"
+        }
+      },
+      "grok": {
+        "default": "agentic",
+        "models": {
+          "grok-4.7": "agentic",
+          "grok-4.6": "agentic",
+          "grok-4.5": "agentic"
+        }
+      },
+      "opencode": {
+        "default": "light",
+        "models": {
+          "opencode/claude-fable-5": "frontier",
+          "opencode/claude-opus-5": "agentic",
+          "opencode/claude-sonnet-5": "mid",
+          "opencode/gemini-3.5-flash": "mid",
+          "opencode/claude-haiku-4-5": "light",
+          "opencode/deepseek-v4-pro": "agentic",
+          "opencode/deepseek-v4-flash": "bulk",
+          "opencode/deepseek-v4-flash-free": "bulk",
+          "opencode/glm-5.2": "bulk"
+        }
+      },
+      "hermes": {
+        "default": "bulk",
+        "models": {}
+      },
+      "muse": {
+        "default": "agentic",
+        "models": {
+          "muse-wonder-contributor": "agentic",
+          "muse-wonder": "agentic",
+          "muse-spark-1.3-contributor": "mid",
+          "muse-spark-1.2-contributor": "mid"
+        }
+      }
+    }
+  },
+  "notes": [
+    "2026-07-21 owner directive: Anthropic credits low \u2014 execution leans codex/grok-4.5/kimi-k3; claude reserved for high-risk binding review and fallback only.",
+    "2026-07-27 historical owner directive: the cheapest-at-capability-floor experiment supplied benchmark evidence but no longer defines ordinary routing; the live resolver uses health eligibility, an eligible owner directive, bounded predecessor-failure escalation, cold-start exploration, qualified ledger evidence, class policy, then deterministic fallback.",
+    "2026-08-02 owner directive: the 2026-07-21 credits-low constraint is superseded; Anthropic credits are plentiful, claude-opus-5 is fully in rotation where engine health marks it eligible, and engine capacity must be derived from typed quota observations (the engine_health quota capability), never from a static note.",
+    "2026-08-07: version 3 adds capability_tiers \u2014 the ordered coarse taxonomy (bulk < light < mid < agentic < frontier), now consumed by predecessor-failure escalation to move an ordinary route at most one tier upward.",
+    "2026-08-12: authenticated Grok Build CLI model discovery advertises grok-4.6 as the default and grok-4.5 as selectable; Agent OS uses grok-4.6 by default for both execution and Oracle planning while retaining explicit grok-4.5 selection.",
+    "2026-08-21: version 4 pins un-routed opencode runs and the cheap docs-sweep / test-infra fallback cells to opencode/deepseek-v4-pro (hang-proof executor-only). Floor-module cells (service-core, hardest-design, adapter, graph-module, ui-proofed) and research stay off this pin. deepseek-v4-flash remains bulk.",
+    "2026-08-28 owner ruling: Agent OS Muse pipeline runs default to muse-spark-1.2-contributor at the existing mid capability tier; Meta may use their prompts and outputs for product improvement.",
+    "2026-08-28: verified-cheap is code-owned in agentos/routing_ledger.py, applies only to low-risk automatic routes, still requires a qualified ledger cell, and is distinct from the 2026-07-27 retired cheapest-at-capability-floor experiment.",
+    "2026-10-01 owner model refresh (direct routes only): new direct Claude selections that permit a default request claude-opus-5-5 for general coding, and the hardest-design class policy names the already authorized direct Claude subscription with claude-fable-5-1, so every non-owner hardest-design route to direct Claude requests that model. Engine-health eligibility, eligible owner-directive precedence, and the existing allocation/escalation/ledger cascade order are unchanged; the prior opencode/claude-fable-5 primary becomes the class fallback. New Grok selections that permit a default request grok-4.7. Explicit owner models, older explicit pins (claude-opus-5, grok-4.6, grok-4.5), approval-time rejection of omitted Claude models, the no-Sonnet coding rule, approved Mission payloads, and recorded run identities are unchanged. Evidence scope: owner-supplied direct-provider qualification only. Claude model identity evidence exists in claude-opus55-qualification.json and claude-fable51-qualification.json. Grok passed acknowledgment and mutation/containment probes but reported no resolved model identity; grok-4.7 is the requested model only, and no provider-reported identity is inferred from it. This qualifies neither OpenCode gateway model IDs (opencode/* entries are unchanged and not promoted) nor any benchmark claim; the agentic/frontier tiers for these models are routing doctrine. Codex null selections, OpenCode inspection, and Oracle/Brain/reviewer defaults are untouched follow-ups.",
+    "2026-10-02 owner model refresh (direct Codex execution only): the five direct Codex class policies (service-core, enforcement-core, product-surface, analytics-read-side, adapter) name gpt-6-astra explicitly. New Codex selections that permit a default request gpt-6-astra through owner engine selection without a model, allocation, class policy, inheritance, and lexical fallback. Qualified-ledger ranking still excludes the subscription pool, so it does not select Codex. Disabling default resolution leaves a null Codex model null. Explicit owner models, older explicit pins such as gpt-5.6-luna, engine-health eligibility, reviewer separation, routing precedence, effort selection, approval-time behavior, approved Mission payloads, and recorded run identities are unchanged. Claude and Grok defaults from the 2026-10-01 refresh stay in place. gpt-6-astra remains frontier as routing doctrine. This stage does not qualify OpenCode, Oracle, Brain, or reviewer defaults and makes no benchmark claim. A Codex stream that does not report a model identity stays unreported; the requested model is not provider identity.",
+    "2026-10-06 owner directive: Grok replaces OpenCode as the class fallback. A null Grok model resolves to the current Grok default at selection. docs-sweep moves to Grok with deepseek-v4-pro as its fallback, superseding the 2026-08-21 test-infra fallback pin. Capability tiers, reviewer eligibility, health gating and authorization rules are unchanged.",
+    "2026-10-06 owner directive from Brian: use gpt-6.1-sol for Agent OS Codex execution defaults, shared Oracle planning defaults, and the software evaluation tool. Brian reports successful use with codex-cli 0.160.1; this is owner-reported compatibility, not independent provider verification or a benchmark claim. gpt-6.1-sol joins gpt-6-astra at the existing frontier tier. Explicit owner models, historical null selections, effort values, fallback entries, reviewer eligibility, routing precedence, health eligibility, and authorization rules remain unchanged. The earlier same-day directive remains in force: Grok replaces OpenCode as the class fallback; a null Grok model resolves to the current Grok default at selection; docs-sweep keeps deepseek-v4-pro as its fallback, superseding the 2026-08-21 test-infra fallback pin.",
+    "2026-10-07: version 5 re-tiers direct claude-opus-5-5 from agentic to frontier and computes the guarded-core allocation floor from the model each of claude and codex would actually request for the class (claude-opus-5-5 and gpt-6.1-sol, both frontier), so grok and kimi fall below the floor for service-core, enforcement-core, graph-module, and hardest-design while staying eligible for ordinary-code and docs-tools. Evidence: independent Terminal-Bench 4.0 (Vals, snapshot 2026-10-06): Claude Opus 5.5 65%, GPT-6 Astra 60%, Claude Fable 5.1 58%, GPT-6.1 Sol 55%, Grok 4.7 29%, Muse 25%, Kimi k3 17%. The all-time ledger shows 34 guarded-core missions auto-routed to grok or kimi and 32 muse service-core missions with zero merges. A route already on claude-opus-5-5 is frontier and no longer escalates to claude-fable-5-1 after a failure. Owner directives, health gating, reviewer rules, the Opus 5 floor, and subscription-only Claude are unchanged.",
+    "2026-10-07 owner directive (vendor order): prefer vendors in the order Anthropic (claude), then OpenAI (codex), then xAI (grok), then Meta (muse), then Moonshot (kimi). agentos/routing_ledger.py VENDOR_PREFERENCE encodes this order; the subscription allocation lays out its lottery table by weight and orders equal-weight candidates by it. Each class fallback is the next vendor in that order after the class engine, and a fallback never moves to a dearer vendor: codex classes fall back to grok (adapter moves from kimi to grok), the claude hardest-design class falls back to codex, and the grok research class falls back to muse (the first fallback to name muse). Exceptions: docs-sweep keeps opencode/deepseek-v4-pro as the hang-proof cheap executor it already named; kimi is the last vendor, so the kimi classes keep their existing fallbacks (graph-module and ui-proofed to claude-opus-5-5, test-infra to grok). The one-tier escalation rule and the lexical last-resort fallback are unchanged.",
+    "2026-10-07 stale-pin alignment: GROK_DEFAULT_MODEL is grok-4.7 in both agentos/routing_ledger.py and agentos/runner/grok.py; the runner and the Grok Oracle transport previously defaulted to grok-4.6 while new routed selections already requested grok-4.7. grok-4.7 is the requested model the 2026-10-01 refresh took through acknowledgment and mutation/containment probes; the live CLI reports no resolved model identity, so none is inferred from it, and the rate card's grok pricing row (an xai/grok-4.6 estimate) is unchanged. The 2026-10-02 amendment in the top-level note now reads gpt-6.1-sol, matching the class table, CODEX_DEFAULT_MODEL, and docs/COST_MODEL.md.",
+    "2026-10-12 owner ruling (Brian): when Agent OS uses the Muse engine it uses the model muse-wonder-contributor, and Muse joins the engine rotation. Version 6 makes muse-wonder-contributor (and muse-wonder) the muse default at the agentic tier, one tier above the Spark line, which stays mid; MUSE_DEFAULT_MODEL in agentos/runner/muse.py and the rate card's 2026-10-12 engine default agree. muse-spark-1.3-contributor is the documented explicit override (MUSE_FALLBACK_MODEL) while the Meta account lacks Wonder access; nothing selects it automatically. Rotation: muse joins the proportional-allocation pool in agentos/routing_ledger.py (SUBSCRIPTION_POOL) at its engine.slots weight, in the 2026-10-07 vendor order after grok. At the agentic tier muse sits below the frontier guarded-core allocation floor, so it is allocated ordinary-code and docs-tools missions only (never service-core, enforcement-core, graph-module, or hardest-design), and it stays review-ineligible and planning-ineligible. The agentic tier for Wonder is routing doctrine from the ruling, not a benchmark claim (Terminal-Bench 4.0 snapshot 2026-10-06 scored Muse 25%). The Wonder contributor rate is unverified: the rate card carries the published Wonder API rate ($4 in / $20 out per M tokens) as an estimated ceiling. A live `muse exec --model muse-wonder-contributor` on 2026-10-12 answered \"model `muse-wonder` does not exist or you lack access\" (exit 1), so the engine canary reports that refusal as an authentication failure until Meta grants the account Wonder access.",
+    "2026-10-15 owner ruling (Brian: \"grok and muse can code\"): grok and muse join guarded-core allocation (service-core, enforcement-core, graph-module, hardest-design) although their models sit below the frontier floor; agentos/routing_ledger.py GUARDED_CORE_FLOOR_EXEMPT encodes it. kimi stays below the floor. Class defaults, fallbacks, vendor order, health gating, reviewer rules and owner directives are unchanged. Context at the time: Terminal-Bench 4.0 (2026-10-06) Grok 4.7 29%, Muse 25%; both engines were healthy but received no missions in the prior week.",
+    "2026-10-15 owner ruling, superseding the same-day grok/muse note and the 2026-10-07 guarded-core allocation floor (Brian: \"kimi can join too, we just want to rely on the best models for planning and brain while lesser models should be code horses or given good specs\"): the proportional allocation no longer filters guarded-core missions by capability tier, so claude, codex, grok, muse and kimi all take coding missions of every class at their engine.slots weight. Planning and the Brain keep the strongest models (Oracle planning defaults, claude-fable-5-1 for hardest-design and the Brain conversation voice, claude-opus-5-5 for Brain operator turns). Class defaults, fallbacks, vendor order, predecessor-failure escalation, health gating, reviewer rules and owner directives are unchanged.",
+    "2026-10-21 owner directive: Codex Oracle planning defaults to gpt-6-astra. Existing reasoning-effort selection, explicit model overrides, execution defaults, reviewer presets, and vendor preference remain unchanged."
+  ]
+}

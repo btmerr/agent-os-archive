@@ -1,0 +1,3239 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "a107f1d6af1a493eb01e59f67cd8278fd26aa1ca",
+  "scope_note": "Source-purpose review of native PostgreSQL proof and rehearsal tools. Interface, import and selected assertion analysis is not a complete implementation audit or a passing test receipt. Supplemental meanings live here because these paths are outside the canonical module map.",
+  "records": [
+    {
+      "path": "tools/postgres_acceptance_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Native Goal acceptance jobs on disposable Git/PostgreSQL with a fake runner.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/brain.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/ids.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/oracle/jobs.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/acceptance_jobs.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_acceptance_proof.py",
+          "symbol": "prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "cb75b101ea4fac872b8f8342b810268382446c76ec14e7aa7fa518331b84c024",
+        "meaning_sha256": "0851388dd3e7241ef8006a0c3962518f5dbf209a0e784d56bdb7d304b1a022a9",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_access_broker_checks.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Native grant lookup and replay with a fake provider and unrelated history.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides checks for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/access_broker.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "tests/test_access_broker.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_access_broker_checks.py",
+          "symbol": "checks",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "82602f1607cd95c72b394cc14df68ef9786c7d93be7e842d96d4b97bd4d02d0c",
+        "meaning_sha256": "4dd99cc340044972d835b18c2cad8cdfdbb67a5197140f5c785878be643c75a5",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_action_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Disposable capability consumption through native recovery choices; no providers.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides card, mint, tap, checks, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/server.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/action_capabilities.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "tools/postgres_pipeline_choices_proof.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "tools/postgres_pipeline_restart_proof.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_action_proof.py",
+          "symbol": "card; mint; tap; checks; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "e42c68b63c65f5900f1e8325c5ce187b09eaed37367a969edda42861cd38a7d6",
+        "meaning_sha256": "1a0f56b04ac26fe5c8b460950275191bae30719386b122a98660fafd677c268c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_admission_import_checks.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Disposable admission-source fixtures and negative-path migration checks.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides fixture, reject_changed_sources, check_retained, empty_import for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/admission.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/admission_holds.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/admission_import.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_admission_import_checks.py",
+          "symbol": "fixture; reject_changed_sources; check_retained; empty_import",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "5bd1cd2229a9b76dc90f3c989af91001e398adfc9daa206e79c9393185da4448",
+        "meaning_sha256": "284ea590f8f8b48423b5c95b667c6baf9a64a7b5cd815f8a08a5fa0f1e9b3da5",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_admission_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Disposable admission-evidence proof, including exact cold restore.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides exercise, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/storage/admission_assessments.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/recovery.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "tools/postgres_admission_reconciliation_proof.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_admission_proof.py",
+          "symbol": "exercise; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "a0f3eb542b97bac4abba985f2a4e6160bc656ea0075b7937fe4875f5257a5849",
+        "meaning_sha256": "8aad44f8a1c8ed87c6c6bf55b18fc1c62aebcce9db633857bbd014aa3f7f9c2e",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_admission_reconciliation_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Reconcile imported admission fixtures without touching an existing database.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/admission_holds.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/admission_import.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/admission_reconciliation.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_admission_reconciliation_proof.py",
+          "symbol": "prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "9035890e5271aed866a1daeb90a5d1e62b833ee4d8f3d1db9194df8a61cb9686",
+        "meaning_sha256": "87389d6c0ba37b1841c5b52751b728b367de0c0398892857dd48c149a35b213e",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_analytics_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Qualify incremental, scoped exports and reproducible offline report behavior.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/storage/analytics.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/exports.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/schema.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_analytics_proof.py",
+          "symbol": "prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "eb70397fee85dc7c016f57e1f6c63cdc7f6515f361341c124d0bfa51d48474e3",
+        "meaning_sha256": "47a99b3edde8b1164ee5c7a428cea401b4ae9b79d8eac28b8e4d1b6abbc055f0",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_approval_checks.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Actual service approval checks against a disposable Git repository.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides exercise_approval for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/engine_health.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/mission.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/service.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "tests/factories.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_approval_checks.py",
+          "symbol": "exercise_approval",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "3192257c769e3946737340f937f589731949be0335b76ef4bff8af28a98a2262",
+        "meaning_sha256": "feab81f2bf4d1216924981df452f6457ef100a5592773213da1ae0cd8b17d67b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_artifact_checks.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Native prompt capture: redaction, scope, atomic references and missing bytes.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides exercise_artifacts for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/storage/artifact_recorder.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_artifact_checks.py",
+          "symbol": "exercise_artifacts",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "bf05b55938d20ccede02533b11ac5a92bbe9e7e2ff53b06a70a45ac0142ed206",
+        "meaning_sha256": "6ea9e54b932723176d8c76f1f2041cf98cbf68c5451fb499581e6b982283433d",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_artifact_import_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Preserve old prompt indexes on disposable clusters, including cold restore.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides fixture, exercise, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/flight_recorder.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/artifact_import.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/artifact_recorder.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_artifact_import_proof.py",
+          "symbol": "fixture; exercise; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "d19c5fa601c87e116321b9aa1e1dff1f7a380d3658c25cd1121743f6da7caf4c",
+        "meaning_sha256": "442b1e8f9f956705ba0e507e4ddd517bd39baf2bcfcef6fcebff3ca99ad187d4",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_artifact_sets_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Preserve multiple prompt indexes, duplicate digests and distinct metadata.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/storage/artifact_import.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "tools/postgres_artifact_import_proof.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_artifact_sets_proof.py",
+          "symbol": "prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "039dc44bf18a98bbd8450da4a4c38ef9022abc452188a136e87fa3dc03e698e1",
+        "meaning_sha256": "c49162d2341012bacb13ff71d979859d89351cd0afa5000d72c8ad4e091ecd68",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_background_tick_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Disposable proof that background ticks skip, not fail, on a busy commit-order lock.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides held, timed, idle, busy, effect_cases, warning_count, warning_cases, alert_cases, probe_cases, classification_cases, _raise_in_skip, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/engine_health.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/effect_queue.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/service.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_background_tick_proof.py",
+          "symbol": "held; timed; idle; busy; effect_cases; warning_count; warning_cases; alert_cases; probe_cases; classification_cases; _raise_in_skip; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "f2119165f662066629d6f939200591d1772d0797a34adcf71d605e5dba4ae04f",
+        "meaning_sha256": "0ea29cd2b77f9befcc3cb05e88872e70fa2a3f807c262154c0c2b07302d8b0b5",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_backup_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Exercise scheduled native backups and restore only into disposable clusters.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides private, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/backup.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "tools/postgres_host_fixture.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_backup_proof.py",
+          "symbol": "private; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "6ba53375c951f577a990f6bb330ba0c6dbe3e767411004e41475aa4efc4d9aa1",
+        "meaning_sha256": "39c1cf153dd1297a00ce9c0d33749a211274dd1a7be95043bebc020e6fa8265e",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_bearer_http_checks.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Native authentication and replay through the existing HTTP handler fixture.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides http_checks for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/server.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/bearer.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/replay.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "tests/test_principals.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_bearer_http_checks.py",
+          "symbol": "http_checks",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "9c520bfb339d67f868d11f99e0fad5dbc79e7309b73ffd5738391d4b17eb0e16",
+        "meaning_sha256": "4aed79ff9f07574056aaabde234b32c51fd92d32fac15acc6e857ac1e660207a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_bearer_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Disposable native bearer authority, HTTP authentication and private restore.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides denied, history, checks, race, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/principals.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/bearer.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/journal.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "tools/postgres_bearer_http_checks.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_bearer_proof.py",
+          "symbol": "denied; history; checks; race; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "0279ac3a6e9c1ab4abce4dc71d9ac0e46f4264fdf76d881fb53183682e415b19",
+        "meaning_sha256": "b4bce1821a8ac698cac9fa8015bb6a6725ed98953cdcb63532518560a63cbbd5",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_blocker_checks.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Native advisory persistence, stale observation denial and projection rebuild.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides exercise_blockers, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/storage/mission_blockers.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_blocker_checks.py",
+          "symbol": "exercise_blockers; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "1e4a7500bca0b8527aad12f56958f480f13f4069c78b903894e4ca9f2f48dd4d",
+        "meaning_sha256": "22bdaddaa6470e5db76dcb5681a6db4b5a6d715a45e0651078f9322d421f7c38",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_bookkeeping_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Disposable preservation and access checks for global historical bookkeeping.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides fixture, exercise, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/bookkeeping.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/bookkeeping_import.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/bookkeeping_source.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_bookkeeping_proof.py",
+          "symbol": "fixture; exercise; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "981f705567f776764aa298c9e8250839f0f557b05bdd59add2776a8f7d9156f9",
+        "meaning_sha256": "7c9263f551c7b241bf866409ca095aa78b9237a98fbeea77bc44e032c4ea072b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_brain_checks.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Brain goal and authority reads on disposable native graph data; no provider calls.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides checks for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/brain.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/brain_driver.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/server.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_brain_checks.py",
+          "symbol": "checks",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "30566ceef5ef4379ae00208b5aab888385b24eec3053b9c1dc30a5255a7358b5",
+        "meaning_sha256": "e29d30e110339e5f999472283404381b088584b9f6563c80b5f001fe6495dbee",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_brain_recovery_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Disposable native Brain authority and Event anchors; no providers run.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides authority, result_checks, grant_filter_checks, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "tests/test_brain_trust.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_brain_recovery_proof.py",
+          "symbol": "authority; result_checks; grant_filter_checks; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "4690c82ad53daf073a306de10f6af357f85cfde68b93dd3fd6d6a1763d022f3f",
+        "meaning_sha256": "6d982b74f2a9b8793b75d2c5c18aab909f7bb577d689eda95f891bf429f9d13b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_browser_checks.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Native browser owner linking and per-request access revocation.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides checks for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/principals.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/http_authority.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_browser_checks.py",
+          "symbol": "checks",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "3c6b51d2c01cb38ec3e833d6a96e8be769636bd098caf3847aac5288b8fd3bcd",
+        "meaning_sha256": "1edbf6ec0512f6d8c755cf9b0f3d7fc2ed16d312b373d7a129b77e5a9a9a2ed7",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_browser_sessions_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Run and aggregate model-directed browser proof cases on disposable native handlers with child-process deadlines, retained diagnostics and host-load measurements.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides digest, qualified_browser, _since, _load_average, _cpu_seconds, _timed, _timing_row, _write, _cleanup_signals, _run_suite, _cases, _partition, _time_class_setup, _child for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/visual_capture.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "tools/release_gate.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_browser_sessions_proof.py",
+          "symbol": "digest; qualified_browser; _since; _load_average; _cpu_seconds; _timed; _timing_row; _write; _cleanup_signals; _run_suite; _cases; _partition; _time_class_setup; _child; _suite_command; _signal_child; _drain_children; _active_test; _Sampler; _ChildResults; _child_result; _run_children; _flatten; _aggregate; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "72fbf0af9381339ff20696a239941a23fc45ec3855c00e02e7c61c4781b119ff",
+        "meaning_sha256": "b675a6ebe775f55bd4c111f67fa2ecd00457b29dbe6905ef9d298d9009aa9ca1",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_cancellation_checks.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Cancellation races on disposable native state; no processes or providers.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides exercise_cancellation for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/storage/capacity.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/service.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_cancellation_checks.py",
+          "symbol": "exercise_cancellation",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "45a8ea651566f962a19f757f6ef27858e5bb6db5db5936a07897a170273cfcce",
+        "meaning_sha256": "4924759e350cba6c8d657f7fadd3ac13b0f5ab3d8ec7c545c32962ae4258cf14",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_candidate_checks.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Changed native candidate verification and scripted independent review.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides exercise_candidate, _exercise_candidate for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/candidate_pipeline.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/mission.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/runner/process.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/service.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_candidate_checks.py",
+          "symbol": "exercise_candidate; _exercise_candidate",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "0fbd68a6fc004a7a69e037acf36c9e2ca69e6ac13171b30163d01de2dd4d6d36",
+        "meaning_sha256": "699f88469723d8760dec2c3509e598adfffacf39c6afdd93dc255c253cb09f05",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_capacity_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Capacity recovery and local fixture supervisors on disposable state; no providers.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides denied, reservation, exercise_placement_binding, exercise, exercise_transfer, exercise_execution_host, exercise_registration, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/runner/process.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/capacity.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/placement.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/process_registry.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_capacity_proof.py",
+          "symbol": "denied; reservation; exercise_placement_binding; exercise; exercise_transfer; exercise_execution_host; exercise_registration; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "b3b828a9764c7e2c116bcc57f8103fdb8395f7c1394295e04e38a26648c8f88c",
+        "meaning_sha256": "c33ad85f69c06284a6b325dd5206a9787817a4c3c8c38bdf899c0303381c778e",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_capacity_recovery_checks.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Recorded-outcome reconciliation using fake handles, never live processes.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides approved, held, cancel, recorded, settled, occupying, settle_released, exercise_mark_first, exercise_held_claims, exercise_fenced_holds, exercise_capacity_recovery for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/runner/process.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/capacity.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/process_registry.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/recovery.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_capacity_recovery_checks.py",
+          "symbol": "approved; held; cancel; recorded; settled; occupying; settle_released; exercise_mark_first; exercise_held_claims; exercise_fenced_holds; exercise_capacity_recovery",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "94804d37bea076d48e308cdfb7ad3b2defc27feadd4ab49b6135d3cec78022b1",
+        "meaning_sha256": "eac2b6cd953a4e93a48042996779dd8080c53463c7a354b2c0cce759868b4440",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_catalog_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Prove catalog history, grant rollback, revocation and legacy baselines locally.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/postgres_catalog_proof.py",
+          "symbol": "prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "6c7a9b1caf18bb94cc491fba1da18e8a1e9ad7b976feb7e3480144ce6adf536c",
+        "meaning_sha256": "568d2996dafee28b4a64a854a6e77619c769f4b1bb5ef3fdac2536c708ac87ca",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_checkpoint_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Exercise real recovery-checkpoint export, member tampering rejection and restored-member verification on a disposable PostgreSQL cluster.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/storage/recovery_checkpoint.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "tools/postgres_backup_proof.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_checkpoint_proof.py",
+          "symbol": "prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "9e260cb109e156f785536037f2ae6ed3c8f8d75250ea05e0936bf1685aec813b",
+        "meaning_sha256": "26056b9219471884a76642983d7bca604d15c6f899d142047f89e71b8e43be86",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_choices_audit_checks.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Native advisory choices evidence with a scripted audit result.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides exercise_choices_audit for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/postgres_choices_audit_checks.py",
+          "symbol": "exercise_choices_audit",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "0706d1616cc75bf73dd75dad7f80dbdd72788f2812d287d641d2771082a5b904",
+        "meaning_sha256": "3f7f2e4bddad31f0ba3da1a4367ebe75b601afbea5be940f448e861ba0e361c0",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_cli_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Disposable CLI credential routing; no production DSN or credentials.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/storage/bearer.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "tools/postgres_cli_reads.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_cli_proof.py",
+          "symbol": "prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "a05fd0b5aec8c0bcf49e20c27ceabd3a0778e29eecff6640450fad58dd7a115a",
+        "meaning_sha256": "6716209fbf31a812e98d3b272ef3e10fef5d7a62ea6dcc6cce72cd7257622e90",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_cli_reads.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Current CLI reads against native fixtures, including stale-file rejection.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides exercise, _projection_commands, _principal_commands, _canary_commands for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/brain_canary.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/failure_index.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/phase_analytics.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/principals.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_cli_reads.py",
+          "symbol": "exercise; _projection_commands; _principal_commands; _canary_commands",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "fb9b5995ac1369e551e275c2abe05c06fee09137188e1bb5daae1b6c45a34691",
+        "meaning_sha256": "3c4af503f887c69c70aed59572585db8d4824889265fa0cb2066832c9e31fa44",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_cli_startup_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Start the unmodified serve CLI and its real worker child on disposable PG.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/worker.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "tools/postgres_service_jobs_proof.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_cli_startup_proof.py",
+          "symbol": "prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "fe87fdbbdd928a1ecef0eeae99dfbb5f22af64776a1dfa6fd2aeedfb32c0a8b1",
+        "meaning_sha256": "9b1ff07b1242c5d0d55f3a1d778688c6a2cd2efce62048aa6f4b0c65865c9b9a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_cockpit_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Disposable cockpit batching, projection parity, and scope rejection.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides individual, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/brain.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/conversations.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_cockpit_proof.py",
+          "symbol": "individual; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "b5b04fccefb7886cfa1ae862a156a4191ce158e3482c5efc2d800eefb2e6e02a",
+        "meaning_sha256": "b2b91136fd518c946ac6f0f76dd1d41877ca6236163344382ca783f57df2ca86",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_connector_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Disposable signed connector lifecycle, owner isolation and restored activation proof.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides registry, versions, checks, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/connector_devices.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_connector_proof.py",
+          "symbol": "registry; versions; checks; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "a69af6b5ab2ef7b3a9ad75d4274ca91b5f6b2716eb9183f0edc21602c110ebee",
+        "meaning_sha256": "7cd83c7580a94288601e216030864b1e70768e1b07907f110b46d0fadc5a4457",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_conversation_import_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Prove conversation import and recovery with disposable PostgreSQL fixtures.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides fixture, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/conversation_import.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/conversations.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_conversation_import_proof.py",
+          "symbol": "fixture; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "d69f5fdafdae1712851ced77839c47086847790c0e80f28a80779807bd74a99d",
+        "meaning_sha256": "2b9db61821341118e095428e77c37b850486220d5a51b262e1a0feb499b16630",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_conversations_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Exercise exact conversation roots, scoped associations and cold replay locally.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/conversations.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_conversations_proof.py",
+          "symbol": "prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "add7d270571b0aa2f69564dc2696a2c617da7bf388f8280100821520ab3dd117",
+        "meaning_sha256": "101145fb0a10640d97242fb9e601706f4c7f814b41e84bd1fbc06642c544346c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_cooccurrence_checks.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Native derived relationships: isolated fixtures, shared scoring, no execution.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides exercise_cooccurrence, exercise_rebuild for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/cooccurrence.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/derived_cache.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_cooccurrence_checks.py",
+          "symbol": "exercise_cooccurrence; exercise_rebuild",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "a0e8a9cae41086c2ff6bd36f0dc0276b49c325b2e9093f822f5f1103e2d34423",
+        "meaning_sha256": "6c632ffe74c10369f37cfed0e2665d0fbd349c6a13f02dfa1316954dcee95089",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_cooccurrence_concurrency_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Disposable PostgreSQL rebuild contention, source fencing and publish proof.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides paused, prove, clear_cache for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/storage/derived_cache.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/jobs.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_cooccurrence_concurrency_proof.py",
+          "symbol": "paused; prove; clear_cache",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "ada06edb166fd35ef5265c7ae5d045da12f5f13b83a0c88790edeed6ac565bfe",
+        "meaning_sha256": "a2a416012bff42e5e0b64f421256170841e18dc302aee209c329ba5df92511d9",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_cooccurrence_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Atomic native cache replacement, retained history and cold restore.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides pairs, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "tools/postgres_cooccurrence_checks.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_cooccurrence_proof.py",
+          "symbol": "pairs; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "1a758f2db9cd218c921ec2baceb719e5c09f5c8a886569de4674abfaa5d7ae7d",
+        "meaning_sha256": "823cc4690144f71d78a495242875da70d8171cb3ffd1f1f2ad0157a9bd6f1bb8",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_core_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Exercise native PostgreSQL invariants on a fresh private cluster only.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides rejected, prove, exercise, exercise_jobs for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/storage/effects.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/jobs.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/journal.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/queue.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_core_proof.py",
+          "symbol": "rejected; prove; exercise; exercise_jobs",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "7de91723cd673b30bb15094d526bec7a13da43351fc7a6ed67d6ca2b2d268b90",
+        "meaning_sha256": "7167f469cce12e63cba9ec5bcc1d2c9bd78cfbb89ec95d010fe13a4efa4a6422",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_credential_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Disposable credential preservation with no bearer activation or token output.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides fixture, mapping, preserved_rows, denied_import_roles, denied_runtime_history, private_storage, prove, legacy_variants for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/credential_history.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/credential_source.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/exports.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_credential_proof.py",
+          "symbol": "fixture; mapping; preserved_rows; denied_import_roles; denied_runtime_history; private_storage; prove; legacy_variants",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "a9b7babcea35dcbbb4e1494740f6ebe68ea0a2bc0327b693428bac4b3728eaa9",
+        "meaning_sha256": "11c4e9616a76bc5df6c6888c559e1a9baae2f96d3c9ad170a24085869c1e6dc0",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_cutover_authority_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Activate disposable imported credentials/devices without changing their secrets.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/principals.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/bearer.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/credential_import.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_cutover_authority_proof.py",
+          "symbol": "prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "3fb792cc706b61a78d84e31043b064ce1e4c77a2f83cf429b35c02340cdc6c92",
+        "meaning_sha256": "f93838b41755f96a7c823a14ff615b8d769ae38f8711d50be3be2c0cd55f8eca",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_delegation_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Existing Brain delegation behavior on disposable PostgreSQL; no agents run.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides scope_checks, settle, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/brain_planning.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/jobs.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/node_reads.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_delegation_proof.py",
+          "symbol": "scope_checks; settle; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "e15c00e5489aef6cef5c1c5a9a7ee3ed3ffb720bfea65ed3bf38a483119f6c3c",
+        "meaning_sha256": "78853d68b10332c201db68ccde8c27482d5d235beb4c43e5177a6ae8f5cfcc00",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_delivery_attempt_cases.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Disposable delivery intent, lease, uncertain-outcome and restart cases.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides attempt_cases, head_upgrade for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/storage/delivery_recovery_cards.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/recovery.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "tools/postgres_delivery_main_cases.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_delivery_attempt_cases.py",
+          "symbol": "attempt_cases; head_upgrade",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "44e01608cb2cfb45d0d5e66c194c40739e0f4393e10926f0a70be756c5cf00b0",
+        "meaning_sha256": "11a42f633cef5b3c1d5ad86455e562eba805821686d7ecab21d6f5d2cedbd34c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_delivery_conflict_cases.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Disposable CONFLICTING pull-request paths on the native backend.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides conflict_cases for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/errors.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_delivery_conflict_cases.py",
+          "symbol": "conflict_cases",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "41f3a1f73e41be5af95411bc1ad712f1accf193e3c6566b81d5829c6c19d2d05",
+        "meaning_sha256": "aee329b3393948a9f612303c8efb38bf340b2b32f6d6e56bc19783b873fa8707",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_delivery_decision_cases.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Disposable changed-head owner decision cases, using settlement fixtures.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides mismatch_cases for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/errors.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/delivery_decisions.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_delivery_decision_cases.py",
+          "symbol": "mismatch_cases",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "2d5965d5f86f25a007897bd683f8b46449bc471c909fa52018a70c23704e1b8d",
+        "meaning_sha256": "1c03fb8374ab3a280c8d41dadcc2c3430698d61b3194ddfeee9080080972505f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_delivery_execution_cases.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Owner-facing native delivery with mocked gates/providers and disposable state.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides execution_cases for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/errors.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/runner/deliver.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/delivery_recovery_cards.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_delivery_execution_cases.py",
+          "symbol": "execution_cases",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "2fe293e5b443347a96c71cc650fd79e380ad867fa90f479824e04cf9264179cd",
+        "meaning_sha256": "aec5a61ff02b67d97f41f18aa4fdd1120f8d68f3468bda1f9892e0d355412553",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_delivery_gate_cases.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Disposable exact gate lookup, atomic blockage, and unchanged card-policy cases.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides gate_cases for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_delivery_gate_cases.py",
+          "symbol": "gate_cases",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "e813d2de2f83d9b3acd086f13de84aca41f8c963f1e2ef78650adcbe7975cb8a",
+        "meaning_sha256": "51de0f0e763b38167316481ffef62d325c8d09f76b79088f77576d3240497d4f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_delivery_main_cases.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "A lagging OPEN/CLOSED pull request cannot erase an uncertain main push.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides main_cases, quiet_main_cases for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/postgres_delivery_main_cases.py",
+          "symbol": "main_cases; quiet_main_cases",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "467c2d892f7b5daf5fb493d891cccc688fe5298c1f6e0fc09aea2c09a155845f",
+        "meaning_sha256": "1478357ac8229c8a042e9380e57e825bb969d54f857f79633715a433585a19f3",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_delivery_merge_cases.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Disposable ordinary owner merge paths with all provider actions mocked.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides merge_cases for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/errors.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/mission.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/runner/deliver.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/delivery_recovery_cards.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_delivery_merge_cases.py",
+          "symbol": "merge_cases",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "f36e3fd25804247beacf615710609551a59a58f6c706c1cf3c6612f2345f64ad",
+        "meaning_sha256": "49f4a4ad6d890d44a9cb1cf929f1b344fa825c4c656c020270ed77dfbcd1beed",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_delivery_recompose_cases.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Disposable native red-composition parking, evidence and attention cases.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides recompose_cases for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/delivery_recovery_cards.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/delivery_settlement.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_delivery_recompose_cases.py",
+          "symbol": "recompose_cases",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "8bc2824f4d047841f97e977abf9ec268f42442c0bdbc3726e7688ecbff59a562",
+        "meaning_sha256": "71b34dcb560c3ee1378d1564e9a343046433cbb9e7f2d1fee4adfc0826647351",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_delivery_recovery_cases.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Native recovery card races and denial cases in disposable settlement fixtures.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides recovery_cases for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/errors.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/delivery_recovery_cards.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_delivery_recovery_cases.py",
+          "symbol": "recovery_cases",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "0864e6e638ae7d5906a59b0ea5cec94d2bc0920ff72a927ae50f7f3ba29515da",
+        "meaning_sha256": "f190bd5e3ca67f3c32dfe4e1ec37de267174ae622cd7acb27fed39ed5f4337c4",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_delivery_redrive_cases.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "A restart-interrupted automatic merge is re-driven once by the settlement sweep.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides redrive_cases for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/runner/deliver.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/delivery_recovery_cards.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/delivery_request.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/recovery.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_delivery_redrive_cases.py",
+          "symbol": "redrive_cases",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "869a9f40d5f047becd65e29f8035fe5579695cfd3814740533de67bf80e12aae",
+        "meaning_sha256": "06fa93eb0736934de600f292ed474c7a2b2fb7c65475830549254c18b697f9aa",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_delivery_settlement_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Disposable native delivery observations and receipt-bound close-out.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides exercise, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/errors.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/runner/deliver.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/delivery_repository.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "tools/postgres_access_broker_checks.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_delivery_settlement_proof.py",
+          "symbol": "exercise; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "a081fc9d29518ece84458bd3792eed41306528ff1a0c6872177ae73bdb69182f",
+        "meaning_sha256": "198ca91e9889937532298ac7dd3194c99d75edf2536844a63b6f2f4cd5eaa7bf",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_deploy_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Prove deployment reads native work and never falls back to a stale SQLite copy.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides prove_delivering, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/deploy.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/deploy_expectations.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/deploy_state.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_deploy_proof.py",
+          "symbol": "prove_delivering; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "4fc9954ecdda6bba87ab54de16374142288481d2c83494d9928db3d625d1dd0f",
+        "meaning_sha256": "392fe7a36d69a0af4fd5fedc6b8e185676a6f0af4e126fdea7bcdc5ad2d3d6f6",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_deploy_receipts_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Native deploy attribution is scoped, bounded, atomic, and repeatable.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/deploy.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_deploy_receipts_proof.py",
+          "symbol": "prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "296e8a176c4c9150ebaae8fa070cd52e99adcab657a2f5d3e24b6a0345d853d8",
+        "meaning_sha256": "315b5594155a4192acaeb556be753f9ca3f2651ec28e2d42465f89440deb5e7b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_development_artifacts.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Capture selected prompt-artifact indexes and their validated compressed bytes into a private development import bundle, then map those sources to a fixture project.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides capture, mappings for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/storage/artifact_source.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_development_artifacts.py",
+          "symbol": "capture; mappings",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "ee47d87b1f382fdd4fabafbd5c6bdcfdb96472834a8efeffc04ede7f689c2f2e",
+        "meaning_sha256": "5d1bfd993a3856596975868a2d1e458ca09ded6c53dd16c931d0a236557e8adc",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_development_rehearsal.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Rehearse a closed development graph in a disposable PostgreSQL cluster.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides mappings, stream_inventory, rehearse for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/admission_source.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/job_import.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/migration.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_development_rehearsal.py",
+          "symbol": "mappings; stream_inventory; rehearse",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "7dffe2cd079b2483672b5d33e3cb9c5a04551cadbafa5b8646ce239bf0cc39ca",
+        "meaning_sha256": "8f28f79a9482c28f80793d917393dc8a68790a59a4226f31573b5fca1bfaf648",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_development_sources.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Compose closed graph and operational SQLite sources into a development import bundle and construct explicit fixture principal bindings.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides closed, bundle, principal_bindings for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/storage/credential_source.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/replay_import.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/security_source.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_development_sources.py",
+          "symbol": "closed; bundle; principal_bindings",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "9016343c72702f85fd1fe18f6ceac4115f11df197e52a0982748eb3a71072451",
+        "meaning_sha256": "75c05d34ab2db9b380081a703f20368017789b40dc006bb4fbfe72800188a5b3",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_digest_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Disposable native routine digest claims, mock sends, and cold recovery.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides queued, receipts, pending_ids, selection, exercise, decision_cases, project_fixture, scheduled_cases, health_cases, system_health_cases, warning_cases, selection_races, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/attention.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/notification_digest.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/notification_decisions.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/notification_pending.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_digest_proof.py",
+          "symbol": "queued; receipts; pending_ids; selection; exercise; decision_cases; project_fixture; scheduled_cases; health_cases; system_health_cases; warning_cases; selection_races; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "b4e2b6d4bea5c4c0bec9af3bfb59cfc9e5d830fce13f48515246479ad5ff5338",
+        "meaning_sha256": "96fdf136bac17a4c2f65b8ae7f38de00e60e80beab65b010b8e490dc00e91de5",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_dispatch_api_checks.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Native public API regression checks with disposable repositories and no providers.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides checks for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/attention.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/errors.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/oracle/planner.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/notification_warnings.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_dispatch_api_checks.py",
+          "symbol": "checks",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "f04c93bc53e67b917076d2f1690c34db31a2bbd2f9311c012c5b48db685eb491",
+        "meaning_sha256": "3ddfe05566b7211d1347e857c61d9757ad286f74f86e1baafae295be4c3cc012",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_dispatch_checks.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Native queued-dispatch observations using disposable state and no executors.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides exercise_dispatch for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/storage/service.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/service_observations.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_dispatch_checks.py",
+          "symbol": "exercise_dispatch",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "c275e872d3d871d7218c03b04ebd164c40ff8472cfac06408d572bc42b0ec150",
+        "meaning_sha256": "ad5736dce2caca21b37c34bf76cddb7e9f30bc1e5a4e115dd36b7dddecae44b4",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_dispatch_retry_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Disposable PostgreSQL dispatch failure recovery; no providers or live state.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides reservation, failed, unrelated_write, own_evidence_changed, checks, ambiguous, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/runner/worktrees.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/mission_blockers.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/pipeline_restart.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/service.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_dispatch_retry_proof.py",
+          "symbol": "reservation; failed; unrelated_write; own_evidence_changed; checks; ambiguous; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "9910326921c6445113a8973cbdb1f17c2812f0294f5f224c26673e4034d6422e",
+        "meaning_sha256": "a2bb8039200f967528dc8a58b2fa13b55850680fc0f7e1ac08670172db1f2084",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_dispatch_worker_checks.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Native dispatch lifecycle with recorded fake handles and no live executors.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides exercise_dispatch_worker for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/runner/process.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/dispatch_worker.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/service.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_dispatch_worker_checks.py",
+          "symbol": "exercise_dispatch_worker",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "73ce57c3a4fb9dc5a93eff3b79109576b26131f2cd0ad777191aaeca81fb3c2b",
+        "meaning_sha256": "bec883660b6fa8189db2a27689dd0ad4dcfe2f1806ab7fe252067da625f18f77",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_doctor_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Exercise native doctor and usage against disposable scoped PostgreSQL fixtures.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/backup.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/runner/process.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/process_registry.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_doctor_proof.py",
+          "symbol": "prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "ef01014a7d47ead783f974ce92e3ea6d8ea5f0287e0008987aedd7c192686c01",
+        "meaning_sha256": "496c48e439eb61c0fda0c6fdb97fc56f813e1f09008107a63a65a34e6810e4f7",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_effect_history_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Cold effect comparison rejects mutable-row drift without running callbacks.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides drift_checks, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/storage/effects.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "tests/support.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "tools/postgres_effect_restore_proof.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_effect_history_proof.py",
+          "symbol": "drift_checks; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "4a8feb139fcf2c768ce961c25af7a688dff9c5219c493a725f4b145dc5cb668c",
+        "meaning_sha256": "daed953da1536ced4ea5f3a39907aee48a656e650240305f6ad20de20e1a1772",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_effect_queue_checks.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Disposable PostgreSQL checks for the service's shared effect driver.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides exercise for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/storage/effect_queue.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/effects.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "tests/support.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_effect_queue_checks.py",
+          "symbol": "exercise",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "88b33f790d6ebafe1f23d8428cc5aa0be2dd349f81d79c79d7a3c0ebd2a1babd",
+        "meaning_sha256": "f7e81ae4ed330236c14c31db9d1b35f8c73f698b027eda691f065249f15cb850",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_effect_restore_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "A pending effect in an old backup must not dispatch after recovery fencing.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides effect_rows, create_effect, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/storage/effect_queue.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/effects.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/native_backup.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_effect_restore_proof.py",
+          "symbol": "effect_rows; create_effect; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "0a7bdf2d078020a4a5b03cf0b963d15e6b506cabf539d51ddb34dac2f888d851",
+        "meaning_sha256": "231312fafbfa775f008c9e93e29c4e4bd6815d122291af4bf47b23966411edaf",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_executor_ledger_checks.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Native executor-ledger identity, atomicity and historical attachment proof.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides exercise_executor_ledger for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/bundles.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_executor_ledger_checks.py",
+          "symbol": "exercise_executor_ledger",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "112520742cefda8dff2e3695f8b549bfb762ea41aad343e00c21f72f8bce3343",
+        "meaning_sha256": "ffad78931c14d92d1102d5f7bfc18f4495b9873f9d17767befb4b6a8cb9b5b68",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_failed_pipeline_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Failed-candidate claims, races and owner deferral on disposable PostgreSQL.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides candidate, checks, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/errors.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/runner/worktrees.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/pipeline_restart.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "tools/postgres_approval_checks.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_failed_pipeline_proof.py",
+          "symbol": "candidate; checks; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "94ccc06122e0e7d528aee62348e94532542d9bb0d6beb8933937c10cbaeebbdc",
+        "meaning_sha256": "bd8ef52ca9f9e973edf84a696600bac110246ca97360b7aab0419ba55535fa37",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_failed_recovery_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Automatic native restart recovery from disposable transition evidence.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides window, checks, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/errors.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/mission_blockers.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/pipeline_restart.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "tools/postgres_approval_checks.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_failed_recovery_proof.py",
+          "symbol": "window; checks; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "9fbdc8f4334ea459690adb041091b20ae4459bb249ccf3fce92e567d66b5dcb2",
+        "meaning_sha256": "4bb02c72d4fe647986be9e748ad7db35a5377ad7ef00a7fa9673faba3dccf810",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_fast_delivery_checks.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Fast delivery needs a pinned approval and exact broker publication evidence.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides publish, checks for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/access_broker.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/ids.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/mission.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_fast_delivery_checks.py",
+          "symbol": "publish; checks",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "adacf833bf039350db1ac4876f340ab7778b3ba2792174331d436f2766efa620",
+        "meaning_sha256": "e27421d605a764acce901c8e37d00b8abe9bfb574bcf8dd853d0bed32d7ec64e",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_github_cache_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Native GitHub cache expiry, scoped diagnostics, preserved holds and cold restore.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides record_for, check, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/delivery.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/runner/deliver.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/delivery_polling.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/github_cache.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_github_cache_proof.py",
+          "symbol": "record_for; check; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "7f9dcd757edfcb8bd347cda33bcf1155144877b4805aca3e9c113f66e2c78b4b",
+        "meaning_sha256": "1dfeaaf38383ce8f04edfe674b703bf97a757f1c6517ae6afded38283f39174b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_github_runtime_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Prove scoped webhook adoption and token fencing without contacting GitHub.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides http_checks, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/github_app.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/oracle/jobs.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/server.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/bearer.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_github_runtime_proof.py",
+          "symbol": "http_checks; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "99d2274882514c5df1b96c819b2352fdacd906c0bbf3ef2da0335e46d9e8e076",
+        "meaning_sha256": "95b032b6cae0fa2bd54676aa1bfa2eab868ab274e36146172c7b94fe5c44eb44",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_groom_batch_offer_checks.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Native batch-offer lifecycle and duplicate-suppression checks.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides exercise_batch_offers for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/queue_groom.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/jobs.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_groom_batch_offer_checks.py",
+          "symbol": "exercise_batch_offers",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "f71f4df7f8debcb78e7bc5a6a4b0e483285a5cdcff1cb33aa3095be5441d2bc5",
+        "meaning_sha256": "38c9c3ce7134c44e2d0e4ac5379d14eafc5eee740f075668f6c9d068bb8121be",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/postgres_groom_checks.py",
+      "kind": "tool",
+      "lifecycle": "retained native-storage proof, fixture or rehearsal source",
+      "meaning_source": "catalog",
+      "purpose": "Native queue-groom bookkeeping, using disposable PostgreSQL only.",
+      "owner": "native storage verification",
+      "proofs": [],
+      "supporting_role": "Provides exercise_groom, prove for the specific native-storage checks or capture workflow described by its purpose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/storage/queue_groom.py",
+          "note": "Direct source import used by this proof or fixture helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/postgres_groom_checks.py",
+          "symbol": "exercise_groom; prove",
+          "note": "Reviewed module declaration, complete top-level interface/import index and selected assertion bodies. Selected capture and fixture entry-point bodies were read where the distinction between a private proof and a supplied-source capture mattered."
+        }
+      ],
+      "limits": [
+        "Source-purpose review, not execution or certification of every assertion. Existing proof modules and caller-supplied database handles must be used with their documented fixture setup.",
+        "Some capture helpers read supplied development state and write retained bundles. Their names do not authorize use on live stores or establish a simultaneous cross-store snapshot."
+      ],
+      "review": {
+        "content_sha256": "c0ce543a65ef9d5c2f77ed1b2923b8ab026ece59906b756f11f8484bec66b00d",
+        "meaning_sha256": "7634f6ba2d78533b7dce134587eaab70a9409d11ebe88c400326ee5c90612644",
+        "evidence_sha256": {}
+      }
+    }
+  ]
+}

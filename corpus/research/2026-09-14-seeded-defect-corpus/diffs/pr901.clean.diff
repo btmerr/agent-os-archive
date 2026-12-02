@@ -1,0 +1,185 @@
+diff --git a/.claude/skills/agentos-deploy/SKILL.md b/.claude/skills/agentos-deploy/SKILL.md
+index 3afcc461..7065b74e 100644
+--- a/.claude/skills/agentos-deploy/SKILL.md
++++ b/.claude/skills/agentos-deploy/SKILL.md
+@@ -141,10 +141,11 @@ Each `python3 -m agentos deploy-once --repo
+ `origin/main` into the dedicated machine-owned checkout. Before spending time
+ on proof it checks the canonical graph and defers while planning or executing
+ work is active; an unreadable registry fails closed. Once the deferral clears,
+-it runs the canonical gate in a detached exact candidate worktree. Guarded,
+-non-incremental, or incompletely classified changes take the full suite. A
+-low-risk candidate takes only its complete changed-path and changed-symbol set
+-of registered hermetic impact tests plus the structure ratchet. Selection
++it runs the canonical gate in a detached exact candidate worktree. Protected-path,
++non-incremental, or incompletely classified changes take the full suite in either
++workflow mode. Guarded mission verification and review remain independent of
++release-test selection. A low-risk candidate takes its complete changed-path
++and changed-symbol set of registered hermetic impact tests plus the structure ratchet. Selection
+ errors fail closed to the full
+ suite. The registry-default guarded paths are a non-removable deployment floor;
+ configured paths may add to it. The live checkout and server remain untouched
+diff --git a/agentos/deploy.py b/agentos/deploy.py
+index 99186470..41a023b3 100644
+--- a/agentos/deploy.py
++++ b/agentos/deploy.py
+@@ -395,8 +395,6 @@ class Deployer:
+         if base_commit == candidate:
+             return self._full_gate_scope("base_not_distinct")
+         try:
+-            if not policy_mod.fast_path_enabled():
+-                return self._full_gate_scope("workflow_mode_guarded")
+             configured = policy_mod.get_globs("workflow.guarded_paths")
+             defaults = policy_mod.registry()[
+                 "workflow.guarded_paths"].default
+@@ -779,8 +777,22 @@ class Deployer:
+                     expected_command.extend(["--gate-module", module])
+             else:
+                 raise DeployError("cached candidate gate receipt is invalid")
+-        if binding.get("command") != expected_command:
+-            raise DeployError("cached candidate gate receipt is invalid")
++        command = binding.get("command")
++        if command != expected_command:
++            try:
++                same_command = (
++                    isinstance(command, list)
++                    and len(command) == len(expected_command)
++                    and command[1:] == expected_command[1:]
++                    and isinstance(command[0], str)
++                    and Path(command[0]).is_absolute()
++                    and self.config.python.is_absolute()
++                    and os.path.samefile(command[0], self.config.python)
++                )
++            except (OSError, ValueError):
++                same_command = False
++            if not same_command:
++                raise DeployError("cached candidate gate receipt is invalid")
+         return receipt
+ 
+     def discard_candidate_stage(self, candidate: str) -> None:
+diff --git a/tests/test_continuous_deploy.py b/tests/test_continuous_deploy.py
+index 6d4e0832..52a7be83 100644
+--- a/tests/test_continuous_deploy.py
++++ b/tests/test_continuous_deploy.py
+@@ -379,35 +379,40 @@ class ContinuousDeployTests(unittest.TestCase):
+         from agentos import policy as policy_module
+         self._write_scope_registry()
+         path = "agentos/ordinary.py"
+-        with mock.patch.object(policy_module, "fast_path_enabled",
+-                               return_value=True), \
+-                mock.patch.object(policy_module, "get_globs",
+-                                  return_value=["agentos/service.py"]), \
+-                mock.patch("agentos.manifest.generate_manifest",
+-                           return_value=self._scope_manifest(path)), \
+-                mock.patch("agentos.test_impact.plan_test_impact",
+-                           return_value=self._scope_plan(path)), \
+-                mock.patch(
+-                    "agentos.verification_preflight.hazardous_test_modules",
+-                    return_value=set()):
+-            scope = Deployer(self.config)._candidate_gate_scope(
+-                self.repo, "a" * 40, "b" * 40)
++        for fast in (False, True):
++            with self.subTest(fast=fast), \
++                    mock.patch.object(policy_module, "fast_path_enabled",
++                                      return_value=fast), \
++                    mock.patch.object(policy_module, "get_globs",
++                                      return_value=["agentos/service.py"]), \
++                    mock.patch("agentos.manifest.generate_manifest",
++                               return_value=self._scope_manifest(path)), \
++                    mock.patch("agentos.test_impact.plan_test_impact",
++                               return_value=self._scope_plan(path)), \
++                    mock.patch(
++                        "agentos.verification_preflight.hazardous_test_modules",
++                        return_value=set()):
++                scope = Deployer(self.config)._candidate_gate_scope(
++                    self.repo, "a" * 40, "b" * 40)
+ 
+-        self.assertEqual(scope["kind"], "impacted")
+-        self.assertEqual(
+-            scope["modules"], ["test_alpha", "test_structure_ratchet"])
+-        self.assertEqual(scope["base_commit"], "a" * 40)
++            self.assertEqual(scope["kind"], "impacted")
++            self.assertEqual(
++                scope["modules"], ["test_alpha", "test_structure_ratchet"])
++            self.assertEqual(scope["base_commit"], "a" * 40)
+ 
+     def test_guarded_or_unproven_change_retains_full_gate(self):
+         from agentos import policy as policy_module
+         self._write_scope_registry()
+         for path, covered, reason in (
+             ("agentos/service.py", True, "guarded_path"),
++            ("agentos/deploy.py", True, "guarded_path"),
++            ("agentos/policy.py", True, "guarded_path"),
++            ("tools/test_gate.py", True, "guarded_path"),
+             ("agentos/ordinary.py", False, "impact_evidence_incomplete"),
+         ):
+             with self.subTest(path=path, covered=covered), \
+                     mock.patch.object(policy_module, "fast_path_enabled",
+-                                      return_value=True), \
++                                      return_value=False), \
+                     mock.patch.object(policy_module, "get_globs",
+                                       return_value=[]), \
+                     mock.patch("agentos.manifest.generate_manifest",
+@@ -989,12 +994,14 @@ class ContinuousDeployTests(unittest.TestCase):
+ 
+     def test_green_candidate_receipt_is_reused_after_deferral(self):
+         candidate = "b" * 40
++        python_alias = self.state / "python-alias"
++        python_alias.symlink_to(self.python)
+         receipt = {
+             "schema": "agentos.deploy-gate-receipt.v1",
+             "binding": {
+                 "head_commit": candidate,
+                 "tree": candidate,
+-                "command": [str(self.python), "-B", *GATE],
++                "command": [str(python_alias), "-B", *GATE],
+             },
+             "result": {
+                 "passed": True, "exit_code": 0,
+@@ -1032,6 +1039,47 @@ class ContinuousDeployTests(unittest.TestCase):
+         self.assertEqual(result["commit"], candidate)
+         self.assertEqual(result["gate"], receipt["result"])
+ 
++    def test_cached_receipt_rejects_changed_executable_arguments_or_binding(self):
++        candidate = "b" * 40
++        other_python = self.state / "other-python"
++        other_python.write_text("not the configured executable")
++        alias = self.state / "python-alias"
++        alias.symlink_to(self.python)
++        evidence = self.state / "verification-evidence" / "deploy"
++        evidence.mkdir(parents=True)
++        receipt_path = evidence / f"{candidate}.json"
++        deployer = Deployer(self.config)
++        deployer._output = mock.Mock(return_value="candidate-tree")
++        cases = [
++            {"command": [str(other_python), "-B", *GATE]},
++            {"command": [str(self.state / "missing-python"), "-B", *GATE]},
++            {"command": ["python-alias", "-B", *GATE]},
++            {"command": [str(alias), "-I", *GATE]},
++            {"command": [str(alias), "-B", *GATE, "--gate-module", "test_alpha"]},
++            {"command": [str(alias), "-B", "tools/other_gate.py"]},
++            {"command": []}, {"command": None},
++            {"command": "python -B tools/test_gate.py"},
++            {"command": [None, "-B", *GATE]},
++            {"head_commit": "c" * 40}, {"tree": "wrong-tree"},
++            {"passed": False}, {"exit_code": 1},
++        ]
++        for changes in cases:
++            receipt = {
++                "schema": "agentos.deploy-gate-receipt.v1",
++                "binding": {
++                    "head_commit": candidate, "tree": "candidate-tree",
++                    "command": [str(alias), "-B", *GATE],
++                },
++                "result": {"passed": True, "exit_code": 0},
++            }
++            for key, value in changes.items():
++                section = "result" if key in ("passed", "exit_code") else "binding"
++                receipt[section][key] = value
++            receipt_path.write_text(json.dumps(receipt))
++            with self.subTest(changes=changes), \
++                    self.assertRaisesRegex(DeployError, "cached.*invalid"):
++                deployer._cached_gate_receipt(candidate)
++
+     def test_impacted_receipt_is_not_reused_from_a_different_base(self):
+         candidate = "b" * 40
+         receipt = {

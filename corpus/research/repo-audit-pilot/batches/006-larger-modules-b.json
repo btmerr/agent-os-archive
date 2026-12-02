@@ -1,0 +1,1039 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "4359ddac0430b3767538f55b5f435b4c4d75ce9f",
+  "scope_note": "Optional source-purpose review of 39 larger modules: all 13437 assigned source lines read. These 32 records accept existing canonical meanings, covering 10836 lines. Seven declarations remain deferred in 006-larger-modules-b-review.md. All selected source files matched the published reviewed baseline. Canonical purpose, owner and proofs resolve from architecture_modules.json without duplication. No behavior tests, source repairs, runtime actions or network calls were performed. Version hashes are not functional proof. This optional batch adds no blocking rule or freshness requirement.",
+  "records": [
+    {
+      "path": "agentos/storage/cooccurrence_recovery.py",
+      "kind": "module",
+      "lifecycle": "Native derived-cache effect reconciliation helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Rebuilds current non-authoritative cooccurrence state for an ambiguous intent, writes a separate settlement Receipt and preserves the original attempt as unknown.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/cooccurrence.py",
+          "note": "reconcile uses prepare_settlement and publish_settlement before recording its separately bound reconciliation Receipt."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/cooccurrence_recovery.py",
+          "symbol": "resolved; reconcile; automatic; unresolved; annotate_board",
+          "note": "Complete assigned source read. Rebuilds current non-authoritative cooccurrence state for an ambiguous intent, writes a separate settlement Receipt and preserves the original attempt as unknown."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "425575f37332cab5be1f1182517eaf315ea854d5018d9c38fe97a8ee58081136",
+        "meaning_sha256": "a4599e392fdb84a6862e67d7e350d74323d800af93c746ad151e74348edf6c58",
+        "evidence_sha256": {
+          "agentos/storage/cooccurrence_recovery.py": "425575f37332cab5be1f1182517eaf315ea854d5018d9c38fe97a8ee58081136"
+        }
+      }
+    },
+    {
+      "path": "agentos/library_reviews.py",
+      "kind": "module",
+      "lifecycle": "Immutable Library source review store",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Retains owner assessments bound to exact source bytes and section identity, supports idempotent saves and exposes source or evidence drift without creating backlog authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/library_agent_review_jobs.py",
+          "note": "save calls proposal_for_save to validate any retained agent proposal before storing the owner review."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/library_reviews.py",
+          "symbol": "sections; target; ReviewStore.latest; state; view; save",
+          "note": "Complete assigned source read. Retains owner assessments bound to exact source bytes and section identity, supports idempotent saves and exposes source or evidence drift without creating backlog authority."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "b957923f61cd40635009ae93cc3c4ff6ef4dd2740d1b1abd85b53a4d297dd342",
+        "meaning_sha256": "65dd9c500c091f7eda2226bdba6aaac30bafad0286f9baea76318e7ce29c241b",
+        "evidence_sha256": {
+          "agentos/library_reviews.py": "b957923f61cd40635009ae93cc3c4ff6ef4dd2740d1b1abd85b53a4d297dd342"
+        }
+      }
+    },
+    {
+      "path": "agentos/credential_broker.py",
+      "kind": "module",
+      "lifecycle": "Inactive local credential-broker foundation",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Provides a trusted local process boundary with Linux peer checks, private effect locks and existing access receipts while keeping credentials out of request and response data.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/access_broker.py",
+          "note": "dispatch delegates observed or requested effects to the supplied access broker and returns AccessReceipt-derived results."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/credential_broker.py",
+          "symbol": "load_credential; peer_uid; effect_fence; CredentialBroker.dispatch; serve",
+          "note": "Complete assigned source read. Provides a trusted local process boundary with Linux peer checks, private effect locks and existing access receipts while keeping credentials out of request and response data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed.",
+        "Inactive local foundation: this review observed no service registration or live adapter activation. Linux peer credentials and a shared private fence root are required; distributed placements are not qualified."
+      ],
+      "review": {
+        "content_sha256": "7756ae7736854f4c103532e4d508d34067d8251510f1ac69e812402d5f2d79e3",
+        "meaning_sha256": "f547dbc56e9b7a9681b54cb2dfef065e9df438a55010703225d57125c6d0294b",
+        "evidence_sha256": {
+          "agentos/credential_broker.py": "7756ae7736854f4c103532e4d508d34067d8251510f1ac69e812402d5f2d79e3"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/browser_jobs.py",
+      "kind": "module",
+      "lifecycle": "Native browser gesture admission and settlement adapter",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Binds one gesture to an exact observation, principal and Goal, runs it through a leased Job and reconciles recorded effects without replaying uncertain gestures.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/planning_reconciliation.py",
+          "note": "reconcile reuses _job_authority to validate the accepted principal before recording terminal settlement."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/browser_jobs.py",
+          "symbol": "require_job; _prior; admit; execute; reconcile",
+          "note": "Complete assigned source read. Binds one gesture to an exact observation, principal and Goal, runs it through a leased Job and reconciles recorded effects without replaying uncertain gestures."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "5a9e2e1f12b90f2ec8f8ad10cfd58409943093d1ab0a96ead9b605c07dc00934",
+        "meaning_sha256": "6f0631f87d1a15ca11820e02a7912b155f78019ed9159eedec7ad120e5ccc64c",
+        "evidence_sha256": {
+          "agentos/storage/browser_jobs.py": "5a9e2e1f12b90f2ec8f8ad10cfd58409943093d1ab0a96ead9b605c07dc00934"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/failed_pipeline.py",
+      "kind": "module",
+      "lifecycle": "Native failed-pipeline claim and worker handoff helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Commits exact candidate reentry and recovery claims before verification or review, hands explicit retries to the Driver and preserves taken handoffs until their outcome is recorded.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/run_retry.py",
+          "note": "Uses binding, record_claim, settle_evidence and release_excluded to preserve existing retry authority and release coordination."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/failed_pipeline.py",
+          "symbol": "claim; resume_collected; resume; handoff_in; take_handoff; run_handoff",
+          "note": "Complete assigned source read. Commits exact candidate reentry and recovery claims before verification or review, hands explicit retries to the Driver and preserves taken handoffs until their outcome is recorded."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "7be43eba6fd4e41f436d3745716f8803d20ba0d52ab5a9806632a67aa521acbd",
+        "meaning_sha256": "6adb654477a1e3eb3dd043103be1650fba871032ca416362495a0bf2ef4f1bd4",
+        "evidence_sha256": {
+          "agentos/storage/failed_pipeline.py": "7be43eba6fd4e41f436d3745716f8803d20ba0d52ab5a9806632a67aa521acbd"
+        }
+      }
+    },
+    {
+      "path": "agentos/build_explanation.py",
+      "kind": "module",
+      "lifecycle": "Read-only Build explanation projection",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Combines recorded workflow, Run, verification, review and delivery evidence into an ordered timeline, current wait, next action and explicitly incomplete usage totals.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/build_reconciliation.py",
+          "note": "explain_build includes reconcile_build output alongside the timeline and reported costs."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/build_explanation.py",
+          "symbol": "project_explanation; _run_step; _delivery_steps; _now; explain_build",
+          "note": "Complete assigned source read. Combines recorded workflow, Run, verification, review and delivery evidence into an ordered timeline, current wait, next action and explicitly incomplete usage totals."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "a9dcb4aa63782d538fc3659e21fb458c02950e7a5e867d8c49eca254305fe9d1",
+        "meaning_sha256": "387ec4c48255755489edc04c96e0d554e5299e18d1be55882771c7ac81863180",
+        "evidence_sha256": {
+          "agentos/build_explanation.py": "a9dcb4aa63782d538fc3659e21fb458c02950e7a5e867d8c49eca254305fe9d1"
+        }
+      }
+    },
+    {
+      "path": "agentos/follow_through.py",
+      "kind": "module",
+      "lifecycle": "Resident supervision of admitted work",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Reconciles and drives already accepted native Jobs across principal scopes and supervises the existing host-local landing spool after the submitting session ends.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/landing_queue.py",
+          "note": "Uses status to decide whether retained operator requests need the existing operator drain process."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/follow_through.py",
+          "symbol": "FollowThrough.tick; _native_tick; _operator_tick; close; reconcile_at_startup",
+          "note": "Complete assigned source read. Reconciles and drives already accepted native Jobs across principal scopes and supervises the existing host-local landing spool after the submitting session ends."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "976c6deee0dab5c13e0071a8fc1bc0c25c9c3156e12354ad7340571a0c102d45",
+        "meaning_sha256": "c8b0b99c138a46d74058264e741dbfbb846d8b2b5d91768a568abfb7d3bc413e",
+        "evidence_sha256": {
+          "agentos/follow_through.py": "976c6deee0dab5c13e0071a8fc1bc0c25c9c3156e12354ad7340571a0c102d45"
+        }
+      }
+    },
+    {
+      "path": "agentos/build_reconciliation.py",
+      "kind": "module",
+      "lifecycle": "Read-only approved-Build reconciliation projection",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Compares approved scope and criteria with recorded candidate changes, proof, review and delivery effects and retains missing observations as unknown.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/outcome.py",
+          "note": "reconcile_build obtains the shared outcome_receipt and completion certificate before deriving gaps and unresolved effects."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/build_reconciliation.py",
+          "symbol": "_scope_deviations; _criteria; _unresolved; reconcile_build",
+          "note": "Complete assigned source read. Compares approved scope and criteria with recorded candidate changes, proof, review and delivery effects and retains missing observations as unknown."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "fdd065829b274ecdbf13e7cd4d60fa09d0582707ee5e95555c35c7471f24834e",
+        "meaning_sha256": "f8cd9c18ca02bd1ff670a75ce9a7062c7b51bd1d9efa5672c610f09f7b6d6c0b",
+        "evidence_sha256": {
+          "agentos/build_reconciliation.py": "fdd065829b274ecdbf13e7cd4d60fa09d0582707ee5e95555c35c7471f24834e"
+        }
+      }
+    },
+    {
+      "path": "agentos/nightly_gate.py",
+      "kind": "module",
+      "lifecycle": "Scheduled full-gate diagnostic coordinator",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Selects an eligible daily main tip, checks configured budget, runs the full diagnostic gate asynchronously and records or pages its result without supplying release proof.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/deploy.py",
+          "note": "run_full_gate invokes Deployer.evaluate_candidate_gate with full_suite=True for the exact fetched commit."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/nightly_gate.py",
+          "symbol": "maybe_run; _decide; _run_and_report; _page; rerun_action",
+          "note": "Complete assigned source read. Selects an eligible daily main tip, checks configured budget, runs the full diagnostic gate asynchronously and records or pages its result without supplying release proof."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed.",
+        "Disabled policy, prior verdicts, unavailable clone or budget can skip a day. Explicit rerun can reset that day; diagnostic evidence is not release proof."
+      ],
+      "review": {
+        "content_sha256": "19435373e360279c99bef00f8456e602103784cc7b10c4e0cf1fa1f251e693fd",
+        "meaning_sha256": "0116ada72d1d8a59c61856162b728624a8f86decea75c88c7ac93a833b93e87c",
+        "evidence_sha256": {
+          "agentos/nightly_gate.py": "19435373e360279c99bef00f8456e602103784cc7b10c4e0cf1fa1f251e693fd"
+        }
+      }
+    },
+    {
+      "path": "agentos/runner/acp.py",
+      "kind": "module",
+      "lifecycle": "ACP runtime adapter and contained stdio driver",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Wraps one configured ACP runtime turn in the host write sandbox, emits JSON events and refuses every permission request instead of choosing an allow option.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/agent_protocol.py",
+          "note": "The driver subclasses ACPClient and uses its initialization, session and prompt protocol methods."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/acp.py",
+          "symbol": "runtime_argv; ACPAdapter.prepare_run; _DriverClient.request_permission; run_turn; main",
+          "note": "Complete assigned source read. Wraps one configured ACP runtime turn in the host write sandbox, emits JSON events and refuses every permission request instead of choosing an allow option."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "7ed067d7598182740da20b53795e4e2e7f306d1b5612b52b890203da26664a95",
+        "meaning_sha256": "9d322914c7ea1eab05d32bf96beaf9e8091221aed5012b077afcdbd8087cdf22",
+        "evidence_sha256": {
+          "agentos/runner/acp.py": "7ed067d7598182740da20b53795e4e2e7f306d1b5612b52b890203da26664a95"
+        }
+      }
+    },
+    {
+      "path": "agentos/procedure_proposal.py",
+      "kind": "module",
+      "lifecycle": "Build-derived reusable procedure proposal utility",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Extracts lineage, steps, checks and authority from a Build pack, compares the proposal to that evidence and supports disposable-clone replay and digest-bound approval.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/mission_contract.py",
+          "note": "propose and review decode the source Mission through mission_contract."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/procedure_proposal.py",
+          "symbol": "propose; review; replay; approve; check; redigest",
+          "note": "Complete assigned source read. Extracts lineage, steps, checks and authority from a Build pack, compares the proposal to that evidence and supports disposable-clone replay and digest-bound approval."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed.",
+        "A disposable clone isolates checkout contents, not arbitrary process effects. replay launches supplied commands without an OS sandbox; network_allowed is a compatibility check, not a network containment boundary."
+      ],
+      "review": {
+        "content_sha256": "385e86bca3d1ccb4d0d702c1c28fc0daca487b5966860010ee978a0d3dcc243c",
+        "meaning_sha256": "7e044247062a459ac7dd0915afa727e3731454ec0eee0c5acad0acdee2b3e72a",
+        "evidence_sha256": {
+          "agentos/procedure_proposal.py": "385e86bca3d1ccb4d0d702c1c28fc0daca487b5966860010ee978a0d3dcc243c"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/native_backup.py",
+      "kind": "module",
+      "lifecycle": "Private native PostgreSQL backup producer",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Captures a database snapshot, roles, immutable bodies, host inventory and recovery configuration into a verified private set with retention and optional mirror publication.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/host_inventory.py",
+          "note": "create captures and verifies the host recovery inventory and records explicit coverage limits."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/native_backup.py",
+          "symbol": "copy_file; database_command; create; verify; publish; prune",
+          "note": "Complete assigned source read. Captures a database snapshot, roles, immutable bodies, host inventory and recovery configuration into a verified private set with retention and optional mirror publication."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed.",
+        "The database snapshot is consistent, but roles and host files are explicitly not coordinated with it; backup capture alone does not prove a successful restore."
+      ],
+      "review": {
+        "content_sha256": "f7ed3ebd59ebf26457adc053922153f20a7ddf5058d0d0d18e3988f9bf017a96",
+        "meaning_sha256": "43b33e6ebd55f050260ef9b46da7420c1aa08db94ac7f0235ada71e08e6a317e",
+        "evidence_sha256": {
+          "agentos/storage/native_backup.py": "f7ed3ebd59ebf26457adc053922153f20a7ddf5058d0d0d18e3988f9bf017a96"
+        }
+      }
+    },
+    {
+      "path": "agentos/portfolio.py",
+      "kind": "module",
+      "lifecycle": "Portfolio scalar report and API adapter",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Builds current-state and recorded-delivery reports from a time-bounded SQLite snapshot, shares report assembly with native reads and dispatches HTTP requests to the selected backend.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/portfolio_report.py",
+          "note": "http_get calls native resource for a ProjectGraph instead of opening the SQLite report path."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/portfolio.py",
+          "symbol": "read_snapshot; portfolio_report; assemble_report; http_get; resource_snapshot",
+          "note": "Complete assigned source read. Builds current-state and recorded-delivery reports from a time-bounded SQLite snapshot, shares report assembly with native reads and dispatches HTTP requests to the selected backend."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed.",
+        "The SQLite report is a private operator view, not a multi-user authorization boundary. Native HTTP requests use the separate scoped storage adapter."
+      ],
+      "review": {
+        "content_sha256": "0ac0b7441ca73f253fccf486b2cd39f45f65c5bafd6ae50f75a78cca7ece54aa",
+        "meaning_sha256": "5b5996db13c527e771cf62e3511f4a286b9fb9d2bf53948cc5466af30b69037e",
+        "evidence_sha256": {
+          "agentos/portfolio.py": "0ac0b7441ca73f253fccf486b2cd39f45f65c5bafd6ae50f75a78cca7ece54aa"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/capacity.py",
+      "kind": "module",
+      "lifecycle": "Native execution capacity claim store",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Checks complete occupancy and registered placement, reserves capacity atomically and consumes one epoch-fenced dispatch right while retaining uncertain occupancy.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/capacity_rules.py",
+          "note": "claim and preview share policy, requirements and assess checks before reserving work."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/capacity.py",
+          "symbol": "occupants; prepared_return; CapacityStore.claim; begin; renew; transfer_to_run; dispatch_graph",
+          "note": "Complete assigned source read. Checks complete occupancy and registered placement, reserves capacity atomically and consumes one epoch-fenced dispatch right while retaining uncertain occupancy."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "08b244a5a88655a9422ca7ef9007ded67b6ec36d5203a9894f76f4711ffce741",
+        "meaning_sha256": "28255f854fc4b3b04d4420ddfaec7a4dd18137509ca6e82bca04faa728ce08ad",
+        "evidence_sha256": {
+          "agentos/storage/capacity.py": "08b244a5a88655a9422ca7ef9007ded67b6ec36d5203a9894f76f4711ffce741"
+        }
+      }
+    },
+    {
+      "path": "agentos/review_queue.py",
+      "kind": "module",
+      "lifecycle": "Owner decision ordering and load projection",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Ranks existing cards by consequence, risk, blocked queued work and age, using shared reads, and reports open counts and the seven-day answer rate.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/read_batch.py",
+          "note": "listing and order share batch context and prefetch answer relationships rather than fetching them separately per card."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/review_queue.py",
+          "symbol": "listing; order; load; _waiting_dependents; _answered_in_window; _origins",
+          "note": "Complete assigned source read. Ranks existing cards by consequence, risk, blocked queued work and age, using shared reads, and reports open counts and the seven-day answer rate."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "e2c718e0ac4587ede8b063efd2505af1270582f40e49ad23685ed1b8283d7d54",
+        "meaning_sha256": "a2cab4d106b994dbec9e3b12b5274ce4372720eb2048bfa7719b9ab227d301f1",
+        "evidence_sha256": {
+          "agentos/review_queue.py": "e2c718e0ac4587ede8b063efd2505af1270582f40e49ad23685ed1b8283d7d54"
+        }
+      }
+    },
+    {
+      "path": "agentos/remote_poll.py",
+      "kind": "module",
+      "lifecycle": "Remote supervisor observation and candidate adoption helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Observes execution, collects successful candidate commits before later failures, retains returned outcome evidence and resumes adoption without rerunning the remote engine.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/remote_return.py",
+          "note": "adopt_succeeded records the returned artifacts and handoff identity before local candidate adoption."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/remote_poll.py",
+          "symbol": "collect_candidate; collected; readopt; poll; adopt_succeeded",
+          "note": "Complete assigned source read. Observes execution, collects successful candidate commits before later failures, retains returned outcome evidence and resumes adoption without rerunning the remote engine."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "3ec23d5692db8c02bc52687554ede51f946c5c1e4a851e843a7747b70f5313b9",
+        "meaning_sha256": "3f5664732ff8b8867097b6cfb57b1c6d9c49cad447bb0073621efd3af3e44cd8",
+        "evidence_sha256": {
+          "agentos/remote_poll.py": "3ec23d5692db8c02bc52687554ede51f946c5c1e4a851e843a7747b70f5313b9"
+        }
+      }
+    },
+    {
+      "path": "agentos/brain_planning.py",
+      "kind": "module",
+      "lifecycle": "Goal-scoped planning control and retry helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Preserves structured owner engine controls and grants bounded retries only to settled exact native requests within current Goal and repository authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_delegation.py",
+          "note": "Retry admission rebuilds the Goal grant and repository binding before the job retry transaction."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/brain_planning.py",
+          "symbol": "prepare_plan; plan; retry_context; require_retry_grant; retry; audit_retry",
+          "note": "Complete assigned source read. Preserves structured owner engine controls and grants bounded retries only to settled exact native requests within current Goal and repository authority."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "9e07af9f666be903a4c216a614a844e6162494ba482b7652662d63d55e7f4095",
+        "meaning_sha256": "81c66cdcc24d81b2d753ef172e5392dfe77e01fc9aa7638fcd399c227e9723bf",
+        "evidence_sha256": {
+          "agentos/brain_planning.py": "9e07af9f666be903a4c216a614a844e6162494ba482b7652662d63d55e7f4095"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/delivery_execution.py",
+      "kind": "module",
+      "lifecycle": "Native fenced merge execution coordinator",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Validates exact reviewed delivery and authority, reserves and renews one attempt, records gate and input bindings before provider mutation and retains uncertain outcomes.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/delivery_attempts.py",
+          "note": "resume uses reserve, record_inputs and issue before the merge or prospective-main provider call."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/delivery_execution.py",
+          "symbol": "prepare; compose; observe_open; compose_renewing; resume; block",
+          "note": "Complete assigned source read. Validates exact reviewed delivery and authority, reserves and renews one attempt, records gate and input bindings before provider mutation and retains uncertain outcomes."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "21dc5d6f7d5f65937de109cdd91c349991c2dbf3359e9c2f5f24d6408e52914f",
+        "meaning_sha256": "9c673ab7e8a0120d4803f342831a1e26c6d349048d70b3bfd2cfa0241d669340",
+        "evidence_sha256": {
+          "agentos/storage/delivery_execution.py": "21dc5d6f7d5f65937de109cdd91c349991c2dbf3359e9c2f5f24d6408e52914f"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/host_inventory.py",
+      "kind": "module",
+      "lifecycle": "Private host recovery inventory and capture helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Enumerates recovery responsibilities, captures bounded files without following symlinks and verifies archived bytes, retained epochs and explicit unresolved coverage.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/repository_recovery.py",
+          "note": "capture delegates registered Git checkout capture and includes its unresolved dependency evidence."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/host_inventory.py",
+          "symbol": "reconcile; capture; archive_status; verify",
+          "note": "Complete assigned source read. Enumerates recovery responsibilities, captures bounded files without following symlinks and verifies archived bytes, retained epochs and explicit unresolved coverage."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "be6f538640279a7b32b34530cfe4720e0b06b3c8a7ef69a33b783e4a2b94ebb7",
+        "meaning_sha256": "cfe6a33946f0e9c138b0797bf3dad56c29d596e78fa22cad9ceae762bc04d637",
+        "evidence_sha256": {
+          "agentos/storage/host_inventory.py": "be6f538640279a7b32b34530cfe4720e0b06b3c8a7ef69a33b783e4a2b94ebb7"
+        }
+      }
+    },
+    {
+      "path": "agentos/findability.py",
+      "kind": "module",
+      "lifecycle": "Scoped Work, Build and Library search projection",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Combines authorized product metadata, Library freshness and exact section references into filtered, ranked, paginated results with restorable view state.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/library_sections.py",
+          "note": "Section matching uses the existing Library section search while returning only section metadata."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/findability.py",
+          "symbol": "_catalog_snapshot; _section_hits; _collect; _select; search",
+          "note": "Complete assigned source read. Combines authorized product metadata, Library freshness and exact section references into filtered, ranked, paginated results with restorable view state."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "2fb36f9a87afb214144d148113c27c6e21a128d19c7f40c19afe045eaf66e091",
+        "meaning_sha256": "a3bf0950065721e826fea855f404ed978afc09f8269b5675775a4dd29b6988e9",
+        "evidence_sha256": {
+          "agentos/findability.py": "2fb36f9a87afb214144d148113c27c6e21a128d19c7f40c19afe045eaf66e091"
+        }
+      }
+    },
+    {
+      "path": "agentos/release_evidence.py",
+      "kind": "module",
+      "lifecycle": "Release identity and signed evidence utility",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Qualifies destination profile structure, records deployed identity and ancestry, checks graph-bound acceptance and probes and signs rollback or compensation evidence.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/audit_package.py",
+          "note": "write_signed uses the installation signing key and existing package writer for the evidence record."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/release_evidence.py",
+          "symbol": "validate_destination; owner_acceptance; _identity; rehearse; evidence; write_signed",
+          "note": "Complete assigned source read. Qualifies destination profile structure, records deployed identity and ancestry, checks graph-bound acceptance and probes and signs rollback or compensation evidence."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed.",
+        "Destination qualification is structural. Rehearsal runs caller-supplied commands in a temporary worktree; no OS containment or actual rollback was exercised in this review."
+      ],
+      "review": {
+        "content_sha256": "7e01950b7c3a04f448322b4ba7893fd99ec87a46d7f7e6b2a2776ff34c2ce62c",
+        "meaning_sha256": "6de65ef3224500b7a5eba055c5a364a5e8515ad65516c9575f9fdcc6ced785b8",
+        "evidence_sha256": {
+          "agentos/release_evidence.py": "7e01950b7c3a04f448322b4ba7893fd99ec87a46d7f7e6b2a2776ff34c2ce62c"
+        }
+      }
+    },
+    {
+      "path": "agentos/main_red.py",
+      "kind": "module",
+      "lifecycle": "Unrelated main-gate failure triage helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Runs bounded diagnostic module probes on first-parent main history, queues distinct repair Ideas and maps later covering green receipts for delivery rearming.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/test_impact.py",
+          "note": "_impact calls plan_release_impact to distinguish candidate-owned failures from unrelated modules."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/main_red.py",
+          "symbol": "green_deploys_after; _triage_probe; _triage_bisect; _triage_publish; start_triage",
+          "note": "Complete assigned source read. Runs bounded diagnostic module probes on first-parent main history, queues distinct repair Ideas and maps later covering green receipts for delivery rearming."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "1a1a7282f68aa65d19c8b89040875d7dd688438d1397de4dac1a08bab49c6b49",
+        "meaning_sha256": "e0951cb6ee6ad7bd36848ce5e1cb7e6b55e4d638b889e2b1bc6c3847a622a5cb",
+        "evidence_sha256": {
+          "agentos/main_red.py": "1a1a7282f68aa65d19c8b89040875d7dd688438d1397de4dac1a08bab49c6b49"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/planning_reconciliation.py",
+      "kind": "module",
+      "lifecycle": "Native fenced planning publication reconciler",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Verifies accepted principal and published graph evidence, recovers or retires partial planning output and writes a new terminal attempt without provider replay.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/job_history.py",
+          "note": "reconcile records job.reconciled with the prior attempt and settlement evidence."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/planning_reconciliation.py",
+          "symbol": "_job_authority; settle; _roll_back; _adopt_recovered; reconcile",
+          "note": "Complete assigned source read. Verifies accepted principal and published graph evidence, recovers or retires partial planning output and writes a new terminal attempt without provider replay."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "5ed585f877b58f9d85fad022e68ca4269e0502a81b9608df6d7af74ea0638837",
+        "meaning_sha256": "7663d2d164cb7fde08a6d94690741c5d6d7beadf8c5895b7d2e0d577626abbe7",
+        "evidence_sha256": {
+          "agentos/storage/planning_reconciliation.py": "5ed585f877b58f9d85fad022e68ca4269e0502a81b9608df6d7af74ea0638837"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/delivery_request.py",
+      "kind": "module",
+      "lifecycle": "Native explicit and delegated delivery request router",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Routes merge requests through bound cards and one-attempt execution, handles startup or lock waits and supervises evidence-based automatic re-drive or corrective planning.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/delivery_execution.py",
+          "note": "_merge_once calls resume with the exact card, approver and delegated authority."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/delivery_request.py",
+          "symbol": "merge; _merge_once; land_claim_evidence; rearm_base; redrive; _gate_reissue",
+          "note": "Complete assigned source read. Routes merge requests through bound cards and one-attempt execution, handles startup or lock waits and supervises evidence-based automatic re-drive or corrective planning."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "689ba0304ed2a1b1c5e02746a885b7ee034f181a846a53204c22b3e949eab4ba",
+        "meaning_sha256": "1f127fb4877664cd470487fc6087cf5d66ae0973c973388661383e7dfc65c013",
+        "evidence_sha256": {
+          "agentos/storage/delivery_request.py": "689ba0304ed2a1b1c5e02746a885b7ee034f181a846a53204c22b3e949eab4ba"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/delivery_attempts.py",
+      "kind": "module",
+      "lifecycle": "Native durable delivery intent state machine",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Binds one delivery attempt to owner Answer, reviewed head and epoch, records issuance before mutation and settles uncertainty only through exact retained evidence.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/delivery_attempt_heads.py",
+          "note": "record updates the current intent projection and project_idle prevents competing project occupancy."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/delivery_attempts.py",
+          "symbol": "reserve; held; issue; abort_unissued; reconcile_in; reconcile_open; verify",
+          "note": "Complete assigned source read. Binds one delivery attempt to owner Answer, reviewed head and epoch, records issuance before mutation and settles uncertainty only through exact retained evidence."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "b594867d701dc5aa8d6556119f85fe41667f64162e1b30c8d515e0a62f4e9de0",
+        "meaning_sha256": "85049c5b47b0a57d2b2bafd5911f70ce109db9fa250af021b6abdfa8932b4835",
+        "evidence_sha256": {
+          "agentos/storage/delivery_attempts.py": "b594867d701dc5aa8d6556119f85fe41667f64162e1b30c8d515e0a62f4e9de0"
+        }
+      }
+    },
+    {
+      "path": "agentos/brain_maintenance.py",
+      "kind": "module",
+      "lifecycle": "Explicit Goal-scoped maintenance authority helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Creates and validates owner-approved bounded repair delegations, rechecks exact Mission family scope and current authority at effect boundaries and audits recorded use.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_delegation.py",
+          "note": "Grant validation reuses owner Answer, active Goal and repository identity checks while retaining ordinary delegation exclusions."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/brain_maintenance.py",
+          "symbol": "owner_command; _grant; _covered; binding; require; audit",
+          "note": "Complete assigned source read. Creates and validates owner-approved bounded repair delegations, rechecks exact Mission family scope and current authority at effect boundaries and audits recorded use."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "5166c338d8e8832900d3cd5d6893a4707c8593660294705cff0e591e7c08c510",
+        "meaning_sha256": "caa1d966783573b9e1b04d7fac7a202be9321750d4c4ca1d5480c73d689d490c",
+        "evidence_sha256": {
+          "agentos/brain_maintenance.py": "5166c338d8e8832900d3cd5d6893a4707c8593660294705cff0e591e7c08c510"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/graph.py",
+      "kind": "module",
+      "lifecycle": "Native graph append and integrity codec adapter",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Appends project-bound graph facts using existing taxonomy and hash codecs, retains journal positions and supplies scoped relationship reads and resumable integrity folds.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/graph.py",
+          "note": "Reuses Node, Edge, taxonomy, freeze helpers and existing node, envelope and edge commitment codecs."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/graph.py",
+          "symbol": "GraphStore.put_node; put_edge; project_neighbors; EventFolds; verify_with_state",
+          "note": "Complete assigned source read. Appends project-bound graph facts using existing taxonomy and hash codecs, retains journal positions and supplies scoped relationship reads and resumable integrity folds."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "77159c9f1f3fddcc58c8a9e17191bd89a6cb48e783a7af8558fcc95aeb3f965b",
+        "meaning_sha256": "ad0cebb6db24aba2fc4d0dc95250dc47b7ff0a758b5e364f82597a8dc33f9633",
+        "evidence_sha256": {
+          "agentos/storage/graph.py": "77159c9f1f3fddcc58c8a9e17191bd89a6cb48e783a7af8558fcc95aeb3f965b"
+        }
+      }
+    },
+    {
+      "path": "agentos/work_cli.py",
+      "kind": "module",
+      "lifecycle": "Work and Build Agent API terminal client",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Mirrors MCP request schemas, emits stable JSON or human-readable results and fixed exit codes and polls Build reads without creating local graph authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/mcp.py",
+          "note": "_mirror and build_request reuse TOOLS_BY_NAME and _request_for instead of creating an independent API contract."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/work_cli.py",
+          "symbol": "COMMANDS; capabilities; build_request; exchange; _follow; cli",
+          "note": "Complete assigned source read. Mirrors MCP request schemas, emits stable JSON or human-readable results and fixed exit codes and polls Build reads without creating local graph authority."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed.",
+        "follow may make repeated GET requests; capabilities is offline. Server responses supply authority and outcomes. No CLI request was sent."
+      ],
+      "review": {
+        "content_sha256": "4bb79c123252bbfb8d86f73c924ef16678ecc027ef6d902b40a1f75c2c89a6ae",
+        "meaning_sha256": "316685db2f073ad4c08c95c9f2ebf4222e137e614dad06ae91084eb5ddf55d78",
+        "evidence_sha256": {
+          "agentos/work_cli.py": "4bb79c123252bbfb8d86f73c924ef16678ecc027ef6d902b40a1f75c2c89a6ae"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/report_snapshot.py",
+      "kind": "module",
+      "lifecycle": "Private scoped analytical snapshot exporter",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Exports authorized native facts into disposable SQLite reports, reuses verified append-only cache prefixes and cleans orphaned report material without treating it as runtime authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/runtime.py",
+          "note": "Standalone export resolves explicit private configuration through selected_config, read_config and private_text."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/report_snapshot.py",
+          "symbol": "export_snapshot; _write; _stored; _Cache; report_directory; _clone",
+          "note": "Complete assigned source read. Exports authorized native facts into disposable SQLite reports, reuses verified append-only cache prefixes and cleans orphaned report material without treating it as runtime authority."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed.",
+        "SQLite exports and cache files are analytical material, not recovery sources. This source review did not exercise cache concurrency, filesystem cleanup or snapshot consistency."
+      ],
+      "review": {
+        "content_sha256": "9f85751bac6f408f8112b7b65930c13a3dfeb28c414a32f091657d23f19f5264",
+        "meaning_sha256": "e8c9ea428a6c0acfa4a1fa0b88ccf30721fcc142e68f9f4bba960a50ffeda9df",
+        "evidence_sha256": {
+          "agentos/storage/report_snapshot.py": "9f85751bac6f408f8112b7b65930c13a3dfeb28c414a32f091657d23f19f5264"
+        }
+      }
+    },
+    {
+      "path": "agentos/decision_packet.py",
+      "kind": "module",
+      "lifecycle": "Decision risk and evidence packet projection",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Adds bound Mission scope, risk, consequence, governance, expiry, requirements and planned code impact to an existing card while retaining recorded proof and answer state.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/impact_map.py",
+          "note": "packet uses plan_section to attach the bound repository's planned impact trace."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/decision_packet.py",
+          "symbol": "risk_flags; product_intent; build_packet; presentation; packet; settlement",
+          "note": "Complete assigned source read. Adds bound Mission scope, risk, consequence, governance, expiry, requirements and planned code impact to an existing card while retaining recorded proof and answer state."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "98ae761e8e435699bc9bfce17855436b3113b65dc4f89a3f1455852714b0100f",
+        "meaning_sha256": "35f7d11489a58807afeade2a0d3039323d98224aa26618f6621d6e7c9727a123",
+        "evidence_sha256": {
+          "agentos/decision_packet.py": "98ae761e8e435699bc9bfce17855436b3113b65dc4f89a3f1455852714b0100f"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/delivery_recovery_cards.py",
+      "kind": "module",
+      "lifecycle": "Native delivery recovery card and rearm helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Binds scoped recovery choices to exact reviewed delivery, records owner deferral and permits only evidence-qualified reoffers or automatic rearming.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/delivery_attempts.py",
+          "note": "Reoffer and reconciliation checks inspect exact attempt phase and can abandon only an eligible never-issued reservation."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/delivery_recovery_cards.py",
+          "symbol": "bound_card; reviewed; preflight_abort; rearm; offer; answer",
+          "note": "Complete assigned source read. Binds scoped recovery choices to exact reviewed delivery, records owner deferral and permits only evidence-qualified reoffers or automatic rearming."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "4996f74eac1d48cefd16f3d091d9b081df4a2f2c39658e2537779e85995d1ce8",
+        "meaning_sha256": "9262c76f01be099e93656315af9d802f45ad06287f388a17570bceb46d6031a7",
+        "evidence_sha256": {
+          "agentos/storage/delivery_recovery_cards.py": "4996f74eac1d48cefd16f3d091d9b081df4a2f2c39658e2537779e85995d1ce8"
+        }
+      }
+    },
+    {
+      "path": "agentos/planning_amendments.py",
+      "kind": "module",
+      "lifecycle": "Exact-head planning amendment publication helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Prepares revised controls and readiness outside the write lock, rechecks immutable source and current authority before publication and retains blocked continuation without provider rewrites.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_scope_narrowing.py",
+          "note": "prepare and publish preserve governed scope reductions and recheck publication authority through the existing narrowing helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/planning_amendments.py",
+          "symbol": "validate_request; prepare; publish; reply; _adoption_observations",
+          "note": "Complete assigned source read. Prepares revised controls and readiness outside the write lock, rechecks immutable source and current authority before publication and retains blocked continuation without provider rewrites."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical test references were retained without running tests or claiming complete coverage. Current deployment and runtime behavior were not observed."
+      ],
+      "review": {
+        "content_sha256": "f50a0d4685fda4c5b3ee07bf3f35f49ce0261e3621c70edd9decf05dde1b4a95",
+        "meaning_sha256": "387ff9bae7f1d40e82c233376b49f4aab555ed94c47b429d0732ce596a49af34",
+        "evidence_sha256": {
+          "agentos/planning_amendments.py": "f50a0d4685fda4c5b3ee07bf3f35f49ce0261e3621c70edd9decf05dde1b4a95"
+        }
+      }
+    }
+  ]
+}

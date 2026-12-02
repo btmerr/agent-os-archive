@@ -1,0 +1,122 @@
+diff --git a/agentos/live_proof.py b/agentos/live_proof.py
+index 0df403a3..226ec627 100644
+--- a/agentos/live_proof.py
++++ b/agentos/live_proof.py
+@@ -220,3 +220,24 @@ def preflight(payload):
+             for row in (payload.get("criterion_obligations") or []) if isinstance(row, dict)
+             and row.get("required_proof_type") == "live"
+             for problem in validate_live_probe(row.get("probe"))]
++
++
++def summarize(certificates):
++    """Count recorded live proof, never imply continuous service availability."""
++    result = {"required_probes": 0, "verified_probes": 0, "failed_probes": 0,
++              "merged_unobserved_live": 0, "merged_live_failed": 0}
++    for state, certificate in certificates:
++        rows = [row for row in (certificate or {}).get("criteria", [])
++                if row.get("required") and row.get("required_proof_type") == "live"]
++        classes = [row["classification"] for row in rows]
++        result["required_probes"] += len(rows)
++        result["verified_probes"] += classes.count("verified")
++        result["failed_probes"] += classes.count("violated")
++        if state == "MERGED" and classes:
++            if "violated" in classes:
++                result["merged_live_failed"] += 1
++            elif any(value != "verified" for value in classes):
++                result["merged_unobserved_live"] += 1
++    total = result["required_probes"]
++    return {**result, "verified_rate": result["verified_probes"] / total if total else None,
++            "basis": "latest recorded commit-bound observations, not continuous uptime"}
+diff --git a/agentos/scoreboard.py b/agentos/scoreboard.py
+index 2fbba818..288c3f6d 100644
+--- a/agentos/scoreboard.py
++++ b/agentos/scoreboard.py
+@@ -136,6 +136,7 @@ def compute(graph: Graph, mission_rows: Sequence[Mapping]) -> dict:
+     }
+     receipts_by_run = all_receipts_by_run(graph)
+     settlements = MissionSettlementProjection(graph)
++    live_certificates = []
+ 
+     def settlement_bucket(state: str, bundle: MissionBundle) -> str:
+         row = rows_by_id.get(bundle.mission.id, {})
+@@ -145,6 +146,7 @@ def compute(graph: Graph, mission_rows: Sequence[Mapping]) -> dict:
+         )
+         certificate = _mission_completion_certificate(
+             graph, bundle, state, settlements)
++        live_certificates.append((state, certificate))
+         return _state_bucket(state, settlement, certificate=certificate)
+ 
+     totals = _empty_mission_counts()
+@@ -235,8 +237,10 @@ def compute(graph: Graph, mission_rows: Sequence[Mapping]) -> dict:
+     generated_at = utc_now()
+     command_report = _command_report(
+         graph, rows_by_id, command_bundles, generated_at=generated_at)
++    from .live_proof import summarize
+     return {
+         "generated_at": generated_at,
++        "live_outcomes": summarize(live_certificates),
+         "totals": totals,
+         "engines": {name: engines[name] for name in sorted(engines)},
+         "reviewers": {name: reviewers[name] for name in sorted(reviewers)},
+diff --git a/docs/AGENT_API.md b/docs/AGENT_API.md
+index aa427f17..ead7c696 100644
+--- a/docs/AGENT_API.md
++++ b/docs/AGENT_API.md
+@@ -27,6 +27,11 @@ assertion is violated; missing identity or transport evidence stays unobserved.
+ There is no required failing baseline, automatic rollback, new release gate,
+ automatic Mission, or change to the meaning of historical Missions that lack
+ live obligations. Existing clients and reports consume the same certificate.
++The scoreboard JSON (also printed by `agentos scoreboard`) adds `live_outcomes`:
++required, verified and failed probe counts; merged-but-unobserved and
++merged-live-failed Mission counts; and a nullable verified rate. This rate
++describes recorded proof, not uptime. Historical Missions without live
++obligations retain their existing classification.
+ 
+ Mission and Decision projections add typed `mission_ref` and `decision_ref`
+ objects shaped as `{id,type,label}` while retaining identifiers, graph payloads,
+diff --git a/tests/test_live_proof.py b/tests/test_live_proof.py
+index e314935e..acecf23a 100644
+--- a/tests/test_live_proof.py
++++ b/tests/test_live_proof.py
+@@ -8,7 +8,7 @@ from agentos.bundles import collect_mission_bundle
+ from agentos.ids import utc_now
+ from agentos.outcome import completion_certificate
+ from tests.factories import GraphCase, make_service
+-from tests.support import git
++from tests.support import copy_repository_fixture, git
+ 
+ 
+ PROBE = {"kind": "http", "method": "GET", "path": "/api/v1/fixture",
+@@ -20,10 +20,7 @@ class LiveProofTest(GraphCase):
+         super().setUp()
+         make_service(self.graph, self.root / "state")
+         self.repo = self.root / "repo"
+-        self.repo.mkdir()
+-        git(self.repo, "init", "-q")
+-        git(self.repo, "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+-            "commit", "--allow-empty", "-m", "fixture")
++        copy_repository_fixture(self.repo)
+         self.commit = git(self.repo, "rev-parse", "HEAD")
+         self.obligation = {"criterion": "feature works", "required_proof_type": "live",
+                            "required": True, "probe": PROBE}
+@@ -106,3 +103,20 @@ class LiveProofTest(GraphCase):
+         self.assertEqual(proof.preflight({"criterion_obligations": [self.obligation]}), [])
+         self.assertEqual(proof.preflight({"criterion_obligations": [
+             {**self.obligation, "probe": {**PROBE, "method": "POST"}}]})[0]["severity"], "blocking")
++
++    def test_scoreboard_names_unobserved_and_failed_live_work(self):
++        from agentos.projections import canonical_mission_rows
++        from agentos.scoreboard import compute
++        def report():
++            return compute(self.graph, canonical_mission_rows(self.graph))
++        before = report()
++        self.assertEqual(before["totals"]["merged"], 0)
++        self.assertEqual(before["live_outcomes"]["merged_unobserved_live"], 1)
++        for feature, merged in ((True, 1), (False, 0)):
++            self.feature = feature
++            proof.check_registered(self.graph, fetcher=self.fetch)
++            observed = report()
++            self.assertEqual(observed["totals"]["merged"], merged)
++            self.assertEqual(observed["live_outcomes"]["verified_rate"], float(merged))
++            self.assertEqual(observed["live_outcomes"]["merged_live_failed"], 1 - merged)
++        self.assertIsNone(proof.summarize([])["verified_rate"])

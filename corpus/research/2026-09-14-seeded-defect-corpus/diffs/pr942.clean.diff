@@ -1,0 +1,116 @@
+diff --git a/agentos/oracle/planner.py b/agentos/oracle/planner.py
+index 3a41404e..52364ce7 100644
+--- a/agentos/oracle/planner.py
++++ b/agentos/oracle/planner.py
+@@ -1641,6 +1641,24 @@ def _spec_shape_pack(graph: Graph, mission_payload: dict, *,
+         mission_payload, spec_shape_outcomes(mission_rows, run_rows))
+ 
+ 
++def _owner_execution_model(graph, conversation):
++    """Only an actual owner-spec ancestor can bind the retained model choice."""
++    model = conversation.payload.get("owner_execution_model")
++    seen = set()
++    while model is not None and conversation.id not in seen and len(seen) < 1000:
++        seen.add(conversation.id)
++        if conversation.payload.get("engine") == "owner_spec":
++            return model if conversation.payload.get("owner_execution_model") == model else None
++        if graph is None:
++            return None
++        previous = [node for _, node in graph.neighbors(conversation.id, edge_type="supersedes")
++                    if node.type == "Conversation"]
++        if len(previous) != 1:
++            return None
++        conversation = previous[0]
++    return None
++
++
+ class Planner:
+     def __init__(self, graph: Graph, transports: dict[str, OracleTransport],
+                  execution_engines=None) -> None:
+@@ -1969,7 +1987,8 @@ class Planner:
+             return recovered
+         conversation = self.graph.head_of(conversation_id)
+         payload = dict(conversation.payload)
+-        engine = str(payload["engine"])
++        engine = "codex" if payload["engine"] == "owner_spec" else str(payload["engine"])
++        payload.update(engine=engine, engine_mix={**payload.get("engine_mix", {}), "planning": engine})
+         transport = self._transport(engine)
+         planning_snapshot = payload.get("planning_snapshot")
+         if isinstance(planning_snapshot, dict):
+@@ -2819,8 +2838,8 @@ class Planner:
+                 conversation, routing_ledger)
+                 if getattr(self, "graph", None) is not None else None),
+         )
+-        owner_model = conversation.payload.get("owner_execution_model")
+-        if conversation.payload.get("engine") == "owner_spec" and owner_model is not None:
++        owner_model = _owner_execution_model(self.graph if self is not None else None, conversation)
++        if owner_model is not None:
+             if not explicit_execution or resolution["engine"] != "codex":
+                 raise MissionError("routing.owner_model_requires_explicit_codex")
+             resolution = {
+diff --git a/tests/test_submit_spec.py b/tests/test_submit_spec.py
+index dccb52ed..68a189de 100644
+--- a/tests/test_submit_spec.py
++++ b/tests/test_submit_spec.py
+@@ -77,6 +77,26 @@ class SubmitSpecTest(unittest.TestCase):
+             for kind in ("Idea", "Conversation", "Mission", "Decision")
+         }
+ 
++    def test_owner_spec_reply_uses_planner_and_preserves_execution_selection(self):
++        from tests.factories import ScriptedOracleTransport
++        from tests.test_planning_interview import proposal
++        parsed = proposal()
++        parsed['mission'].update(_spec())
++        for engine, model in (('claude', None), ('codex', 'gpt-5.5')):
++            with self.subTest(engine=engine):
++                view = self.planner.import_spec(spec=_spec(**({'model': model} if model else {})),
++                    repo_root=str(self.repo), execution_engine=engine)
++                original = self.graph.require(view['conversation_id'])
++                planner = Planner(self.graph, transports={'codex': ScriptedOracleTransport([parsed])},
++                                  execution_engines={'codex', 'claude'})
++                revised = planner.reply(conversation_id=original.id, user_message='Correct the retained candidate.')
++                self.assertEqual(revised['state'], 'SPEC_READY')
++                self.assertEqual(revised['mission']['engine'], engine)
++                self.assertEqual(revised['mission']['engine_mix']['planning'], 'codex')
++                self.assertEqual(self.graph.require(original.id).payload['engine'], 'owner_spec')
++                if model:
++                    self.assertEqual(revised['mission']['model'], model)
++
+     def test_complete_spec_reaches_spec_ready_with_digest(self):
+         view = self.planner.import_spec(
+             spec=_spec(), repo_root=str(self.repo), actor="brian")
+diff --git a/tools/postgres_dispatch_api_checks.py b/tools/postgres_dispatch_api_checks.py
+index 16d8763f..208159c0 100644
+--- a/tools/postgres_dispatch_api_checks.py
++++ b/tools/postgres_dispatch_api_checks.py
+@@ -20,6 +20,7 @@ def checks(service, request, repository):
+     status, result = request('brian', '/specs', body=body, key='native-origin-spec')
+     assert status == 200 and result['state'] == 'SPEC_READY', (status, result)
+     mission = result['mission_id']
++    conversation = result['conversation_id']
+     for route in (f'/missions/{mission}', f'/missions/{mission}?view=full', f'/missions/{mission}/evidence-pack'):
+         status, value = request('brian', route)
+         assert status == 200, (route, status, value)
+@@ -46,3 +47,22 @@ def checks(service, request, repository):
+     finally:
+         service.notifier.close()
+         service.notifier = original
++    from agentos.oracle.planner import Planner
++    from tests.factories import ScriptedOracleTransport
++    from tests.support import wait_until
++    parsed = proposal()
++    parsed['mission'].update(spec)
++    scripted = ScriptedOracleTransport([parsed])
++    def transport(planner, engine):
++        assert engine == 'codex', engine
++        return scripted
++    with patch.object(Planner, '_transport', transport):
++        status, job = request('brian', f'/conversations/{conversation}/reply',
++            body={'message': 'Correct the implementation while preserving the scope.'}, key='native-owner-spec-reply')
++        assert status == 200, (status, job)
++        observed = {}
++        def finished():
++            observed.update(request('brian', '/jobs/' + job['job_id'])[1])
++            return observed.get('status') in ('done', 'error')
++        wait_until(finished, timeout=30)
++        assert observed['status'] == 'done' and observed['result']['state'] == 'SPEC_READY', observed

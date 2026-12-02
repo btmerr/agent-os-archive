@@ -1,0 +1,1 @@
+{"id":"inspector-datum","kind":"component","name":"Inspector Datum","band":"mission","figma_node":"16:42","description":"Label/value provenance row for commits, digests, limits, and containment.","variants":["Text","Monospace","Copyable","Warning"],"surfaces":["web","ipados","macos"],"states":["neutral"],"related":["view-wide-recovery","view-ipad-recovery","view-mac-recovery"]}

@@ -1,0 +1,109 @@
+{
+  "_comment": "Canned verdict and gh exchanges for tools/acceptance_check_proof.py --replay; each exchange answers only its exact argv, in order.",
+  "verdict": {
+    "state": "accepted_checks_passed",
+    "head_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "policy_digest": "sha256:1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
+  },
+  "exchanges": [
+    {
+      "argv": [
+        "api",
+        "repos/acme/agentos-throwaway/branches/main/protection"
+      ],
+      "returncode": 1,
+      "stdout": {
+        "message": "Branch not protected",
+        "status": "404"
+      }
+    },
+    {
+      "argv": [
+        "api",
+        "repos/acme/agentos-throwaway/rules/branches/main"
+      ],
+      "returncode": 0,
+      "stdout": []
+    },
+    {
+      "argv": [
+        "api",
+        "repos/acme/agentos-throwaway/commits/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/statuses"
+      ],
+      "returncode": 0,
+      "stdout": [
+        {
+          "id": 31000000001,
+          "url": "https://api.github.com/repos/acme/agentos-throwaway/statuses/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state": "pending",
+          "description": "pending: earlier attempt",
+          "target_url": "https://core.example/evidence/acceptance",
+          "context": "agentos/acceptance",
+          "created_at": "2026-11-09T11:59:00Z"
+        }
+      ]
+    },
+    {
+      "argv": [
+        "api",
+        "-X",
+        "POST",
+        "repos/acme/agentos-throwaway/statuses/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "-f",
+        "state=success",
+        "-f",
+        "context=agentos/acceptance",
+        "-f",
+        "description=accepted; policy 1234567890ab: accepted_checks_passed",
+        "-f",
+        "target_url=https://core.example/evidence/acceptance"
+      ],
+      "returncode": 0,
+      "stdout": {
+        "id": 31000000002,
+        "url": "https://api.github.com/repos/acme/agentos-throwaway/statuses/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state": "success",
+        "description": "accepted; policy 1234567890ab: accepted_checks_passed",
+        "target_url": "https://core.example/evidence/acceptance",
+        "context": "agentos/acceptance",
+        "created_at": "2026-11-09T12:00:05Z"
+      }
+    },
+    {
+      "argv": [
+        "api",
+        "repos/acme/agentos-throwaway/commits/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/statuses"
+      ],
+      "returncode": 0,
+      "stdout": [
+        {
+          "id": 31000000003,
+          "url": "https://api.github.com/repos/acme/agentos-throwaway/statuses/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state": "success",
+          "description": "unit tests",
+          "target_url": null,
+          "context": "ci/tests",
+          "created_at": "2026-11-09T12:00:06Z"
+        },
+        {
+          "id": 31000000002,
+          "url": "https://api.github.com/repos/acme/agentos-throwaway/statuses/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state": "success",
+          "description": "accepted; policy 1234567890ab: accepted_checks_passed",
+          "target_url": "https://core.example/evidence/acceptance",
+          "context": "agentos/acceptance",
+          "created_at": "2026-11-09T12:00:05Z"
+        },
+        {
+          "id": 31000000001,
+          "url": "https://api.github.com/repos/acme/agentos-throwaway/statuses/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "state": "pending",
+          "description": "pending: earlier attempt",
+          "target_url": "https://core.example/evidence/acceptance",
+          "context": "agentos/acceptance",
+          "created_at": "2026-11-09T11:59:00Z"
+        }
+      ]
+    }
+  ]
+}

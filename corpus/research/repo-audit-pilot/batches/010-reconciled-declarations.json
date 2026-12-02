@@ -1,0 +1,1233 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "47557bef4dc9b179f1c193c46e69eabf6e3a7a35",
+  "scope_note": "Reconcile 32incomplete/overbroad canonical purpose declarations with their recorded source reviews; additionally accept tool_interrupts after its separately landed complete-history repair and focused native proof. Historical findings remain retained.",
+  "records": [
+    {
+      "path": "agentos/approval_binding.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements ApprovalBindingError, _now, _stamp, parse_time, action_digest, amendment_action_digest, issue, binding_of, voided_by_policy_change, stranded_by_policy_change, legacy_binding, expired, revalidate, require_launch, require_mission_decision, require_amendment, require_answerable. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-a-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/approval_binding.py",
+          "symbol": "ApprovalBindingError; _now; _stamp; parse_time; action_digest; amendment_action_digest; issue; binding_of; voided_by_policy_change; stranded_by_policy_change; legacy_binding; expired; revalidate; require_launch; require_mission_decision; require_amendment; require_answerable",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-a-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "b4c2a885bc383fd6b4aa813a38c09e69fa433d18bd886dc9bcee19c90834958e",
+        "meaning_sha256": "9e701cc8b42f1f8c8a49caca0a378dc14bd6627e94e7d73d7a01642bec06b5a3",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/006-larger-modules-a-review.md": "f8bfb3a277415024fd5f0620f9d09a243074623a5d9f0525fc77cbc51e47266a"
+        }
+      }
+    },
+    {
+      "path": "agentos/block_remedy.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements _start_thread, is_block, episode, _criterion_finding, blocking_findings, draft, remedy_digest, _event, cards, _answered, open_card, withdraw, review_infrastructure_only, offer, offer_on_transition, notification_line, grant_covering, _auto_approve. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-a-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/block_remedy.py",
+          "symbol": "_start_thread; is_block; episode; _criterion_finding; blocking_findings; draft; remedy_digest; _event; cards; _answered; open_card; withdraw; review_infrastructure_only; offer; offer_on_transition; notification_line; grant_covering; _auto_approve; answer; _apply; _escalate; reoffer_action",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-a-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "68492466dd7a60ccafa64633d416f64e350f214c9112688e159e80615bc99ae4",
+        "meaning_sha256": "fb2f74826169c633928607eba0f11df2edfb029e07232724af49e7d81f606e38",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/006-larger-modules-a-review.md": "f8bfb3a277415024fd5f0620f9d09a243074623a5d9f0525fc77cbc51e47266a"
+        }
+      }
+    },
+    {
+      "path": "agentos/corrective_replan.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements CorrectiveReplan, load_contracts, match_failure, _path_candidates, omitted_path, _bind_omitted_path, covers_protected_path, turn_already_recorded, _record_failed_attempt, attempt, should_escalate_recompose, finish_delivery_failure, record_verification_failure, record_executor_incomplete. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-a-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/corrective_replan.py",
+          "symbol": "CorrectiveReplan; load_contracts; match_failure; _path_candidates; omitted_path; _bind_omitted_path; covers_protected_path; turn_already_recorded; _record_failed_attempt; attempt; should_escalate_recompose; finish_delivery_failure; record_verification_failure; record_executor_incomplete",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-a-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "94184d96a777ac61abc0ed9239f3717e9486e18935bab42e44f44bbcc2c6352f",
+        "meaning_sha256": "c9aea11276ad7565bdba3c654b994611f6210de811af31869f48ecb39dcb56e4",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/006-larger-modules-a-review.md": "f8bfb3a277415024fd5f0620f9d09a243074623a5d9f0525fc77cbc51e47266a"
+        }
+      }
+    },
+    {
+      "path": "agentos/criterion_proof.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements normalize_authored, authored_findings, requirements, executor_checklist, fixed_check, _check_changed, _observation_status, _mechanical_reason, mechanical_proof, admitted, citation, shadow_record. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-b-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/criterion_proof.py",
+          "symbol": "normalize_authored; authored_findings; requirements; executor_checklist; fixed_check; _check_changed; _observation_status; _mechanical_reason; mechanical_proof; admitted; citation; shadow_record",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-b-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "ffec66c98e9fc935e1bfc59041725040a7970afce849293feeab3b8107583ab2",
+        "meaning_sha256": "b483a5d515dcf3572c4384aaf57a3027142809b8c07b1b204b13c447d26c981f",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/006-larger-modules-b-review.md": "4f5d0847fb3301446ffc57ee7d1ff255fcb8af481b4c036de9806b4ee9376ed7"
+        }
+      }
+    },
+    {
+      "path": "agentos/delivery_cards.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements recovery_action, recovery_action_digest, unpark_payload, pipeline_copy, interruption_copy, pipeline_payload, mismatch_payload, recovery_payload, notice_settled, gate_blocked_reason, gate_blocked_hint. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-b-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/delivery_cards.py",
+          "symbol": "recovery_action; recovery_action_digest; unpark_payload; pipeline_copy; interruption_copy; pipeline_payload; mismatch_payload; recovery_payload; notice_settled; gate_blocked_reason; gate_blocked_hint",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-b-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "b98732da1a3f0f717e32823de99a905bf2c7f01e902ab17413ec3688ed0e2fe9",
+        "meaning_sha256": "927a6d3b7ad0506d472dde0a90eb204da579a7e7893acf44ae3681ad4d1663be",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/006-larger-modules-b-review.md": "4f5d0847fb3301446ffc57ee7d1ff255fcb8af481b4c036de9806b4ee9376ed7"
+        }
+      }
+    },
+    {
+      "path": "agentos/effect_gateway.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements Operation, by_call_site, coverage. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/002-short-modules-a-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/effect_gateway.py",
+          "symbol": "Operation; by_call_site; coverage",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/002-short-modules-a-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "d897b3daeea743d8c8cbdb6c8b1f65c684222b418f70a684112cb24d468cb597",
+        "meaning_sha256": "35e78aae09183151338f002b63d7c623356489ff39cc155f6096041bee4a7c77",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/002-short-modules-a-review.md": "f798a3b9b9c9732bee5a2c08a2b5e9f6dc77b2b37816b8960771bf4437d8fbb5"
+        }
+      }
+    },
+    {
+      "path": "agentos/groom_evidence.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements _text, _stamps, latest_stamp, candidates, _retry_soon, _created_epoch, assess, verify_citations, record, retirement_reason, run_assessments, schedule, queued_heads, git_head, retire_by_evidence, sweep. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-b-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/groom_evidence.py",
+          "symbol": "_text; _stamps; latest_stamp; candidates; _retry_soon; _created_epoch; assess; verify_citations; record; retirement_reason; run_assessments; schedule; queued_heads; git_head; retire_by_evidence; sweep",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-b-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "b355759e5aab6ed4b2439e2d879b233beab6268d8a2cb7bfa1fecb0f8b8a0df0",
+        "meaning_sha256": "ed3dc5e3a1a5e568e58b33cdb0083e92eb9710dbe76b1e6bc589a3c3abf19059",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/006-larger-modules-b-review.md": "4f5d0847fb3301446ffc57ee7d1ff255fcb8af481b4c036de9806b4ee9376ed7"
+        }
+      }
+    },
+    {
+      "path": "agentos/heap_report.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements rss_bytes, arm_gc_posture, reset_gc_posture_for_tests, apply_gc_posture, known_cache_sizes, HeapMonitor. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/004-medium-modules-a-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/heap_report.py",
+          "symbol": "rss_bytes; arm_gc_posture; reset_gc_posture_for_tests; apply_gc_posture; known_cache_sizes; HeapMonitor",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/004-medium-modules-a-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "774be32330d689ac3d38e58838eb07f059d4aab6b4dafef3fa531ace93c26bc9",
+        "meaning_sha256": "4815c7c2010e2e2a8a2362508b938ac99297cb797f855317c06ab03f323ad7eb",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/004-medium-modules-a-review.md": "8944665fbe6de8fa6f165263e394e425d0c0ad4a15e39bb86b0b1de3b69e9127"
+        }
+      }
+    },
+    {
+      "path": "agentos/live_proof.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements validate_live_probe, _NoRedirect, fetch, observe, _latest, criterion_result, _linked_ids, _retirement_approval, _retirement_targets, _retirement_declaration, _valid_retirement, _retirement_for, _apply_retirements, _includes_merge, _changed_event, _notify_regression, _merged_rows, check_registered. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-b-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/live_proof.py",
+          "symbol": "validate_live_probe; _NoRedirect; fetch; observe; _latest; criterion_result; _linked_ids; _retirement_approval; _retirement_targets; _retirement_declaration; _valid_retirement; _retirement_for; _apply_retirements; _includes_merge; _changed_event; _notify_regression; _merged_rows; check_registered; check_state; preflight; merge_time; summarize",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-b-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "bf2430acdfe556d69b4cc65b57d755ea782a4b7c0cc784244837345a77c6bef2",
+        "meaning_sha256": "81fbc8cb209497528cc63fdd8eec1cc8925b2338365c6171e381ec36bdd42888",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/006-larger-modules-b-review.md": "4f5d0847fb3301446ffc57ee7d1ff255fcb8af481b4c036de9806b4ee9376ed7"
+        }
+      }
+    },
+    {
+      "path": "agentos/planning_retry_transient.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements rolled_back, transient_code, _too_old, will_retry, _waiting, _association, _superseded, retry_transient, retry_transient_tick. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/004-medium-modules-b-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/planning_retry_transient.py",
+          "symbol": "rolled_back; transient_code; _too_old; will_retry; _waiting; _association; _superseded; retry_transient; retry_transient_tick",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/004-medium-modules-b-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "ad1011c8113248d9fe8bc551c8e3af704a07b17eba3e0e53f73d52ee40969de8",
+        "meaning_sha256": "5ec44536d24f6d8df27da85a035e794bdc911d8a381363713a3c9f7aa180b72a",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/004-medium-modules-b-review.md": "f2c28bf96ea341d9589e71518da212852e0c5cab1e6ff9384c874127e727ebad"
+        }
+      }
+    },
+    {
+      "path": "agentos/runner/worker_contract.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements _parse, _agentos, _imports_agentos, worker_programs, module_path, requirements, defined_names, build_inputs, program_needs, _local, _root_needs, pinned_images, image_commit, provides_postgres, worker_findings, drift, reverse_findings. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-a-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/worker_contract.py",
+          "symbol": "_parse; _agentos; _imports_agentos; worker_programs; module_path; requirements; defined_names; build_inputs; program_needs; _local; _root_needs; pinned_images; image_commit; provides_postgres; worker_findings; drift; reverse_findings",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-a-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "392ff83e266265cc8844f916fc5ac4d95f55366ee5f21d0d4fc7717d77157342",
+        "meaning_sha256": "9a7e22358057297a5cf85e62952ccb739acff61ce9f60b72a3b48ebceaea8884",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/006-larger-modules-a-review.md": "f8bfb3a277415024fd5f0620f9d09a243074623a5d9f0525fc77cbc51e47266a"
+        }
+      }
+    },
+    {
+      "path": "agentos/setup_readiness.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements _check, min_python, _run, _postgres_version, _postgres, _github_check, _engine_login, _engine_checks, checks, _state_dir_check, _port_free, summary, render, ProgressError, progress_path, _unusable, load_progress, save_progress. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-b-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/setup_readiness.py",
+          "symbol": "_check; min_python; _run; _postgres_version; _postgres; _github_check; _engine_login; _engine_checks; checks; _state_dir_check; _port_free; summary; render; ProgressError; progress_path; _unusable; load_progress; save_progress; _provider_probe; _next_step; resume; render_resume; _resume_cli; _git; _verify; demo; _report; add_cli; cli",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-b-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "924b383d37a9a29983245ef2a270cd4360f86e46e70b30e5573250e72cf6528b",
+        "meaning_sha256": "8d8cd4e9538720525bd29c95b4529ce5432432175f456715af2c57cc7f222847",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/006-larger-modules-b-review.md": "4f5d0847fb3301446ffc57ee7d1ff255fcb8af481b4c036de9806b4ee9376ed7"
+        }
+      }
+    },
+    {
+      "path": "agentos/stale_owner_cards.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements withdraw_unanswerable, withdraw_dead_brain_cards, _dead_brain_card_reason, _target_mission, _stale_approval_candidates, _stale_approval_reason, _stale_approval_withdraw. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/005-medium-modules-a-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/stale_owner_cards.py",
+          "symbol": "withdraw_unanswerable; withdraw_dead_brain_cards; _dead_brain_card_reason; _target_mission; _stale_approval_candidates; _stale_approval_reason; _stale_approval_withdraw",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/005-medium-modules-a-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "01dde77399421c141e0c256d8ea1202ce0b73a3ae48725a2e38f78dd48857155",
+        "meaning_sha256": "771fc9c29d0c052a307237cd3fcb2d6ce3b682143836538704a39f82b5d0a066",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/005-medium-modules-a-review.md": "7a736b07a96142e049d218f7367c9efcefdbc61181405a618612f30d25d9cf54"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/capacity_recovery.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements no_run_claims, release_no_run, reconcile_stopped. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/002-short-modules-b-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/capacity_recovery.py",
+          "symbol": "no_run_claims; release_no_run; reconcile_stopped",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/002-short-modules-b-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "31dd90b3271dd3ce3e16732f1caae0d79660c87195f9591bcdd82831dae6a40c",
+        "meaning_sha256": "c829d0af257f7c3daede990d421c6cb3aef4f07643199a13e9d07c3415febcbe",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/002-short-modules-b-review.md": "b242085b5a17aeafe66ff9aa1ce009b2dccfd2d5728a3f378b6eaf193819e02a"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/disposable_cluster.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements command, disposable_postgres. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/002-short-modules-b-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/disposable_cluster.py",
+          "symbol": "command; disposable_postgres",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/002-short-modules-b-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "ae46599ee1fc7e37624ffc6a3dc2e9301fd465fa3cac279c91ba8874fb2a169d",
+        "meaning_sha256": "2fdb3fec366271717e8eb374bddaf4fbbebef13601e345991c9b43cb185a7b9d",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/002-short-modules-b-review.md": "b242085b5a17aeafe66ff9aa1ce009b2dccfd2d5728a3f378b6eaf193819e02a"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/idea_claim_facts.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements ClaimFacts. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/005-medium-modules-a-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/idea_claim_facts.py",
+          "symbol": "ClaimFacts",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/005-medium-modules-a-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "40c20c15417b9af46b78c8740e9af66987d933e9f9affd296ba1233769953a41",
+        "meaning_sha256": "84d2f16c981505a96a40709b8ab5d32e70e213660ec412ca5faf9f7917694bc5",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/005-medium-modules-a-review.md": "7a736b07a96142e049d218f7367c9efcefdbc61181405a618612f30d25d9cf54"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/idea_queue_reads.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements FailureOrigins, _sqlite_failure_facts, actionable, actionable_nodes. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/005-medium-modules-a-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/idea_queue_reads.py",
+          "symbol": "FailureOrigins; _sqlite_failure_facts; actionable; actionable_nodes",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/005-medium-modules-a-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "7fc76824e96f162c73f32b3220242ae33145b6fc9be3e3a18df610e0d751ab2d",
+        "meaning_sha256": "1e2334724d6e94e7ad659b87009d956ddfdef170999688c7c0a54086f4fac549",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/005-medium-modules-a-review.md": "7a736b07a96142e049d218f7367c9efcefdbc61181405a618612f30d25d9cf54"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/job_service.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Dispatch scoped native jobs, including planning replies through the claim-settlement adapter, and close attempt-bound service resources after invocation.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/005-medium-modules-b-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/job_service.py",
+          "symbol": "submit_queued; _retry_native; retry_service_job; invoke; managed_source; prepare_managed; retry_allowed",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/005-medium-modules-b-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        },
+        {
+          "path": "agentos/storage/job_service.py",
+          "symbol": "Concurrent closure change",
+          "note": "Coordinator read the complete 0fcbfd6f..54ec7c2c delta and, where applicable, the 04c37851 producer-copy repair. This is source-purpose reconciliation, not live qualification."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "327367fcc1ae42210ebb2d9c8080c27006e50e8b03acf463477267c405db479c",
+        "meaning_sha256": "bed2f902b2ef16824cb526adb8f9b1b0cd23d24413edad005366d1bb4d77a931",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/005-medium-modules-b-review.md": "350602d9447ea718fe909c4238c8d980a6bbf5b0e30695e444f78e35af477103"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/landing_jobs.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements capture, _recorded, require_job, require_grant, require_authority, require_effect, attempt_origin, _attempt_from_job, _history, no_effect, completed, execute, for_claim, claim_released, claim_release_evidence, completed_mission, non_effect_admission, reconcile. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-a-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/landing_jobs.py",
+          "symbol": "capture; _recorded; require_job; require_grant; require_authority; require_effect; attempt_origin; _attempt_from_job; _history; no_effect; completed; execute; for_claim; claim_released; claim_release_evidence; completed_mission; non_effect_admission; reconcile",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-a-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "df773ca82a4bc1770011c643880dd2feb8f1a0b8607feb02de4f97b24b3b30a7",
+        "meaning_sha256": "6644dfaea68754c1328f05218574507b786e05c6094de39db0e4b7a5ed5488d5",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/006-larger-modules-a-review.md": "f8bfb3a277415024fd5f0620f9d09a243074623a5d9f0525fc77cbc51e47266a"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/launch_recovery.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements candidates, validate_attachment, bind, adopt, adopt_remote, release_abandoned, recover, reconcile, stranded, capacity_blocker, settle_for_dispatch, settle_stopped. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-b-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/launch_recovery.py",
+          "symbol": "candidates; validate_attachment; bind; adopt; adopt_remote; release_abandoned; recover; reconcile; stranded; capacity_blocker; settle_for_dispatch; settle_stopped",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-b-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "fe52283fbd0f386e44d0540ec805b59c57adbf7ab3e818cc72bbb82fab327fc0",
+        "meaning_sha256": "4d8630386f13a0028b1cc1a066aeeca1eb99d030ec392e1bc05d94db6ddfb576",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/006-larger-modules-b-review.md": "4f5d0847fb3301446ffc57ee7d1ff255fcb8af481b4c036de9806b4ee9376ed7"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/migration_manifest.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements fingerprint, pairs, read, catalog. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/005-medium-modules-b-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/migration_manifest.py",
+          "symbol": "fingerprint; pairs; read; catalog",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/005-medium-modules-b-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "e148a0b6a3b3961dd3272ccb7ee74b45231c65e39e6f29b06ec4f501efc7f77b",
+        "meaning_sha256": "57fb0e894b18f02efa10255bde8a1cef03a2e08a2a401509f3b9dee5b69877a9",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/005-medium-modules-b-review.md": "350602d9447ea718fe909c4238c8d980a6bbf5b0e30695e444f78e35af477103"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/mission_pages.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements materialize, _select, _ownership_position, _flat. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/003-short-modules-a-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/mission_pages.py",
+          "symbol": "materialize; _select; _ownership_position; _flat",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/003-short-modules-a-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "538093f8b100898f345545849a36255bed23ea02da3002f24b77dad385bcd6f9",
+        "meaning_sha256": "3dc3edc40c9216f387e90ae198ca232203769db19b8034ef66f9132ed6186e33",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/003-short-modules-a-review.md": "7796888a7d04f4d05ea77df4134edcbef4839c216a3735a085f8c53f3333a518"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/node_reads.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements publication_positions, links_precede_node, decision_candidates, latest_canaries, _latest_groups, latest_policy_changes, validate_selection, iter_select, select, _select_query, _legacy. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/005-medium-modules-b-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/node_reads.py",
+          "symbol": "publication_positions; links_precede_node; decision_candidates; latest_canaries; _latest_groups; latest_policy_changes; validate_selection; iter_select; select; _select_query; _legacy",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/005-medium-modules-b-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "decdb59adcacaeb6147da430a949019d05fd33ec3846edec0fcf2d03120f6805",
+        "meaning_sha256": "0f626ec870a1ac70a7aca64c7f1daf9371b0416e8b94a8fbaa4dda026d79799d",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/005-medium-modules-b-review.md": "350602d9447ea718fe909c4238c8d980a6bbf5b0e30695e444f78e35af477103"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/pipeline_restart.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements prior_claims, began_after_beat, require_candidate, require_settled, claim, finish, resume. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/005-medium-modules-b-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/pipeline_restart.py",
+          "symbol": "prior_claims; began_after_beat; require_candidate; require_settled; claim; finish; resume",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/005-medium-modules-b-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "bfb8109a973e1557bbb85df6175a031ce879bd0bbebcfa91c09876e044b6b295",
+        "meaning_sha256": "3b4a1904eb17688bfbd3795ac1db955892a0242ae0fffee6c96a1d9efc0b615d",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/005-medium-modules-b-review.md": "350602d9447ea718fe909c4238c8d980a6bbf5b0e30695e444f78e35af477103"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/project_graph.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements nodes_by_id, ProjectGraph. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-b-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/project_graph.py",
+          "symbol": "nodes_by_id; ProjectGraph",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-b-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "0d84c35f5c4ff91bc0c97323ce369c61cd4d57c002a10afe83ead12469045ff2",
+        "meaning_sha256": "eb09af5c79d214504049a058e34f79df83771dc9f65eccf5cdba57df5024b7be",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/006-larger-modules-b-review.md": "4f5d0847fb3301446ffc57ee7d1ff255fcb8af481b4c036de9806b4ee9376ed7"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/query_pages.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements quoted_end, comment_end, statement, observe, complete_rows. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/003-short-modules-b-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/query_pages.py",
+          "symbol": "quoted_end; comment_end; statement; observe; complete_rows",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/003-short-modules-b-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "d046a804f326f43b7f6eb44e0c8427682bad847b1e2a0f0d7c5d3dd7c4059b3b",
+        "meaning_sha256": "25ce8f65b3f4b31fb0c9de20ab8170070876172ea002f76cc2ebba29ea497f8c",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/003-short-modules-b-review.md": "ec31a4b293348a2c42d9bf31cd801fbd2a3ce21f8335a427635cc07d26210f79"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/read_budget.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements in_request, request_read, ReadBudgetExceeded, unavailable, remaining, read_budget. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/003-short-modules-b-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/read_budget.py",
+          "symbol": "in_request; request_read; ReadBudgetExceeded; unavailable; remaining; read_budget",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/003-short-modules-b-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "49cfda1ccce4690058ec5c89a7fb98304970ea2b116ac6c328fda35fc0c0fac0",
+        "meaning_sha256": "a19b426ea146c9184ea9a8c856615373dcc6205c674d8ded2c49917dd21c450a",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/003-short-modules-b-review.md": "ec31a4b293348a2c42d9bf31cd801fbd2a3ce21f8335a427635cc07d26210f79"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/remote_return.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements validate_outcome, _receipt_effort, execution_effort, _verified_receipt_effort, _artifacts, returned, record. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/005-medium-modules-b-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/remote_return.py",
+          "symbol": "validate_outcome; _receipt_effort; execution_effort; _verified_receipt_effort; _artifacts; returned; record",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/005-medium-modules-b-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "759f944c544ed377f54bc3f71a7c77e01635f3dd4f2270e022aa8268dce97820",
+        "meaning_sha256": "699b5357cd70474553aab4aefea2a22f88cfa2fc7e80959c933b5ad33c61e8ee",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/005-medium-modules-b-review.md": "350602d9447ea718fe909c4238c8d980a6bbf5b0e30695e444f78e35af477103"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/repository_reads.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements known. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/003-short-modules-b-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/repository_reads.py",
+          "symbol": "known",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/003-short-modules-b-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "d356752be8c65f8a469fc84b7cea335dde22bf497d122a5614c80eff9dc8418d",
+        "meaning_sha256": "32382e8189618d20a818c3fb090c6a2d82dbb5edbe7f9bd7990ce7916ae7b4fd",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/003-short-modules-b-review.md": "ec31a4b293348a2c42d9bf31cd801fbd2a3ce21f8335a427635cc07d26210f79"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/run_retry.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements binding, observe, eligibility_row, worktree_bound, placed_outcome, source_position, settle_evidence, record_claim, reapprove, finish, release_excluded, retry. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-a-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/run_retry.py",
+          "symbol": "binding; observe; eligibility_row; worktree_bound; placed_outcome; source_position; settle_evidence; record_claim; reapprove; finish; release_excluded; retry",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/006-larger-modules-a-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "2dc98f2c7351f8f84dc43a812f90d15aa4106c5995adf577de233d1ee6ea75ac",
+        "meaning_sha256": "dc09bfc0204d9676c76fc39acf8f9f7bb1771ccc40054bd7627de8e0be97b5c7",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/006-larger-modules-a-review.md": "f8bfb3a277415024fd5f0620f9d09a243074623a5d9f0525fc77cbc51e47266a"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/service_observations.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements _name, increment, counter, dispatch_failure_code, record_dispatch_failure, record_executor_ledger, retain_choices_audit. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/005-medium-modules-b-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/service_observations.py",
+          "symbol": "_name; increment; counter; dispatch_failure_code; record_dispatch_failure; record_executor_ledger; retain_choices_audit",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/005-medium-modules-b-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "7c52bc3e182146498dbac6f83a4f196a9b5fa7f61d65fe9eae5eeba1df1ccfbb",
+        "meaning_sha256": "3cf78616009ad720a0e73804dd56be13f0c6d8545f4e3999d432cef44d2c0fe4",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/005-medium-modules-b-review.md": "350602d9447ea718fe909c4238c8d980a6bbf5b0e30695e444f78e35af477103"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/worker_lease.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements WorkerLease. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/003-short-modules-b-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/worker_lease.py",
+          "symbol": "WorkerLease",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/003-short-modules-b-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "6d181d5a4d78974fc3e796944c7ca49f2798b48b89cfc5030481da407614d6bd",
+        "meaning_sha256": "998d11d0ea46cd3d3a29b86378e755080ff7fb82b4610e2f96b2a21c74537dba",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/003-short-modules-b-review.md": "ec31a4b293348a2c42d9bf31cd801fbd2a3ce21f8335a427635cc07d26210f79"
+        }
+      }
+    },
+    {
+      "path": "agentos/tool_interrupts.py",
+      "kind": "module",
+      "lifecycle": "retained implementation; runtime activation depends on its callers",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Implements InterruptError, _events, _put, _fold, state, hold, answer, execute, reconcile, compensate, cancel_run. The canonical purpose now states the inspected responsibility and explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "corpus/research/repo-audit-pilot/batches/005-medium-modules-b-review.md",
+          "note": "The original source review identifies the declaration mismatch and supporting code."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/tool_interrupts.py",
+          "symbol": "InterruptError; _events; _put; _fold; state; hold; answer; execute; reconcile; compensate; cancel_run",
+          "note": "Source responsibility was inspected in the cited original review; this reconciliation changes its canonical description without changing the implementation, except for the separately proven interrupt paging repair."
+        },
+        {
+          "path": "corpus/research/repo-audit-pilot/batches/005-medium-modules-b-review.md",
+          "symbol": "deferred declaration finding",
+          "note": "Original findings and read limits remain available rather than being erased by reconciliation."
+        }
+      ],
+      "limits": [
+        "Purpose reconciliation is not a new functional, security or live-operation certification. Existing proof references remain authoritative; source limitations are explicit in the purpose and original review."
+      ],
+      "review": {
+        "content_sha256": "189ae38d9b28628d0c74ed7dd0c146cc19ffbdb7fd2280579f63b8bba6abfaf1",
+        "meaning_sha256": "bee47103dc4748073a9dbb7cb3c28ee87ebd87bb4252219defddc131a3263186",
+        "evidence_sha256": {
+          "corpus/research/repo-audit-pilot/batches/005-medium-modules-b-review.md": "350602d9447ea718fe909c4238c8d980a6bbf5b0e30695e444f78e35af477103"
+        }
+      }
+    }
+  ]
+}

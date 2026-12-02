@@ -1,0 +1,157 @@
+{
+  "brief": "Progress: one operator place for projects, Builds, questions and live activity\n\nAdd Progress, one operator surface on the web at /progress and as a screen in the iPhone and iPad app. The operator sees the standing goal, the delivery status of every requirement of every open project, the Builds moving now, the health of the core, and a live plain-language activity log, newest first. The operator answers open questions in place: Decision cards and planning questions, with the same authority rules the server enforces today. Progress absorbs /status, becomes the operator's first screen in place of the cockpit's attention panels, and links to Build detail in Work, the Brain thread, Pulse and Trust instead of copying them.\n\nDesign, states, copy, authority table and limits: corpus/plans/2026-11-06-operator-status-surface.md. Owner request, Brian, 2026-11-06.\n\nConstraints: keep the current design system (indigo, sage, serif titles, light only; docs/design/DESIGN_SYSTEM.md). No renaming and no redesign of Work, Builds or Library; the global navigation stays Work, Builds, Library. Every read stays bounded as history grows (GitHub issue #1241): no request walks history. Long-poll, not SSE, for live updates, matching GET /api/agent/v1/events. No new spend, no new push types.",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Projects are listed through a bounded, paged read. GET /api/agent/v1/projects and its browser twin GET /api/v1/projects return at most limit (1 to 50, default 25) project summaries with an opaque cursor: project id, title, repository, open or closed, counts per requirement status from R2, open question count, active Build count and last change time. Open projects come first, then by last change, newest first. An invalid limit or cursor returns 400 project.limit_invalid. Both routes are documented in docs/AGENT_API.md. Acceptance: a test queues several projects and pages through them without gaps or repeats, checks the order, and checks that the number of database queries per page does not change when unrelated history grows tenfold."
+    },
+    {
+      "id": "R2",
+      "text": "GET /api/agent/v1/projects/{id} and a new browser twin GET /api/v1/projects/{id} give every requirement one server-owned status (done, landing_next, in_progress, needs_you, waiting, blocked, not_started, deferred or no_record), a one-line detail of at most 160 characters, and the id of the Build that covers it, if any. Each child also lists the Ideas it waits for and its latest three Builds with their product state. The existing counts (delivered, open, deferred, unknown) keep their meaning, and an unknown project keeps its current not-found error. The mapping is the status table in corpus/plans/2026-11-06-operator-status-surface.md. Acceptance: a table-driven test builds fixture children and Builds for every status and checks each mapping and detail line."
+    },
+    {
+      "id": "R3",
+      "text": "Project summaries stay current incrementally. A project's summary row changes when one of its child Ideas, a child's requirement ledger, a Build linked to a child, or an open question on such a Build changes, and no other project's row is recomputed. A backfill fills missing rows in bounded batches outside the serving process. A project list request reads summary rows only, never child Ideas. Acceptance: a test compares the incremental summaries with an independent full recomputation over fixtures that include a retried Build, a superseded child Idea, a failed Build, a merged Build, a deferred requirement and a closed project."
+    },
+    {
+      "id": "R4",
+      "text": "Open questions are one bounded list. GET /api/v1/questions and GET /api/agent/v1/questions return at most 50 items with a total and a truncated flag. The list merges open Decision cards and planning conversations waiting for an owner reply. Each item has id, kind (choice or text), tier (BLOCKED, NEEDS-YOU or FYI, from the notification contract in agentos/attention.py), title, why_now, what it blocks (Build, project and Idea references), options with labels and effects, the suggested option, the consequence if ignored, and created_at. Order is BLOCKED, then NEEDS-YOU, then FYI, oldest first within a tier. Acceptance: a fixture test with both kinds checks the fields, the order, the bound and the truncated flag, and that an answered or withdrawn card is absent."
+    },
+    {
+      "id": "R5",
+      "text": "Each question says whether the current viewer may answer it: can_answer, and when false a plain reason and where to answer instead. It applies the rules answer_decision enforces: owner-only Brain card kinds need the owner's browser or an owner-marked device; goal ratification needs the owner's browser; a viewer sees only questions of projects it can read. The Agent API answer route refuses a goal-ratification answer from a device with 403 decision.browser_only, instead of recording an answer the trust reader ignores. Acceptance: for each viewer (owner browser, owner-marked device, unmarked token, the Brain's browser identity) and each card kind, a test checks that can_answer is true exactly when the answer route accepts, and that a refused goal-ratification answer leaves the card open."
+    },
+    {
+      "id": "R6",
+      "text": "A Decision answer may carry an optional note. POST /api/v1/decisions/{id}/answer and POST /api/agent/v1/decisions/{id}/answer accept note, a string of at most 1000 characters. The note is stored on the Answer node, returned when the settled decision is read, and shown in the activity row for that answer. A longer note returns 400 decision.note_invalid and records nothing. Answers without a note behave exactly as today. The docs/AGENT_API.md route table names the new field. Acceptance: tests for a stored and returned note, the length refusal, and an unchanged answer without a note."
+    },
+    {
+      "id": "R7",
+      "text": "Agent OS keeps a plain-language activity log as a projection. A tailer in the worker, not in the serving process, reads new graph rows in ULID order in bounded batches and writes one row per fact: a Build entering one of its six product states; a question opened, answered (who, which device, which choice, the note) or withdrawn; a project queued, a requirement delivered or deferred, a project closed; a Brain plan, retry, correction, landing or cancel; a commit deployed or a release candidate failed; a watchdog finding tripped or cleared; the end-to-end check passed or failed. Each row has id (the source fact's ULID), at, kind, tone, text of at most 200 characters, actor and subject references. Facts with no rule are skipped. Acceptance: one fixture per fact kind checks the row text; a test checks that no row text contains a raw lifecycle label or Event kind; a test checks that a restart resumes from the stored position without duplicate rows."
+    },
+    {
+      "id": "R8",
+      "text": "The activity log is readable page by page and live. GET /api/v1/progress/activity and GET /api/agent/v1/progress/activity take before (a newest-first page) or since (rows after the cursor, oldest first), limit 1 to 50, and optional project_id or build_id filters. With since and no newer rows, the request waits up to 25 seconds and then returns an empty page with the same cursor. Waits share the existing long-poll cap of 32 concurrent waiters; at the cap the route answers at once with an empty page. Acceptance: tests page across concurrent appends without gaps or repeats, check that a wait returns at once when rows exist, check the cap behavior, and check that the query count per page does not change when history grows tenfold."
+    },
+    {
+      "id": "R9",
+      "text": "One bounded snapshot feeds Progress. GET /api/v1/progress and GET /api/agent/v1/progress return: the viewer (actor, owner or not, channel); the standing goal line; the Brain's now and next items from its dashboard; the requirement status tally across open projects; the first 10 questions with their total; the first 25 project summaries; up to 20 active and 10 recently settled Builds; the health summary from R11; the newest 30 activity rows with the feed cursor; the quiet flag from R10; and observed_at. Each resource carries value, observed_at, available, stale, error and bounds; a failed resource keeps its last good value and fails alone. The encoded response is at most 96 KiB. Acceptance: tests for each resource failing alone, for every bound, and for the size cap with oversized fixtures."
+    },
+    {
+      "id": "R10",
+      "text": "The snapshot carries a server-computed quiet flag with the last activity time, minutes since, open Build count and the 45-minute threshold. It is true only when at least one Build is Building or a project has open requirements, no open question blocks that work, and no activity row is newer than 45 minutes. Clients show it and never compute it. Acceptance: tests at 44 and 46 minutes, with and without open Builds, and with a blocking question."
+    },
+    {
+      "id": "R11",
+      "text": "The snapshot's health summary carries everything /status shows today: a verdict (healthy, degraded, down or unknown), each open watchdog finding in plain words, the deployed commit and its age, the failed release candidate if any, the worker heartbeat age, the last end-to-end check result with its time and reason, and the age of the watchdog's own status. It reads files only, like GET /api/v1/infra-status. A missing or older-than-5-minutes watchdog status reads as unknown, never healthy. Acceptance: fixture tests for each verdict, a missing status file, and a watchdog status older than 5 minutes."
+    },
+    {
+      "id": "R12",
+      "text": "The Progress reads stay bounded as history grows (GitHub issue #1241). On a disposable base dataset and on one ten times larger, the snapshot, project list, project detail, question list and activity reads issue the same number of queries and read the same number of rows at both sizes, and the proof records each read's latency at both sizes. Acceptance: a test builds both datasets and asserts equal query and row counts for each read."
+    },
+    {
+      "id": "R13",
+      "text": "The web Progress page exists at /progress. It is a self-contained page with its own HTML, CSS and JavaScript and does not load the cockpit's app.js or style.css. It uses the design-system tokens (indigo, sage, amber, red, Instrument Serif titles, Inter body, IBM Plex Mono for commit ids), light only. Its first screen shows, in order: title and goal line, the freshness line, warnings, the tally pills and bar, Needs you, Right now with the Builds that are Building, Projects, Builds, the health line and Recent activity. Above 1100 px wide, Recent activity is a sticky right-hand column. Acceptance: a browser test against a fixture server checks each section and its order, and screenshots at 1440x1024, 768x1024 and 390x844 show no horizontal scroll."
+    },
+    {
+      "id": "R14",
+      "text": "The Progress page stays live without a reload. It holds one activity long-poll while visible and none while hidden, reads the snapshot again at most once every 2 seconds after new rows and every 90 seconds as a safety net, and retries a failed wait after 1, 2, 4, 8, 16 and then every 30 seconds. New rows appear at the top without moving the reader's scroll position or focus. A screen reader is told only about new questions. Acceptance: a browser test with a fixture server appends rows and checks that they appear within 5 seconds and that the scroll position is kept, and checks that a hidden page sends no wait request."
+    },
+    {
+      "id": "R15",
+      "text": "The Progress page shows every state in words, with the copy in the design doc: loading, empty, partial (a list hit its bound), stale section, live updates stopped, quiet, offline with answers disabled, error with Retry, and no access for 401 or 403. No state uses color alone or invents numbers. Acceptance: a browser test drives each state from fixtures, checks its text, and checks that answer buttons are disabled while offline."
+    },
+    {
+      "id": "R16",
+      "text": "A person answers questions on the Progress page. A choice card shows its options with labels, effects and a Suggested mark, an optional note, and a Details disclosure that loads the risk packet. Tapping an option shows a confirm row naming the effect and that the answer cannot be changed; Send answer posts choice and note to the existing answer route. Ask for changes opens a text box and replies through the planning conversation. A text question shows a reply box whose draft survives a reload. A card the viewer may not answer shows its reason and no buttons. Each refusal code in the design doc shows its plain message. Every question opens alone at /progress#question-<id>. Acceptance: browser tests for success, cancel, ask for changes, a text reply, already answered, an owner-only refusal, the question address, and a network failure that keeps the selection."
+    },
+    {
+      "id": "R17",
+      "text": "Each project opens in its own view at /progress#project-<id>: the first line of the brief, the counts and bar, each group as a checklist in dependency order, each requirement with its id, text, status pill, detail line and a link to its Build in Work (/work#/builds/<id>), deferred reasons and waits-for lines, and the project's own activity. Acceptance: a browser test with a fixture project that covers every requirement status checks each row, pill and link."
+    },
+    {
+      "id": "R18",
+      "text": "Health has its own view at /progress#health with every open watchdog finding, the deployed commit and its age, the failed release candidate, the worker heartbeat and the last two end-to-end check results. GET /status redirects to /progress#health; GET /api/v1/infra-status is unchanged. Acceptance: a test checks the redirect, and a browser test checks the view with healthy, degraded and unknown fixtures."
+    },
+    {
+      "id": "R19",
+      "text": "The full activity log has its own view at /progress#activity with the filters All, Questions, Builds, Projects and System, and Show older paging by cursor. The page keeps at most 200 activity rows in the document. Acceptance: a browser test pages back through 250 fixture rows, applies each filter, and checks the 200-row cap."
+    },
+    {
+      "id": "R20",
+      "text": "Progress is reachable and watched. Settings, the cockpit header and the Pulse navigation link to /progress; the Progress footer links to the Brain thread, Pulse, Trust and the cockpit. The infra watchdog's front-door check covers /progress and every asset it references. The global Work, Builds and Library navigation is unchanged. Acceptance: tests check each link, and a watchdog test reports a finding when a /progress asset returns 404."
+    },
+    {
+      "id": "R21",
+      "text": "The iPhone and iPad app reads Progress through the Agent API twins: the snapshot, the project list and detail, the questions, and the activity long-poll, which runs only while a Progress screen is visible. Decoding ignores unknown fields. Acceptance: contract tests decode the same JSON fixtures the server tests use, and a store test checks that leaving the screen stops the long-poll."
+    },
+    {
+      "id": "R22",
+      "text": "The iPhone app has a Progress screen as the first row of the Operator sheet. It is a native list with a large title: goal, tally, Needs you, Right now, Projects, Builds, health, and the latest 10 activity rows with See all. It supports pull to refresh, 44 pt targets, Dynamic Type and VoiceOver labels, and uses the same status words and copy as the web page. A project row opens that project's checklist. Acceptance: a UI test on the iPhone simulator with a fixture server checks each section and opens a project; screenshots at the default and the largest text size."
+    },
+    {
+      "id": "R23",
+      "text": "The iPhone app answers questions the same way as the web: choose an option, confirm in a native dialog that names the effect, then send with an Idempotency-Key to the Agent API answer route, with an optional note; Ask for changes replies through the planning conversation; planning questions take a text reply. A card the device may not answer shows the reason, for example that goal ratification is answered in the owner's browser. Acceptance: UI tests for success, cancel, an owner-only refusal on an unmarked device, already answered, and a network failure."
+    },
+    {
+      "id": "R24",
+      "text": "On iPad in regular width, Progress is a split view: a sidebar with Overview, Projects, Questions, Activity and Health, and a detail column; in landscape the activity log shows in an inspector column. Pointer and keyboard work: arrow keys move through lists and Return opens the selection. Acceptance: a UI test on the iPad simulator in both orientations checks the columns and keyboard navigation, with a screenshot of each orientation."
+    },
+    {
+      "id": "R25",
+      "text": "In the app, a question with no Build opens in Progress. Opening agentos://decision/<id> for an open card with no Build target (for example a Brain card or a watchdog acknowledgement) shows that card in the Progress screen with its context, instead of a sheet over the Builds tab. A card with a Build keeps opening in Build detail. No push payload changes. Acceptance: app UI tests open both kinds of link and check where each lands."
+    },
+    {
+      "id": "R26",
+      "text": "An operator or the Brain raises an owner question as a Decision card through the agent API: a title, context, what it blocks, two to four options with at most one marked as the suggestion, and an optional note field. It appears in Progress under Needs you with its options; answering records the chosen option and the note, and the answer is readable through the API. Check: an API test raises a question, answers it with a note and reads the answer back, a refusal test covers a second answer and an unknown option, and a rendered test shows the suggestion mark."
+    },
+    {
+      "id": "R27",
+      "text": "Every time on Progress shows in the viewer's local time zone with the zone named, on web, iPhone and iPad; the API still sends UTC. Check: a web rendered test and an iOS fixture test, each with a non-UTC zone, show the same instant in local time."
+    }
+  ],
+  "groups": [
+    {
+      "title": "Project list and requirement status",
+      "requirements": ["R1", "R2", "R3"],
+      "depends_on": [],
+      "text": "Backend only. Extend agentos/project_plan.py and its routes. Add a project summary projection updated incrementally, a bounded project list with browser twins, and the server-owned requirement status with its detail line and Build reference. See the status table and performance limits in corpus/plans/2026-11-06-operator-status-surface.md. No screens."
+    },
+    {
+      "title": "One list of open questions",
+      "requirements": ["R4", "R5", "R6", "R26"],
+      "depends_on": [],
+      "text": "Backend only. Merge open Decision cards and planning questions into one bounded, ordered list with per-viewer can_answer, using the authority rules in answer_decision and agentos/brain_trust.py. Refuse a device answer to goal ratification. Add the optional answer note. See the authority and refusal tables in corpus/plans/2026-11-06-operator-status-surface.md. No screens. Owner questions (R26) are raised and answered here too, so a page like the 24 release decisions becomes ordinary Decision cards."
+    },
+    {
+      "title": "Plain-language activity feed",
+      "requirements": ["R7", "R8"],
+      "depends_on": [],
+      "text": "Backend only. A worker-side tailer writes plain-language activity rows from new graph rows and watchdog status changes; a paged and long-poll read serves them, sharing the existing long-poll cap. See The live feed in corpus/plans/2026-11-06-operator-status-surface.md. No screens."
+    },
+    {
+      "title": "Progress snapshot, quiet signal, health and read budget",
+      "requirements": ["R9", "R10", "R11", "R12"],
+      "depends_on": [0, 1, 2],
+      "text": "Backend only. One failure-isolated snapshot for the Progress page and the app, modeled on the cockpit snapshot contract, with the server-computed quiet flag and a health summary that carries what /status shows. Prove every Progress read stays bounded at ten times the history (issue #1241)."
+    },
+    {
+      "title": "Web Progress page",
+      "requirements": ["R13", "R14", "R15", "R16"],
+      "depends_on": [3],
+      "text": "The /progress page: first screen, live updates by long-poll, every state, and answering in place. Self-contained HTML, CSS and JavaScript under agentos/web/ in the current design system. Follow the information architecture, states, copy and answer flow in corpus/plans/2026-11-06-operator-status-surface.md."
+    },
+    {
+      "title": "Web project, health and activity views",
+      "requirements": ["R17", "R18", "R19", "R20"],
+      "depends_on": [4],
+      "text": "The views one tap deeper: project checklist, health (and the /status redirect), the full activity log, plus the links into Progress and the watchdog front-door check for /progress."
+    },
+    {
+      "title": "iPhone and iPad Progress",
+      "requirements": ["R21", "R22", "R23", "R24", "R25", "R27"],
+      "depends_on": [3, 4],
+      "text": "Native Progress in apps/ios: API client and store, the iPhone screen in the Operator sheet, answering with the same rules and copy as the web, the iPad split view, and opening Build-less questions in Progress. Meanings and copy match the web page exactly; see Web, iPhone and iPad parity in corpus/plans/2026-11-06-operator-status-surface.md. Times show in local time on every surface (R27); the web page adopts the same formatter."
+    }
+  ]
+}

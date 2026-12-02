@@ -1,0 +1,56 @@
+# Compare-to-bool-literal simplification.
+# flag == True / is True → flag; flag == False / is False → not flag
+# Same for != and is not.
+#
+# Advisory only: slopcheck still flags this pattern, but tools/slopfix.py
+# does not auto-apply it. Rewriting a comparison to a bare name/`not name`
+# can change behavior when the left side is not already a bool (e.g. it
+# overloads __eq__ or isn't guaranteed to be a real bool), so this fix
+# stays here for manual review rather than automatic rewriting.
+id: compare-to-bool-literal
+language: python
+rule:
+  pattern: '$X == True'
+fix: '$X'
+---
+id: compare-to-bool-literal
+language: python
+rule:
+  pattern: '$X == False'
+fix: 'not $X'
+---
+id: compare-to-bool-literal
+language: python
+rule:
+  pattern: '$X is True'
+fix: '$X'
+---
+id: compare-to-bool-literal
+language: python
+rule:
+  pattern: '$X is False'
+fix: 'not $X'
+---
+id: compare-to-bool-literal
+language: python
+rule:
+  pattern: '$X != True'
+fix: 'not $X'
+---
+id: compare-to-bool-literal
+language: python
+rule:
+  pattern: '$X != False'
+fix: '$X'
+---
+id: compare-to-bool-literal
+language: python
+rule:
+  pattern: '$X is not True'
+fix: 'not $X'
+---
+id: compare-to-bool-literal
+language: python
+rule:
+  pattern: '$X is not False'
+fix: '$X'

@@ -1,0 +1,1 @@
+{"id":"activity-shelf","kind":"component","name":"Activity Shelf","band":"mission","figma_node":"19:122","description":"Persistent wide-screen summary for ambient run status and recent meaningful change.","variants":["Collapsed","Expanded","Attention"],"surfaces":["web","macos"],"states":["running","recovery"],"related":["activity-event","view-wide-recovery"]}

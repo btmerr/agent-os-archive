@@ -1,0 +1,2968 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "47557bef4dc9b179f1c193c46e69eabf6e3a7a35",
+  "scope_note": "Canonical purposes and functional responsibility domains reconciled from individual source reviews in the 007 runtime/test series. Existing focused proof references remain unchanged. Exact read scope is recorded per file; these definitions do not certify runtime behavior.",
+  "records": [
+    {
+      "path": "agentos/__init__.py",
+      "kind": "module",
+      "lifecycle": "Package import metadata.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Package initializer; declares 1.0.0a0 without runtime initialization.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/__init__.py",
+          "symbol": "__version__",
+          "note": "full; source line ranges [[1, 3]]. Package initializer; declares 1.0.0a0 without runtime initialization."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests or live behavior were exercised.",
+        "Read scope: full; ranges [[1, 3]]. Unselected implementation bodies are not claimed reviewed."
+      ],
+      "review": {
+        "content_sha256": "9b2788cdd6d61afcc8cd6a0751503eb1c49ffb77df27abb70671e0401806cbdb",
+        "meaning_sha256": "4f68601077cafe582bcf565ba38899e0a8cbc17092ea2070e7ce6ab0a9649858",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/__main__.py",
+      "kind": "module",
+      "lifecycle": "Python module invocation entry point.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Module invocation entry point delegates immediately to cli.main.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/cli.py",
+          "note": "Imports and invokes cli.main."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/__main__.py",
+          "symbol": "main import; SystemExit",
+          "note": "full; source line ranges [[1, 3]]. Module invocation entry point delegates immediately to cli.main."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests or live behavior were exercised.",
+        "Read scope: full; ranges [[1, 3]]. Unselected implementation bodies are not claimed reviewed."
+      ],
+      "review": {
+        "content_sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+        "meaning_sha256": "141e4b9c78e87f1c3f8e3bf1bc8410bd40e1c44f5dbd1a8dd6b2757aae6648af",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/advisory_analytics.py",
+      "kind": "module",
+      "lifecycle": "Pure advisory mart-row analytics.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Aggregate supplied row evidence into observational cohorts; settled outcomes are labels rather than approval-time features.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/advisory_analytics.py",
+          "symbol": "approval_risk_cohorts; stage_eta; spec_shape_outcomes",
+          "note": "AST inventory and excerpts; source line ranges [[29, 70], [158, 220], [682, 729]]. Aggregate supplied row evidence into observational cohorts; settled outcomes are labels rather than approval-time features."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests or live behavior were exercised.",
+        "Read scope: AST inventory and excerpts; ranges [[29, 70], [158, 220], [682, 729]]. Unselected implementation bodies are not claimed reviewed."
+      ],
+      "review": {
+        "content_sha256": "b50e4a864c5af87b4854a32199eac4e8d2d45c7957d9ab47c14971cbbe5fa266",
+        "meaning_sha256": "94a7f9b656611a667946db2e94ba9b626f096ab3289e046c1b5280c842662164",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/apns.py",
+      "kind": "module",
+      "lifecycle": "Apple push notification delivery channel.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Build APNs alert/collapse identity and send via injected HTTP transport after checking current native registration.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/attention.py",
+          "note": "Builds semantic notification payloads and action capabilities through attention helpers."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/apns.py",
+          "symbol": "APNSChannel.deliver; deliver_notification; _send_device",
+          "note": "AST inventory and excerpts; source line ranges [[153, 230], [273, 297]]. Build APNs alert/collapse identity and send via injected HTTP transport after checking current native registration."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests or live behavior were exercised.",
+        "Read scope: AST inventory and excerpts; ranges [[153, 230], [273, 297]]. Unselected implementation bodies are not claimed reviewed."
+      ],
+      "review": {
+        "content_sha256": "0d8751c18ee45a85e3f4ca14e8b76a09f55859432200ed2e98b431531b7afc3c",
+        "meaning_sha256": "46a846ea38f057b3d64a2c7112d0317d39f3e119ac8b46be4563684c7b4d1ec3",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/architecture_half_life.py",
+      "kind": "module",
+      "lifecycle": "Isolated supplied-source architectural promise evaluator.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Inspect direct AST imports for the declared graph-to-view dependency promise; report source snapshot trends without runtime wiring.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/architecture_contract.py",
+          "note": "The architecture projection reads this module's PROMISE as advisory metadata."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/architecture_half_life.py",
+          "symbol": "evaluate_promise; promise_trend; architecture_half_life_report",
+          "note": "AST inventory and excerpts; source line ranges [[114, 185]]. Inspect direct AST imports for the declared graph-to-view dependency promise; report source snapshot trends without runtime wiring."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests or live behavior were exercised.",
+        "Read scope: AST inventory and excerpts; ranges [[114, 185]]. Unselected implementation bodies are not claimed reviewed."
+      ],
+      "review": {
+        "content_sha256": "e9b137db182b1f47fed1a9bc3117664e79c7ca102deefee42eecb2f4c287acaf",
+        "meaning_sha256": "e872c3e287698678ca64a5cd72b92902391dbe620389dd805d5d3e111fba5836",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/artifact_analytics.py",
+      "kind": "module",
+      "lifecycle": "Pure epoch-scoped artifact lineage analytics.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Build a lineage index from supplied nodes/edges and expose bounded descendant counts distinct from source-code dependency or operational impact.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/artifact_analytics.py",
+          "symbol": "artifact_lineage_closure; rank_idea_lineage",
+          "note": "AST inventory and excerpts; source line ranges [[197, 280]]. Build a lineage index from supplied nodes/edges and expose bounded descendant counts distinct from source-code dependency or operational impact."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests or live behavior were exercised.",
+        "Read scope: AST inventory and excerpts; ranges [[197, 280]]. Unselected implementation bodies are not claimed reviewed."
+      ],
+      "review": {
+        "content_sha256": "7783409e986976cab75aa1e031b28aa26fcb2a46a456cc899b43467be7020e11",
+        "meaning_sha256": "611d63bc3361b5fbb1a880e9b8d76af90f71695e81fe8025f887db27eaab486a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/attention.py",
+      "kind": "module",
+      "lifecycle": "Runtime attention orchestration.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Coordinate notification rendering, capability actions, scheduled pushes and digest flushes across native and SQLite stores.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/notification_decisions.py",
+          "note": "Native Decisions delegate to enqueue under existing notification policy."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/attention.py",
+          "symbol": "Notifier.notify; _notify_decision; flush_due_digests",
+          "note": "AST inventory and excerpts; source ranges [[1393, 1445], [1753, 1786]]. Coordinate notification rendering, capability actions, scheduled pushes and digest flushes across native and SQLite stores."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; tests and runtime behavior were not exercised.",
+        "Read scope: AST inventory and excerpts; ranges [[1393, 1445], [1753, 1786]]. Other bodies were indexed, not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "f8ec185e41cfb4fb172a6c6efcaabea734983c9a8c6fe34bb4c113196b078fc8",
+        "meaning_sha256": "b6dad651dac116e832c5b7b56886f717d8f22634674c62a29c59d25512c4510f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/backlog.py",
+      "kind": "module",
+      "lifecycle": "Explicit legacy backlog migration.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Preserve historical backlog content through an explicit one-shot append-and-document cutover.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/service.py",
+          "note": "import_backlog uses MissionService.queue_idea before atomically replacing the document."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/backlog.py",
+          "symbol": "parse_backlog; import_backlog",
+          "note": "full; source ranges [[1, 105]]. Preserve historical backlog content through an explicit one-shot append-and-document cutover."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; tests and runtime behavior were not exercised.",
+        "Read scope: full; ranges [[1, 105]]. Other bodies were indexed, not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "6a86632fa2feda1a61a1683e4b2e4135db982d971a1e80865bf6c7450b541401",
+        "meaning_sha256": "b032caa328f677dfab4fc6147639e3d725fea1dd7888c37a92618cd28b9c78b3",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/backup.py",
+      "kind": "module",
+      "lifecycle": "Backup creation, mirror and recovery drill orchestration.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Maintain recovery set publication and restore-drill evidence with an opt-in recurring scheduler and a native backup adapter.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/native_backup.py",
+          "note": "create_backup delegates native graphs to native_backup.create."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/backup.py",
+          "symbol": "create_backup; restore_verify; start_backup_scheduler",
+          "note": "AST inventory and excerpts; source ranges [[349, 390], [827, 868]]. Maintain recovery set publication and restore-drill evidence with an opt-in recurring scheduler and a native backup adapter."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; tests and runtime behavior were not exercised.",
+        "Read scope: AST inventory and excerpts; ranges [[349, 390], [827, 868]]. Other bodies were indexed, not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "be75bded101505e3ffd2191a09004d1ec3e1e2c96dca96b5b176ea43c69fe7a3",
+        "meaning_sha256": "d2d470b5e1e13327b21439e2149c47127ae3c6f47c2551aaf46111e29982d35c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/best_of_n.py",
+      "kind": "module",
+      "lifecycle": "Best-of-N decision helpers for caller-run cohorts.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Reject invalid base/scope candidates and select a deterministic scored winner with explicit degraded fallback.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/best_of_n.py",
+          "symbol": "inspect_candidate; select_winner",
+          "note": "AST inventory and excerpts; source ranges [[230, 259], [346, 383]]. Reject invalid base/scope candidates and select a deterministic scored winner with explicit degraded fallback."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; tests and runtime behavior were not exercised.",
+        "Read scope: AST inventory and excerpts; ranges [[230, 259], [346, 383]]. Other bodies were indexed, not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "5c97638ce1a7985075231da477b896675ea529882a42508c9e05acc8b4cc4225",
+        "meaning_sha256": "5fa6170ebd963300c6a958edb32e56d90c0cb38ff09e3ab7b0db189ad8d38836",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/blocker_severity.py",
+      "kind": "module",
+      "lifecycle": "Pure recovery blocker classification.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Apply keyword priority to recorded failure text; docs_only inputs currently do not affect the returned classification.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/blocker_severity.py",
+          "symbol": "classify_blocker_severity",
+          "note": "full; source ranges [[1, 66]]. Apply keyword priority to recorded failure text; docs_only inputs currently do not affect the returned classification."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; tests and runtime behavior were not exercised.",
+        "Read scope: full; ranges [[1, 66]]. Other bodies were indexed, not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "d1a656cdbcf3703ca114e03ada62195ffa0464f590e7f815efe9be6aa982c088",
+        "meaning_sha256": "ab080d1aa6b7a4f6c1fd7b781c8e3a0f6c7d65b47a02b978f3e9dd955c85cd9d",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/brain.py",
+      "kind": "module",
+      "lifecycle": "Resident Brain turn orchestration.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Run one authority-checked model/action step and persist whether actual progress or corrective feedback warrants continuation.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_tools.py",
+          "note": "run_progress_turn calls continuation_plan with observed progress and pending-owner state."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/brain.py",
+          "symbol": "OperatorBrain.step; OperatorBrain.run_progress_turn",
+          "note": "AST inventory and excerpts; source ranges [[4399, 4445], [4593, 4654]]. Run one authority-checked model/action step and persist whether actual progress or corrective feedback warrants continuation."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; tests and runtime behavior were not exercised.",
+        "Read scope: AST inventory and excerpts; ranges [[4399, 4445], [4593, 4654]]. Other bodies were indexed, not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "6a713b62b1c9fce5048dd9e5a4360bb960a372e33cae86423e37b27437374e2c",
+        "meaning_sha256": "45fd4e3a975c7256560f6119d48f5c847ab7d59af6ec41665c142559b3d2fce1",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/brain_autopilot.py",
+      "kind": "module",
+      "lifecycle": "Repository-scoped Goal and delegation controller.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Open or resume repository-scoped Autopilot intent and derive its cohort from the answered grant without silently expanding that grant.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_delegation.py",
+          "note": "Uses the exact grant answer owner and scope kind when selecting current Idea families."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/brain_autopilot.py",
+          "symbol": "owner_idea_heads; enable",
+          "note": "AST inventory and excerpts; source ranges [[144, 201], [909, 947]]. Open or resume repository-scoped Autopilot intent and derive its cohort from the answered grant without silently expanding that grant."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; tests and runtime behavior were not exercised.",
+        "Read scope: AST inventory and excerpts; ranges [[144, 201], [909, 947]]. Other bodies were indexed, not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "7c0077128b3101caa9f5cca462dd0853f5c0a3901e8b4956c2c2ed47ac8fb6bd",
+        "meaning_sha256": "9b9f80acf8b3acbfdea578aae0b4b2c775dd3f8a2edb7f167dab709f02e878e2",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/brain_canary.py",
+      "kind": "module",
+      "lifecycle": "Graph-evidence canary recorder and projector.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Measure a declared canary cohort without planning, approving, retrying or landing its work.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/brain_canary.py",
+          "symbol": "start_canary; _project_canary",
+          "note": "AST inventory and excerpts; source ranges [[183, 240], [898, 954]]. Measure a declared canary cohort without planning, approving, retrying or landing its work."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; tests and runtime behavior were not exercised.",
+        "Read scope: AST inventory and excerpts; ranges [[183, 240], [898, 954]]. Other bodies were indexed, not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "685168d85bf7143425f52b7f81bb0aed7638208367d23417ac4afd45e3fe3ba7",
+        "meaning_sha256": "f698f383146afa76142ee7f7a01295704775c8a8020ff1d015538d0e82306488",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/brain_continuity.py",
+      "kind": "module",
+      "lifecycle": "Brain continuity evidence helper.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Compare raw nodes, edges and Goal/branch/authorization bindings; provider session ids remain outside durable continuity.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain.py",
+          "note": "Reads the canonical thread projection and current Brain epoch."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/brain_continuity.py",
+          "symbol": "graph_snapshot; assert_snapshot_preserved",
+          "note": "full; source ranges [[1, 187]]. Compare raw nodes, edges and Goal/branch/authorization bindings; provider session ids remain outside durable continuity."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; tests and runtime behavior were not exercised.",
+        "Read scope: full; ranges [[1, 187]]. Other bodies were indexed, not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "78854248614963971f4ab0bc5180d01ab6d7b6a0358ac49b2c45266d56f89751",
+        "meaning_sha256": "953c7e2f86176b93082b7aedc66a5626314fe1e376e91ce5c8fa7bdb2446b3fe",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/brain_delegation.py",
+      "kind": "module",
+      "lifecycle": "Goal delegation authority and historical audit.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Rebuild grant authority from exact Goal, Decision, owner Answer, scope and live settings before action-specific bindings.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/approval_binding.py",
+          "note": "Checks the standing grant card at the recorded answer time with explicit policy handling."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/brain_delegation.py",
+          "symbol": "_require_grant; require_mission_approval",
+          "note": "AST inventory and excerpts; source ranges [[2256, 2326], [2430, 2477]]. Rebuild grant authority from exact Goal, Decision, owner Answer, scope and live settings before action-specific bindings."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or operational actions were executed.",
+        "Read scope: AST inventory and excerpts; ranges [[2256, 2326], [2430, 2477]]. The complete definition index was inspected; other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "1b862e33dbfff16229e35c96ff30886b040ed941d20745f3e834ff7e4e1e9a83",
+        "meaning_sha256": "1046b369b9b7b7842472ffe350044486c9dfdf8204e9f80b1355d59af808ed41",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/brain_driver.py",
+      "kind": "module",
+      "lifecycle": "Resident Brain scheduling thread.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Run mechanical progress before optional model judgment and suppress unchanged idle turns while preserving explicit wakeups.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain.py",
+          "note": "Invokes sense, progress_digest and run_progress_turn on the bound Brain."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/brain_driver.py",
+          "symbol": "BrainDriver.run; BrainDriver._tick",
+          "note": "AST inventory and excerpts; source ranges [[285, 358]]. Run mechanical progress before optional model judgment and suppress unchanged idle turns while preserving explicit wakeups."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or operational actions were executed.",
+        "Read scope: AST inventory and excerpts; ranges [[285, 358]]. The complete definition index was inspected; other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "b2c992b13d3b49731af6884d2857d7e4b3b65aea01873680767dd56b57250788",
+        "meaning_sha256": "b76ee1469a709b148520a26ba86913e2a8315e13e26c024758807b7bb937244b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/brain_eval.py",
+      "kind": "module",
+      "lifecycle": "Explicit Brain evaluation lane.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Compare observed action/authorization outcomes with case expectations while preserving provider, prompt and governance provenance.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain_eval_cases.json",
+          "note": "Loads the same versioned case corpus for deterministic and shadow results."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/brain_eval.py",
+          "symbol": "run_deterministic; run_shadow; record_run",
+          "note": "AST inventory and excerpts; source ranges [[606, 693]]. Compare observed action/authorization outcomes with case expectations while preserving provider, prompt and governance provenance."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or operational actions were executed.",
+        "Read scope: AST inventory and excerpts; ranges [[606, 693]]. The complete definition index was inspected; other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "c58471a1d3944f38cd1906425e9bfbbf8cafd193815c127c83aec17a68a74495",
+        "meaning_sha256": "156d346befc906f0f3562780e0be78655c5da00bd7afca8b5d594f55af943a4a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/brain_gate.py",
+      "kind": "module",
+      "lifecycle": "Read-only gate diagnosis and proposal construction.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Require complete exact-main verdict identity before proposing repair Work; incomplete evidence asks for reobservation.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/ids.py",
+          "note": "Uses content digests for gate/proposal evidence identities."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/brain_gate.py",
+          "symbol": "diagnose_gate; project_verdict; reproduction_plan",
+          "note": "AST inventory and excerpts; source ranges [[641, 691]]. Require complete exact-main verdict identity before proposing repair Work; incomplete evidence asks for reobservation."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or operational actions were executed.",
+        "Read scope: AST inventory and excerpts; ranges [[641, 691]]. The complete definition index was inspected; other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "65cf82e08fd61872acc7cfda14eb2c9eb07929d884a386e6f1c2226fc94901c0",
+        "meaning_sha256": "f29936601bc265ea9280c190aacdc3f9933f3ba2f83a5d651b62eed85910b288",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/brain_persona.py",
+      "kind": "module",
+      "lifecycle": "Brain prompt identity and context formatting.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Keep authority guidance in a stable preamble and replace oversized nested provenance with explicit omission metadata.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/brain_persona.py",
+          "symbol": "preamble; compact_provenance",
+          "note": "full; source ranges [[1, 123]]. Keep authority guidance in a stable preamble and replace oversized nested provenance with explicit omission metadata."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or operational actions were executed.",
+        "Read scope: full; ranges [[1, 123]]. The complete definition index was inspected; other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "8f48ccfc4da4a9489089ed4428172d9cd29fcf017c05b4977bb2cc39def81a52",
+        "meaning_sha256": "a1a94fcc20dc433f34267d62e067ce54d58f6aec5dc2107bb231f55eef83e2b9",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/brain_product.py",
+      "kind": "module",
+      "lifecycle": "Read-only Brain product projection.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Build Now/Next/Recent state from current Goal evidence without treating old Goal questions as current progress.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/brain.py",
+          "note": "Collects the bound Brain standing intent, active builds, queued instructions and open Decisions."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/brain_product.py",
+          "symbol": "brain_dashboard; brain_status",
+          "note": "AST inventory and excerpts; source ranges [[371, 447]]. Build Now/Next/Recent state from current Goal evidence without treating old Goal questions as current progress."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or operational actions were executed.",
+        "Read scope: AST inventory and excerpts; ranges [[371, 447]]. The complete definition index was inspected; other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "9c75b2085f2f0aa1362419501aa4dc3af7290145a111a208d3c734c175dc6a44",
+        "meaning_sha256": "1187fa38bbc7f7fe772f7a9b7bebeffa32d373a295420d8f704994a54178dd83",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/brain_recovery.py",
+      "kind": "module",
+      "lifecycle": "Brain recovery diagnosis and evidence recording.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Select one precedence-ordered recovery diagnosis and optionally append its evidence identity; retry authority remains in the service.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/service.py",
+          "note": "Reads show and recovery_hint as the eligibility authority."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/brain_recovery.py",
+          "symbol": "record_diagnosis_event; diagnose_mission",
+          "note": "AST inventory and excerpts; source ranges [[171, 190], [622, 672]]. Select one precedence-ordered recovery diagnosis and optionally append its evidence identity; retry authority remains in the service."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or operational actions were executed.",
+        "Read scope: AST inventory and excerpts; ranges [[171, 190], [622, 672]]. The complete definition index was inspected; other bodies were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "28bd373d16090e6021fb645e665c2b3c3b6e24ac13ee882bd5050c13e098e9af",
+        "meaning_sha256": "6b5d73ee274719eb617fc33edc520c1953fb33b92a0979290896a6f77602031f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/brain_transport_health.py",
+      "kind": "module",
+      "lifecycle": "Brain transport classification and health evidence.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Distinguish quota/auth/transport errors from proposal failures and append durable transport health outcomes.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/engine_quota.py",
+          "note": "Reuses classify_engine_quota and reset-time observations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/brain_transport_health.py",
+          "symbol": "classify_brain_turn_failure; record_transport_turn_outcome",
+          "note": "full; ranges [[1, 192]]. Distinguish quota/auth/transport errors from proposal failures and append durable transport health outcomes."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests or live actions were executed.",
+        "Read scope: full [[1, 192]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "db20303117b72ccc34a446746a0c452be04091a440a42846f4081d48260c722e",
+        "meaning_sha256": "ae77c416080514c941aea0e8b626c339595561fae4123667908613312a320675",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/brain_trust.py",
+      "kind": "module",
+      "lifecycle": "Graph-derived Brain trust and ratification policy.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Derive authorization mode from harness action classification, eligibility and recorded trust; unknown and restricted classes remain ask-first.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/approval_binding.py",
+          "note": "Binds action authorization and ratification cards to existing approval contracts."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/brain_trust.py",
+          "symbol": "classify_action; trust_snapshot; authorization_mode",
+          "note": "AST inventory and excerpts; ranges [[176, 228], [1271, 1332]]. Derive authorization mode from harness action classification, eligibility and recorded trust; unknown and restricted classes remain ask-first."
+        },
+        {
+          "path": "agentos/brain_trust.py",
+          "symbol": "Concurrent closure change",
+          "note": "Coordinator read the complete 0fcbfd6f..54ec7c2c delta and, where applicable, the 04c37851 producer-copy repair. This is source-purpose reconciliation, not live qualification."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[176, 228], [1271, 1332]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "0df9a0770c72e5a03f26bdf2398594a9b06238c11681ae9e3884bdf3ee3aff0d",
+        "meaning_sha256": "d78b844919f515b43039cfd1470ba95f29dadd5622c8d90746b71a386f4cd64f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/build_product.py",
+      "kind": "module",
+      "lifecycle": "Read-only Build product facade.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Produce bounded Build summaries and detailed proof/recovery reading order from canonical service records.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/build_delivery.py",
+          "note": "The list projection preserves remaining requested publication through project_summary."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/build_product.py",
+          "symbol": "project_build_summary; project_build_detail; BuildProduct.list",
+          "note": "AST inventory and excerpts; ranges [[239, 265], [1323, 1369], [1446, 1495]]. Produce bounded Build summaries and detailed proof/recovery reading order from canonical service records."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[239, 265], [1323, 1369], [1446, 1495]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "902b91eaf2396fba6eb7fde32ce6234b6bac524cc536237673bac65809cd9f4b",
+        "meaning_sha256": "cf9c801fe02f031e252a35244cdf237577f34d8a1470154d202ccbe536bfe99f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/bundles.py",
+      "kind": "module",
+      "lifecycle": "Read-only mission evidence bundle traversal.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Assemble Conversations, Ideas, Decisions/Answers, Runs, Events and relevant receipts through asserted links.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/graph.py",
+          "note": "Reads nodes and asserted neighborhoods through the graph interface."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/bundles.py",
+          "symbol": "collect_mission_bundle",
+          "note": "AST inventory and excerpts; ranges [[122, 178]]. Assemble Conversations, Ideas, Decisions/Answers, Runs, Events and relevant receipts through asserted links."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[122, 178]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "2ed637f8c169f82b721604e264541e944b92011c3a4faddb263b8f6bafe74233",
+        "meaning_sha256": "4927e5f7fda0cdd694b65318e7e9786299c0eafc08d5e3bcf641ff8f2f0bc692",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/calibration.py",
+      "kind": "module",
+      "lifecycle": "Explicit reviewer calibration harness and corpus adapter.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Keep strict production adjudication binding and replay provenance distinct from legacy synthetic case compatibility.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/ids.py",
+          "note": "Content digests identify corpus/configuration and detect conflicting adjudications."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/calibration.py",
+          "symbol": "replay_cases; harvest_calibration",
+          "note": "AST inventory and excerpts; ranges [[1041, 1104], [1274, 1315]]. Keep strict production adjudication binding and replay provenance distinct from legacy synthetic case compatibility."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[1041, 1104], [1274, 1315]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "1f9b731e86466662b0fb36146c4eb39035f1f62abf21adf2a615970274fbacb0",
+        "meaning_sha256": "ec1f625f1022227d1d11b84bc9a7022c650f9d93cbb4c2647d2a95d127f117e2",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/capability_manifest.py",
+      "kind": "module",
+      "lifecycle": "Pure execution capability compilation and adjudication.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Separate placement declarations from launch observations when deciding required mechanical capability coverage.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/execution_contract.py",
+          "note": "Consumes the existing authority envelope dimensions and canonical serialization."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/capability_manifest.py",
+          "symbol": "compile_capability_manifest; evaluate_launch",
+          "note": "AST inventory and excerpts; ranges [[288, 403]]. Separate placement declarations from launch observations when deciding required mechanical capability coverage."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or runtime services were invoked.",
+        "Read scope: AST inventory and excerpts [[288, 403]]. Unselected implementation bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "7f2f13e89ec917ef6b4b02a42d6af469bf65748154f167ee00ee8f7a241ad05f",
+        "meaning_sha256": "7ad3bc9dd4e0bf99278857f95513c93e7b259d680bcec8f3a106c00f2e6f8523",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/choices_auditor.py",
+      "kind": "module",
+      "lifecycle": "Explicit non-binding executor-choice audit.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Exclude execution/binding-review engines, inspect the candidate diff and record exact candidate-bound advisory choice audits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/service_observations.py",
+          "note": "Native recording checks retain_choices_audit before a new audit turn."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/choices_auditor.py",
+          "symbol": "audit_choices; record_choices_audit",
+          "note": "AST inventory and excerpts; ranges [[130, 185], [263, 309]]. Exclude execution/binding-review engines, inspect the candidate diff and record exact candidate-bound advisory choice audits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or runtime services were invoked.",
+        "Read scope: AST inventory and excerpts [[130, 185], [263, 309]]. Unselected implementation bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "7d1b4f96ffd1887a866847b9157e266a4c9c0c39df36c280dd1f42600ff56888",
+        "meaning_sha256": "df38480fd122955ddfc267e2f987a33dd8d717a5acd6273d6a0b54a5375b1bdf",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/chunking.py",
+      "kind": "module",
+      "lifecycle": "Portable committed-candidate chunk serialization.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Bind lossless diff/metadata chunks to exact base/head/manifest identity without selecting a review transport.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/manifest.py",
+          "note": "Calls validate_manifest before reading committed candidate differences."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/chunking.py",
+          "symbol": "generate_chunks; validate_chunk_index",
+          "note": "AST inventory and excerpts; ranges [[130, 170], [205, 240]]. Bind lossless diff/metadata chunks to exact base/head/manifest identity without selecting a review transport."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or runtime services were invoked.",
+        "Read scope: AST inventory and excerpts [[130, 170], [205, 240]]. Unselected implementation bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "8590bd4e3b57cfbf7038c50f24f9a56f6918ff34854d32400008412295ca4763",
+        "meaning_sha256": "0d66b57c0a4c2c4081e9c1f1d36ffaea3e4e099e4f0cae3208ee9684d13f0fc8",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/claims.py",
+      "kind": "module",
+      "lifecycle": "Canonical product claim vocabulary and projection.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Keep declared containment vocabulary and observed/stale integrity distinct in product claims.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/claude.py",
+          "note": "Adapter classes supply declared containment fields; engines are resolved by fixed namespace."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/claims.py",
+          "symbol": "LEXICON; engine_claim; evidence_claim; card_integrity_claim; mission_evidence_claim",
+          "note": "full; ranges [[1, 142]]. Keep declared containment vocabulary and observed/stale integrity distinct in product claims."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or runtime services were invoked.",
+        "Read scope: full [[1, 142]]. Unselected implementation bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "baea45fa7e0301e37be1c3198aacbc149df42179f89d0083d63b2b4399aca6d5",
+        "meaning_sha256": "759e186156721237bff5348ae34360d97306d8f087d4bc1b8776859307fff159",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/cli.py",
+      "kind": "module",
+      "lifecycle": "Agent OS command-line entry point.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Register typed subcommands and route parsed inputs to the existing service or explicit administration/tool interfaces.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/service.py",
+          "note": "Planning, approval, launch, recovery and cancellation commands call MissionService."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/cli.py",
+          "symbol": "main; _main",
+          "note": "AST inventory and excerpts; ranges [[174, 220], [950, 1003]]. Register typed subcommands and route parsed inputs to the existing service or explicit administration/tool interfaces."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or runtime services were invoked.",
+        "Read scope: AST inventory and excerpts [[174, 220], [950, 1003]]. Unselected implementation bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "4716e0a2a52271dff3c3ca5e5723e314733ff91ce62d75b4c81a829b323d8e4c",
+        "meaning_sha256": "77f956c9e9a9d80d7d8032a4019a2b6cfa8fb4663a0464164f61cb458cc3edd3",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/connector_devices.py",
+      "kind": "module",
+      "lifecycle": "Connector registration and pairing facade.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Coordinate customer-owned connector-device lifecycle and delegate native graphs to the scoped PostgreSQL registry.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/connector_registry.py",
+          "note": "ConnectorDeviceRegistry.__new__ selects PostgresConnectorRegistry for native graphs."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/connector_devices.py",
+          "symbol": "answer_pairing; ConnectorDeviceRegistry",
+          "note": "AST inventory and excerpts; ranges [[437, 484], [636, 690]]. Coordinate customer-owned connector-device lifecycle and delegate native graphs to the scoped PostgreSQL registry."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or runtime services were invoked.",
+        "Read scope: AST inventory and excerpts [[437, 484], [636, 690]]. Unselected implementation bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "67cee90319c009b0066fb8a35a4806aa4e4acd7876b8005277dee5be5b824f58",
+        "meaning_sha256": "d3620a15b70fee9225fe46f45b1b2d8476e5e480af0396d8a378f42f6884ed11",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/context_bill.py",
+      "kind": "module",
+      "lifecycle": "Read-only model context accounting projection.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Aggregate only recorded usage and context sections; absent CLI-managed context remains unknown.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/context_assembly.py",
+          "note": "Uses projection to validate prompt section accounting before presentation."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/context_bill.py",
+          "symbol": "run_context_bill; mission_context_bill; context_bill",
+          "note": "AST inventory and excerpts; ranges [[94, 175]]. Aggregate only recorded usage and context sections; absent CLI-managed context remains unknown."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or runtime services were invoked.",
+        "Read scope: AST inventory and excerpts [[94, 175]]. Unselected implementation bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "e8185711315dbaedc7e1a3b5648845b9d5cd76c8ac24cfca8411cfde573fd6de",
+        "meaning_sha256": "b89f052039d6d856bb74089890b019d99d7c1237d46a88f798fd07bae445b65d",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/cooccurrence.py",
+      "kind": "module",
+      "lifecycle": "Derived artifact cooccurrence cache.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Share capped token/candidate scoring and delegate settlement and rebuild publication to native storage; the removed SQLite process cache is not a current dispatch path.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/cooccurrence.py",
+          "note": "Native settlement delegates to the scoped native cache adapter."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/cooccurrence.py",
+          "symbol": "settle_mission; _settle_locked",
+          "note": "AST inventory and excerpts; ranges [[163, 183], [208, 270]]. Use an inverted token index and both-endpoint degree caps before appending derived_from edges."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or runtime services were invoked.",
+        "Read scope: AST inventory and excerpts [[163, 183], [208, 270]]. Unselected implementation bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "0b1a6b926516a09a6c067bd1597e2850abb5bb0fea5757ba0c5fa034a500f0b1",
+        "meaning_sha256": "11c1c4fe061a86cb656c9cdeea9f2628729e29411fdf70e81ceac5f0b414de20",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/corpus.py",
+      "kind": "module",
+      "lifecycle": "Derived corpus retrieval and indexing.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Publish a content-bound retrieval index and construct policy-bounded packets with explicit skipped/degraded states.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/corpus_trigger_policy.py",
+          "note": "Retrieval decisions use the separate deterministic trigger policy."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/corpus.py",
+          "symbol": "build_index; _make_packet; make_packet",
+          "note": "AST inventory and excerpts; ranges [[665, 690], [1087, 1133]]. Publish a content-bound retrieval index and construct policy-bounded packets with explicit skipped/degraded states."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests, provider calls, probes or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[665, 690], [1087, 1133]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "29c2de1e72f544b578d97b1aff9f46ce1383a099538a58d87699002cff1e3c69",
+        "meaning_sha256": "01b41afef7f5c0be06772c02aeb56b372ddfe7d96c348d7d89164c98268355d6",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/corpus_trigger_policy.py",
+      "kind": "module",
+      "lifecycle": "Pure corpus retrieval trigger contract.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Normalize work categories and require materiality for trigger-eligible retrieval while preserving explicit skip reasons.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/corpus.py",
+          "note": "Consumed by the corpus packet builder; the trigger itself performs no retrieval."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/corpus_trigger_policy.py",
+          "symbol": "decide; RetrievalRecord",
+          "note": "AST inventory and excerpts; ranges [[156, 209]]. Normalize work categories and require materiality for trigger-eligible retrieval while preserving explicit skip reasons."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests, provider calls, probes or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[156, 209]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "f05bdce8a358cdcc3aaeea7312bb19997091b220bfbfc0456a6e2d7629bed8ac",
+        "meaning_sha256": "d0dee8a7e2eb1182410c3a2825ebf143f1b237f3c415d8d829aab12cb2f1b523",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/delegation_frontier.py",
+      "kind": "module",
+      "lifecycle": "Read-only routing economics analysis.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Build advisory route comparisons from mission bundles or supplied fixtures with sample thresholds and explicit directive divergences.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/bundles.py",
+          "note": "Collects mission bundles and receipts as evidence for observed routes."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/delegation_frontier.py",
+          "symbol": "compare_delegation_routes; analyze_cases",
+          "note": "AST inventory and excerpts; ranges [[68, 147]]. Build advisory route comparisons from mission bundles or supplied fixtures with sample thresholds and explicit directive divergences."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests, provider calls, probes or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[68, 147]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "0b4f257e9c05119167166f018f861c2d484b5aba509481b9bdbd4cc0fdb16935",
+        "meaning_sha256": "f6ca70faa538701be38cfc70aac860c843506ab0678b6199dc85851877447187",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/deploy_expectations.py",
+      "kind": "module",
+      "lifecycle": "Candidate deployment attestation subprocess.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Return the versioned readiness expectation JSON from candidate imports without weakening the driver-owned readiness floor.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/server.py",
+          "note": "Uses the same policy_identity function as readiness reporting."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/deploy_expectations.py",
+          "symbol": "expectations; main",
+          "note": "full; ranges [[1, 71]]. Return the versioned readiness expectation JSON from candidate imports without weakening the driver-owned readiness floor."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests, provider calls, probes or live actions were executed.",
+        "Read scope: full [[1, 71]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "2c7ec5534c387bbb843969d5d951239fbe781403a6d0249828fc50352f81a812",
+        "meaning_sha256": "4734df411e32dd274927dede5bb80c2c9e462229d03c110d1c879dd3f0e978f3",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/design_fabrication_gate.py",
+      "kind": "module",
+      "lifecycle": "Design artifact anti-fabrication lint.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Apply deterministic text checks and return stable graded findings without claiming semantic completeness.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/claims.py",
+          "note": "Uses the canonical claim lexicon as a required source for product wording checks."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/design_fabrication_gate.py",
+          "symbol": "check_claim_lexicon; score_artifact; score_path",
+          "note": "AST inventory and excerpts; ranges [[126, 162], [237, 264]]. Apply deterministic text checks and return stable graded findings without claiming semantic completeness."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests, provider calls, probes or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[126, 162], [237, 264]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "893a4f9b3464f1954a338c5ad23f2c489c734cf642eec05a56a4a330a1c63a82",
+        "meaning_sha256": "a6928c989a13e67366ab5efcf4310239a1946a12eb160144ba8f29f50c97ea29",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/deslop.py",
+      "kind": "module",
+      "lifecycle": "Opt-in housekeeping Idea emitter.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Generate measurement-only Idea text and cycle receipts; no model planning or code editing occurs here.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/service.py",
+          "note": "Loads the existing slopcheck analyzer through the service helper."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/deslop.py",
+          "symbol": "run_cycle",
+          "note": "AST inventory and excerpts; ranges [[189, 250]]. Generate measurement-only Idea text and cycle receipts; no model planning or code editing occurs here."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests, provider calls, probes or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[189, 250]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "fe2d9dfb0c8cd259cb0b1a5fb5d78e621e55f16ce94398dea305db565f50fbd3",
+        "meaning_sha256": "350c4205644e66b5cc91a1eadb8deaf9e759b6bd18eb4bbcb30352c819d0a55f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/doctor.py",
+      "kind": "module",
+      "lifecycle": "Read-only system diagnostic facade.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Separate cheap resident diagnostics from deeper filesystem/history checks and delegate native storage observations to its adapter.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/diagnostics.py",
+          "note": "Native diagnose and shallow calls route through scoped storage diagnostics."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/doctor.py",
+          "symbol": "shallow_diagnose; diagnose",
+          "note": "AST inventory and excerpts; ranges [[600, 642], [833, 875]]. Separate cheap resident diagnostics from deeper filesystem/history checks and delegate native storage observations to its adapter."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests, provider calls, probes or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[600, 642], [833, 875]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "a73869b8ba872b9393cd34016a2b1b933a005c9e1c0a66fc23f285d7df57edf4",
+        "meaning_sha256": "bb80bf9fbe9299ed41d83e7f4a7b82ba66c377c9e4c24303c9dde6133748bf8f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/engine_health.py",
+      "kind": "module",
+      "lifecycle": "Engine health probing, evidence cache and capability projection.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Record actual configured canary attempts and derive current engine capability from explicit local/remote health, quota and schema evidence.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/engine_quota.py",
+          "note": "Uses quota normalization rather than exposing provider error text."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/engine_health.py",
+          "symbol": "record_canary_event; run_canary_cycle; build_engine_capability_table",
+          "note": "AST inventory and excerpts; ranges [[1130, 1177], [1649, 1713], [2048, 2124]]. Record actual configured canary attempts and derive current engine capability from explicit local/remote health, quota and schema evidence."
+        }
+      ],
+      "limits": [
+        "Purpose review only; no tests, provider calls, probes or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[1130, 1177], [1649, 1713], [2048, 2124]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "6efc8ca16756df898a3748839550dd7a5a8c30da030572a6fd04c88d3391fb12",
+        "meaning_sha256": "824823ea4b517294b56d1854727b5f5e022d9e68e859d4e864f2d370ce032da2",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/engine_quota.py",
+      "kind": "module",
+      "lifecycle": "Pure capacity observation classifier.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Classify allowlisted capacity families and successful terminal availability with validated source/time/placement.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/engine_health.py",
+          "note": "Engine health consumers use typed quota observations for readiness and capability projections."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/engine_quota.py",
+          "symbol": "classify_engine_quota; build_engine_signal",
+          "note": "AST inventory and excerpts; ranges [[386, 450]]. Classify allowlisted capacity families and successful terminal availability with validated source/time/placement."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live state were invoked.",
+        "Read scope: AST inventory and excerpts [[386, 450]]. Other bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "a9706ea70dd2bfa547373b06bf0532d1315fee201972925dc0c8ff675d4d50c5",
+        "meaning_sha256": "ed7ab80312e1e89fb804b67bc353954c54d6938f2fb15701bdfb428ad7d115b0",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/errors.py",
+      "kind": "module",
+      "lifecycle": "Shared service error type.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Keep code and detail available to service coordinators and surface adapters.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/errors.py",
+          "symbol": "ServiceError",
+          "note": "full; ranges [[1, 10]]. Keep code and detail available to service coordinators and surface adapters."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live state were invoked.",
+        "Read scope: full [[1, 10]]. Other bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "d09135940daffb0e63923ca5af61517a9766b17349e700a74426566564caf5c2",
+        "meaning_sha256": "2e001ab66ad548ee95a0701df491ce613ff0e386f4c5a59ca441ca9cb62c9e34",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/event_anchors.py",
+      "kind": "module",
+      "lifecycle": "Event history anchoring helper.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Retain a payload-digest commitment and ULID range for each anchored batch with native project-scoped reads.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/graph.py",
+          "note": "Writes ordinary Receipt nodes and reads scoped Event payloads."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/event_anchors.py",
+          "symbol": "run_cycle; write_anchor; verify_anchor",
+          "note": "full; ranges [[1, 194]]. Retain a payload-digest commitment and ULID range for each anchored batch with native project-scoped reads."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live state were invoked.",
+        "Read scope: full [[1, 194]]. Other bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "72079000648467e9f832fe1ea6df3398184af91452f79c54ccb2f3556986f204",
+        "meaning_sha256": "1da54b58c35f9589a5385a2fe6677c6c2ddd4b37d8905f293e92c20b4aba5ab8",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/evidence.py",
+      "kind": "module",
+      "lifecycle": "Read-only mission evidence export.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Build a stable digest over recorded mission facts while retaining canonical state and observed outcome distinctions.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/bundles.py",
+          "note": "Uses collect_mission_bundle and canonical settlement/approval helpers."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/evidence.py",
+          "symbol": "evidence_pack",
+          "note": "AST inventory and excerpts; ranges [[53, 175]]. Build a stable digest over recorded mission facts while retaining canonical state and observed outcome distinctions."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live state were invoked.",
+        "Read scope: AST inventory and excerpts [[53, 175]]. Other bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "3d84296ad0cf32d1687184904cd38b20fba4692950948ab5e43b2c6a08a210cc",
+        "meaning_sha256": "f857a22494b29ad9ed52faaa05dc98c8d8bc65d05f9d5272e31aa72a43d3706c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/executor_protocol.py",
+      "kind": "module",
+      "lifecycle": "Harness-owned executor output framing.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Use observed changed/no-change state for harness completion markers while preserving or defaulting structured decision disclosures.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/executor_protocol.py",
+          "symbol": "canonical_executor_protocol",
+          "note": "AST inventory and excerpts; ranges [[168, 235]]. Use observed changed/no-change state for harness completion markers while preserving or defaulting structured decision disclosures."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live state were invoked.",
+        "Read scope: AST inventory and excerpts [[168, 235]]. Other bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "21ed38b4120059ab24a76c062443543f96408eaa275e3272b462b29506d9123d",
+        "meaning_sha256": "32ed1e72c5fd522b50899ae6901a6004100641d4fda2295a6a876747a0fafc55",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/factory_analytics.py",
+      "kind": "module",
+      "lifecycle": "Pure factory evidence analytics.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Aggregate observed transitions/receipts and recovery windows while keeping missing/incremental-cost evidence distinct.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/usage.py",
+          "note": "Uses shared timestamp/usage interpretation rather than querying production state."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/factory_analytics.py",
+          "symbol": "throughput_and_concurrency; notification_efficacy; recovery_burden",
+          "note": "AST inventory and excerpts; ranges [[53, 94], [277, 315], [763, 806]]. Aggregate observed transitions/receipts and recovery windows while keeping missing/incremental-cost evidence distinct."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live state were invoked.",
+        "Read scope: AST inventory and excerpts [[53, 94], [277, 315], [763, 806]]. Other bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "17c9198a70b978d3a683e640a5f6c9fa71fd07ca2f5f8d3a5e6a07e8e751ed1d",
+        "meaning_sha256": "c846a0895fdab6ffb5e7748bd2c662de62d1ab1ad6654756c89156f167ac7c5a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/failure_cause.py",
+      "kind": "module",
+      "lifecycle": "Verification failure and retry diagnosis helper.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Keep legacy failure vocabulary and choose environment-specific retry explanations without widening existing recovery authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/verification_readiness.py",
+          "note": "Rechecks whether previously missing command dependencies now resolve before preserving retry eligibility."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/failure_cause.py",
+          "symbol": "classify_verification_failure; diagnose_verification_retry",
+          "note": "AST inventory and excerpts; ranges [[77, 116], [265, 308]]. Keep legacy failure vocabulary and choose environment-specific retry explanations without widening existing recovery authority."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live state were invoked.",
+        "Read scope: AST inventory and excerpts [[77, 116], [265, 308]]. Other bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "0be86a74543665ca424e7f26cd0aa94164dbdc15639df1c172cd707d362efc24",
+        "meaning_sha256": "e1b73134054ced6be272ac50be009b15dbb54943b4297f40cd32a1c32a275cd3",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/failure_index.py",
+      "kind": "module",
+      "lifecycle": "Rebuildable failure-history search index.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Provide explicit history retrieval over derived episode data; the index never authorizes or gates work.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/advisory_analytics.py",
+          "note": "Reuses failure_episodes as the source episode definition."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/failure_index.py",
+          "symbol": "rebuild_index; similar_failures; graph_event_rows",
+          "note": "full; ranges [[1, 146]]. Provide explicit history retrieval over derived episode data; the index never authorizes or gates work."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live state were invoked.",
+        "Read scope: full [[1, 146]]. Other bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "8e53bcd7b87907e2ea005257e0d474b44bdf55817f31a5a43d20b7c831c0e9c4",
+        "meaning_sha256": "94fe22d8a77aa0bcb6bcd6c6ace86472929de2a382a170c9153f8feeacd1bb47",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/flight_recorder.py",
+      "kind": "module",
+      "lifecycle": "Derived prompt/artifact capture store.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Separate bulky trajectory text from graph authority and reuse one bounded background recorder per state root.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/flight_recorder.py",
+          "symbol": "FlightRecorder; capture_prompt",
+          "note": "full; ranges [[1, 196]]. Separate bulky trajectory text from graph authority and reuse one bounded background recorder per state root."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, provider calls or live actions were executed.",
+        "Read scope: full [[1, 196]]. Unselected bodies/registry entries were indexed or structurally parsed, not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "6266995e5ada91e5864564e98a9a520ef2b01e93fb36ce564086de898d6944e8",
+        "meaning_sha256": "0ea60e9c9e10654979929f2f85d5d346d679f0dfbea13bd2fc26c71c836aa754",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/git_inspection.py",
+      "kind": "module",
+      "lifecycle": "Shared Git inspection and managed checkout maintenance.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Reject failed/degraded Git observations and bind managed clone refreshes to registry-selected repository identity.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/repositories.py",
+          "note": "Pushed-commit handoff resolves the linked canonical checkout through RepositoryRegistry."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/git_inspection.py",
+          "symbol": "execute; check; capture; handoff_pushed_commit",
+          "note": "AST inventory and excerpts; ranges [[424, 453], [604, 678]]. Reject failed/degraded Git observations and bind managed clone refreshes to registry-selected repository identity."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, provider calls or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[424, 453], [604, 678]]. Unselected bodies/registry entries were indexed or structurally parsed, not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "fe75d3df120bd0d2c23e60621638b8cb74679961f0401186edc04d7d57e43abb",
+        "meaning_sha256": "155df875e0807964696ac15287e28b0012f3a63af8207a6d95b44ca58102e093",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/github_app.py",
+      "kind": "module",
+      "lifecycle": "GitHub App credential and ingress adapter.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Exchange and cache narrowly requested installation tokens, verify HMAC signatures and deduplicate normalized webhook evidence.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/github_runtime.py",
+          "note": "Native webhook acceptance delegates to the project-scoped delivery/binding ledger."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/github_app.py",
+          "symbol": "GitHubAppClient.token_for_repository; verify_webhook_signature; GitHubWebhookReceiver.accept",
+          "note": "AST inventory and excerpts; ranges [[137, 181], [209, 229], [268, 313]]. Exchange and cache narrowly requested installation tokens, verify HMAC signatures and deduplicate normalized webhook evidence."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, provider calls or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[137, 181], [209, 229], [268, 313]]. Unselected bodies/registry entries were indexed or structurally parsed, not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "bdefc6ed9b4b2d131207a18c5b17b87b91f29e28a20a8c62a29f6feb52b056b8",
+        "meaning_sha256": "574ef58f0160a55f1da08e562bf19205aa10e30753cef1b39462e071e0113b48",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/graph.py",
+      "kind": "module",
+      "lifecycle": "Legacy authoritative artifact graph and transaction interface.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Serialize SQLite append transactions and expose immutable node/edge contracts for lifecycle and evidence consumers.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/ids.py",
+          "note": "Uses content_digest, ulid and utc_now for immutable graph identities and payload commitments."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/graph.py",
+          "symbol": "Graph.transaction; Graph.put_node; Graph.put_edge",
+          "note": "AST inventory and excerpts; ranges [[455, 520], [1213, 1238]]. Serialize SQLite append transactions and expose immutable node/edge contracts for lifecycle and evidence consumers."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, provider calls or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[455, 520], [1213, 1238]]. Unselected bodies/registry entries were indexed or structurally parsed, not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "e5256bb64c12aad4aa44d47526d6416d925805400aad8b04557af639e769a54f",
+        "meaning_sha256": "05404acc990f682e2e8cbf69d615b8c7dc94db44709a46773547c50d9d979441",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/graph_film.py",
+      "kind": "module",
+      "lifecycle": "Offline graph activity visualization projection.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Bound visible nodes by mart freshness and derive aggregate-only public buckets without source identifiers/text.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/graph_film.py",
+          "symbol": "build_graph_film; build_public_graph_film",
+          "note": "AST inventory and excerpts; ranges [[285, 329], [405, 481]]. Bound visible nodes by mart freshness and derive aggregate-only public buckets without source identifiers/text."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, provider calls or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[285, 329], [405, 481]]. Unselected bodies/registry entries were indexed or structurally parsed, not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "56a40d09e0eb643532829aa7a202d80841c4284b02d8a1dd4cf780e9e1f73449",
+        "meaning_sha256": "6c2f895b82010f63e706a891c9db77a850867abe15a7d546aacd3c04da7f87cf",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/graph_projection.py",
+      "kind": "module",
+      "lifecycle": "Derived compact graph read store.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Validate snapshot integrity before materializing compact summaries and report measured source/projection sizes.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/graph.py",
+          "note": "Opens the source through Graph.open_readonly and verifies its integrity before projection."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/graph_projection.py",
+          "symbol": "build_projection",
+          "note": "AST inventory and excerpts; ranges [[336, 391], [499, 535]]. Validate snapshot integrity before materializing compact summaries and report measured source/projection sizes."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, provider calls or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[336, 391], [499, 535]]. Unselected bodies/registry entries were indexed or structurally parsed, not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "5efeda7632d8a65def6b2ea82a14c52ed88207ca915346381b35e65dec1a5f3f",
+        "meaning_sha256": "694bc7646b492777e26ff79af43c238c6f9818787d635be6005259f925b17d50",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/idea_claims.py",
+      "kind": "module",
+      "lifecycle": "Shared read-only Idea eligibility predicates.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Treat unresolved/current planning as a claim and enumerate only queued heads free of existing planning or nonfinal mission work.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/transitions.py",
+          "note": "Uses canonical FINAL_STATES to decide whether proposed Missions still claim work."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/idea_claims.py",
+          "symbol": "conversation_heads; has_live_mission_claim; actionable_queued_ideas",
+          "note": "full; ranges [[1, 100]]. Treat unresolved/current planning as a claim and enumerate only queued heads free of existing planning or nonfinal mission work."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, provider calls or live actions were executed.",
+        "Read scope: full [[1, 100]]. Unselected bodies/registry entries were indexed or structurally parsed, not reviewed line by line."
+      ],
+      "review": {
+        "content_sha256": "6f02e47e5fee8ec5ae2d259c482851985cbd07bd5f947f32e0526bfcc8ff05e6",
+        "meaning_sha256": "738689e379fd02b3139b4b69610f01806b5071c6e80d68b832daee809bc28acd",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/idempotency.py",
+      "kind": "module",
+      "lifecycle": "Agent API SQLite replay store.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Bind route, payload digest and authenticated principal to a durable request reservation and completed response.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/idempotency.py",
+          "symbol": "RequestIdempotency.begin; RequestIdempotency.complete",
+          "note": "full; ranges [[1, 165]]. Bind route, payload digest and authenticated principal to a durable request reservation and completed response."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live state were invoked.",
+        "The complete source was read; runtime behavior was not exercised."
+      ],
+      "review": {
+        "content_sha256": "906ad2278e508a5d0a8f7c6a358239322b061628ff7db111ed0844dc5598017d",
+        "meaning_sha256": "96417c83b2c9ee4eea75a6a502f5727575a557079fec09807c59fd939452021d",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/ids.py",
+      "kind": "module",
+      "lifecycle": "Shared identifier and serialization primitives.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Generate ULIDs and stable content digests used to identify and bind stored facts.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/ids.py",
+          "symbol": "ulid; ulid_time_prefix; utc_now; canonical_json; content_digest",
+          "note": "full; ranges [[1, 55]]. Generate ULIDs and stable content digests used to identify and bind stored facts."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live state were invoked.",
+        "The complete source was read; runtime behavior was not exercised."
+      ],
+      "review": {
+        "content_sha256": "447f5e758b2b8ec5a34e85e7282f35d87f96e8af34f533da3b72f30a7e17398f",
+        "meaning_sha256": "e164ceeabf71078579007809591473195f5d0b9f65b6522bff8748b91bc396b8",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/impact.py",
+      "kind": "module",
+      "lifecycle": "Artifact impact projections and advisory Evidence recording.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Separate bounded read-side graph impact from explicit dossier recording that rejects inconsistent bindings and grants no authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/graph.py",
+          "note": "Traversal reads graph artifacts; record_impact_dossier appends an Evidence node only after binding checks."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/impact.py",
+          "symbol": "artifact_diff; artifact_impact; record_impact_dossier",
+          "note": "AST inventory and excerpts; ranges [[72, 105], [138, 177], [662, 701], [730, 778]]. Separate bounded read-side graph impact from explicit dossier recording that rejects inconsistent bindings and grants no authority."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live state were invoked.",
+        "Read scope: AST inventory and excerpts [[72, 105], [138, 177], [662, 701], [730, 778]]. Other bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "e731a736588ea37a55e9dad245c1605c7fed59d93a5a47f529740fcc081c6237",
+        "meaning_sha256": "567b6591b634604d210c743c3c6ae6bd301be06a1d6bf543be2cbc68219d9238",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/intent_trace.py",
+      "kind": "module",
+      "lifecycle": "Read-side Mission intent trace.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Expose missing or changed intent and bind criterion rows to recorded completion evidence without inventing absent lineage.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/outcome.py",
+          "note": "Falls back to completion_certificate when the supplied outcome receipt has no certificate."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/intent_trace.py",
+          "symbol": "project_intent_trace",
+          "note": "AST inventory and excerpts; ranges [[467, 523]]. Expose missing or changed intent and bind criterion rows to recorded completion evidence without inventing absent lineage."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live state were invoked.",
+        "Read scope: AST inventory and excerpts [[467, 523]]. Other bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "773b5f8c5c30da8ae04cc5ed91dc1e11eb7ee335c024e7cb2fa22b15845b7aa1",
+        "meaning_sha256": "60fddaf596ce65599a72f4ecd65c5ad1ed672a020fd12315214ef7674107a827",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/invariants.py",
+      "kind": "module",
+      "lifecycle": "Descriptive invariant registry and documentation source.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Check closed registry identity and resolvable source/code/test claims; runtime enforcement remains in each referenced component.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/mission.py",
+          "note": "Registry links approval digest binding to Mission validation and approval checks."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/invariants.py",
+          "symbol": "Invariant; INVARIANTS; verify_registry",
+          "note": "AST inventory and excerpts; ranges [[39, 74], [722, 742]]. Check closed registry identity and resolvable source/code/test claims; runtime enforcement remains in each referenced component."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live state were invoked.",
+        "Read scope: AST inventory and excerpts [[39, 74], [722, 742]]. Other bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "4068e536ae7abf1580bf36865994422a6bc825cd16856d0af97460d0724f00cf",
+        "meaning_sha256": "1db376a14564528d68479dc0d9bb4bc212cf2bdbb70e519aba1539ea264ba51c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/knowledge_analytics.py",
+      "kind": "module",
+      "lifecycle": "Read-only knowledge analytics projections.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Report measured prompt bytes and unknown coverage, selection cohorts without causal claims, and bounded merge Memory history.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/context_assembly.py",
+          "note": "Reads prompt manifest projections to count measured included bytes by phase and category."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/knowledge_analytics.py",
+          "symbol": "context_accounting; memory_selection_efficacy; ship_log",
+          "note": "AST inventory and excerpts; ranges [[18, 78], [139, 178], [291, 322]]. Report measured prompt bytes and unknown coverage, selection cohorts without causal claims, and bounded merge Memory history."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live state were invoked.",
+        "Read scope: AST inventory and excerpts [[18, 78], [139, 178], [291, 322]]. Other bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "2e6b5385d6692eef587db66ad56c30c5b6742598b14de149753b5caada8f1440",
+        "meaning_sha256": "89db80bee2c1b8c7c6f430ec2b2a7ab0239fc89d86e9bba596c06f92089e0bd1",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/landing.py",
+      "kind": "module",
+      "lifecycle": "Shared landing coordination primitive.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Treat flock ownership as authority while owner JSON remains best-effort narrative; release thread locks on failed process-lock acquisition.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/landing.py",
+          "symbol": "acquire; held; LandingMutex.acquire; LandingMutex.release",
+          "note": "AST inventory and excerpts; ranges [[116, 177], [279, 314]]. Treat flock ownership as authority while owner JSON remains best-effort narrative; release thread locks on failed process-lock acquisition."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live state were invoked.",
+        "Read scope: AST inventory and excerpts [[116, 177], [279, 314]]. Other bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "84101e2105d67a8c8d0f16d2cc098afa7bd4bbe6799d3af8d025ec400d80541d",
+        "meaning_sha256": "149718d47140b08359f828f76e88813de4e920e300f1f9d2ef9dc9c1c87800bf",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/library_product.py",
+      "kind": "module",
+      "lifecycle": "Product Library read facade.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Preserve recorded knowledge provenance and list distinct accepted visual projections under explicit limits.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/product_core.py",
+          "note": "Uses the shared product limit validator before reading bounded knowledge and visual lists."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/library_product.py",
+          "symbol": "project_knowledge; LibraryProduct.list_knowledge; LibraryProduct.list_visuals",
+          "note": "AST inventory and excerpts; ranges [[51, 76], [235, 284]]. Preserve recorded knowledge provenance and list distinct accepted visual projections under explicit limits."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests, providers or live state were invoked.",
+        "Read scope: AST inventory and excerpts [[51, 76], [235, 284]]. Other bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "0877db1aadcf54ae47f68c6eafeec0d49831fd58b645107d7d70360bd7b96b08",
+        "meaning_sha256": "c829f5ec7a6c934e6845da68e727a33d44ce6f7c1663a32ac2b86a4bf61ab6c3",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/mcp.py",
+      "kind": "module",
+      "lifecycle": "MCP transport adapter.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Keep authorization behind the Agent API while mapping arguments and compacting evidence-pack responses for planning.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/tool_result.py",
+          "note": "_compact_evidence_pack_text calls compact_evidence_pack for bounded planning-facing MCP results."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/mcp.py",
+          "symbol": "_request_for; call_tool",
+          "note": "AST inventory and excerpts; ranges [[602, 692]]. Keep authorization behind the Agent API while mapping arguments and compacting evidence-pack responses for planning. Also read imports at lines 20\u201360 and _compact_evidence_pack_text at 695\u2013705."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[602, 692]]; unselected bodies were indexed, not read line by line. Additional source read: 20\u201360 and 695\u2013705."
+      ],
+      "review": {
+        "content_sha256": "e63d98d5133a32c44f302900d614f36e4051384f9f9a90b5e9dc7b617192ee22",
+        "meaning_sha256": "e6d97d6aaaec8409d45c48e0e39785af3107ea624a017bcfdbde1e276107c894",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/memory.py",
+      "kind": "module",
+      "lifecycle": "Read-only planning prior-art retrieval.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Rank current Mission heads and discounted co-occurrence candidates into compact evidence snapshots.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/graph.py",
+          "note": "Reads Mission heads and derived edges but writes no records."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/memory.py",
+          "symbol": "_prior_art",
+          "note": "AST inventory and excerpts; ranges [[106, 161]]. Rank current Mission heads and discounted co-occurrence candidates into compact evidence snapshots."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[106, 161]]; unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "221fc66378239ff51ca10c6ea321a405fc412601ac0f249cf6503be199889480",
+        "meaning_sha256": "c5c1225b1c6a87b3e8f6ce2f9f3fb33478c9f07ac4b1a8c13e6bbcbcc9feb2af",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/memory_firewall.py",
+      "kind": "module",
+      "lifecycle": "Pure prompt-memory inclusion screen.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Reject cross-repository, superseded or untrusted-creator memories in a fixed deterministic order.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/graph.py",
+          "note": "Checks incoming supersedes relationships before admitting durable statements."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/memory_firewall.py",
+          "symbol": "screen_memory; screen_memories",
+          "note": "full; ranges [[1, 68]]. Reject cross-repository, superseded or untrusted-creator memories in a fixed deterministic order."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: full [[1, 68]]; unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "740d645428b8b5d9bf7828203402e38ebb94e73ddc560da4aa71d480e4bc4101",
+        "meaning_sha256": "4f5c93d210cc056d6f8d3dcde9bc6c0514ace93c99112fc6c196538a2c4a5dc6",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/mission.py",
+      "kind": "module",
+      "lifecycle": "Canonical Mission schema and approval binding.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Keep one validation and digest boundary for authority, including absent-only obligation compilation before immutable Mission creation.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/ids.py",
+          "note": "Uses stable content_digest for obligation contracts and complete Mission identity."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/mission.py",
+          "symbol": "compile_mission_obligations; validate_mission_payload; mission_digest; check_approval",
+          "note": "AST inventory and excerpts; ranges [[889, 901], [1043, 1090], [1330, 1344]]. Keep one validation and digest boundary for authority, including absent-only obligation compilation before immutable Mission creation."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[889, 901], [1043, 1090], [1330, 1344]]; unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "06ab4f625f44a1253473b34680940485629b9e345bb5f97872fd33892fe5510b",
+        "meaning_sha256": "29a8eddb10436500bda829f9c6216bf5d245f13c5d754c45666111a957de30b5",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/mission_contract.py",
+      "kind": "module",
+      "lifecycle": "Typed Mission read boundary.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Delegate payload validation to mission while returning tagged rejections or frozen contracts without leaking adapter fields into bound payloads.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/mission.py",
+          "note": "Calls the existing validate_mission_payload surface rather than creating a second validator."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/mission_contract.py",
+          "symbol": "parse_mission_payload; serialize_mission_payload",
+          "note": "AST inventory and excerpts; ranges [[383, 420]]. Delegate payload validation to mission while returning tagged rejections or frozen contracts without leaking adapter fields into bound payloads."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[383, 420]]; unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "7434c9a8eb0af45c078bc983baa58a679a135e53199223022486cab6a5758b2a",
+        "meaning_sha256": "2fe6ebfc967bc635a416a6e69611559bf934a8077db58dfa1590a375b9f0ad3f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/mission_pages.py",
+      "kind": "module",
+      "lifecycle": "Service Mission pagination mixin.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Keep stable page ordering and separate compact summary reads from exact execution verification; cache legacy graph pages only across unchanged mutation tokens.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/project_graph.py",
+          "note": "Uses the native ProjectGraph page path instead of workspace-wide mutation-token caching."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/mission_pages.py",
+          "symbol": "MissionSummaryPages.mission_summary_page; MissionSummaryPages.mission_execution_page",
+          "note": "AST inventory and excerpts; ranges [[525, 582]]. Keep stable page ordering and separate compact summary reads from exact execution verification; cache legacy graph pages only across unchanged mutation tokens."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[525, 582]]; unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "040c8953437b5dbf97c5ee61c65fff31d3b3b56f141e7a4a60912e2a95cc1c92",
+        "meaning_sha256": "4a64e7adde22d9b2d8285c0cc5316e12b1a3a62a7517a168e1b577820ccdff64",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/move_proof.py",
+      "kind": "module",
+      "lifecycle": "Offline declared-move checker.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Compare declared moved symbols through normalized ASTs; this mechanical relocation verdict does not establish behavioral equivalence.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/move_proof.py",
+          "symbol": "verify_move",
+          "note": "AST inventory and excerpts; ranges [[59, 117]]. Compare declared moved symbols through normalized ASTs; this mechanical relocation verdict does not establish behavioral equivalence. Additional inspected range 112\u2013149 confirms rewritten AST equality comparison."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or runtime actions were executed.",
+        "Read scope: AST inventory and excerpts [[59, 117]]. Unselected function bodies were indexed, not read line by line. Also read lines 112\u2013149."
+      ],
+      "review": {
+        "content_sha256": "9f4411c1a93c6284c53036c62a76adf604358f4733a72250f1b77a305adea24f",
+        "meaning_sha256": "010ccdc17f73f8a27b77708b05a89dc47c3de5c7bedece97c12cd628174ddd22",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/oracle/__init__.py",
+      "kind": "module",
+      "lifecycle": "Python package marker.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Provide the empty package boundary for Oracle imports.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/oracle/planner.py",
+          "note": "Planner resides in this package; the initializer provides no exported behavior."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/oracle/__init__.py",
+          "symbol": "module (empty)",
+          "note": "full empty file; ranges []. Provide the empty package boundary for Oracle imports."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or runtime actions were executed.",
+        "Read scope: full empty file []. Unselected function bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "meaning_sha256": "57daeccfcc7cbae90da15f71cf04e4124faf67a2c60052f6e2c9176a6e38497e",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/oracle/jobs.py",
+      "kind": "module",
+      "lifecycle": "Durable Oracle planning job coordinator.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Keep queued and uncertain Oracle work durable, release interrupted planning claims transactionally and expose retry/dismiss state.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/graph.py",
+          "note": "Uses graph transactions and operational planning job tables for durable attempt state."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/oracle/jobs.py",
+          "symbol": "Jobs.reconcile; Jobs.submit",
+          "note": "AST inventory and excerpts; ranges [[351, 435]]. Keep queued and uncertain Oracle work durable, release interrupted planning claims transactionally and expose retry/dismiss state."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or runtime actions were executed.",
+        "Read scope: AST inventory and excerpts [[351, 435]]. Unselected function bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "0df988a2852f6706166eb7d0aee7902001d05352c9674c599ef598e9a10d915e",
+        "meaning_sha256": "c7d1d27d098d646b5bb38e3b03a8cb97cde25928a7bb5e62c9b5cb5cdf25c787",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/oracle/planner.py",
+      "kind": "module",
+      "lifecycle": "Oracle planning Conversation and proposal orchestration.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Observe repository identity outside the model, prepare bounded planning evidence, retain full requested scope and reconcile completed planning jobs before spending another turn.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/mission.py",
+          "note": "Canonical Mission and obligation validation remains separate from provider-authored proposals."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/oracle/planner.py",
+          "symbol": "Planner.start; Planner.reply; observe_repository",
+          "note": "AST inventory and excerpts; ranges [[2418, 2472], [2817, 2865], [4759, 4801]]. Observe repository identity outside the model, prepare bounded planning evidence, retain full requested scope and reconcile completed planning jobs before spending another turn."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or runtime actions were executed.",
+        "Read scope: AST inventory and excerpts [[2418, 2472], [2817, 2865], [4759, 4801]]. Unselected function bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "f3944ed6612d2bf93a44c550cd91232dddb020e2f2bd082343bd91491ebdba8c",
+        "meaning_sha256": "9569d50ef1d8811ec10612499ad7edbb8ed0e74a978d0ccaca41cb48ff226a60",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/oracle/transport.py",
+      "kind": "module",
+      "lifecycle": "Provider-neutral Oracle and review transport boundary.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Construct read-only provider invocations, select registered remote workers when needed and preserve grade-scorer request/response failures as typed evidence.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/oracle/remote_turn.py",
+          "note": "select_cli_transport wraps provider delegates with FlyOracleTransport for registered workers."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/oracle/transport.py",
+          "symbol": "CodexOracleTransport.run_turn; GradeScorer.score; select_cli_transport",
+          "note": "AST inventory and excerpts; ranges [[502, 548], [1479, 1502], [1600, 1624]]. Construct read-only provider invocations, select registered remote workers when needed and preserve grade-scorer request/response failures as typed evidence."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or runtime actions were executed.",
+        "Read scope: AST inventory and excerpts [[502, 548], [1479, 1502], [1600, 1624]]. Unselected function bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "2c61baede223063fe4356d0aea062872142a1f8bd7a3c50db45fc67c7147dcc1",
+        "meaning_sha256": "dff1455ec9f2c1981983480406b6d4b765109ccb5a009dfadd9e70653290a8ff",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/orientation_map.py",
+      "kind": "module",
+      "lifecycle": "Read-side repository orientation context.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Deduplicate provenance-bearing entries, pack by deterministic value order and downgrade or remove stale entries before reuse.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/orientation_map.py",
+          "symbol": "build_map; resolve_map",
+          "note": "AST inventory and excerpts; ranges [[292, 341], [477, 523]]. Deduplicate provenance-bearing entries, pack by deterministic value order and downgrade or remove stale entries before reuse."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or runtime actions were executed.",
+        "Read scope: AST inventory and excerpts [[292, 341], [477, 523]]. Unselected function bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "13b0d4ad05707f0a8f3719032c67a8f2a294eec8f583a540e0282ace60ea9825",
+        "meaning_sha256": "f8a0ba1aae372e597470da1b6bd0e262604ba95b1dc9eca31aad0ddbf9e2a2ce",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/outcome.py",
+      "kind": "module",
+      "lifecycle": "Read-only completion and outcome projection.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Keep absent proof missing and compute criterion obligations from exact recorded candidate bindings rather than review prose.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/host_proof.py",
+          "note": "Adds host receipt signals to criterion evidence under the selected candidate binding."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/outcome.py",
+          "symbol": "completion_certificate; outcome_receipt",
+          "note": "AST inventory and excerpts; ranges [[290, 335], [577, 616]]. Keep absent proof missing and compute criterion obligations from exact recorded candidate bindings rather than review prose."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or runtime actions were executed.",
+        "Read scope: AST inventory and excerpts [[290, 335], [577, 616]]. Unselected function bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "27131af8505e3e431158d23698e4d7112e66a0b218d622ce8d4eab9bddbb6a67",
+        "meaning_sha256": "84f2810a41d9bed3d39fd279847f0f381a21c2dd1a58efc893d53499a1d86a02",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/overseer.py",
+      "kind": "module",
+      "lifecycle": "Live checkpoint and final review gate.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Distinguish advisory drift from hard stops and reject malformed proof placement before binding end-of-run review.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/proof_stages.py",
+          "note": "Final gate reads authored proof-stage findings and blocks invalid proof placement."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/overseer.py",
+          "symbol": "assess_envelope; check_live; gate",
+          "note": "AST inventory and excerpts; ranges [[941, 987], [1887, 1935]]. Distinguish advisory drift from hard stops and reject malformed proof placement before binding end-of-run review."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or runtime actions were executed.",
+        "Read scope: AST inventory and excerpts [[941, 987], [1887, 1935]]. Unselected function bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "212a64e870063e4821430920c2cdc6e5d09d3e1b7572bc3ba02a93ce9ab7e0dd",
+        "meaning_sha256": "e42872ced720ffa863a050629df58fbf02de3a3e9e5c056942d6d634a614cbf8",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/paths.py",
+      "kind": "module",
+      "lifecycle": "State-root confidentiality and path utilities.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Set the service umask on import, reject symlink state roots and expose descriptor-anchored permission inspection and explicit repair.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/paths.py",
+          "symbol": "enforce_service_umask; ensure_state_root; audit_state_permissions",
+          "note": "AST inventory and excerpts; ranges [[1, 72], [88, 125]]. Set the service umask on import, reject symlink state roots and expose descriptor-anchored permission inspection and explicit repair."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or runtime actions were executed.",
+        "Read scope: AST inventory and excerpts [[1, 72], [88, 125]]. Unselected function bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "4ddcd7008f5daafc1d11b39d8eb19073a5046be32658330b107de15cf1b54c29",
+        "meaning_sha256": "f8579b6817f50b5c6b992ab24c7a2751ab0d6d0edfa1c3de9f02388df1190db9",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/phase_analytics.py",
+      "kind": "module",
+      "lifecycle": "Derived run-phase analytics and advisory signals.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Persist rebuildable baseline quantiles while keeping low-sample or absent stream observations separate from executable authority.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/phase_analytics.py",
+          "symbol": "rebuild_baselines; early_risk_signal; dwell_signal",
+          "note": "AST inventory and excerpts; ranges [[284, 322], [330, 354], [385, 429]]. Persist rebuildable baseline quantiles while keeping low-sample or absent stream observations separate from executable authority."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[284, 322], [330, 354], [385, 429]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "cffb4df61fc0654a47b7d76bb44c05a1cc27b41a3bb1ebb00561dce9a35adf29",
+        "meaning_sha256": "263cec834e8b37d76bc31f77de809c1e6018e53470ea6096eebbad8fab46389c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/plan_lift.py",
+      "kind": "module",
+      "lifecycle": "Read-only planning-quality report.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Reuse canonical scoreboard cost evidence while comparing engine, planning effort and reviewer dimensions without routing or causal claims.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/scoreboard.py",
+          "note": "Consumes scoreboard routing_ledger rows for authoritative cost-evidence fields."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/plan_lift.py",
+          "symbol": "estimate_plan_lift",
+          "note": "AST inventory and excerpts; ranges [[315, 384]]. Reuse canonical scoreboard cost evidence while comparing engine, planning effort and reviewer dimensions without routing or causal claims."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[315, 384]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "8e013512c032e266ab34e71686233af3432e2952c2050d98e91d130734f2c976",
+        "meaning_sha256": "5e79aebff027b3574e7abaa324983abcec34407eff7f7b2f34180dc743c3dfd2",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/policy.py",
+      "kind": "module",
+      "lifecycle": "Runtime policy registry and override store.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Stage file updates around graph transaction authority and recover committed policy overrides before returning failures.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/runtime.py",
+          "note": "Opens the matching graph authority for legacy direct PolicyStore callers rather than permitting file-only writes."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/policy.py",
+          "symbol": "PolicyStore.set_value",
+          "note": "AST inventory and excerpts; ranges [[1402, 1509]]. Stage file updates around graph transaction authority and recover committed policy overrides before returning failures."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[1402, 1509]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "1d99a6475db3b58e76a1a74a8724a430daa415d0480def90561afd76c04c421d",
+        "meaning_sha256": "a455ef6127febd3fc158d89b756dd94995a002874bb0b0f26cc65ef6d95864c8",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/prepared_candidate.py",
+      "kind": "module",
+      "lifecycle": "Remote candidate adoption and cleanup mixin.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Validate remote base/branch/head identity and reject ambiguous or mismatched adoption before linking one prepared local Run.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/graph.py",
+          "note": "Records local Run lineage and executed_as/derived_from edges transactionally."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/prepared_candidate.py",
+          "symbol": "PreparedCandidateMixin._adopt_remote_candidate",
+          "note": "AST inventory and excerpts; ranges [[24, 106]]. Validate remote base/branch/head identity and reject ambiguous or mismatched adoption before linking one prepared local Run."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[24, 106]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "135f4ac265e3625288afe285857e931a032f13bcd699117621d1c87937ae8687",
+        "meaning_sha256": "b908de6a6ebdeed1871f440ece0a74592bf182050953c0de298d0a145ab6066d",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/principals.py",
+      "kind": "module",
+      "lifecycle": "Mutable authenticated principal credential store.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Return raw tokens only at issuance while resolving stored digests against revocation, expiry and required scope.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/principals.py",
+          "symbol": "PrincipalStore.enroll; PrincipalStore.create; PrincipalStore.resolve; PrincipalStore.rotate; PrincipalStore.revoke",
+          "note": "AST inventory and excerpts; ranges [[176, 205], [230, 293]]. Return raw tokens only at issuance while resolving stored digests against revocation, expiry and required scope."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[176, 205], [230, 293]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "520bcd659a3e0adb827815e865167b5ce83212ea2f2789b6d6aae6ff73b8f3c9",
+        "meaning_sha256": "650360a833f469fee32d504581241a0a6d62fb1da2078919bdc6e4bf1abc8533",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/product_copy.py",
+      "kind": "module",
+      "lifecycle": "Consumer-facing copy projection helpers.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Render completion, billing and recovery messages without inventing actions; normalize legacy titles consistently across surfaces.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/product_copy.py",
+          "symbol": "build_message; consumer_title",
+          "note": "AST inventory and excerpts; ranges [[371, 414], [427, 463]]. Render completion, billing and recovery messages without inventing actions; normalize legacy titles consistently across surfaces."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[371, 414], [427, 463]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "413e76db60c26c8e8476a3417519fdad17627f34c1e11d7668a8d07acbd11f2a",
+        "meaning_sha256": "2d0fbdf366eb68232dedef0b4708f5404c988547c234ca72ae606a09d68feaa5",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/product_core.py",
+      "kind": "module",
+      "lifecycle": "Dependency-light product projection primitives.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Use live open Decision facts for Needs You and emit a data-health warning when legacy SPEC_READY facts lack an approval Decision.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/transitions.py",
+          "note": "Maps canonical Mission state constants into six product Build states."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/product_core.py",
+          "symbol": "parse_limit; resolve_open_decisions; build_state; claim_levels",
+          "note": "full; ranges [[1, 195]]. Use live open Decision facts for Needs You and emit a data-health warning when legacy SPEC_READY facts lack an approval Decision."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: full [[1, 195]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "8975a082b8715d4baee8dcffebce3206ae8476783a67857e48b5f7cf4116cc37",
+        "meaning_sha256": "cb2b03a64c7886f85c6ffcdfe35db661fdd83f9b02d0a9ccd4657737c589b1b6",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/product_gate.py",
+      "kind": "module",
+      "lifecycle": "Pure proportional product-planning gate.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Reject malformed engaged gate payloads; recognize known-defect or accepted-parity evidence and otherwise require a valid frame and owner approval.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/node_reads.py",
+          "note": "Uses iter_select to summarize only Mission and Idea records that engaged product_gate."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/product_gate.py",
+          "symbol": "evaluate; project_gate_outcomes",
+          "note": "AST inventory and excerpts; ranges [[20, 40], [144, 217]]. Reject malformed engaged gate payloads; recognize known-defect or accepted-parity evidence and otherwise require a valid frame and owner approval."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[20, 40], [144, 217]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "317f901f42e103e47559070096dc972053b6d3a35a15ee9b6bf675669e94d814",
+        "meaning_sha256": "5b483b57c3778f8b8899009b1cf6b863ba34f4c2f1a77ec342c14c0ca14f0e6c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/program_conflicts.py",
+      "kind": "module",
+      "lifecycle": "Pure Program candidate conflict advisory.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Treat omitted fact categories as unknown, reject duplicate child identity and emit each unordered pair once with unchanged capacity.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/admission.py",
+          "note": "Uses protected admission prefixes as conflict context without invoking admission or changing capacity."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/program_conflicts.py",
+          "symbol": "classify_program_conflicts",
+          "note": "AST inventory and excerpts; ranges [[423, 466]]. Treat omitted fact categories as unknown, reject duplicate child identity and emit each unordered pair once with unchanged capacity."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[423, 466]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "f89745a106e77e09fa0315f6501a0ab54fcc8edd40a31334fbd623ce91515957",
+        "meaning_sha256": "8d127e5d5b315812683ad902da9f5985afd309aecd6cd3c7a83191f389f26b50",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/program_continuity.py",
+      "kind": "module",
+      "lifecycle": "Program child continuity Evidence.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Screen child facts for authority, scope and staleness, retain one authorized next action and refuse budgets below the authority floor.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/graph.py",
+          "note": "Appends Evidence snapshots and optional derived_from edges to existing Program records."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/program_continuity.py",
+          "symbol": "build_child_snapshot; record_program_snapshots",
+          "note": "AST inventory and excerpts; ranges [[676, 721], [837, 876]]. Screen child facts for authority, scope and staleness, retain one authorized next action and refuse budgets below the authority floor."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[676, 721], [837, 876]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "1a880194c37a355c41db7eaa98138cceafc2c835a06c25f921190ba445d7673f",
+        "meaning_sha256": "ad6851fea161ad371989ce225b3160d1c787a8e889beeb03bf7438a6300d087a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/program_reducer.py",
+      "kind": "module",
+      "lifecycle": "Pure Program state projection.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Topologically derive child states and expose absent preconditions rather than inferring success or mutating lifecycle.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/program_reducer.py",
+          "symbol": "project_program",
+          "note": "AST inventory and excerpts; ranges [[532, 581]]. Topologically derive child states and expose absent preconditions rather than inferring success or mutating lifecycle."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[532, 581]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "72ee2870309e43d0b9accc405d3b913d79263c40bcc7eecb6b90a814083557e2",
+        "meaning_sha256": "d5f6a152f26d30771abbb07023d93c5d69dad63c2ce1902fafe26877f25d860e",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/projections.py",
+      "kind": "module",
+      "lifecycle": "Shared read-only Mission client projections.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Keep canonical lifecycle distinct from display buckets and omit stage estimates when timing or matched historical evidence is absent.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/graph.py",
+          "note": "Reads transition facts and repository-matched history without rewriting lifecycle state."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/projections.py",
+          "symbol": "MissionSettlementProjection; displayed_mission_state; certificate_complete; project_stage_progress",
+          "note": "AST inventory and excerpts; ranges [[110, 173], [393, 455]]. Keep canonical lifecycle distinct from display buckets and omit stage estimates when timing or matched historical evidence is absent."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[110, 173], [393, 455]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "98aa8743ab6e10974f15a5f2e19e33f63213f136927b077efc9e1c6a44fa8811",
+        "meaning_sha256": "8428f6253b14494552f81acc25ff2558334e9e4647ef2dffead5044bf419ef9e",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/prompt_registry.py",
+      "kind": "module",
+      "lifecycle": "In-process prompt registry and provenance helpers.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Reject a reused template identifier with changed text and retain only digest/length references for assembled prompts.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/prompt_registry.py",
+          "symbol": "PromptTemplate; register; assembled_ref",
+          "note": "full; ranges [[1, 80]]. Reject a reused template identifier with changed text and retain only digest/length references for assembled prompts."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: full [[1, 80]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "4de08825446893dae657b64bc17c28faddc269235dce7763f3861f50bd31724f",
+        "meaning_sha256": "b95232d625db880cb57238aa90b70ee5de9699b74f0e82f0f1cb3e6951d49e93",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/prose_slop.py",
+      "kind": "module",
+      "lifecycle": "Mechanical prose advisory.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Name conservative word, phrase and structure matches without rewriting text or making a binding quality verdict.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "docs/PROSE_STYLE.md",
+          "note": "Module identifies the prose style document as the vocabulary authority for advisory patterns."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/prose_slop.py",
+          "symbol": "prose_slop_findings; prose_slop_summary",
+          "note": "full; ranges [[1, 96]]. Name conservative word, phrase and structure matches without rewriting text or making a binding quality verdict."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: full [[1, 96]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "c19e35b67a1e092bc2051b3ffc4c3800f27ee5b0e4a4f848833dc8c229a14ce2",
+        "meaning_sha256": "7ed53a3b39549ee2a9cb17649f38376fce9333eae14e2fedfd463faecad01d98",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/push.py",
+      "kind": "module",
+      "lifecycle": "Push device registration and health storage.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Delegate native registrations to PushRegistry and reconcile legacy token persistence with reusable fingerprint Events and supersession.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/push_registry.py",
+          "note": "Uses PushRegistry for native ProjectGraph registration instead of the legacy independent operational store."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/push.py",
+          "symbol": "register_device",
+          "note": "AST inventory and excerpts; ranges [[246, 289]]. Delegate native registrations to PushRegistry and reconcile legacy token persistence with reusable fingerprint Events and supersession."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[246, 289]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "7709c81b8bdd250e2cc8e4ca86ff5712cbc1b7f5cc01b971320956b66984ccde",
+        "meaning_sha256": "d6573a9042627d1b96c731c8f4a0e86e503037dea0740a34b081307275b98551",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/queue_groom.py",
+      "kind": "module",
+      "lifecycle": "Read-only queue housekeeping evidence.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Match current queued heads, defer uncertain gate-repair retirement and provide bounded source probes for delivery suggestions.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/queue_groom.py",
+          "symbol": "groom_report_from_records; obsolete_gate_repair_findings",
+          "note": "AST inventory and excerpts; ranges [[129, 176], [820, 860]]. Match current queued heads, defer uncertain gate-repair retirement and provide bounded source probes for delivery suggestions."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[129, 176], [820, 860]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "bc1ae8c6a9f5256839e69c9017248ef24a9103632bed94d9e169d017097cef8e",
+        "meaning_sha256": "6550364f21784a8fb9c1e06f76c81602a983c889e8764b1da3571c59553a2d47",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/queue_groom_decisions.py",
+      "kind": "module",
+      "lifecycle": "Queue housekeeping Decision reconciliation.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Keep one answerable card per current queued Idea revision and retire stale cohort cards without deleting Decision history.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/queue_groom.py",
+          "note": "Uses the existing retirement suggestion and batch kinds to classify cards."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/queue_groom_decisions.py",
+          "symbol": "reconcile_retirement_decisions; reconcile_retirement_batches",
+          "note": "AST inventory and excerpts; ranges [[180, 261], [264, 302]]. Keep one answerable card per current queued Idea revision and retire stale cohort cards without deleting Decision history."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[180, 261], [264, 302]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "177fa644b5bb7ce739efccf8fce0be5c324d31277b7738e0690fe57c352ac22f",
+        "meaning_sha256": "9720fcccd76490abec78d03b9c2484cf24d2cd44f96f9331a039a10dd37c89c5",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/replay.py",
+      "kind": "module",
+      "lifecycle": "Read-only historical Mission reconstruction.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Bound retained-file inventory to the state runs directory and expose canonical versus displayed settlement in a deterministic replay digest.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/bundles.py",
+          "note": "Collects the Mission evidence neighborhood and settlement before assembling the replay."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/replay.py",
+          "symbol": "replay_mission; _retained_artifacts",
+          "note": "full; ranges [[1, 163]]. Bound retained-file inventory to the state runs directory and expose canonical versus displayed settlement in a deterministic replay digest."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: full [[1, 163]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "511d85e180096d153cef6cc349d992aa7084d558e283e61ab65c9329621aeccc",
+        "meaning_sha256": "dfd7020861e81601dcdc4d973c828510dad18448b2394850aadfd13ff011cfdc",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "agentos/repo_identity.py",
+      "kind": "module",
+      "lifecycle": "Repository admission and lock identity resolution.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Keep current operational locking identity separate from checkout paths retained in immutable graph artifacts.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "agentos/repo_identity.py",
+          "symbol": "resolve_repository_identity",
+          "note": "AST inventory and excerpts; ranges [[310, 332]]. Keep current operational locking identity separate from checkout paths retained in immutable graph artifacts."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no tests or live actions were executed.",
+        "Read scope: AST inventory and excerpts [[310, 332]]. Unselected bodies were indexed, not read line by line."
+      ],
+      "review": {
+        "content_sha256": "d67347c8622bf9b7676e1839983de15a567ab4c91e5ca84a6044277b7d09b936",
+        "meaning_sha256": "4d69943cd883f1194b6c796596b5f3ac77b3a6a5711f0fc12350942cf3ca2c77",
+        "evidence_sha256": {}
+      }
+    }
+  ]
+}

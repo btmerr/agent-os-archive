@@ -1,0 +1,21 @@
+{
+  "id": "view-work-note-iphone-reference",
+  "kind": "view",
+  "name": "Work Note · iPhone authority",
+  "band": "views",
+  "order": -219,
+  "description": "Native, scrolling Work Note with Note/Canvas switching and a thumb-reachable handoff.",
+  "variants": ["Canonical scrolling reference"],
+  "surfaces": ["ios"],
+  "states": ["ready"],
+  "dimensions": "852 × 1847",
+  "figma_node": "90:68",
+  "implementation_path": "apps/ios/",
+  "runtime_status": "Published design reference. Web and native surfaces have scoped retained proof in docs/design/work-web-proof/ and docs/design/ios-proof/current/manifest.json. These captures do not establish complete design parity or current live behavior.",
+  "preview": {
+    "type": "reference-image",
+    "src": "../work-canvas-builds/references/iphone-work-note-ready.png",
+    "alt": "Native iPhone Work Note reference"
+  },
+  "related": ["view-work-note-desktop-reference", "view-canvas-iphone-reference"]
+}

@@ -1,0 +1,230 @@
+{
+  "schema": "repo-audit-checkpoint1-evidence.v1",
+  "observed_at": "2026-11-07T21:45:54.344560+00:00",
+  "candidate_base": "d28579ef24c7d3d75da5bea7e5e450505ab73b82",
+  "review_scope": "Purpose, direct relationships, source evidence, and limits for 22 existing files; not a complete semantic audit.",
+  "catalog": {
+    "records": 22,
+    "canonical_records": 8,
+    "supplemental_records": 14,
+    "typed_relationships": 175,
+    "external_dependency_paths": [
+      "agentos/advisory_analytics.py",
+      "agentos/architecture_half_life.py",
+      "agentos/artifact_analytics.py",
+      "agentos/attention.py",
+      "agentos/candidate_pipeline.py",
+      "agentos/cli.py",
+      "agentos/context_assembly.py",
+      "agentos/core_supervisor.py",
+      "agentos/deploy.py",
+      "agentos/detectors.py",
+      "agentos/engine_health.py",
+      "agentos/factory_analytics.py",
+      "agentos/feature_registry.py",
+      "agentos/git_inspection.py",
+      "agentos/graph_film.py",
+      "agentos/host_proof.py",
+      "agentos/impact_map.py",
+      "agentos/invariants.py",
+      "agentos/knowledge_analytics.py",
+      "agentos/live_proof.py",
+      "agentos/log_signals.py",
+      "agentos/mission.py",
+      "agentos/mission_contract.py",
+      "agentos/monitor_registry.py",
+      "agentos/oracle/planner.py",
+      "agentos/outcome.py",
+      "agentos/overseer.py",
+      "agentos/paths.py",
+      "agentos/planning_consistency.py",
+      "agentos/planning_retry_transient.py",
+      "agentos/policy.py",
+      "agentos/release_checks.py",
+      "agentos/report_graph.py",
+      "agentos/repository_index.py",
+      "agentos/review_lenses.py",
+      "agentos/runner/fly_gate.py",
+      "agentos/server.py",
+      "agentos/service.py",
+      "agentos/static_facts.py",
+      "agentos/storage/blobs.py",
+      "agentos/storage/integrity_background.py",
+      "agentos/storage/maintenance.py",
+      "agentos/storage/node_reads.py",
+      "agentos/storage/read_budget.py",
+      "agentos/storage/report_snapshot.py",
+      "agentos/storage/runtime.py",
+      "agentos/storage/scoreboard_report.py",
+      "agentos/storage/write_budget.py",
+      "agentos/sunsets.py",
+      "agentos/system_health.py",
+      "agentos/uninstall.py",
+      "agentos/usage.py",
+      "agentos/verification_edit_report.py",
+      "agentos/verification_preflight.py",
+      "agentos/web/app.js",
+      "agentos/web/pulse.css",
+      "docs/OPERATIONS.md",
+      "docs/runbooks/README.md",
+      "docs/runbooks/land-a-direct-fix.md",
+      "tests/gate_manifest.json",
+      "tests/native_case.py",
+      "tests/support.py",
+      "tests/test_architecture_contract.py",
+      "tests/test_operator_tool.py",
+      "tests/test_overseer.py",
+      "tests/test_product_smoke.py",
+      "tests/test_runbooks.py",
+      "tests/test_server.py",
+      "tools/e2e_check.py",
+      "tools/fastlane.py",
+      "tools/feature_status.py",
+      "tools/install-infra-watchdog.py",
+      "tools/landing_queue.py",
+      "tools/mac_gate.py",
+      "tools/mcpcall.py",
+      "tools/operator_core.py",
+      "tools/postgres_browser_sessions_proof.py",
+      "tools/postgres_maintenance_proof.py",
+      "tools/release_browser_proof.py",
+      "tools/release_gate.py"
+    ],
+    "sha256": "cf102fccde4ddefc9b11622bde10aa4e089b25524059476c92da2f942176d4fe"
+  },
+  "canonical_metadata_changes": {
+    "module_rows": 7,
+    "field_count": 14,
+    "module_inventory_changed": false,
+    "existing_proof_lists_changed": false
+  },
+  "inspection": {
+    "schema": "repo-audit-checkpoint1-inspection.v1",
+    "observed_at": "2026-11-07T21:43:37.771572+00:00",
+    "candidate_base": "d28579ef24c7d3d75da5bea7e5e450505ab73b82",
+    "inspection_root": "/Users/owner/.codex-workspaces/worktrees/file-purpose-pilot-20261107",
+    "observation": "working_tree",
+    "selected_count": 22,
+    "record_status_counts": {
+      "current": 22
+    },
+    "catalog_diagnostics": [],
+    "elapsed_seconds": 0.097,
+    "tool_sha256": "877ddc9dfa7e893a1b103e340b88c950479afb583199bc42acc9166906d571c9",
+    "catalog_sha256": "cf102fccde4ddefc9b11622bde10aa4e089b25524059476c92da2f942176d4fe",
+    "output_sha256": "7929ebdff47373390e29397e11b06de6324921a2b90c61e44103207bb3dcbfae",
+    "proof_status": "not_run; digests and reference existence do not establish semantic correctness"
+  },
+  "focused_proof": {
+    "tests_run": 117,
+    "exit_code": 0,
+    "real_child_exit": 0,
+    "modules": [
+      "tests.test_file_purpose",
+      "tests.test_architecture_contract",
+      "tests.test_feature_registry",
+      "tests.test_release_gate.FocusedScopeTest",
+      "tests.test_structure_ratchet_lane",
+      "tests.test_structure_ratchet"
+    ],
+    "log": "/var/folders/xd/f42gj59x0l71nsgj4gzxhw8w0000gn/T/operator-prove-4fxt3v7k/proof.log",
+    "log_sha256": "6567c37472427bc5dd416009428fd6051a171f37295bfaeb5032a508f1414ad2"
+  },
+  "baseline_replay": {
+    "case_ids": [
+      "P1",
+      "P2",
+      "L1",
+      "L2",
+      "M1",
+      "M2"
+    ],
+    "tests_run": 15,
+    "exit_code": 0,
+    "elapsed_seconds": 82.559,
+    "log": "/Users/owner/.codex/artifacts/repo-audit-checkpoint1-20261107-3qeqabct/baseline-replay.log",
+    "warning": "The baseline replay emitted one unclosed-connection SQLite ResourceWarning. It did not fail a test; its source was not traced in this checkpoint. Timing was not a controlled before/after benchmark."
+  },
+  "independent_review": {
+    "reviewer": "proposal_review",
+    "findings": [
+      "A bad record must not hide unrelated valid results.",
+      "Unknown canonical proof metadata must not render a bogus proof name or crash."
+    ],
+    "disposition": "Both fixed; the reviewer verified the five original reproductions with exit 0.",
+    "scope": "No wider second review or runtime validation."
+  },
+  "known_source_limits": [
+    "The stale-factory-report runbook says releases retry a failed walk immediately, while the inspected walker preserves its hourly failed-factory retry deadline.",
+    "The watchdog opening prose understates its maintenance actions; the catalog describes current action boundaries and records the mismatch.",
+    "Hashes and path existence prove unchanged reviewed inputs, not semantic correctness, live health or agent-performance improvement."
+  ],
+  "no_runtime_enforcement": true,
+  "no_model_comparison": true,
+  "artifact_directory": "/Users/owner/.codex/artifacts/repo-audit-checkpoint1-20261107-3qeqabct",
+  "inspected_source_hashes": {
+    "tools/file_purpose.py": "877ddc9dfa7e893a1b103e340b88c950479afb583199bc42acc9166906d571c9",
+    "tests/test_file_purpose.py": "b61b34267b9600f2c48066b530446cf49514337d4f017f4b465f3396e85be7d0"
+  },
+  "publication": {
+    "code_commit": "74fe9c916a9178b37886f07f846e9f80d0836d1e",
+    "landing_exit_code": 0,
+    "local_landing_modules_passed": 16,
+    "native_checks_deferred": [
+      "test_release_gate",
+      "test_server",
+      "test_test_impact"
+    ],
+    "deferral_reason": "Fly preparation unavailable; the normal landing path deferred whole native checks to the deployment gate. No fallback permission or gate configuration was changed.",
+    "post_publication_lookup": {
+      "commit": "74fe9c916a9178b37886f07f846e9f80d0836d1e",
+      "current_bindings": 22,
+      "catalog_diagnostics": []
+    },
+    "live_deployment_claim": false
+  },
+  "coordination_followup": {
+    "observation": "Claude proposed a blanket feature-registry write-scope requirement for architecture-map edits. Codex supplied the valid purpose-only existing-row case.",
+    "response": "Claude narrowed the rule and added the valid-case control in candidate dcb36271. Codex inspected the code and test. This is not a claim that the separate Claude change is landed or fully verified."
+  },
+  "concurrent_change_revalidation": {
+    "observed_at": "2026-11-07T22:14:21.676828+00:00",
+    "source_commit": "720f83811c78dfa4fb45c76f98d4691ee648d0cd",
+    "changes": [
+      {
+        "record": "agentos/architecture_modules.json",
+        "input": "agentos/architecture_modules.json",
+        "old_sha256": "ec26e0e31c106534643c9cf2bb7d836d654f6984f4fb8acf3aa672adf21b06a0",
+        "new_sha256": "d0150faa840fb26f533e29750edf1626f1362f9325f5a75977ac7b35ef1df43f"
+      },
+      {
+        "record": "agentos/pulse.py",
+        "input": "agentos/server.py",
+        "old_sha256": "d43a3f7d1aaae0cb30ae8d3b71d215ec239dd7a4c2a30f47af6af468638c4d56",
+        "new_sha256": "dc36442dd3de283d0d6da38481a78a75c33de3ad2ec5562afbac7f0fbea0395e"
+      },
+      {
+        "record": "agentos/storage/report_walks.py",
+        "input": "agentos/server.py",
+        "old_sha256": "d43a3f7d1aaae0cb30ae8d3b71d215ec239dd7a4c2a30f47af6af468638c4d56",
+        "new_sha256": "dc36442dd3de283d0d6da38481a78a75c33de3ad2ec5562afbac7f0fbea0395e"
+      }
+    ],
+    "review": "The added handoff module declaration preserves the architecture-map purpose. Server changes only add the handoff import and two routes; the reviewed Pulse route and reports-plane integration are unchanged. No purpose, owner, relationship or proof reference changed.",
+    "result": "22 current review bindings, zero diagnostics after refreshing these three reviewed inputs."
+  },
+  "current_catalog_sha256": "7b75fbbdf6a0db0596238659eeeeba005090d69bfc967a314b986203d32ba0a7",
+  "preflight_change_revalidation": {
+    "source_commit": "0f5c1b796a186fd500a3edae410fac413772b3eb",
+    "changes": [
+      {
+        "record": "tests/test_release_gate.py",
+        "input": "agentos/verification_preflight.py",
+        "old_sha256": "e4f9ff376646d707523ee5f7a9a323d7cfe8d4bc73fa473ed9a896df3c07b082",
+        "new_sha256": "8c5245aacf62943865ea594f235c0f2478a9876671e439959b2e1352233c91e0"
+      }
+    ],
+    "review": "Inspected Claude candidate dcb36271 and its valid-case test, now landed as cc0996e1. The feature-claim scope check is additive; the reviewed release-gate test purpose, trusted coverage and helper boundaries remain unchanged.",
+    "observed_at": "2026-11-07T22:19:20.225716+00:00"
+  }
+}

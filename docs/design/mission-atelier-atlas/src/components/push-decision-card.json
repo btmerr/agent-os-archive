@@ -1,0 +1,1 @@
+{"id":"push-decision-card","kind":"component","name":"Push Decision Card","band":"decisions","figma_node":"16:101","description":"Notification card deep-linking to the mission's durable decision context.","variants":["Approval","Recovery","Expired"],"surfaces":["push","ios"],"states":["ready","recovery"],"related":["needs-you-badge","view-push-recovery"]}

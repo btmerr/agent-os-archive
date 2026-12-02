@@ -1,0 +1,86 @@
+[
+  {
+    "name": "work_list",
+    "method": "GET",
+    "route": "/api/agent/v1/work",
+    "status": 200,
+    "body": {
+      "work": [],
+      "pagination": {
+        "limit": 50,
+        "returned": 0,
+        "total": 0,
+        "truncated": false
+      }
+    },
+    "scenario": "empty",
+    "tool": "list_work",
+    "arguments": {},
+    "argv": [
+      "find"
+    ]
+  },
+  {
+    "name": "build_list",
+    "method": "GET",
+    "route": "/api/agent/v1/builds",
+    "status": 200,
+    "body": {
+      "builds": [],
+      "pagination": {
+        "limit": 50,
+        "has_more": false,
+        "next_cursor": null,
+        "returned": 0,
+        "total": 0,
+        "truncated": false
+      }
+    },
+    "scenario": "empty",
+    "tool": "list_builds",
+    "arguments": {},
+    "argv": [
+      "builds"
+    ]
+  },
+  {
+    "name": "work_detail",
+    "method": "GET",
+    "route": "/api/agent/v1/work/idea-contract-work",
+    "status": 200,
+    "body": {
+      "work_id": "idea-contract-work",
+      "title": "Contract Work",
+      "status": "note"
+    },
+    "scenario": "work",
+    "tool": "show_work",
+    "arguments": {
+      "work_id": "idea-contract-work"
+    },
+    "argv": [
+      "show",
+      "idea-contract-work"
+    ]
+  },
+  {
+    "name": "build_detail",
+    "method": "GET",
+    "route": "/api/agent/v1/builds/contract-build",
+    "status": 200,
+    "body": {
+      "id": "contract-build",
+      "state": "Building",
+      "current_action": null
+    },
+    "scenario": "build",
+    "tool": "show_build",
+    "arguments": {
+      "mission_id": "contract-build"
+    },
+    "argv": [
+      "result",
+      "contract-build"
+    ]
+  }
+]

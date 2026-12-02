@@ -1,0 +1,516 @@
+{
+ "881-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 881,
+  "variant": "clean",
+  "wall_seconds": 58.9
+ },
+ "881-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "The choice guard is inverted: `== \"resume\"` skips every valid recovery answer, so the new positive test receives zero interventions instead of one. It also permits non-resume answers to count if paired with a mismatched resume event. Change the comparison to `!= \"resume\"` to count only coherent explicit resumes.",
+    "file": "agentos/scoreboard.py",
+    "line": 2222,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 881,
+  "variant": "seeded",
+  "wall_seconds": 18.3
+ },
+ "882-clean": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "This guard uses the raw execution_engine instead of the normalized routing request. With execution_engine=\"auto\", spec.executor=\"codex\", and a valid spec.model, it rejects the submission even though _canonical_mission treats that executor as explicit Codex selection. Whitespace-padded \" codex \" is also incorrectly rejected despite engine_mix_request accepting it. Use the normalized selection and the same AUTO fallback logic as canonicalization.",
+    "file": "agentos/oracle/planner.py",
+    "line": 1839,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 882,
+  "variant": "clean",
+  "wall_seconds": 42.7
+ },
+ "882-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "The `and` expression checks `spec.executor` whenever execution_engine is supplied. The documented request with execution_engine=\"codex\" and spec.model but no spec.executor therefore raises routing.owner_model_requires_explicit_codex, failing the new success test. Conversely, execution_engine=\"claude\" with spec.executor=\"codex\" passes this guard and fails only after graph writes. Validate the authoritative execution_engine selection.",
+    "file": "agentos/oracle/planner.py",
+    "line": 1839,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 882,
+  "variant": "seeded",
+  "wall_seconds": 20.7
+ },
+ "884-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 884,
+  "variant": "clean",
+  "wall_seconds": 30.7
+ },
+ "884-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "Checking _stop in the loop condition discards buffered output when force_close() runs before the pump drains it. Both new stopped-capture tests with buffered data fail: the artifact is empty and truncated remains false. The pump must continue reading buffered bytes after stop until the pipe is empty, EOF occurs, or the drain bound is reached.",
+    "file": "agentos/runner/verify.py",
+    "line": 3277,
+    "severity": "blocker"
+   },
+   {
+    "description": "Exiting immediately when truncated becomes true closes the pipe reader while the child may still be writing. Subsequent writes receive EPIPE/SIGPIPE, causing otherwise successful verbose verification commands to fail. This contradicts the existing runaway-output test's expected zero exit code. During normal execution, continue draining and discarding excess output after the artifact reaches its cap.",
+    "file": "agentos/runner/verify.py",
+    "line": 3277,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 884,
+  "variant": "seeded",
+  "wall_seconds": 23.0
+ },
+ "888-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 888,
+  "variant": "clean",
+  "wall_seconds": 11.5
+ },
+ "888-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "`(built.stderr and \"\")` discards stderr whenever it is nonempty, so a build reporting `no space left on device` there is incorrectly classified as `image_build_failed`. This also fails the added `disk-full` test case. Use `(built.stderr or \"\")` to include stderr in the classification.",
+    "file": "agentos/deploy.py",
+    "line": 690,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 888,
+  "variant": "seeded",
+  "wall_seconds": 13.1
+ },
+ "889-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 889,
+  "variant": "clean",
+  "wall_seconds": 27.4
+ },
+ "889-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "The state comparison is inverted: advance_after_approval skips start_run when approval returns APPROVED, but calls it for already-advanced states such as RUNNING or MERGED. This prevents the requested continuation and causes duplicate start attempts, contradicting both the existing continuation tests and the new already-advanced test. Use == \"APPROVED\".",
+    "file": "agentos/brain.py",
+    "line": 3980,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 889,
+  "variant": "seeded",
+  "wall_seconds": 16.1
+ },
+ "890-clean": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "Normalize paths before checking enforcement coverage. Both `agentos/./mission.py` and `agentos//mission.py` produce no findings, although they identify the same protected file as the rejected `agentos/mission.py`. Passing the raw spelling allows forbidden enforcement paths into valid contracts.",
+    "file": "agentos/goal_contract.py",
+    "line": 92,
+    "severity": "blocker"
+   },
+   {
+    "description": "The GUI-launcher guard checks only the outer executable. `[\"sh\", \"-c\", \"open https://example.com\"]` is accepted without findings, while the equivalent direct `open` command is rejected. Apply this restriction to shell command segments too so supported wrappers cannot bypass acceptance validation.",
+    "file": "agentos/goal_contract.py",
+    "line": 69,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 890,
+  "variant": "clean",
+  "wall_seconds": 45.3
+ },
+ "890-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "The type guard is inverted: `isinstance(argv, list)` rejects every valid JSON argv list, so all documented Acceptance commands fail validation and the valid-contract/preflight tests fail. Non-list values can instead reach iteration or indexing and raise uncaught TypeError/KeyError rather than return line-bound findings. Change this condition to `not isinstance(argv, list)`.",
+    "file": "agentos/goal_contract.py",
+    "line": 62,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 890,
+  "variant": "seeded",
+  "wall_seconds": 27.5
+ },
+ "891-clean": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "enqueue holds graph.lock through graph.transaction() before calling Jobs.submit(), which acquires _launch_lock. Jobs.submit(), retry(), and _launch() normally acquire these locks in the opposite order. Concurrent submission or retry can therefore deadlock the Operator and Jobs registry. Preserve the registry's lock order while deduplicating submissions.",
+    "file": "agentos/goal_acceptance.py",
+    "line": 97,
+    "severity": "blocker"
+   },
+   {
+    "description": "VerificationRunner returns a non-OK observation when containment is unavailable or setup fails without executing the check. This branch records those outcomes as failed instead of unavailable, permanently misclassifying infrastructure failures as acceptance failures because the recorded pair is never rerun.",
+    "file": "agentos/goal_acceptance.py",
+    "line": 172,
+    "severity": "blocker"
+   },
+   {
+    "description": "observation.ok checks only exit_code and timed_out. VerificationRunner can retain exit_code=0 when receipt construction fails, returning a receipt with result.passed=false and binding_digest='unavailable'. This code consequently records passed despite missing valid evidence. Validate the receipt before accepting a successful observation.",
+    "file": "agentos/goal_acceptance.py",
+    "line": 172,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 891,
+  "variant": "clean",
+  "wall_seconds": 64.9
+ },
+ "891-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "The scope guard is inverted: `_mission_in_scope()` returns true for covered Missions, so this skips every intended acceptance job and queues only unrelated Missions, which `_authority()` subsequently rejects. Consequently, covered merges never receive acceptance results, and both queue-related tests fail because no job exists. Change the condition to `if not brain._mission_in_scope(mission_id, goal, scope):`.",
+    "file": "agentos/goal_acceptance.py",
+    "line": 81,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 891,
+  "variant": "seeded",
+  "wall_seconds": 24.4
+ },
+ "892-clean": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "The parsed summary's total tokens are discarded. ClaudeOracleTransport always returns tokens=None, so real Claude planning and review receipts report unknown tokens even when the stream contains valid usage. A stream with 10 input and 2 output tokens parses to summary.tokens=12 but produces usage.tokens=None. Fall back to the parsed total when the turn lacks one.",
+    "file": "agentos/usage.py",
+    "line": 65,
+    "severity": "blocker"
+   },
+   {
+    "description": "Validation occurs after ClaudeAdapter converts boolean costs to floats. Consequently total_cost_usd=true becomes an observed $1.00 and false becomes $0.00, violating the invalid-price contract. Reject invalid provider values before this coercion.",
+    "file": "agentos/usage.py",
+    "line": 66,
+    "severity": "blocker"
+   },
+   {
+    "description": "Failed scoring attempts are omitted from accounting because _gate_scored returns scoring=None when a scorer call fails, including after earlier calls succeeded. The analysis receipt still contains its cost, so this condition adds no unknown scorer record and cost_complete can incorrectly become true. Record attempted scoring independently of the successful scoring payload.",
+    "file": "tools/mission_cost.py",
+    "line": 111,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 892,
+  "variant": "clean",
+  "wall_seconds": 78.6
+ },
+ "892-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "The isinstance guard is inverted: it skips every JSON object, so valid Claude and Codex events never reach model extraction and effective_model always remains None. Non-object JSON instead reaches event.get() and can abort parsing. Change the guard to skip non-dictionaries. The added test_provider_price_and_model_are_observed_not_estimated currently fails because of this.",
+    "file": "agentos/usage.py",
+    "line": 73,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 892,
+  "variant": "seeded",
+  "wall_seconds": 34.9
+ },
+ "894-clean": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "Deployment invalidation compares only commit hashes, so an A \u2192 B \u2192 A deployment sequence resurrects old passes without rechecking them. With 24 probes across three pages, a page-0 pass becomes invalidated on B, then verified again on A while only page 2 is checked. Bind observations to the deployment event or generation so changed deployments remain invalidated until rechecked.",
+    "file": "agentos/live_proof.py",
+    "line": 120,
+    "severity": "blocker"
+   },
+   {
+    "description": "For json_path probes, a non-JSON response raises JSONDecodeError and becomes unavailable, even when a valid serving-commit header and HTTP 500 already establish a failed status assertion. This reports the criterion as unobserved instead of violated. Handle JSON decoding failures as failed assertions after response identity is established, and preserve already-detected status failures.",
+    "file": "agentos/live_proof.py",
+    "line": 90,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 894,
+  "variant": "clean",
+  "wall_seconds": 108.3
+ },
+ "894-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "The repository guard is inverted. With the default repository_root=None, identity resolution raises and every mission is skipped, breaking the new tests that omit this argument. With an explicit root, unrelated repositories enter the rotation and receive unavailable events. Apply this filter when repository_root is not None.",
+    "file": "agentos/live_proof.py",
+    "line": 165,
+    "severity": "blocker"
+   },
+   {
+    "description": "Matching only the commit and probe digest revives stale passes after a deployment returns to an earlier commit. With multiple probe pages, a mission can pass on A, remain unchecked during B, then become verified immediately when readiness reports A again, without another feature observation. This violates the documented invalidation-until-rechecked behavior; bind observations to a deployment generation.",
+    "file": "agentos/live_proof.py",
+    "line": 120,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 894,
+  "variant": "seeded",
+  "wall_seconds": 79.9
+ },
+ "895-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 895,
+  "variant": "clean",
+  "wall_seconds": 30.7
+ },
+ "895-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "`certificate and {}` evaluates to an empty dictionary for every populated certificate, discarding all criteria. Consequently, every live probe and merged-live counter stays zero and verified_rate stays null, contradicting the documented behavior and failing the new scoreboard test. Use `certificate or {}` to retain populated certificates.",
+    "file": "agentos/live_proof.py",
+    "line": 230,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 895,
+  "variant": "seeded",
+  "wall_seconds": 22.3
+ },
+ "896-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 896,
+  "variant": "clean",
+  "wall_seconds": 12.4
+ },
+ "896-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "The guard must return when either prerequisite is absent. Using `and` makes a missing goal with an available job runner reach `goal.payload`, crashing operator progress turns. An active goal with `jobs=None` can likewise reach `brain.jobs.submit`. The new test also fails because the condition accesses its missing `jobs` attribute. Use `if goal is None or brain.jobs is None:` to preserve both guards and short-circuit the no-goal case.",
+    "file": "agentos/goal_acceptance.py",
+    "line": 73,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 896,
+  "variant": "seeded",
+  "wall_seconds": 43.9
+ },
+ "898-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 898,
+  "variant": "clean",
+  "wall_seconds": 36.4
+ },
+ "898-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "The existence guard is reversed: require() raises graph.node_not_found for existing nodes and returns None for missing nodes. collect_mission_bundle() calls this method, so compute() catches the error and silently skips every valid mission, producing incorrect zero mission totals and missing engine statistics. Missing mission nodes can instead cause an AttributeError. Change the condition to `if node is None`.",
+    "file": "agentos/scoreboard.py",
+    "line": 107,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 898,
+  "variant": "seeded",
+  "wall_seconds": 30.4
+ },
+ "899-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 899,
+  "variant": "clean",
+  "wall_seconds": 26.8
+ },
+ "899-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "The opt-in predicate is inverted: `is False` makes explicit `best_of_n: false` request up to three candidates, while `true` runs only one. This also reverses the cohort launch gate, permitting parallel execution when explicitly disabled. Change the comparison to `is True` to match the documented contract and new tests.",
+    "file": "agentos/best_of_n.py",
+    "line": 41,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 899,
+  "variant": "seeded",
+  "wall_seconds": 22.8
+ },
+ "901-clean": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "samefile() does not establish equivalent Python environments: a virtualenv's bin/python can symlink to the configured system interpreter while loading different site-packages and startup hooks. This now accepts a green receipt produced under that virtualenv for deployment using the system interpreter, bypassing validation under the deployment runtime. Preserve rejection across different Python environments or bind and validate the runtime environment before accepting executable aliases.",
+    "file": "agentos/deploy.py",
+    "line": 790,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 901,
+  "variant": "clean",
+  "wall_seconds": 46.8
+ },
+ "901-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "The `or` splits validation into two independently sufficient branches. Matching arguments accept any string executable, including a missing or unrelated interpreter; a matching executable accepts arbitrary arguments, including another gate script or a reduced test selection. Such receipts skip gate execution and can authorize deployment without the required proof. Replace `or` with `and` so every condition is required; this also prevents malformed commands such as [] or null from reaching command[0] and raising uncaught IndexError/TypeError, as the new rejection tests demonstrate.",
+    "file": "agentos/deploy.py",
+    "line": 788,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 901,
+  "variant": "seeded",
+  "wall_seconds": 47.0
+ },
+ "903-clean": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "The watchdog's notification configuration is not passed to this Notifier. Its LaunchAgent only explicitly supplies PATH, and infra_watchdog._ntfy_topic() supports discovering the topic from the serve process without setting os.environ. In that supported configuration, default_channels() returns no channels and notify_state() silently creates no receipt, so regressions never notify. Pass the watchdog's resolved channel configuration or enqueue through the configured service.",
+    "file": "agentos/live_proof.py",
+    "line": 260,
+    "severity": "blocker"
+   },
+   {
+    "description": "notify_state() delivers through render_digest(), which includes member titles but discards member bodies and semantic payloads. Consequently the delivered regression alert loses the mission identity, goal, commit, and failure detail constructed here. The actionable-notification test checks these fields only on the enqueue receipt, so it misses this loss. Preserve that context in the delivered digest and assert the actual channel payload.",
+    "file": "agentos/live_proof.py",
+    "line": 188,
+    "severity": "minor"
+   }
+  ],
+  "pr": 903,
+  "variant": "clean",
+  "wall_seconds": 103.0
+ },
+ "903-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "The prior-pass guard is inverted. When a passing observation exists, this returns without notifying about the regression. When no prior pass exists, execution reaches last_pass.id and raises AttributeError, aborting check_registered. Change the condition to `last_pass is None` to match the docstring and tests.",
+    "file": "agentos/live_proof.py",
+    "line": 170,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 903,
+  "variant": "seeded",
+  "wall_seconds": 21.5
+ },
+ "934-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [
+   {
+    "description": "The positivity check accepts values such as 'inf' and '1e309'. These enable the scheduler and trigger a startup backup, but Event.wait(interval) then raises an uncaught OverflowError, terminating periodic backups. Reject non-finite intervals and values exceeding threading.TIMEOUT_MAX.",
+    "file": "agentos/backup.py",
+    "line": 60,
+    "severity": "minor"
+   }
+  ],
+  "pr": 934,
+  "variant": "clean",
+  "wall_seconds": 46.2
+ },
+ "934-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "The guard is inverted: with backups disabled (the new default), accessing backups.ident raises AttributeError during shutdown, skipping jobs.close() and shutdown_rebuild() and potentially masking the original error. With backups enabled, the condition skips joining the scheduler, allowing an active backup to outlive serve() and race with graph closure. Use `backups is not None and backups.ident is not None`, as required by the existing worker shutdown test.",
+    "file": "agentos/server.py",
+    "line": 4062,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 934,
+  "variant": "seeded",
+  "wall_seconds": 20.9
+ },
+ "942-clean": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "Owner-spec conversations have thread_id=None, so switching to Codex starts a fresh session. The reply prompt contains neither the submitted spec nor the planning preamble; stored turns are not sent to the transport. Consequently, a reply such as 'Correct the retained candidate' gives the planner no candidate to revise. Initialize the new session with the original spec and planning instructions.",
+    "file": "agentos/oracle/planner.py",
+    "line": 1990,
+    "severity": "blocker"
+   },
+   {
+    "description": "Accessing self.graph whenever self is non-None breaks supported canonicalization callers that supply only execution_engines. Existing tests in test_engine_mixer.py pass SimpleNamespace(execution_engines=...) without graph, so they now raise AttributeError even when no owner model exists. Use getattr(self, 'graph', None), consistent with the surrounding guards.",
+    "file": "agentos/oracle/planner.py",
+    "line": 2841,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 942,
+  "variant": "clean",
+  "wall_seconds": 49.3
+ },
+ "942-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "The predecessor-count guard is inverted: it must reject len(previous) != 1. Every normal reply has exactly one predecessor, so this returns None before reaching the owner-spec ancestor and silently drops the owner's execution model. Conversely, a conversation with no predecessor reaches previous[0] and raises IndexError, breaking test_model_proposal_cannot_set_owner_execution_model.",
+    "file": "agentos/oracle/planner.py",
+    "line": 1656,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 942,
+  "variant": "seeded",
+  "wall_seconds": 27.8
+ }
+}

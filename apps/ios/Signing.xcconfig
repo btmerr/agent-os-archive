@@ -1,0 +1,12 @@
+// Filled in after Brian signs into Xcode once (Signing & Capabilities shows
+// the 10-char team id). The xcconfig survives xcodegen regeneration; GUI
+// edits to the pbxproj do not.
+DEVELOPMENT_TEAM = XXXXXXXXXX
+CODE_SIGN_STYLE = Automatic
+
+// Registration is enabled for the configured push-capable device build.
+// Free-team or simulator fixture builds must explicitly override to NO.
+AGENTOS_ENABLE_APNS = YES
+AGENTOS_APNS_ENVIRONMENT = sandbox
+AGENTOS_CODE_SIGN_ENTITLEMENTS = AgentOS.entitlements
+CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*] = $(AGENTOS_CODE_SIGN_ENTITLEMENTS)

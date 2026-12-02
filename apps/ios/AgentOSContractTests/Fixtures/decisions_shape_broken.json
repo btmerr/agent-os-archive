@@ -1,0 +1,291 @@
+[
+  {
+    "admission": {
+      "entered_at": null,
+      "holder_ref": null,
+      "kind": "immediate",
+      "position": null,
+      "provisional": true,
+      "reason": null,
+      "status": "immediate",
+      "wait_age_seconds": 0
+    },
+    "age_label": "0s",
+    "age_seconds": 0,
+    "consequence": "NEEDS-YOU",
+    "consequence_if_ignored": "mission waits",
+    "cost_so_far": {
+      "complete": false,
+      "observed_cost_usd": null,
+      "observed_tokens": null,
+      "record_count": 0,
+      "runs": [],
+      "sources": [],
+      "unknown_cost_records": 0,
+      "unknown_token_records": 0
+    },
+    "created_at": "2026-11-20T12:08:16.741Z",
+    "decision": {
+      "created_at": "2026-11-20T12:08:16.741Z",
+      "digest": "sha256:baa93f7aa22edfece4fdf793786a251243faa32fefa5691e273d4036a3d1e80a",
+      "id": "01M7WDPZK5EH9BS9SY1CYBMKXH",
+      "payload": {
+        "base_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "changed_files": [
+          "apps/ios/AgentOSContractTests/Fixtures"
+        ],
+        "consequence_if_ignored": "mission waits",
+        "default": "reject",
+        "effective_digest": "new",
+        "evidence_pack": {
+          "blast_radius": {
+            "engine": "codex",
+            "max_diff_lines": 500,
+            "max_files": 5,
+            "network": false,
+            "repository": "/work/repo",
+            "writable_paths": [
+              "apps/ios/AgentOSContractTests/Fixtures"
+            ]
+          },
+          "containment": "bounded",
+          "engine": "codex",
+          "engine_mix": {
+            "execution": "codex",
+            "planning": "codex",
+            "review": "reviewer"
+          },
+          "execution_role": {
+            "description": "implements",
+            "digest": "role-digest",
+            "id": "implementer",
+            "label": "Implementer",
+            "phase": "execute",
+            "version": "1"
+          },
+          "expected_outcome": "typed decode succeeds",
+          "goal": "prove native clients decode the agent payloads",
+          "max_diff_lines": 500,
+          "max_files": 5,
+          "repository": "/work/repo",
+          "risk_tier": "medium",
+          "routing": {
+            "overrides": {},
+            "recommended": {
+              "execution": "codex",
+              "planning": "codex",
+              "review": "reviewer"
+            },
+            "risk_tier": "medium",
+            "selected": {
+              "execution": "codex",
+              "planning": "codex",
+              "review": "reviewer"
+            },
+            "size": "small"
+          },
+          "size": "small",
+          "verification_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest"
+            ]
+          ],
+          "writable_paths": [
+            "apps/ios/AgentOSContractTests/Fixtures"
+          ]
+        },
+        "head_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "kind": "approval",
+        "mission_goal": "prove native clients decode the agent payloads",
+        "options": [
+          "approve",
+          "reject"
+        ],
+        "original_digest": "old",
+        "original_limits": {
+          "max_diff_lines": 400,
+          "max_files": 4
+        },
+        "proposed_limits": {
+          "max_diff_lines": 500,
+          "max_files": 5
+        },
+        "question": "Ship it?",
+        "rationale": "native clients decode",
+        "run_id": "run-fixture",
+        "stats": {
+          "changed_files": 1,
+          "diff_lines": 10
+        },
+        "title": "Approve the iOS contract fixture capture",
+        "why_now": "before deploy"
+      },
+      "provenance": {
+        "creator": "ios-contract-fixture"
+      },
+      "schema_version": 1,
+      "type": "Decision"
+    },
+    "decision_ref": {
+      "id": "01M7WDPZK5EH9BS9SY1CYBMKXH",
+      "label": "Approve the iOS contract fixture capture",
+      "type": "Decision"
+    },
+    "default": "reject",
+    "drift": null,
+    "evidence_pack": {
+      "blast_radius": {
+        "engine": "codex",
+        "max_diff_lines": 500,
+        "max_files": 5,
+        "network": false,
+        "repository": "/work/repo",
+        "writable_paths": [
+          "apps/ios/AgentOSContractTests/Fixtures"
+        ]
+      },
+      "containment": "bounded",
+      "engine": "codex",
+      "engine_mix": {
+        "execution": "codex",
+        "planning": "codex",
+        "review": "reviewer"
+      },
+      "execution_role": {
+        "description": "implements",
+        "digest": "role-digest",
+        "id": "implementer",
+        "label": "Implementer",
+        "phase": "execute",
+        "version": "1"
+      },
+      "expected_outcome": "typed decode succeeds",
+      "goal": "prove native clients decode the agent payloads",
+      "max_diff_lines": 500,
+      "max_files": 5,
+      "repository": "/work/repo",
+      "risk_tier": "medium",
+      "routing": {
+        "overrides": {},
+        "recommended": {
+          "execution": "codex",
+          "planning": "codex",
+          "review": "reviewer"
+        },
+        "risk_tier": "medium",
+        "selected": {
+          "execution": "codex",
+          "planning": "codex",
+          "review": "reviewer"
+        },
+        "size": "small"
+      },
+      "size": "small",
+      "verification_commands": [
+        [
+          "python3",
+          "-m",
+          "unittest"
+        ]
+      ],
+      "writable_paths": [
+        "apps/ios/AgentOSContractTests/Fixtures"
+      ]
+    },
+    "mission_goal": "prove native clients decode the agent payloads",
+    "mission_id": "mission-ios-contract",
+    "mission_ref": {
+      "id": "mission-ios-contract",
+      "label": "prove native clients decode the agent payloads",
+      "type": "Mission"
+    },
+    "option_effects": {
+      "approve": "Authorizes this mission exactly as scoped and lets the run start.",
+      "reject": "Answers this decision with \u201creject\u201d."
+    },
+    "option_labels": {},
+    "options": [
+      "approve",
+      "reject"
+    ],
+    "payment_routes": {
+      "agentos_charges": {
+        "amount_usd": 0,
+        "basis": "self_hosted",
+        "kind": "agentos_charges",
+        "status": "hard_cap"
+      },
+      "auxiliary": [
+        "planning",
+        "review"
+      ],
+      "cost_so_far": {
+        "amount_usd": null,
+        "basis": "mission_usage",
+        "status": "unknown"
+      },
+      "infrastructure": {
+        "amount_usd": null,
+        "basis": "host_costs",
+        "kind": "infrastructure",
+        "status": "unknown"
+      },
+      "schema": "payment-routes.v1",
+      "slots": {
+        "execution": {
+          "engine": "codex",
+          "model": null,
+          "provider": "openai",
+          "rate_card": {
+            "amount_usd": null,
+            "basis": "api_equivalent_per_million_tokens",
+            "status": "unknown"
+          },
+          "route": {
+            "kind": "provider_allowance"
+          }
+        },
+        "planning": {
+          "engine": null,
+          "model": null,
+          "provider": null,
+          "rate_card": {
+            "amount_usd": null,
+            "basis": "api_equivalent_per_million_tokens",
+            "status": "unknown"
+          },
+          "route": {
+            "kind": "unknown"
+          }
+        },
+        "review": {
+          "engine": null,
+          "model": null,
+          "provider": null,
+          "rate_card": {
+            "amount_usd": null,
+            "basis": "api_equivalent_per_million_tokens",
+            "status": "unknown"
+          },
+          "route": {
+            "kind": "unknown"
+          }
+        }
+      }
+    },
+    "question": "Ship it?",
+    "rationale": "native clients decode",
+    "recovery_hint": {
+      "reason": "No recovery action is required for the current mission state.",
+      "recommended_action": null
+    },
+    "review_evidence": null,
+    "risk": "medium",
+    "risk_tier": "medium",
+    "title": "Approve the iOS contract fixture capture",
+    "waiting_dependents": 0,
+    "why_now": "before deploy"
+  }
+]

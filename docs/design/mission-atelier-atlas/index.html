@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f3f4f6">
+    <meta name="description" content="The permanent Agent OS UI Atlas: product truth, components, responsive views, flows, Figma authority, code, and runtime proof.">
+    <title>Agent OS · UI Atlas</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="atlas.css?v=20260724">
+  </head>
+  <body>
+    <a class="skip-link" href="#atlas-main">Skip to atlas</a>
+
+    <header class="topbar">
+      <div class="brand-lockup" aria-label="Agent OS UI Atlas">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        <span class="brand-copy">
+          <strong>Agent OS</strong>
+          <small>Design · Permanent UI Atlas</small>
+        </span>
+      </div>
+
+      <div class="search-wrap">
+        <label class="sr-only" for="atlas-search">Search the atlas</label>
+        <span aria-hidden="true">⌕</span>
+        <input id="atlas-search" type="search" autocomplete="off" placeholder="Find a component, view, state…" spellcheck="false">
+        <kbd>/</kbd>
+      </div>
+
+      <nav class="top-actions" aria-label="Atlas controls">
+        <div class="segmented" aria-label="View mode">
+          <button class="segment is-active" type="button" data-view="canvas" aria-pressed="true">Canvas</button>
+          <button class="segment" type="button" data-view="list" aria-pressed="false">List</button>
+          <button class="segment" type="button" data-view="library" aria-pressed="false">Library</button>
+        </div>
+        <button class="icon-control mobile-only" id="mobile-view-button" type="button" aria-label="Switch atlas view">List</button>
+        <button class="icon-control mobile-only" id="mobile-filter-button" type="button" aria-label="Open filters" title="Filters">Filter</button>
+        <details class="export-menu">
+          <summary aria-label="Export atlas">Export</summary>
+          <div class="menu-popover">
+            <button type="button" id="export-json">Catalog JSON</button>
+            <button type="button" id="export-figma">Figma port manifest</button>
+            <button type="button" id="print-atlas">Print / Save PDF</button>
+          </div>
+        </details>
+        <button class="icon-control" id="help-button" type="button" aria-label="Show keyboard shortcuts" title="Keyboard shortcuts">?</button>
+      </nav>
+    </header>
+
+    <div class="atlas-shell">
+      <aside class="filter-rail" id="filter-rail" aria-label="Atlas filters">
+        <div class="rail-intro">
+          <span class="eyebrow">Cross-artifact workflow map</span>
+          <h1>UI Atlas</h1>
+          <p>Product truth, components, views, states, flows, editable authority, implementation, and proof.</p>
+        </div>
+        <div id="filter-groups"></div>
+        <button class="text-button" id="clear-filters" type="button">Clear all filters</button>
+        <div class="rail-foot">
+          <span id="result-count">0 artifacts</span>
+          <span>Repository authority · 23 Jul 2026</span>
+        </div>
+      </aside>
+
+      <main id="atlas-main" class="atlas-main" tabindex="-1">
+        <section class="canvas-view is-active" id="canvas-view" aria-label="Infinite design canvas">
+          <div class="canvas-viewport" id="canvas-viewport" tabindex="0" aria-describedby="canvas-instructions">
+            <p class="sr-only" id="canvas-instructions">Drag to pan. Pinch, Control-wheel, or use the zoom controls to zoom. Press F to fit all artifacts. Each artifact can also be browsed in List view.</p>
+            <div class="canvas-world" id="canvas-world">
+              <svg class="edge-layer" id="edge-layer" aria-hidden="true"></svg>
+              <div class="band-layer" id="band-layer" aria-hidden="true"></div>
+              <div class="node-layer" id="node-layer"></div>
+            </div>
+            <div class="canvas-empty" id="canvas-empty" hidden>
+              <strong>No artifacts match</strong>
+              <span>Clear a filter or try a broader search.</span>
+            </div>
+          </div>
+
+          <div class="canvas-hud" aria-label="Canvas zoom controls">
+            <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+            <output id="zoom-value" aria-label="Current zoom">100%</output>
+            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+            <span class="hud-rule"></span>
+            <button type="button" id="fit-canvas">Fit</button>
+            <button type="button" id="reset-canvas">100%</button>
+          </div>
+
+          <button class="relations-toggle" id="relations-toggle" type="button" aria-pressed="true">
+            <span aria-hidden="true"></span> Relations
+          </button>
+
+          <div class="minimap-wrap" aria-label="Canvas overview">
+            <svg id="minimap" viewBox="0 0 1800 6000" role="img" aria-label="Overview map of visible canvas artifacts"></svg>
+          </div>
+        </section>
+
+        <section class="list-view" id="list-view" aria-label="Design atlas list" hidden>
+          <div class="list-heading">
+            <div>
+              <span class="eyebrow">Non-spatial alternative</span>
+              <h2>UI Atlas inventory</h2>
+            </div>
+            <p>Keyboard-friendly, printable, and ordered by the same bands as the canvas.</p>
+          </div>
+          <div id="list-content"></div>
+        </section>
+
+        <section class="library-view" id="library-view" aria-label="Component specimen library" hidden>
+          <div class="library-heading">
+            <div>
+              <span class="eyebrow">Live reference library</span>
+              <h2>UI Atlas specimens</h2>
+              <p>Every component and composition at a useful inspection size, grouped by the system layer it belongs to.</p>
+            </div>
+            <nav class="library-index" id="library-index" aria-label="Library sections"></nav>
+          </div>
+          <div id="library-content"></div>
+        </section>
+      </main>
+
+      <aside class="detail-panel" id="detail-panel" aria-label="Artifact details">
+        <header class="detail-panel-chrome">
+          <button class="detail-panel-tab" id="detail-collapse" type="button" aria-expanded="true" title="Hide inspector">
+            <span class="detail-control-icon" aria-hidden="true">›</span>
+            <span class="detail-control-label">Hide</span>
+          </button>
+          <span class="detail-panel-title">Inspector</span>
+          <button class="detail-panel-tab" id="detail-expand" type="button" aria-pressed="false" title="Expand inspector across the workspace">
+            <span class="detail-control-icon" aria-hidden="true">⤢</span>
+            <span class="detail-control-label">Expand</span>
+          </button>
+        </header>
+        <div class="detail-content" id="detail-content"></div>
+      </aside>
+    </div>
+
+    <dialog class="mobile-sheet" id="detail-sheet" aria-labelledby="sheet-title">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <button class="sheet-close" type="button" data-close-dialog aria-label="Close details">×</button>
+      <div id="sheet-content"></div>
+    </dialog>
+
+    <dialog class="filter-dialog" id="filter-dialog" aria-labelledby="filter-dialog-title">
+      <div class="dialog-head">
+        <div>
+          <span class="eyebrow">Narrow the field</span>
+          <h2 id="filter-dialog-title">Filters</h2>
+        </div>
+        <button type="button" data-close-dialog aria-label="Close filters">×</button>
+      </div>
+      <div id="mobile-filter-groups"></div>
+      <div class="mobile-utilities" aria-label="Atlas utilities">
+        <button type="button" data-mobile-action="export-json">Export catalog JSON</button>
+        <button type="button" data-mobile-action="export-figma">Export Figma manifest</button>
+        <button type="button" data-mobile-action="help">Keyboard & touch help</button>
+      </div>
+      <div class="dialog-actions">
+        <button class="secondary-button" id="mobile-clear-filters" type="button">Clear</button>
+        <button class="primary-button" id="mobile-apply-filters" type="button">Show artifacts</button>
+      </div>
+    </dialog>
+
+    <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+      <div class="dialog-head">
+        <div>
+          <span class="eyebrow">Canvas controls</span>
+          <h2 id="help-title">Move quickly</h2>
+        </div>
+        <button type="button" data-close-dialog aria-label="Close keyboard shortcuts">×</button>
+      </div>
+      <dl class="shortcut-grid">
+        <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+        <div><dt><kbd>F</kbd></dt><dd>Fit visible artifacts</dd></div>
+        <div><dt><kbd>0</kbd></dt><dd>Return to 100%</dd></div>
+        <div><dt><kbd>+</kbd> <kbd>−</kbd></dt><dd>Zoom</dd></div>
+        <div><dt><kbd>C</kbd> <kbd>L</kbd> <kbd>G</kbd></dt><dd>Canvas, list, or library</dd></div>
+        <div><dt><kbd>R</kbd></dt><dd>Toggle relations</dd></div>
+        <div><dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></dt><dd>Pan canvas</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Close or clear selection</dd></div>
+      </dl>
+      <p class="help-note">Touch: drag with one finger and pinch with two. Every canvas artifact has the same accessible detail in List view.</p>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="sr-only" id="filter-status" role="status" aria-live="polite"></div>
+
+    <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+    <script src="atlas-data.generated.js"></script>
+    <script src="renderers.js"></script>
+    <script src="atlas.js"></script>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+[
+  {
+    "name": "awaiting_approval",
+    "method": "GET",
+    "route": "/api/agent/v1/builds/contract-build",
+    "status": 200,
+    "body": {
+      "id": "contract-build",
+      "state": "Needs you",
+      "current_action": {
+        "decision_id": "contract-decision",
+        "title": "Review Build",
+        "question": "Proceed?",
+        "why_now": null,
+        "options": [
+          "approve",
+          "reject"
+        ],
+        "option_labels": {},
+        "option_effects": {
+          "approve": "Authorizes this mission exactly as scoped and lets the run start.",
+          "reject": "Answers this decision with \u201creject\u201d."
+        },
+        "default": null
+      }
+    },
+    "scenario": "awaiting_approval",
+    "tool": "show_build",
+    "arguments": {
+      "mission_id": "contract-build"
+    },
+    "argv": [
+      "result",
+      "contract-build"
+    ]
+  },
+  {
+    "name": "merged",
+    "method": "GET",
+    "route": "/api/agent/v1/builds/contract-build",
+    "status": 200,
+    "body": {
+      "id": "contract-build",
+      "state": "Finished",
+      "current_action": null
+    },
+    "scenario": "merged",
+    "tool": "show_build",
+    "arguments": {
+      "mission_id": "contract-build"
+    },
+    "argv": [
+      "result",
+      "contract-build"
+    ]
+  }
+]

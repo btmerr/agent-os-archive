@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "description": "Published API-equivalent rates for read-side run-cost comparison; subscription utilization is intentionally separate.",
+  "aggregate_token_blend": {
+    "input": 1,
+    "output": 3,
+    "description": "Historical aggregate-token approximation: one input token to three output tokens."
+  },
+  "versions": [
+    {
+      "version": "2026-07-01",
+      "effective_from": "2026-07-01T00:00:00Z",
+      "engine_defaults": {
+        "codex": "openai/gpt-5.6-sol",
+        "claude": "anthropic/claude-sonnet-5",
+        "grok": "xai/grok-4.5",
+        "hermes": "openai/gpt-5.6-sol",
+        "opencode": "openai/gpt-5.6-sol",
+        "kimi": "moonshot/kimi-k3",
+        "muse": "meta/muse-spark-1.2"
+      },
+      "models": {
+        "openai/gpt-5.6-sol": {
+          "input_per_million_usd": 2.5,
+          "output_per_million_usd": 15.0,
+          "source": "OpenAI published API pricing",
+          "source_url": "https://openai.com/api/pricing/",
+          "pricing_basis": "published"
+        },
+        "anthropic/claude-sonnet-5": {
+          "input_per_million_usd": 3.0,
+          "output_per_million_usd": 15.0,
+          "source": "Anthropic published API pricing",
+          "source_url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+          "pricing_basis": "published"
+        },
+        "xai/grok-4.5": {
+          "input_per_million_usd": 3.0,
+          "output_per_million_usd": 15.0,
+          "source": "xAI published API pricing",
+          "source_url": "https://docs.x.ai/docs/models",
+          "pricing_basis": "published"
+        },
+        "moonshot/kimi-k3": {
+          "input_per_million_usd": 0.6,
+          "output_per_million_usd": 2.5,
+          "source": "Moonshot published API pricing",
+          "source_url": "https://platform.moonshot.ai/docs/pricing",
+          "pricing_basis": "published"
+        },
+        "meta/muse-spark-1.2": {
+          "input_per_million_usd": 1.25,
+          "output_per_million_usd": 4.25,
+          "source": "docs/COST_MODEL.md '## Muse Code metered pricing' (standard privacy tier, owner ruling 2026-08-07; verified against Muse Code 0.1.0 on 2026-08-06)",
+          "pricing_basis": "published"
+        }
+      }
+    },
+    {
+      "version": "2026-08-12",
+      "effective_from": "2026-08-12T00:00:00Z",
+      "engine_defaults": {
+        "codex": "openai/gpt-5.6-sol",
+        "claude": "anthropic/claude-sonnet-5",
+        "grok": "xai/grok-4.6",
+        "hermes": "openai/gpt-5.6-sol",
+        "opencode": "openai/gpt-5.6-sol",
+        "kimi": "moonshot/kimi-k3",
+        "muse": "meta/muse-spark-1.2"
+      },
+      "models": {
+        "openai/gpt-5.6-sol": {
+          "input_per_million_usd": 2.5,
+          "output_per_million_usd": 15.0,
+          "source": "OpenAI published API pricing",
+          "source_url": "https://openai.com/api/pricing/",
+          "pricing_basis": "published"
+        },
+        "anthropic/claude-sonnet-5": {
+          "input_per_million_usd": 3.0,
+          "output_per_million_usd": 15.0,
+          "source": "Anthropic published API pricing",
+          "source_url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+          "pricing_basis": "published"
+        },
+        "anthropic/claude-opus-5": {
+          "input_per_million_usd": 15.0,
+          "output_per_million_usd": 75.0,
+          "source": "Anthropic published API pricing (Opus tier)",
+          "source_url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+          "pricing_basis": "published"
+        },
+        "xai/grok-4.6": {
+          "input_per_million_usd": 3.0,
+          "output_per_million_usd": 15.0,
+          "source": "Estimated: xAI has not published Grok 4.6 API pricing as of the check date; priced at xAI's published Grok 4.5 rate, the nearest comparable published xAI rate, pending an official Grok 4.6 figure",
+          "source_url": "https://docs.x.ai/docs/models",
+          "pricing_basis": "estimated",
+          "estimate_basis": "xai/grok-4.5 published API rate (same source_url)",
+          "checked_at": "2026-08-25"
+        },
+        "moonshot/kimi-k3": {
+          "input_per_million_usd": 0.6,
+          "output_per_million_usd": 2.5,
+          "source": "Moonshot published API pricing",
+          "source_url": "https://platform.moonshot.ai/docs/pricing",
+          "pricing_basis": "published"
+        },
+        "meta/muse-spark-1.2": {
+          "input_per_million_usd": 1.25,
+          "output_per_million_usd": 4.25,
+          "source": "docs/COST_MODEL.md '## Muse Code metered pricing' (standard privacy tier, owner ruling 2026-08-07; verified against Muse Code 0.1.0 on 2026-08-06)",
+          "pricing_basis": "published"
+        }
+      }
+    },
+    {
+      "version": "2026-08-28",
+      "effective_from": "2026-08-28T23:59:59Z",
+      "engine_defaults": {
+        "codex": "openai/gpt-5.6-sol",
+        "claude": "anthropic/claude-sonnet-5",
+        "grok": "xai/grok-4.6",
+        "hermes": "openai/gpt-5.6-sol",
+        "opencode": "openai/gpt-5.6-sol",
+        "kimi": "moonshot/kimi-k3",
+        "muse": "meta/muse-spark-1.2-contributor"
+      },
+      "models": {
+        "openai/gpt-5.6-sol": {
+          "input_per_million_usd": 2.5,
+          "output_per_million_usd": 15.0,
+          "source": "OpenAI published API pricing",
+          "source_url": "https://openai.com/api/pricing/",
+          "pricing_basis": "published"
+        },
+        "anthropic/claude-sonnet-5": {
+          "input_per_million_usd": 3.0,
+          "output_per_million_usd": 15.0,
+          "source": "Anthropic published API pricing",
+          "source_url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+          "pricing_basis": "published"
+        },
+        "anthropic/claude-opus-5": {
+          "input_per_million_usd": 15.0,
+          "output_per_million_usd": 75.0,
+          "source": "Anthropic published API pricing (Opus tier)",
+          "source_url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+          "pricing_basis": "published"
+        },
+        "xai/grok-4.6": {
+          "input_per_million_usd": 3.0,
+          "output_per_million_usd": 15.0,
+          "source": "Estimated: xAI has not published Grok 4.6 API pricing as of the check date; priced at xAI's published Grok 4.5 rate, the nearest comparable published xAI rate, pending an official Grok 4.6 figure",
+          "source_url": "https://docs.x.ai/docs/models",
+          "pricing_basis": "estimated",
+          "estimate_basis": "xai/grok-4.5 published API rate (same source_url)",
+          "checked_at": "2026-08-25"
+        },
+        "moonshot/kimi-k3": {
+          "input_per_million_usd": 0.6,
+          "output_per_million_usd": 2.5,
+          "source": "Moonshot published API pricing",
+          "source_url": "https://platform.moonshot.ai/docs/pricing",
+          "pricing_basis": "published"
+        },
+        "meta/muse-spark-1.2": {
+          "input_per_million_usd": 1.25,
+          "output_per_million_usd": 4.25,
+          "source": "docs/COST_MODEL.md '## Muse Code metered pricing' (standard privacy tier, verified against Muse Code 0.1.0 on 2026-08-06)",
+          "pricing_basis": "published"
+        },
+        "meta/muse-spark-1.2-contributor": {
+          "input_per_million_usd": 0.1,
+          "output_per_million_usd": 0.2,
+          "source": "docs/COST_MODEL.md '## Muse Code metered pricing' (contributor data-use tier, owner ruling 2026-08-28)",
+          "pricing_basis": "published"
+        }
+      }
+    },
+    {
+      "version": "2026-10-12",
+      "effective_from": "2026-10-12T00:00:00Z",
+      "engine_defaults": {
+        "codex": "openai/gpt-5.6-sol",
+        "claude": "anthropic/claude-sonnet-5",
+        "grok": "xai/grok-4.6",
+        "hermes": "openai/gpt-5.6-sol",
+        "opencode": "openai/gpt-5.6-sol",
+        "kimi": "moonshot/kimi-k3",
+        "muse": "meta/muse-wonder-contributor"
+      },
+      "models": {
+        "openai/gpt-5.6-sol": {
+          "input_per_million_usd": 2.5,
+          "output_per_million_usd": 15.0,
+          "source": "OpenAI published API pricing",
+          "source_url": "https://openai.com/api/pricing/",
+          "pricing_basis": "published"
+        },
+        "anthropic/claude-sonnet-5": {
+          "input_per_million_usd": 3.0,
+          "output_per_million_usd": 15.0,
+          "source": "Anthropic published API pricing",
+          "source_url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+          "pricing_basis": "published"
+        },
+        "anthropic/claude-opus-5": {
+          "input_per_million_usd": 15.0,
+          "output_per_million_usd": 75.0,
+          "source": "Anthropic published API pricing (Opus tier)",
+          "source_url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+          "pricing_basis": "published"
+        },
+        "xai/grok-4.6": {
+          "input_per_million_usd": 3.0,
+          "output_per_million_usd": 15.0,
+          "source": "Estimated: xAI has not published Grok 4.6 API pricing as of the check date; priced at xAI's published Grok 4.5 rate, the nearest comparable published xAI rate, pending an official Grok 4.6 figure",
+          "source_url": "https://docs.x.ai/docs/models",
+          "pricing_basis": "estimated",
+          "estimate_basis": "xai/grok-4.5 published API rate (same source_url)",
+          "checked_at": "2026-08-25"
+        },
+        "moonshot/kimi-k3": {
+          "input_per_million_usd": 0.6,
+          "output_per_million_usd": 2.5,
+          "source": "Moonshot published API pricing",
+          "source_url": "https://platform.moonshot.ai/docs/pricing",
+          "pricing_basis": "published"
+        },
+        "meta/muse-spark-1.2": {
+          "input_per_million_usd": 1.25,
+          "output_per_million_usd": 4.25,
+          "source": "docs/COST_MODEL.md '## Muse Code metered pricing' (standard privacy tier, verified against Muse Code 0.1.0 on 2026-08-06)",
+          "pricing_basis": "published"
+        },
+        "meta/muse-spark-1.2-contributor": {
+          "input_per_million_usd": 0.1,
+          "output_per_million_usd": 0.2,
+          "source": "docs/COST_MODEL.md '## Muse Code metered pricing' (contributor data-use tier, owner ruling 2026-08-28)",
+          "pricing_basis": "published"
+        },
+        "meta/muse-wonder": {
+          "input_per_million_usd": 4.0,
+          "output_per_million_usd": 20.0,
+          "source": "Public reporting of Meta's Muse Wonder API pricing on 2026-10-12 ($4 in / $20 out per M tokens, $0.20 cached input; 1,048,576-token context); docs/COST_MODEL.md '## Muse Code metered pricing'",
+          "source_url": "https://dev.meta.ai/docs/muse-code",
+          "pricing_basis": "published"
+        },
+        "meta/muse-wonder-contributor": {
+          "input_per_million_usd": 4.0,
+          "output_per_million_usd": 20.0,
+          "source": "Owner ruling 2026-10-12: the Agent OS Muse default. The contributor-tier rate for Wonder is unverified (sources disagree on whether a contributor tier exists for Wonder), so this row carries the published Wonder API rate as the ceiling; Public reporting of Meta's Muse Wonder API pricing on 2026-10-12 ($4 in / $20 out per M tokens, $0.20 cached input; 1,048,576-token context); docs/COST_MODEL.md '## Muse Code metered pricing'",
+          "source_url": "https://dev.meta.ai/docs/muse-code",
+          "pricing_basis": "estimated",
+          "estimate_basis": "Ceiling: the published muse-wonder API rate. A contributor discount, if Meta publishes one, can only lower it.",
+          "checked_at": "2026-10-12"
+        },
+        "meta/muse-spark-1.3-contributor": {
+          "input_per_million_usd": 0.1,
+          "output_per_million_usd": 0.2,
+          "source": "MUSE_FALLBACK_MODEL (agentos/runner/muse.py): the explicit override while the account lacks Wonder access. Rate assumed equal to muse-spark-1.2-contributor until Meta publishes a 1.3 rate.",
+          "source_url": "https://dev.meta.ai/docs/muse-code",
+          "pricing_basis": "estimated",
+          "estimate_basis": "Same rate as meta/muse-spark-1.2-contributor (owner ruling 2026-08-28).",
+          "checked_at": "2026-10-12"
+        }
+      }
+    },
+    {
+      "version": "2026-11-02",
+      "effective_from": "2026-11-02T00:00:00Z",
+      "engine_defaults": {
+        "codex": "openai/gpt-5.6-sol",
+        "claude": "anthropic/claude-opus-5-5",
+        "grok": "xai/grok-4.6",
+        "hermes": "openai/gpt-5.6-sol",
+        "opencode": "openai/gpt-5.6-sol",
+        "kimi": "moonshot/kimi-k3",
+        "muse": "meta/muse-wonder-contributor"
+      },
+      "models": {
+        "openai/gpt-5.6-sol": {
+          "input_per_million_usd": 2.5,
+          "output_per_million_usd": 15.0,
+          "source": "OpenAI published API pricing",
+          "source_url": "https://openai.com/api/pricing/",
+          "pricing_basis": "published"
+        },
+        "anthropic/claude-sonnet-5": {
+          "input_per_million_usd": 3.0,
+          "output_per_million_usd": 15.0,
+          "source": "Anthropic published API pricing",
+          "source_url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+          "pricing_basis": "published"
+        },
+        "anthropic/claude-opus-5": {
+          "input_per_million_usd": 15.0,
+          "output_per_million_usd": 75.0,
+          "source": "Anthropic published API pricing (Opus tier)",
+          "source_url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+          "pricing_basis": "published"
+        },
+        "anthropic/claude-opus-5-5": {
+          "input_per_million_usd": 4.0,
+          "output_per_million_usd": 20.0,
+          "source": "Anthropic platform pricing page, read 2026-11-02",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "pricing_basis": "published"
+        },
+        "anthropic/claude-sonnet-5-5": {
+          "input_per_million_usd": 2.0,
+          "output_per_million_usd": 10.0,
+          "source": "Anthropic platform pricing page, read 2026-11-02",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "pricing_basis": "published"
+        },
+        "anthropic/claude-haiku-5-5": {
+          "input_per_million_usd": 0.1,
+          "output_per_million_usd": 0.5,
+          "source": "Anthropic platform pricing page, read 2026-11-02",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "pricing_basis": "published",
+          "note": "Prompts over 100,000 input tokens are billed at a higher published rate of $0.50 input / $2.50 output per million tokens; this card prices the base rate only."
+        },
+        "anthropic/claude-fable-5-1": {
+          "input_per_million_usd": 10.0,
+          "output_per_million_usd": 50.0,
+          "source": "Anthropic platform pricing page, read 2026-11-02",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "pricing_basis": "published"
+        },
+        "xai/grok-4.6": {
+          "input_per_million_usd": 3.0,
+          "output_per_million_usd": 15.0,
+          "source": "Estimated: xAI has not published Grok 4.6 API pricing as of the check date; priced at xAI's published Grok 4.5 rate, the nearest comparable published xAI rate, pending an official Grok 4.6 figure",
+          "source_url": "https://docs.x.ai/docs/models",
+          "pricing_basis": "estimated",
+          "estimate_basis": "xai/grok-4.5 published API rate (same source_url)",
+          "checked_at": "2026-08-25"
+        },
+        "moonshot/kimi-k3": {
+          "input_per_million_usd": 0.6,
+          "output_per_million_usd": 2.5,
+          "source": "Moonshot published API pricing",
+          "source_url": "https://platform.moonshot.ai/docs/pricing",
+          "pricing_basis": "published"
+        },
+        "meta/muse-spark-1.2": {
+          "input_per_million_usd": 1.25,
+          "output_per_million_usd": 4.25,
+          "source": "docs/COST_MODEL.md '## Muse Code metered pricing' (standard privacy tier, verified against Muse Code 0.1.0 on 2026-08-06)",
+          "pricing_basis": "published"
+        },
+        "meta/muse-spark-1.2-contributor": {
+          "input_per_million_usd": 0.1,
+          "output_per_million_usd": 0.2,
+          "source": "docs/COST_MODEL.md '## Muse Code metered pricing' (contributor data-use tier, owner ruling 2026-08-28)",
+          "pricing_basis": "published"
+        },
+        "meta/muse-wonder": {
+          "input_per_million_usd": 4.0,
+          "output_per_million_usd": 20.0,
+          "source": "Public reporting of Meta's Muse Wonder API pricing on 2026-10-12 ($4 in / $20 out per M tokens, $0.20 cached input; 1,048,576-token context); docs/COST_MODEL.md '## Muse Code metered pricing'",
+          "source_url": "https://dev.meta.ai/docs/muse-code",
+          "pricing_basis": "published"
+        },
+        "meta/muse-wonder-contributor": {
+          "input_per_million_usd": 4.0,
+          "output_per_million_usd": 20.0,
+          "source": "Owner ruling 2026-10-12: the Agent OS Muse default. The contributor-tier rate for Wonder is unverified (sources disagree on whether a contributor tier exists for Wonder), so this row carries the published Wonder API rate as the ceiling; Public reporting of Meta's Muse Wonder API pricing on 2026-10-12 ($4 in / $20 out per M tokens, $0.20 cached input; 1,048,576-token context); docs/COST_MODEL.md '## Muse Code metered pricing'",
+          "source_url": "https://dev.meta.ai/docs/muse-code",
+          "pricing_basis": "estimated",
+          "estimate_basis": "Ceiling: the published muse-wonder API rate. A contributor discount, if Meta publishes one, can only lower it.",
+          "checked_at": "2026-10-12"
+        },
+        "meta/muse-spark-1.3-contributor": {
+          "input_per_million_usd": 0.1,
+          "output_per_million_usd": 0.2,
+          "source": "MUSE_FALLBACK_MODEL (agentos/runner/muse.py): the explicit override while the account lacks Wonder access. Rate assumed equal to muse-spark-1.2-contributor until Meta publishes a 1.3 rate.",
+          "source_url": "https://dev.meta.ai/docs/muse-code",
+          "pricing_basis": "estimated",
+          "estimate_basis": "Same rate as meta/muse-spark-1.2-contributor (owner ruling 2026-08-28).",
+          "checked_at": "2026-10-12"
+        }
+      }
+    }
+  ]
+}

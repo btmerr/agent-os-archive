@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A calm, evidence-backed view of the Agent OS factory.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>Pulse · Agent OS</title>
+  <link rel="stylesheet" href="/pulse.css">
+</head>
+<body>
+  <a class="skip-link" href="#pulse-main">Skip to factory pulse</a>
+  <header class="pulse-header">
+    <a class="brand" href="/work" aria-label="Agent OS Work home">Agent OS</a>
+    <nav aria-label="Operator views">
+      <a aria-current="page" href="/pulse">Pulse</a>
+      <a href="/work">Work</a>
+      <a href="/operator">Operator</a>
+    </nav>
+    <p class="observed" id="observed">Reading factory snapshot…</p>
+  </header>
+
+  <main id="pulse-main" tabindex="-1">
+    <div class="state-banner" id="state-banner" role="status">
+      Reading the latest verified factory snapshot…
+    </div>
+
+    <section class="hero" aria-labelledby="pulse-title">
+      <div class="hero-story">
+        <p class="eyebrow">State of the factory</p>
+        <h1 id="pulse-title">The work is moving.</h1>
+        <div class="hero-number" aria-live="polite">
+          <strong id="hero-value">—</strong>
+          <span><b id="hero-label">Builds finished</b><small id="hero-window">in the reporting window</small></span>
+        </div>
+        <p class="hero-context" id="hero-context">Waiting for enough evidence to describe the current pace.</p>
+      </div>
+
+      <aside class="live-rail" aria-labelledby="live-title">
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="eyebrow">Right now</p>
+            <h2 id="live-title">Factory floor</h2>
+          </div>
+          <span class="live-count" id="live-count">—</span>
+        </div>
+        <div id="live-builds" class="live-builds">
+          <p class="quiet-state">Reading current Builds…</p>
+        </div>
+      </aside>
+    </section>
+
+    <dl class="dora-strip" aria-label="Factory delivery measures">
+      <div><dt>Deployments</dt><dd id="deployments">—</dd><small id="deployment-window">Last 7 days</small></div>
+      <div><dt>Idea to merge</dt><dd id="lead-time">—</dd><small>Median</small></div>
+      <div><dt>Recovery</dt><dd id="recovery-time">—</dd><small>Median after failure</small></div>
+      <div><dt>Change failure</dt><dd id="failure-rate">—</dd><small id="failure-note">30-day observation</small></div>
+    </dl>
+
+    <section class="insight-section flow-section" aria-labelledby="flow-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Where time goes</p>
+          <h2 id="flow-title">Flow time</h2>
+        </div>
+        <p>Median shows the usual path. P90 shows the long tail worth fixing.</p>
+      </div>
+      <div id="flow-chart" class="flow-chart"></div>
+    </section>
+
+    <div class="insight-grid">
+      <section class="insight-section" aria-labelledby="stages-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Where work lands</p>
+            <h2 id="stages-title">Stage evidence observed</h2>
+          </div>
+        </div>
+        <div id="stage-chart" class="stage-chart"></div>
+        <p class="chart-note">Fast-lane Builds can skip verification or review, so these bars are evidence counts—not a strict conversion funnel.</p>
+      </section>
+
+      <section class="insight-section attention-section" aria-labelledby="attention-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Owner attention</p>
+            <h2 id="attention-title">Interventions after approval</h2>
+          </div>
+        </div>
+        <div class="autonomy" id="autonomy">
+          <strong>—</strong><span>Post-approval autonomy</span>
+        </div>
+        <dl class="attention-summary" id="attention-summary"></dl>
+        <div id="attention-kinds" class="attention-kinds"></div>
+      </section>
+    </div>
+
+    <section class="insight-section engine-section" aria-labelledby="engines-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Engine evidence</p>
+          <h2 id="engines-title">Which models earn their slots</h2>
+        </div>
+        <p>Intervals stay visible. Incomplete cost coverage never becomes a price.</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Engine performance table">
+        <table>
+          <thead><tr><th>Engine</th><th>Missions</th><th>Merged</th><th>Merge rate · 95% interval</th><th>Cost per merge</th></tr></thead>
+          <tbody id="engine-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="insight-section" aria-labelledby="learning-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">What the factory is learning</p>
+          <h2 id="learning-title">New graph insights</h2>
+        </div>
+        <p>Associations stay advisory. Missing capacity, diff, and outcome facts stay visible.</p>
+      </div>
+      <div class="learning-grid">
+        <article class="learning-block" aria-labelledby="throughput-title">
+          <h3 id="throughput-title">Throughput and concurrency</h3>
+          <dl id="throughput-summary" class="evidence-list"></dl>
+        </article>
+        <article class="learning-block" aria-labelledby="memory-title">
+          <h3 id="memory-title">Planning memory</h3>
+          <dl id="memory-summary" class="evidence-list"></dl>
+        </article>
+        <article class="learning-block" aria-labelledby="notification-title">
+          <h3 id="notification-title">Notifications</h3>
+          <dl id="notification-summary" class="evidence-list"></dl>
+        </article>
+        <article class="learning-block" aria-labelledby="gate-title">
+          <h3 id="gate-title">Observed gate interventions</h3>
+          <dl id="gate-summary" class="evidence-list"></dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="insight-section" aria-labelledby="ship-log-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Provenance-backed</p>
+          <h2 id="ship-log-title">Recent shipped changes</h2>
+        </div>
+        <p>Each row comes from a merge Memory joined to its Build and merge receipt.</p>
+      </div>
+      <div id="ship-log" class="ship-log"></div>
+    </section>
+
+    <section class="insight-section" aria-labelledby="advisory-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Advisory only</p>
+          <h2 id="advisory-title">Risk cohorts and ETA</h2>
+        </div>
+        <p>No individual score or gate uses these historical associations.</p>
+      </div>
+      <div class="learning-grid advisory-grid">
+        <article class="learning-block">
+          <h3>Approval-time cohorts</h3>
+          <div id="risk-cohorts" class="compact-rows"></div>
+        </article>
+        <article class="learning-block">
+          <h3>Stage duration reference</h3>
+          <div id="stage-eta" class="compact-rows"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Evidence, not theater.</strong> This view reads the latest owner-only graph-mart report and the existing Build projection. It never writes to the graph.</p>
+    <p id="honesty-note">Missing evidence stays missing. Provisional cohorts and partly unpriced runs remain labeled.</p>
+  </footer>
+  <script src="/pulse.js"></script>
+</body>
+</html>

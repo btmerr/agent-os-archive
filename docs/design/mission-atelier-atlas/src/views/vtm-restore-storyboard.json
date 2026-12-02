@@ -1,0 +1,20 @@
+{
+  "id": "view-vtm-restore-storyboard",
+  "kind": "view",
+  "name": "Restore · New-lineage storyboard",
+  "band": "views",
+  "order": -296,
+  "description": "Confirmation, request acknowledgement, pending reproduction, completion, and honest replay failure remain distinct.",
+  "variants": ["Restore as new Build"],
+  "surfaces": ["shared", "web", "mobile-web", "ios", "ipados"],
+  "states": ["ready", "running", "recovery"],
+  "dimensions": "1440 × 1160",
+  "figma_node": "161:195",
+  "runtime_status": "Future implementation design authority",
+  "preview": {
+    "type": "reference-image",
+    "src": "../visual-time-machine-agent-blame/figma-proof/restore-storyboard.png",
+    "alt": "Restore storyboard showing confirmation, accepted, pending, complete, and replay failure states"
+  },
+  "related": ["visual-recovery-consequence", "version-replay-strength", "flow-vtm-recover-known-good"]
+}

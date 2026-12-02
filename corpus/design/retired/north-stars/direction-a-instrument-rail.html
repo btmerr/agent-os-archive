@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Direction A — Instrument Rail</title>
+<!-- NORTH STAR COMP. All data below is FIXTURE data shaped from real graph
+     nodes (mission ids/titles/costs are real; timings illustrative). -->
+<style>
+  /* Character grid: 1ch × var(--row). Every spacing value is a multiple. */
+  :root{
+    --cell: 1ch;
+    --row: 20px;             /* line-height quantum */
+    --bg: #0b0e0c;           /* near-black, green-biased */
+    --surface: #10140f;
+    --ink: #c8d1c0;          /* phosphor-neutral text */
+    --ink-dim: #6d7a66;
+    --amber: #ffb454;        /* RESERVED: needs-you only */
+    --green: #7fd962;        /* running / ok */
+    --red: #f07178;          /* failed */
+    --line: #222b20;
+    --focus: #9fd8ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font: 13px/var(--row) "Commit Mono", ui-monospace, "SF Mono", Menlo, monospace;}
+  body{background:var(--bg);color:var(--ink);height:100vh;display:flex;flex-direction:column}
+  .grid{display:flex;flex:1;min-height:0}
+  /* left rail */
+  nav{width:22ch;border-right:1px solid var(--line);padding:var(--row) 2ch;display:flex;flex-direction:column;gap:0}
+  nav .brand{color:var(--ink-dim);letter-spacing:.2ch;margin-bottom:var(--row)}
+  nav a{display:block;color:var(--ink);text-decoration:none;line-height:var(--row);padding:0 1ch}
+  nav a.active{background:var(--surface);outline:1px solid var(--line)}
+  nav a .n{color:var(--amber)}
+  nav .strip{margin-top:auto;color:var(--ink-dim);border-top:1px solid var(--line);padding-top:var(--row)}
+  nav .strip b{color:var(--ink);font-weight:normal}
+  /* two-pane */
+  main{flex:1;display:flex;min-width:0}
+  .list{width:52ch;border-right:1px solid var(--line);overflow:auto}
+  .list h1{font-size:13px;color:var(--ink-dim);padding:var(--row) 2ch 0;font-weight:normal}
+  .item{padding:var(--row) 2ch;border-bottom:1px solid var(--line);cursor:pointer}
+  .item.sel{background:var(--surface);box-shadow:inset 2px 0 0 var(--amber)}
+  .tok{display:inline-block;padding:0 1ch;border:1px solid var(--line)}
+  .tok.needs{color:var(--amber);border-color:var(--amber)}
+  .tok.run{color:var(--green);border-color:var(--green)}
+  .tok.fail{color:var(--red);border-color:var(--red)}
+  .item .t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item .m{color:var(--ink-dim)}
+  .pane{flex:1;overflow:auto;padding:var(--row) 4ch}
+  .pack{border:1px solid var(--line);max-width:86ch}
+  .pack header{padding:0 2ch;line-height:calc(var(--row)*2);border-bottom:1px solid var(--line);display:flex;gap:2ch;align-items:center}
+  .pack header .tok{margin-right:1ch}
+  .pack dl{display:grid;grid-template-columns:16ch 1fr;padding:var(--row) 2ch}
+  .pack dt{color:var(--ink-dim)}
+  .pack dd{margin-bottom:var(--row)}
+  .pack .evidence{background:var(--surface);padding:var(--row) 2ch;border-top:1px solid var(--line);white-space:pre;overflow-x:auto;color:var(--ink)}
+  .actions{display:flex;gap:2ch;padding:var(--row) 2ch;border-top:1px solid var(--line)}
+  button{font:inherit;background:none;border:1px solid var(--line);color:var(--ink);padding:0 2ch;line-height:calc(var(--row)*1.5 - 2px);cursor:pointer}
+  button.approve{border-color:var(--green);color:var(--green)}
+  button.deny{border-color:var(--red);color:var(--red)}
+  button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+  .keys{color:var(--ink-dim);margin-top:var(--row)}
+  kbd{border:1px solid var(--line);padding:0 .5ch}
+</style>
+</head>
+<body>
+<div class="grid">
+  <nav aria-label="Primary">
+    <div class="brand">AGENT OS</div>
+    <a class="active" href="#">NEEDS YOU <span class="n">(2)</span></a>
+    <a href="#">MISSIONS <span style="color:var(--green)">(3)</span></a>
+    <a href="#">HISTORY</a>
+    <a href="#">BACKLOG (14)</a>
+    <div class="strip">
+      agents <b>3 run</b> · spend <b>$27.14</b><br>
+      attention <b style="color:var(--amber)">2</b> · doctor <b style="color:var(--green)">ok</b>
+    </div>
+  </nav>
+  <main>
+    <section class="list" aria-label="Attention queue">
+      <h1>NEEDS YOU — drain with j/k · a/d/e</h1>
+      <div class="item sel">
+        <span class="tok needs">DECISION</span> <span class="m">01KXVK7G · risk high</span>
+        <span class="t">Auto-merge blocked: PR #22 conflicting</span>
+        <span class="m">agent-os-v1 · waiting 41m · $1.82 so far</span>
+      </div>
+      <div class="item">
+        <span class="tok needs">APPROVAL</span> <span class="m">01KXVN02 · risk low</span>
+        <span class="t">Approve mission: docs anchor validation</span>
+        <span class="m">agent-os-v1 · waiting 12m · est small</span>
+      </div>
+    </section>
+    <section class="pane" aria-label="Evidence">
+      <div class="pack">
+        <header><span class="tok needs">DECISION</span> Auto-merge blocked: PR #22 <span style="color:var(--ink-dim);margin-left:auto">01KXVK7GGQ</span></header>
+        <dl>
+          <dt>action</dt><dd>acknowledge, or operator rebase then retry merge</dd>
+          <dt>reason</dt><dd>branch conflicts with main after parallel batch (#23–#26 landed first)</dd>
+          <dt>blast radius</dt><dd>agentos/service.py · web/app.js · tests — main protected, PR waits</dd>
+          <dt>expected</dt><dd>PR lands after mechanical main-into-branch merge; suite gate re-run</dd>
+          <dt>cost so far</dt><dd>$1.82 · 412k tok (codex)</dd>
+        </dl>
+        <div class="evidence">$ git merge origin/main
+CONFLICT (content): agentos/service.py:1804 _review_transports
+CONFLICT (content): agentos/web/app.js:34 waitJob
+2 files need resolution · suite last green at 2fe70c3</div>
+        <div class="actions">
+          <button class="approve">a · acknowledge</button>
+          <button class="deny">d · deny</button>
+          <button>e · defer</button>
+        </div>
+      </div>
+      <p class="keys"><kbd>j</kbd>/<kbd>k</kbd> next/prev · <kbd>⌘K</kbd> command palette · <kbd>enter</kbd> open mission</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

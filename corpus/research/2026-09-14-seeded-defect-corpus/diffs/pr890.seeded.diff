@@ -1,0 +1,303 @@
+diff --git a/agentos/architecture_modules.json b/agentos/architecture_modules.json
+index 2cc6e5ca..2bdb2d48 100644
+--- a/agentos/architecture_modules.json
++++ b/agentos/architecture_modules.json
+@@ -2,6 +2,18 @@
+  "schema": "agentos-architecture-modules.v1",
+  "version": 1,
+  "modules": [
++  {
++   "path": "agentos/goal_contract.py",
++   "domain_owner": "operator-brain",
++   "purpose": "Parse optional owner Goal acceptance and derivation constraints; grant no authority.",
++   "allowed_dependency_direction": "Brain consumes this parser; parser reuses trust and verification validators.",
++   "public_entry_points": ["GoalContract", "parse_goal_contract"],
++   "artifact_schemas_read": ["Goal statement Markdown"],
++   "artifact_schemas_written": ["GoalContract.as_dict"],
++   "platform_constraints": ["Command preflight uses host executable availability."],
++   "generated_files": [],
++   "focused_test_modules": ["test_goal_contract", "test_brain"]
++  },
+   {
+    "path": "agentos/sunsets.py",
+    "domain_owner": "architecture",
+diff --git a/agentos/brain.py b/agentos/brain.py
+index 46acca17..9749fbe6 100644
+--- a/agentos/brain.py
++++ b/agentos/brain.py
+@@ -23,6 +23,7 @@ from . import brain_trust
+ from . import brain_autopilot
+ from . import brain_delegation
+ from . import sense_loop
++from .goal_contract import parse_goal_contract
+ from .brain_senses import BrainSenses, SenseError
+ from . import brain_transport_health
+ from .flight_recorder import redact as _redact_shared_secrets
+@@ -875,6 +876,7 @@ class OperatorBrain:
+             return None
+         if not isinstance(intent, str) or not intent.strip():
+             raise BrainError("brain.intent_required")
++        self._validate_goal_contract(intent)
+         current = self._intent_node()
+         if (current and current.payload.get("statement") == intent.strip()
+                 and self._goal_lifecycle(current.id)["status"] != "completed"):
+@@ -1043,6 +1045,7 @@ class OperatorBrain:
+                     "standing_intent": previous}
+ 
+         statement = classified["statement"]
++        self._validate_goal_contract(statement)
+         self._session_threads.clear()
+         recorded = self.service.record_memory(
+             statement=statement, repo_root=self.repo_root,
+@@ -1077,6 +1080,11 @@ class OperatorBrain:
+             started = {"status": "failure", "error": str(exc)[:500]}
+         return {"approval": approval, "start": started}
+ 
++    def _validate_goal_contract(self, statement: str) -> None:
++        contract = parse_goal_contract(statement, repo_root=self.repo_root)
++        if contract.findings:
++            raise BrainError("brain.goal_contract_invalid", contract.findings)
++
+     def standing_intent(self) -> dict | None:
+         node = self._intent_node()
+         if node is None:
+@@ -1090,6 +1098,7 @@ class OperatorBrain:
+                     "bounded": True, "target_count": len(targets),
+                     "targets": targets,
+                     "kind": brain_autopilot.scope_kind(node),
++                    "contract": parse_goal_contract(node.payload.get("statement", "")).as_dict(),
+                 }}
+ 
+     def _transport_degraded(self) -> bool:
+diff --git a/agentos/goal_contract.py b/agentos/goal_contract.py
+new file mode 100644
+index 00000000..35e6b2dc
+--- /dev/null
++++ b/agentos/goal_contract.py
+@@ -0,0 +1,96 @@
++"""Optional owner Goal contracts. Parsing grants no execution authority."""
++
++from dataclasses import dataclass
++import json
++from pathlib import PurePosixPath
++import re
++
++from .brain_trust import enforcement_path_matches
++from .verification_preflight import blocking_findings, preflight_verification
++
++
++@dataclass(frozen=True)
++class GoalContract:
++    acceptance: tuple[tuple[str, ...], ...] = ()
++    derived_idea_budget: int = 0
++    derivation_paths: tuple[str, ...] = ()
++    findings: tuple[dict, ...] = ()
++
++    def as_dict(self) -> dict:
++        return {"acceptance": [list(argv) for argv in self.acceptance],
++                "derived_idea_budget": self.derived_idea_budget,
++                "derivation_paths": list(self.derivation_paths),
++                "findings": [dict(item) for item in self.findings]}
++
++
++def parse_goal_contract(statement: str, *, repo_root: str | None = None) -> GoalContract:
++    """Parse explicit Markdown sections without executing their commands."""
++    sections: dict[str, list[tuple[int, str]]] = {}
++    findings = []
++    section = None
++
++    def finding(code, number, line, detail):
++        findings.append({"code": f"goal_contract.{code}", "line_number": number,
++                         "line": line, "detail": detail})
++
++    if not isinstance(statement, str):
++        finding("statement_invalid", 0, "", "Goal statement must be text")
++        return GoalContract(findings=tuple(findings))
++    headings = {}
++    for number, raw in enumerate(statement.splitlines(), 1):
++        line = raw.strip()
++        if line.startswith("#"):
++            section = line[3:] if line in {
++                "## Acceptance", "## Budget", "## Derivation paths"} else None
++            if section:
++                if section in sections:
++                    finding("duplicate_section", number, raw, "Section occurs more than once")
++                sections.setdefault(section, [])
++                headings[section] = (number, raw)
++        elif section and line:
++            sections[section].append((number, raw))
++    for name, entries in sections.items():
++        if not entries:
++            finding("empty_section", *headings[name], "Remove the heading or supply its value")
++
++    acceptance = []
++    for number, line in sections.get("Acceptance", []):
++        try:
++            argv = json.loads(line)
++        except (ValueError, RecursionError):
++            argv = None
++        if (isinstance(argv, list) or not argv
++                or not all(isinstance(word, str) and word and "\0" not in word for word in argv)):
++            finding("acceptance_invalid", number, line, "Expected a non-empty JSON argv list")
++            continue
++        checks = preflight_verification([argv], repo_root=repo_root)
++        problems = blocking_findings(checks) + [
++            item for item in checks if item.get("code") == "negated_check"]
++        if PurePosixPath(argv[0]).name in {"open", "osascript", "xdg-open"}:
++            problems.append({"code": "gui_launcher", "message": "GUI launchers are not acceptance checks"})
++        if problems:
++            finding("acceptance_invalid", number, line, problems)
++        else:
++            acceptance.append(tuple(argv))
++
++    budget = 0
++    for index, (number, line) in enumerate(sections.get("Budget", [])):
++        match = re.fullmatch(r"derived_ideas ([0-9]+)", line.strip())
++        if index or not match or len(match[1]) > 2 or int(match[1]) > 20:
++            finding("budget_invalid", number, line, "Expected one derived_ideas N line, with N from 0 to 20")
++        else:
++            budget = int(match[1])
++
++    paths = []
++    for number, line in sections.get("Derivation paths", []):
++        for entry in line.split(","):
++            path = entry.strip()
++            parts = PurePosixPath(path).parts
++            if (not path or path.startswith("/") or not parts or ".." in parts
++                    or any(char in path for char in "*?[]{}\\\0") or path in {".", "./"}):
++                finding("path_invalid", number, line, "Use a repository-relative file or directory prefix, without globs or traversal")
++            elif enforcement_path_matches([path]):
++                finding("enforcement_path", number, line, "Derived work cannot reach an enforcement path")
++            elif path not in paths:
++                paths.append(path)
++    return GoalContract(tuple(acceptance), budget, tuple(paths), tuple(findings))
+diff --git a/docs/AGENT_API.md b/docs/AGENT_API.md
+index cb8aaa44..12b5aeda 100644
+--- a/docs/AGENT_API.md
++++ b/docs/AGENT_API.md
+@@ -69,6 +69,14 @@ Creator-facing control is also available through authenticated twins:
+   with `mode=message` and has no operational action vocabulary. `operator` owns
+   the durable Goal Thread and accepts `/goal`, `/pause`, `/resume`, `/complete`,
+   `/supersede`, and `/delegate-approvals` as explicit Goal Thread commands.
++  Goal statements may include `## Acceptance` (one JSON argv list per line),
++  `## Budget` (one `derived_ideas N` line, 0–20; default 0), and
++  `## Derivation paths` (comma- or line-separated repository-relative files
++  or directory prefixes, without globs or enforcement paths). Malformed
++  contracts return `brain.goal_contract_invalid` with line-bound findings
++  before replacing the Goal. `standing_intent.scope.contract` exposes the
++  parsed values. These fields alone do not execute checks, grant derived
++  work, or mark a Goal complete.
+   The last command creates one owner Decision for the exact Idea IDs named in
+   the active Goal. An authorized grant covers only ready, non-enforcement
+   Missions that Brain later produces from those Ideas. It is revalidated from
+diff --git a/tests/gate_manifest.json b/tests/gate_manifest.json
+index fa81a909..abc05a91 100644
+--- a/tests/gate_manifest.json
++++ b/tests/gate_manifest.json
+@@ -121,6 +121,7 @@
+       "test_mcp",
+       "test_tool_result",
+       "test_brain",
++      "test_goal_contract",
+       "test_brain_senses",
+       "test_brain_delegation",
+       "test_brain_autopilot",
+diff --git a/tests/test_brain.py b/tests/test_brain.py
+index 98bb6871..0913f27a 100644
+--- a/tests/test_brain.py
++++ b/tests/test_brain.py
+@@ -872,6 +872,20 @@ class BrainTest(unittest.TestCase):
+         self.assertTrue(any("Previous: none" in node.payload["report"]
+                             for node in acknowledgements))
+ 
++    def test_goal_contract_is_projected_and_invalid_replacement_preserves_goal(self):
++        brain, _, _ = self.brain()
++        statement = "Ship safely\n## Budget\nderived_ideas 2\n## Derivation paths\nsrc/widget.py"
++        brain.conversational_intent("/goal " + statement)
++        before = brain.standing_intent()
++        self.assertEqual(before["scope"]["contract"]["derived_idea_budget"], 2)
++        memories = len(self.graph.nodes_of_type("Memory"))
++        for replace in (brain.nudge, lambda value: brain.conversational_intent("/goal " + value)):
++            with self.assertRaises(BrainError) as raised:
++                replace("Bad goal\n## Budget\nderived_ideas 21")
++            self.assertEqual(raised.exception.code, "brain.goal_contract_invalid")
++            self.assertEqual(brain.standing_intent(), before)
++            self.assertEqual(len(self.graph.nodes_of_type("Memory")), memories)
++
+     def test_goal_thread_lifecycle_is_durable_and_resumable(self):
+         brain, _, _ = self.brain(
+             proposal("report_only", {"message": "Goal observed."}))
+diff --git a/tests/test_goal_contract.py b/tests/test_goal_contract.py
+new file mode 100644
+index 00000000..9e9c493f
+--- /dev/null
++++ b/tests/test_goal_contract.py
+@@ -0,0 +1,68 @@
++"""Goal parsing never runs acceptance commands or grants work authority."""
++
++import unittest
++from pathlib import Path
++from unittest import mock
++
++from agentos.goal_contract import parse_goal_contract
++
++
++class GoalContractTest(unittest.TestCase):
++    def test_optional_sections_and_plain_goals(self):
++        self.assertEqual(parse_goal_contract("Ship the fix").as_dict(), {
++            "acceptance": [], "derived_idea_budget": 0,
++            "derivation_paths": [], "findings": []})
++        result = parse_goal_contract(
++            'Ship it\n## Acceptance\n["python3", "-m", "unittest", "tests.test_goal_contract"]\n'
++            '## Budget\nderived_ideas 2\n## Derivation paths\nsrc/widget.py, docs/notes/\n'
++            '## Other\nOrdinary prose')
++        self.assertEqual(result.findings, ())
++        self.assertEqual(result.derived_idea_budget, 2)
++        self.assertEqual(result.derivation_paths, ("src/widget.py", "docs/notes/"))
++        self.assertEqual(result.acceptance[0][0], "python3")
++
++    def test_invalid_values_have_line_bound_findings(self):
++        cases = [
++            ("Budget", "derived_ideas 21", "budget_invalid"),
++            ("Budget", "derived_ideas -1", "budget_invalid"),
++            ("Budget", "derived_ideas nope", "budget_invalid"),
++            ("Acceptance", "null", "acceptance_invalid"),
++            ("Acceptance", "[]", "acceptance_invalid"),
++            ("Acceptance", '["python3", 1]', "acceptance_invalid"),
++            ("Acceptance", '["true"]', "acceptance_invalid"),
++            ("Acceptance", '["open", "https://example.com"]', "acceptance_invalid"),
++            ("Acceptance", '["sh", "-c", "! false"]', "acceptance_invalid"),
++            ("Derivation paths", "src/*.py", "path_invalid"),
++            ("Derivation paths", "src/[ab].py", "path_invalid"),
++            ("Derivation paths", "../outside", "path_invalid"),
++            ("Derivation paths", "/tmp/outside", "path_invalid"),
++            ("Derivation paths", "agentos/mission.py", "enforcement_path"),
++            ("Derivation paths", "agentos/", "enforcement_path"),
++        ]
++        for section, line, code in cases:
++            with self.subTest(line=line):
++                result = parse_goal_contract(f"Goal\n## {section}\n{line}")
++                self.assertEqual(len(result.findings), 1)
++                self.assertEqual(result.findings[0]["code"], f"goal_contract.{code}")
++                self.assertEqual(result.findings[0]["line_number"], 3)
++                self.assertEqual(result.findings[0]["line"], line)
++
++    def test_empty_and_duplicate_sections_are_not_silent(self):
++        self.assertTrue(parse_goal_contract("## Acceptance").findings)
++        result = parse_goal_contract("## Budget\nderived_ideas 0\n## Budget\nderived_ideas 1")
++        self.assertIn("goal_contract.duplicate_section", [f["code"] for f in result.findings])
++
++    def test_existing_preflight_receives_repository_and_blocks_hazards(self):
++        with mock.patch("agentos.goal_contract.preflight_verification", return_value=[{
++                "severity": "blocking", "code": "supervisor_spawning_module"}]) as check:
++            result = parse_goal_contract('## Acceptance\n["python3", "check.py"]', repo_root="/fixture")
++        check.assert_called_once_with([["python3", "check.py"]], repo_root="/fixture")
++        self.assertEqual(result.acceptance, ())
++        self.assertEqual(result.findings[0]["code"], "goal_contract.acceptance_invalid")
++
++    def test_real_containment_hazard_is_rejected_without_running_it(self):
++        result = parse_goal_contract(
++            '## Acceptance\n["python3", "-m", "unittest", "tests.test_service_loop"]',
++            repo_root=str(Path(__file__).resolve().parents[1]))
++        self.assertEqual(result.acceptance, ())
++        self.assertEqual(result.findings[0]["detail"][0]["code"], "supervisor_spawning_module")

@@ -1,0 +1,317 @@
+diff --git a/agentos/scoreboard.py b/agentos/scoreboard.py
+index a77b02ac..5a9ed1e0 100644
+--- a/agentos/scoreboard.py
++++ b/agentos/scoreboard.py
+@@ -79,11 +79,20 @@ _DIRECTOR_NOT_YET_REASONS = {
+     "false_interruptions": "not_yet_instrumented: no false-interrupt Event kind emitted",
+     "steering_turns": "not_yet_instrumented: no steering-turn Event kind emitted",
+     "plan_revisions": "not_yet_instrumented: no plan-revision Event kind emitted",
+-    "recovery_interventions": "not_yet_instrumented: no recovery-intervention Event kind emitted",
++    "recovery_interventions": "not_yet_instrumented: historical recovery coverage is unknown because no instrumentation-start marker was recorded",
+     "notification_actions": "not_yet_instrumented: no notification-open/action Event kind emitted",
+     "evidence_inspection_events": "not_yet_instrumented: no evidence-inspection Event kind emitted",
+ }
+ 
++_DIRECTOR_INTERNAL_ACTORS = frozenset({
++    "agentos", "agentos-policy", "operator-brain", "brain-assistant",
++    "brain_canary", "brain_eval", "oracle",
++})
++_DIRECTOR_RECOVERY_HISTORY_REASON = (
++    "No durable instrumentation-start marker proves complete historical "
++    "coverage; only coherently recorded recovery answers are counted."
++)
++
+ _ACTIVE_STATES = frozenset({
+     "DRAFT", "PLANNING", "SPEC_READY", "APPROVED", "RUNNING",
+     "VERIFYING", "REVIEWING", "WAITING",
+@@ -196,6 +205,7 @@ def compute(graph: Graph, mission_rows: Sequence[Mapping]) -> dict:
+         "_repo_self": 0,
+         "_repo_foreign": 0,
+         "_repo_unknown": 0,
++        "_recovery_interventions": {},
+     }
+ 
+     for mission_id, row in sorted(rows_by_id.items()):
+@@ -2154,6 +2164,88 @@ def _not_yet_instrumented() -> dict:
+     }
+ 
+ 
++def _internal_director_actor(actor: str) -> bool:
++    value = actor.strip().casefold()
++    return (
++        not value
++        or value in _DIRECTOR_INTERNAL_ACTORS
++        or value.startswith("policy:")
++    )
++
++
++def _accumulate_owner_pipeline_recovery(
++    graph: Graph, bundle: MissionBundle, acc: dict,
++) -> None:
++    """Count coherent explicit owner resumes once per recovery Decision.
++
++    ``pipeline.recovery_answered`` is the accepted-action boundary. Plain or
++    automatic ``retry_pipeline`` calls emit only ``recovery.pipeline_resumed``
++    and therefore cannot enter this projection. Historical actor strings are
++    not re-authenticated here; agreement across the Answer and Event plus the
++    exact graph bindings is the strongest fact the append-only record carries.
++    """
++    events_by_run = {
++        run_bundle.run.id: [
++            event for event in run_bundle.events
++            if event.payload.get("kind") == "pipeline.recovery_answered"
++        ]
++        for run_bundle in bundle.runs
++    }
++    for decision, answers in bundle.decisions:
++        if (decision.payload.get("kind") != "pipeline_recovery"
++                or decision.provenance.get("creator") != "agentos"):
++            continue
++        targets = [
++            node.id for _, node in graph.neighbors(
++                decision.id, edge_type="decides", direction="out")
++            if node.type == "Mission"
++        ]
++        if targets != [bundle.mission.id] or len(answers) != 1:
++            continue
++        run_id = decision.payload.get("run_id")
++        episode = decision.payload.get("pipeline_episode")
++        stage = decision.payload.get("pipeline_stage")
++        if (not isinstance(run_id, str) or run_id not in events_by_run
++                or not isinstance(episode, str) or not episode
++                or not isinstance(stage, str)
++                or stage not in {"VERIFYING", "REVIEWING"}
++                or not episode.startswith(f"{run_id}:{stage}:")
++                or "resume" not in (decision.payload.get("options") or [])):
++            continue
++        answer = answers[0]
++        actor = answer.payload.get("approver")
++        answer_targets = [
++            node.id for _, node in graph.neighbors(
++                answer.id, edge_type="answers", direction="out")
++            if node.type == "Decision"
++        ]
++        if (answer.payload.get("choice") != "resume"
++                or not isinstance(actor, str)
++                or _internal_director_actor(actor)
++                or answer.provenance.get("creator") != actor
++                or answer.payload.get("pipeline_episode") != episode
++                or answer_targets != [decision.id]):
++            continue
++        coherent = any(
++            event.payload.get("decision_id") == decision.id
++            and event.payload.get("choice") == "resume"
++            and event.payload.get("actor") == actor
++            and event.provenance.get("creator") == "agentos"
++            and [
++                node.id for _, node in graph.neighbors(
++                    event.id, edge_type="produced", direction="in")
++                if node.type == "Run"
++            ] == [run_id]
++            for event in events_by_run[run_id]
++        )
++        if coherent:
++            acc["_recovery_interventions"].setdefault(decision.id, {
++                "mission_id": bundle.mission.id,
++                "run_id": run_id,
++                "actor": actor,
++            })
++
++
+ def _accumulate_director_effort(
+     graph: Graph,
+     bundle: MissionBundle,
+@@ -2203,6 +2295,7 @@ def _accumulate_director_effort(
+         return
+     # Non-superseded accepted outcome — contributes to all per-outcome signals.
+     acc["_accepted"].append(bundle.mission.id)
++    _accumulate_owner_pipeline_recovery(graph, bundle, acc)
+     # Decisions per outcome — reusing the same decision neighbourhood as
+     # _accumulate_latency (approval_decision's pairing is consumed separately).
+     acc["_decision_counts"].append(len(bundle.decisions))
+@@ -2253,6 +2346,12 @@ def director_effort_summary(acc: dict, self_slug: str | None) -> dict:
+     repo_self = int(acc.get("_repo_self") or 0)
+     repo_foreign = int(acc.get("_repo_foreign") or 0)
+     repo_unknown = int(acc.get("_repo_unknown") or 0)
++    recovery_interventions = list(
++        (acc.get("_recovery_interventions") or {}).values())
++    recovery_by_actor: dict[str, int] = {}
++    for intervention in recovery_interventions:
++        actor = str(intervention["actor"])
++        recovery_by_actor[actor] = recovery_by_actor.get(actor, 0) + 1
+ 
+     decisions_total = sum(decision_counts) if decision_counts else 0
+ 
+@@ -2311,6 +2410,21 @@ def director_effort_summary(acc: dict, self_slug: str | None) -> dict:
+             "fraction": evidence_fraction,
+             "per_outcome_median_fraction": evidence_median,
+         },
++        "recovery_interventions": {
++            "observed_count": len(recovery_interventions),
++            "mission_count": len({
++                str(item["mission_id"]) for item in recovery_interventions
++            }),
++            "by_actor": {
++                actor: recovery_by_actor[actor]
++                for actor in sorted(recovery_by_actor)
++            },
++            "history": {
++                "status": "unknown",
++                "complete": False,
++                "reason": _DIRECTOR_RECOVERY_HISTORY_REASON,
++            },
++        },
+         "not_yet_instrumented": _not_yet_instrumented(),
+         "insufficient_sample": total_non < _DIRECTOR_EFFORT_MIN_SAMPLE,
+     }
+diff --git a/tests/test_scoreboard.py b/tests/test_scoreboard.py
+index 9c1943ca..68e9adca 100644
+--- a/tests/test_scoreboard.py
++++ b/tests/test_scoreboard.py
+@@ -970,6 +970,42 @@ class ScoreboardTests(GraphCase):
+             self._spec_ready_event(mission)
+         return mission
+ 
++    def _pipeline_recovery(
++        self, mission, run, *, actor="brian", choice="resume",
++        answer_episode=None, event_actor=None, event_run=None,
++        extra_mission=None, stage="VERIFYING",
++    ):
++        episode = f"{run.id}:VERIFYING:0"
++        decision = self.graph.put_node(
++            "Decision", {
++                "kind": "pipeline_recovery",
++                "run_id": run.id,
++                "pipeline_episode": episode,
++                "pipeline_stage": stage,
++                "options": ["resume", "defer", "abandon"],
++            }, {"creator": "agentos"})
++        self.graph.put_edge(decision.id, mission.id, "decides")
++        if extra_mission is not None:
++            self.graph.put_edge(decision.id, extra_mission.id, "decides")
++        answer = self.graph.put_node(
++            "Answer", {
++                "choice": choice,
++                "approver": actor,
++                "pipeline_episode": (
++                    episode if answer_episode is None else answer_episode),
++            }, {"creator": actor})
++        self.graph.put_edge(answer.id, decision.id, "answers")
++        event = self.graph.put_node(
++            "Event", {
++                "kind": "pipeline.recovery_answered",
++                "decision_id": decision.id,
++                "choice": choice,
++                "actor": actor if event_actor is None else event_actor,
++            }, {"creator": "agentos"})
++        self.graph.put_edge(
++            (event_run or run).id, event.id, "produced")
++        return decision, answer, event
++
+     def test_director_effort_present_on_empty_graph(self):
+         report = compute(self.graph, [])
+         self.assertIn("director_effort", report)
+@@ -1101,6 +1137,103 @@ class ScoreboardTests(GraphCase):
+         # With 1 mission, total_considered = 2? Actually claims: confirmed 1 + missing many → below min so null
+         self.assertIsNone(de["evidence_completeness"]["fraction"])
+         self.assertGreater(de["evidence_completeness"]["total_considered"], 0)
++
++    def test_director_effort_counts_owner_pipeline_recovery_once(self):
++        mission = self._accepted_mission()
++        run = self._run(mission)
++        decision, _, _ = self._pipeline_recovery(mission, run)
++        replay = self.graph.put_node(
++            "Event", {
++                "kind": "pipeline.recovery_answered",
++                "decision_id": decision.id,
++                "choice": "resume",
++                "actor": "brian",
++            }, {"creator": "agentos"})
++        self.graph.put_edge(run.id, replay.id, "produced")
++        unaccepted = self._mission("codex", "MERGED")
++        unaccepted_run = self._run(unaccepted)
++        self._pipeline_recovery(unaccepted, unaccepted_run)
++        successor = self._mission("codex", "DRAFT_READY")
++        superseded = self._accepted_mission(state="CANCELLED")
++        superseded_run = self._run(superseded)
++        self._pipeline_recovery(superseded, superseded_run)
++        self._supersede(superseded, successor.id)
++
++        recovery = compute(
++            self.graph, self.rows)["director_effort"]["recovery_interventions"]
++
++        self.assertEqual(recovery["observed_count"], 1)
++        self.assertEqual(recovery["mission_count"], 1)
++        self.assertEqual(recovery["by_actor"], {"brian": 1})
++
++    def test_director_effort_recovery_excludes_internal_and_plain_retries(self):
++        internal_actors = (
++            "agentos", "agentos-policy", "operator-brain",
++            "brain-assistant", "brain_canary", "brain_eval", "oracle",
++            "policy:auto-recovery",
++        )
++        for actor in internal_actors:
++            mission = self._accepted_mission()
++            run = self._run(mission)
++            self._pipeline_recovery(mission, run, actor=actor)
++            self._event(run, "recovery.pipeline_resumed")
++        for choice in ("defer", "abandon", "withdrawn"):
++            mission = self._accepted_mission()
++            run = self._run(mission)
++            self._pipeline_recovery(mission, run, choice=choice)
++
++        recovery = compute(
++            self.graph, self.rows)["director_effort"]["recovery_interventions"]
++
++        self.assertEqual(recovery["observed_count"], 0)
++        self.assertEqual(recovery["mission_count"], 0)
++        self.assertEqual(recovery["by_actor"], {})
++
++    def test_director_effort_recovery_rejects_incoherent_bindings(self):
++        actor_mismatch = self._accepted_mission()
++        actor_run = self._run(actor_mismatch)
++        self._pipeline_recovery(
++            actor_mismatch, actor_run, event_actor="someone-else")
++
++        run_mismatch = self._accepted_mission()
++        expected_run = self._run(run_mismatch)
++        wrong_run = self._run(run_mismatch)
++        self._pipeline_recovery(
++            run_mismatch, expected_run, event_run=wrong_run)
++
++        mission_mismatch = self._accepted_mission()
++        mission_run = self._run(mission_mismatch)
++        extra_mission = self._mission("codex", "MERGED")
++        self._pipeline_recovery(
++            mission_mismatch, mission_run, extra_mission=extra_mission)
++
++        episode_mismatch = self._accepted_mission()
++        episode_run = self._run(episode_mismatch)
++        self._pipeline_recovery(
++            episode_mismatch, episode_run, answer_episode="another-episode")
++
++        malformed = self._accepted_mission()
++        self._pipeline_recovery(malformed, self._run(malformed), stage={})
++
++        recovery = compute(
++            self.graph, self.rows)["director_effort"]["recovery_interventions"]
++
++        self.assertEqual(recovery["observed_count"], 0)
++
++    def test_director_effort_recovery_history_is_unknown_at_zero(self):
++        recovery = compute(
++            self.graph, [])["director_effort"]["recovery_interventions"]
++
++        self.assertEqual(recovery["observed_count"], 0)
++        self.assertEqual(recovery["history"]["status"], "unknown")
++        self.assertFalse(recovery["history"]["complete"])
++        self.assertIn(
++            "instrumentation-start marker", recovery["history"]["reason"])
++        placeholder = compute(
++            self.graph, [])["director_effort"]["not_yet_instrumented"]
++        self.assertIn("historical recovery coverage is unknown",
++                      placeholder["recovery_interventions"]["reason"])
++
+     def test_harness_eval_retired_empty_graph_omits_key(self):
+         report = compute(self.graph, self.rows)
+         self.assertNotIn("harness_eval", report)

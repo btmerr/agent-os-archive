@@ -1,0 +1,14 @@
+{
+  "id": "visual-recovery-consequence",
+  "kind": "component",
+  "name": "Visual recovery consequence",
+  "band": "visual-memory",
+  "order": -92,
+  "figma_node": "155:269",
+  "description": "Restore, Fork, or Fix forward commitment with exact target, preservation, capability, and new-lineage consequence.",
+  "variants": ["Restore", "Fork", "Fix forward"],
+  "surfaces": ["shared", "web", "mobile-web", "ios", "ipados"],
+  "states": ["ready", "running", "recovery"],
+  "preview": {"type": "visual-recovery-consequence"},
+  "related": ["version-replay-strength", "view-vtm-restore-storyboard", "flow-vtm-recover-known-good"]
+}

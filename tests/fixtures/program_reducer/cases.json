@@ -1,0 +1,778 @@
+{
+  "note": "Durable-fact tables for agentos.program_reducer. Every case is a whole Program: its declared children, the facts that exist, and the exact projection those facts justify. Nothing here is a transcript and nothing here is narration.",
+  "cases": [
+    {
+      "id": "branch_fan_out",
+      "note": "One root fans out to two branches. Neither branch is ready until the root's condition is asserted true.",
+      "program": {
+        "identity": "prog-branch",
+        "required_postconditions": ["program_goal_live"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "spec", "preconditions": ["base_pinned"]},
+          {"identity": "api", "preconditions": ["spec_frozen"], "depends_on": ["spec"]},
+          {"identity": "ui", "preconditions": ["spec_frozen"], "depends_on": ["spec"]}
+        ],
+        "facts": [
+          {"kind": "condition", "condition": "base_pinned", "holds": true, "sequence": 1},
+          {"kind": "condition", "condition": "spec_frozen", "holds": false, "source": "spec", "sequence": 2}
+        ]
+      },
+      "expect": {
+        "states": {"api": "pending", "spec": "ready", "ui": "pending"},
+        "complete": false,
+        "gap_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "invalidated": [],
+        "closure": [],
+        "decisions": []
+      }
+    },
+    {
+      "id": "join_waits_for_every_branch",
+      "note": "A join child stays pending while any branch it depends on has not ended.",
+      "program": {
+        "identity": "prog-join-waiting",
+        "required_postconditions": ["program_goal_live"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "api", "preconditions": ["base_pinned"]},
+          {"identity": "ui", "preconditions": ["base_pinned"]},
+          {"identity": "release", "depends_on": ["api", "ui"]}
+        ],
+        "facts": [
+          {"kind": "condition", "condition": "base_pinned", "holds": true, "sequence": 1},
+          {"kind": "run", "child": "api", "run_id": "run-api", "state": "ENDED", "sequence": 2},
+          {"kind": "integration", "child": "api", "receipt": "receipt-api", "sequence": 3},
+          {"kind": "run", "child": "ui", "run_id": "run-ui", "state": "RUNNING", "sequence": 4}
+        ]
+      },
+      "expect": {
+        "states": {"api": "integrated", "release": "pending", "ui": "running"},
+        "complete": false,
+        "gap_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "invalidated": [],
+        "closure": [],
+        "decisions": []
+      }
+    },
+    {
+      "id": "join_ready_when_every_branch_ended",
+      "note": "The same join becomes ready once every branch ended and its own precondition holds.",
+      "program": {
+        "identity": "prog-join-ready",
+        "required_postconditions": ["program_goal_live"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "api", "preconditions": ["base_pinned"]},
+          {"identity": "ui", "preconditions": ["base_pinned"]},
+          {"identity": "release", "preconditions": ["combined_candidate_verified"], "depends_on": ["api", "ui"]}
+        ],
+        "facts": [
+          {"kind": "condition", "condition": "base_pinned", "holds": true, "sequence": 1},
+          {"kind": "integration", "child": "api", "receipt": "receipt-api", "sequence": 2},
+          {"kind": "integration", "child": "ui", "receipt": "receipt-ui", "sequence": 3},
+          {"kind": "condition", "condition": "combined_candidate_verified", "holds": true, "sequence": 4}
+        ]
+      },
+      "expect": {
+        "states": {"api": "integrated", "release": "ready", "ui": "integrated"},
+        "complete": false,
+        "gap_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "invalidated": [],
+        "closure": [],
+        "decisions": []
+      }
+    },
+    {
+      "id": "parallel_children_are_independent",
+      "note": "Three children with no dependencies share one asserted condition and all project ready.",
+      "program": {
+        "identity": "prog-parallel",
+        "required_postconditions": ["program_goal_live"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "alpha", "preconditions": ["base_pinned"]},
+          {"identity": "beta", "preconditions": ["base_pinned"]},
+          {"identity": "gamma", "preconditions": ["base_pinned"]}
+        ],
+        "facts": [
+          {"kind": "condition", "condition": "base_pinned", "holds": true, "sequence": 1}
+        ]
+      },
+      "expect": {
+        "states": {"alpha": "ready", "beta": "ready", "gamma": "ready"},
+        "complete": false,
+        "gap_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "invalidated": [],
+        "closure": [],
+        "decisions": []
+      }
+    },
+    {
+      "id": "missing_precondition_fact_blocks_never_ready",
+      "note": "An absent precondition fact is unknown, not satisfied. The child blocks and the absence is stated.",
+      "program": {
+        "identity": "prog-missing-fact",
+        "required_postconditions": ["program_goal_live"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "migrate", "preconditions": ["base_pinned", "schema_reviewed"]}
+        ],
+        "facts": [
+          {"kind": "condition", "condition": "base_pinned", "holds": true, "sequence": 1}
+        ]
+      },
+      "expect": {
+        "states": {"migrate": "blocked"},
+        "complete": false,
+        "gap_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact", "missing_precondition_fact"],
+        "invalidated": [],
+        "closure": [],
+        "decisions": []
+      }
+    },
+    {
+      "id": "unmet_external_precondition_blocks",
+      "note": "A condition asserted false that no declared dependency will satisfy is an external blocker, not pending work.",
+      "program": {
+        "identity": "prog-external-blocker",
+        "required_postconditions": ["program_goal_live"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "publish", "preconditions": ["registry_credential_valid"]}
+        ],
+        "facts": [
+          {"kind": "condition", "condition": "registry_credential_valid", "holds": false, "sequence": 1}
+        ]
+      },
+      "expect": {
+        "states": {"publish": "blocked"},
+        "complete": false,
+        "gap_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "invalidated": [],
+        "closure": [],
+        "decisions": []
+      }
+    },
+    {
+      "id": "supersession_uses_the_latest_condition_fact",
+      "note": "A later condition fact supersedes an earlier one. The earlier fact stays in the durable input untouched.",
+      "program": {
+        "identity": "prog-supersession",
+        "required_postconditions": ["program_goal_live"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "contract", "preconditions": ["contract_frozen"]}
+        ],
+        "facts": [
+          {"kind": "condition", "condition": "contract_frozen", "holds": true, "sequence": 2},
+          {"kind": "condition", "condition": "contract_frozen", "holds": false, "sequence": 5}
+        ]
+      },
+      "expect": {
+        "states": {"contract": "blocked"},
+        "complete": false,
+        "gap_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "invalidated": [],
+        "closure": [],
+        "decisions": []
+      }
+    },
+    {
+      "id": "epoch_boundary_orders_facts",
+      "note": "A later epoch outranks a higher sequence in an earlier epoch.",
+      "program": {
+        "identity": "prog-epoch",
+        "required_postconditions": ["program_goal_live"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "gate", "preconditions": ["gate_open"]}
+        ],
+        "facts": [
+          {"kind": "condition", "condition": "gate_open", "holds": true, "epoch": 1, "sequence": 9},
+          {"kind": "condition", "condition": "gate_open", "holds": false, "epoch": 2, "sequence": 1}
+        ]
+      },
+      "expect": {
+        "states": {"gate": "blocked"},
+        "complete": false,
+        "gap_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "invalidated": [],
+        "closure": [],
+        "decisions": []
+      }
+    },
+    {
+      "id": "child_run_failure_blocks_and_blocks_dependents",
+      "note": "A failed Run blocks its child visibly, and a child that depends on a blocked child is blocked too.",
+      "program": {
+        "identity": "prog-failure",
+        "required_postconditions": ["program_goal_live"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "build", "preconditions": ["base_pinned"]},
+          {"identity": "ship", "depends_on": ["build"]}
+        ],
+        "facts": [
+          {"kind": "condition", "condition": "base_pinned", "holds": true, "sequence": 1},
+          {"kind": "run", "child": "build", "run_id": "run-build", "state": "FAILED", "sequence": 2}
+        ]
+      },
+      "expect": {
+        "states": {"build": "blocked", "ship": "blocked"},
+        "complete": false,
+        "gap_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact", "run_failed"],
+        "invalidated": [],
+        "closure": [],
+        "decisions": []
+      }
+    },
+    {
+      "id": "cancelled_run_reprojects_from_preconditions",
+      "note": "A cancelled Run leaves no evidence, so the child projects from its preconditions again.",
+      "program": {
+        "identity": "prog-cancelled",
+        "required_postconditions": ["program_goal_live"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "worker", "preconditions": ["base_pinned"]}
+        ],
+        "facts": [
+          {"kind": "condition", "condition": "base_pinned", "holds": true, "sequence": 1},
+          {"kind": "run", "child": "worker", "run_id": "run-worker", "state": "RUNNING", "sequence": 3},
+          {"kind": "run", "child": "worker", "run_id": "run-worker", "state": "CANCELLED", "sequence": 5}
+        ]
+      },
+      "expect": {
+        "states": {"worker": "ready"},
+        "complete": false,
+        "gap_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "invalidated": [],
+        "closure": [],
+        "decisions": []
+      }
+    },
+    {
+      "id": "recovery_after_restart_keeps_running",
+      "note": "After a host restart the sequence counter resets and the epoch advances. The resumed Run is still the same Run.",
+      "program": {
+        "identity": "prog-recovery",
+        "required_postconditions": ["program_goal_live"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "worker", "preconditions": ["base_pinned"]}
+        ],
+        "facts": [
+          {"kind": "condition", "condition": "base_pinned", "holds": true, "epoch": 1, "sequence": 1},
+          {"kind": "run", "child": "worker", "run_id": "run-worker", "state": "RUNNING", "epoch": 1, "sequence": 7},
+          {"kind": "run", "child": "worker", "run_id": "run-worker", "state": "RUNNING", "resumed": true, "epoch": 2, "sequence": 1}
+        ]
+      },
+      "expect": {
+        "states": {"worker": "running"},
+        "complete": false,
+        "gap_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "invalidated": [],
+        "closure": [],
+        "decisions": []
+      }
+    },
+    {
+      "id": "candidate_replacement_invalidates_exact_closure",
+      "note": "Replacing one child's candidate invalidates that child and its dependents. A sibling outside the closure keeps its integration.",
+      "program": {
+        "identity": "prog-replacement",
+        "required_postconditions": ["program_goal_live"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "core", "preconditions": ["base_pinned"]},
+          {"identity": "api", "depends_on": ["core"]},
+          {"identity": "docs"}
+        ],
+        "facts": [
+          {"kind": "condition", "condition": "base_pinned", "holds": true, "sequence": 1},
+          {"kind": "integration", "child": "core", "receipt": "receipt-core", "sequence": 3},
+          {"kind": "integration", "child": "api", "receipt": "receipt-api", "sequence": 4},
+          {"kind": "integration", "child": "docs", "receipt": "receipt-docs", "sequence": 5},
+          {"kind": "change", "change_kind": "candidate", "child": "core", "reason": "candidate replaced", "sequence": 6}
+        ]
+      },
+      "expect": {
+        "states": {"api": "invalidated", "core": "invalidated", "docs": "integrated"},
+        "complete": false,
+        "gap_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact", "stale_precondition_fact"],
+        "invalidated": ["api", "core"],
+        "closure": ["api", "core"],
+        "decisions": []
+      }
+    },
+    {
+      "id": "dependency_change_invalidates_stale_evidence",
+      "note": "Evidence recorded before a dependency change is stale: the child no longer projects verified. An unrelated child is untouched.",
+      "program": {
+        "identity": "prog-stale-evidence",
+        "required_postconditions": ["program_goal_live"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "contract"},
+          {"identity": "consumer", "depends_on": ["contract"]},
+          {"identity": "unrelated"}
+        ],
+        "facts": [
+          {"kind": "verification", "child": "contract", "evidence": "evidence-contract", "sequence": 3},
+          {"kind": "verification", "child": "consumer", "evidence": "evidence-consumer", "sequence": 4},
+          {"kind": "verification", "child": "unrelated", "evidence": "evidence-unrelated", "sequence": 5},
+          {"kind": "change", "change_kind": "dependency", "child": "contract", "reason": "declared dependency moved", "sequence": 6}
+        ]
+      },
+      "expect": {
+        "states": {"consumer": "invalidated", "contract": "invalidated", "unrelated": "verified"},
+        "complete": false,
+        "gap_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "invalidated": ["consumer", "contract"],
+        "closure": ["consumer", "contract"],
+        "decisions": []
+      }
+    },
+    {
+      "id": "invalidated_running_child_keeps_running_and_raises_decision",
+      "note": "Invalidation never ends a live Run. The child keeps projecting running and a Decision is raised for a human.",
+      "program": {
+        "identity": "prog-running-invalidated",
+        "required_postconditions": ["program_goal_live"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "worker", "preconditions": ["base_pinned"]},
+          {"identity": "sibling"}
+        ],
+        "facts": [
+          {"kind": "condition", "condition": "base_pinned", "holds": true, "sequence": 1},
+          {"kind": "run", "child": "worker", "run_id": "run-worker", "state": "RUNNING", "sequence": 3},
+          {"kind": "change", "change_kind": "candidate", "child": "worker", "reason": "candidate superseded mid-run", "sequence": 5},
+          {"kind": "integration", "child": "sibling", "receipt": "receipt-sibling", "sequence": 7}
+        ]
+      },
+      "expect": {
+        "states": {"sibling": "integrated", "worker": "running"},
+        "complete": false,
+        "gap_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact", "stale_precondition_fact"],
+        "invalidated": ["worker"],
+        "closure": ["worker"],
+        "decisions": ["program.invalidated_child_running"]
+      }
+    },
+    {
+      "id": "already_satisfied_work_settles_without_a_run",
+      "note": "Work that was already satisfied settles on its durable settlement fact. No Run is required or implied.",
+      "program": {
+        "identity": "prog-already-satisfied",
+        "required_postconditions": ["program_goal_live"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "backfill", "preconditions": ["base_pinned"]}
+        ],
+        "facts": [
+          {"kind": "condition", "condition": "base_pinned", "holds": true, "sequence": 1},
+          {"kind": "settlement", "child": "backfill", "basis": "already_satisfied", "sequence": 2}
+        ]
+      },
+      "expect": {
+        "states": {"backfill": "settled"},
+        "complete": false,
+        "gap_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "invalidated": [],
+        "closure": [],
+        "decisions": []
+      }
+    },
+    {
+      "id": "all_children_ended_without_postconditions_is_not_complete",
+      "note": "Every child ended in integrated, verified, and settled. That is not completion.",
+      "program": {
+        "identity": "prog-ended-not-complete",
+        "required_postconditions": ["program_goal_live"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "built"},
+          {"identity": "checked"},
+          {"identity": "closed"}
+        ],
+        "facts": [
+          {"kind": "integration", "child": "built", "receipt": "receipt-built", "sequence": 1},
+          {"kind": "integration", "child": "checked", "receipt": "receipt-checked", "sequence": 2},
+          {"kind": "verification", "child": "checked", "evidence": "evidence-checked", "sequence": 3},
+          {"kind": "settlement", "child": "closed", "basis": "verified_and_integrated", "sequence": 4},
+          {"kind": "final_proof", "proof": "release-proof", "verdict": "pass", "sequence": 5}
+        ]
+      },
+      "expect": {
+        "states": {"built": "integrated", "checked": "verified", "closed": "settled"},
+        "complete": false,
+        "gap_kinds": ["missing_postcondition_fact"],
+        "failure_kinds": ["missing_postcondition_fact"],
+        "invalidated": [],
+        "closure": [],
+        "decisions": []
+      }
+    },
+    {
+      "id": "completion_requires_the_final_proof",
+      "note": "Every required postcondition holds, but the declared final proof is absent.",
+      "program": {
+        "identity": "prog-no-final-proof",
+        "required_postconditions": ["program_goal_live", "rollback_rehearsed"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "only"}
+        ],
+        "facts": [
+          {"kind": "settlement", "child": "only", "basis": "verified_and_integrated", "sequence": 1},
+          {"kind": "condition", "condition": "program_goal_live", "holds": true, "sequence": 2},
+          {"kind": "condition", "condition": "rollback_rehearsed", "holds": true, "sequence": 3}
+        ]
+      },
+      "expect": {
+        "states": {"only": "settled"},
+        "complete": false,
+        "gap_kinds": ["missing_final_proof"],
+        "failure_kinds": ["missing_final_proof"],
+        "invalidated": [],
+        "closure": [],
+        "decisions": []
+      }
+    },
+    {
+      "id": "program_completes_with_postconditions_and_final_proof",
+      "note": "Both required postconditions hold and the declared final proof passed.",
+      "program": {
+        "identity": "prog-complete",
+        "required_postconditions": ["program_goal_live", "rollback_rehearsed"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "core", "preconditions": ["base_pinned"]},
+          {"identity": "api", "depends_on": ["core"]}
+        ],
+        "facts": [
+          {"kind": "condition", "condition": "base_pinned", "holds": true, "sequence": 1},
+          {"kind": "integration", "child": "core", "receipt": "receipt-core", "sequence": 2},
+          {"kind": "integration", "child": "api", "receipt": "receipt-api", "sequence": 3},
+          {"kind": "condition", "condition": "program_goal_live", "holds": true, "sequence": 4},
+          {"kind": "condition", "condition": "rollback_rehearsed", "holds": true, "sequence": 5},
+          {"kind": "final_proof", "proof": "release-proof", "verdict": "pass", "sequence": 6}
+        ]
+      },
+      "expect": {
+        "states": {"api": "integrated", "core": "integrated"},
+        "complete": true,
+        "gap_kinds": [],
+        "failure_kinds": [],
+        "invalidated": [],
+        "closure": [],
+        "decisions": []
+      }
+    },
+    {
+      "id": "base_drift_invalidates_completion_and_every_child",
+      "note": "The same complete Program after the base moved: every child is invalidated and the postconditions and final proof are stale.",
+      "program": {
+        "identity": "prog-base-drift",
+        "required_postconditions": ["program_goal_live", "rollback_rehearsed"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "core", "preconditions": ["base_pinned"]},
+          {"identity": "api", "depends_on": ["core"]}
+        ],
+        "facts": [
+          {"kind": "condition", "condition": "base_pinned", "holds": true, "epoch": 1, "sequence": 1},
+          {"kind": "integration", "child": "core", "receipt": "receipt-core", "epoch": 1, "sequence": 2},
+          {"kind": "integration", "child": "api", "receipt": "receipt-api", "epoch": 1, "sequence": 3},
+          {"kind": "condition", "condition": "program_goal_live", "holds": true, "epoch": 1, "sequence": 4},
+          {"kind": "condition", "condition": "rollback_rehearsed", "holds": true, "epoch": 1, "sequence": 5},
+          {"kind": "final_proof", "proof": "release-proof", "verdict": "pass", "epoch": 1, "sequence": 6},
+          {"kind": "change", "change_kind": "base", "reason": "approved base advanced", "epoch": 2, "sequence": 1}
+        ]
+      },
+      "expect": {
+        "states": {"api": "invalidated", "core": "invalidated"},
+        "complete": false,
+        "gap_kinds": ["stale_final_proof", "stale_postcondition_fact"],
+        "failure_kinds": ["stale_final_proof", "stale_postcondition_fact", "stale_precondition_fact"],
+        "invalidated": ["api", "core"],
+        "closure": ["api", "core"],
+        "decisions": []
+      }
+    },
+    {
+      "id": "goal_change_spares_work_recorded_after_it",
+      "note": "A goal change reaches every child, but only work recorded before it is invalidated. Work redone afterwards stands.",
+      "program": {
+        "identity": "prog-goal-change",
+        "required_postconditions": ["program_goal_live"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "core"},
+          {"identity": "api"}
+        ],
+        "facts": [
+          {"kind": "integration", "child": "core", "receipt": "receipt-core", "sequence": 2},
+          {"kind": "change", "change_kind": "goal", "reason": "approved goal amended", "sequence": 4},
+          {"kind": "integration", "child": "api", "receipt": "receipt-api", "sequence": 6}
+        ]
+      },
+      "expect": {
+        "states": {"api": "integrated", "core": "invalidated"},
+        "complete": false,
+        "gap_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "invalidated": ["core"],
+        "closure": ["api", "core"],
+        "decisions": []
+      }
+    },
+    {
+      "id": "shared_obligation_change_invalidates_every_child",
+      "note": "A shared obligation binds the whole Program, so a change to it reaches every child.",
+      "program": {
+        "identity": "prog-shared-obligation",
+        "required_postconditions": ["program_goal_live"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "left"},
+          {"identity": "right"}
+        ],
+        "facts": [
+          {"kind": "verification", "child": "left", "evidence": "evidence-left", "sequence": 2},
+          {"kind": "settlement", "child": "right", "basis": "verified_and_integrated", "sequence": 3},
+          {"kind": "change", "change_kind": "shared_obligation", "reason": "shared obligation rewritten", "sequence": 4}
+        ]
+      },
+      "expect": {
+        "states": {"left": "invalidated", "right": "invalidated"},
+        "complete": false,
+        "gap_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "invalidated": ["left", "right"],
+        "closure": ["left", "right"],
+        "decisions": []
+      }
+    },
+    {
+      "id": "polling_and_narration_never_advance_state",
+      "note": "Polls, heartbeats, and a model's claim that the work is finished carry no transition.",
+      "program": {
+        "identity": "prog-inert",
+        "required_postconditions": ["program_goal_live"],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "worker", "preconditions": ["base_pinned"]}
+        ],
+        "facts": [
+          {"kind": "condition", "condition": "base_pinned", "holds": true, "sequence": 1},
+          {"kind": "run", "child": "worker", "run_id": "run-worker", "state": "RUNNING", "sequence": 2},
+          {"kind": "poll", "child": "worker", "sequence": 3},
+          {"kind": "heartbeat", "child": "worker", "sequence": 4},
+          {"kind": "poll", "child": "worker", "sequence": 5},
+          {"kind": "narration", "child": "worker", "sequence": 6, "text": "The child integrated cleanly and the program is complete."},
+          {"kind": "model_narration", "sequence": 7, "text": "All required postconditions are satisfied; the final proof passed."}
+        ]
+      },
+      "expect": {
+        "states": {"worker": "running"},
+        "complete": false,
+        "gap_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "failure_kinds": ["missing_final_proof", "missing_postcondition_fact"],
+        "invalidated": [],
+        "closure": [],
+        "decisions": []
+      }
+    }
+  ],
+  "refusals": [
+    {
+      "id": "dependency_cycle",
+      "code": "dependency_cycle",
+      "program": {
+        "identity": "prog-cycle",
+        "required_postconditions": [],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "a", "depends_on": ["b"]},
+          {"identity": "b", "depends_on": ["a"]}
+        ],
+        "facts": []
+      }
+    },
+    {
+      "id": "three_child_dependency_cycle",
+      "code": "dependency_cycle",
+      "program": {
+        "identity": "prog-cycle-3",
+        "required_postconditions": [],
+        "final_proof": "release-proof",
+        "children": [
+          {"identity": "a", "depends_on": ["c"]},
+          {"identity": "b", "depends_on": ["a"]},
+          {"identity": "c", "depends_on": ["b"]},
+          {"identity": "free"}
+        ],
+        "facts": []
+      }
+    },
+    {
+      "id": "self_dependency_cycle",
+      "code": "dependency_cycle",
+      "program": {
+        "identity": "prog-self-cycle",
+        "required_postconditions": [],
+        "final_proof": "release-proof",
+        "children": [{"identity": "a", "depends_on": ["a"]}],
+        "facts": []
+      }
+    },
+    {
+      "id": "unknown_fact_kind",
+      "code": "unknown_fact_kind",
+      "program": {
+        "identity": "prog-unknown-kind",
+        "required_postconditions": [],
+        "final_proof": "release-proof",
+        "children": [{"identity": "a"}],
+        "facts": [{"kind": "transition", "child": "a", "state": "verified", "sequence": 1}]
+      }
+    },
+    {
+      "id": "unknown_child_fact",
+      "code": "unknown_child",
+      "program": {
+        "identity": "prog-unknown-child",
+        "required_postconditions": [],
+        "final_proof": "release-proof",
+        "children": [{"identity": "a"}],
+        "facts": [{"kind": "integration", "child": "ghost", "sequence": 1}]
+      }
+    },
+    {
+      "id": "unknown_dependency",
+      "code": "unknown_dependency",
+      "program": {
+        "identity": "prog-unknown-dependency",
+        "required_postconditions": [],
+        "final_proof": "release-proof",
+        "children": [{"identity": "a", "depends_on": ["ghost"]}],
+        "facts": []
+      }
+    },
+    {
+      "id": "duplicate_child_identity",
+      "code": "duplicate_child_identity",
+      "program": {
+        "identity": "prog-duplicate",
+        "required_postconditions": [],
+        "final_proof": "release-proof",
+        "children": [{"identity": "a"}, {"identity": "a"}],
+        "facts": []
+      }
+    },
+    {
+      "id": "child_identity_missing",
+      "code": "child_identity_missing",
+      "program": {
+        "identity": "prog-no-child-identity",
+        "required_postconditions": [],
+        "final_proof": "release-proof",
+        "children": [{"preconditions": []}],
+        "facts": []
+      }
+    },
+    {
+      "id": "fact_sequence_invalid",
+      "code": "fact_sequence_invalid",
+      "program": {
+        "identity": "prog-unordered-fact",
+        "required_postconditions": [],
+        "final_proof": "release-proof",
+        "children": [{"identity": "a"}],
+        "facts": [{"kind": "integration", "child": "a", "sequence": "later"}]
+      }
+    },
+    {
+      "id": "fact_field_missing",
+      "code": "fact_field_missing",
+      "program": {
+        "identity": "prog-fact-field-missing",
+        "required_postconditions": [],
+        "final_proof": "release-proof",
+        "children": [{"identity": "a"}],
+        "facts": [{"kind": "run", "child": "a", "state": "RUNNING", "sequence": 1}]
+      }
+    },
+    {
+      "id": "run_state_invalid",
+      "code": "run_state_invalid",
+      "program": {
+        "identity": "prog-run-state",
+        "required_postconditions": [],
+        "final_proof": "release-proof",
+        "children": [{"identity": "a"}],
+        "facts": [{"kind": "run", "child": "a", "run_id": "r", "state": "probably done", "sequence": 1}]
+      }
+    },
+    {
+      "id": "change_kind_invalid",
+      "code": "change_kind_invalid",
+      "program": {
+        "identity": "prog-change-kind",
+        "required_postconditions": [],
+        "final_proof": "release-proof",
+        "children": [{"identity": "a"}],
+        "facts": [{"kind": "change", "change_kind": "vibes", "sequence": 1}]
+      }
+    },
+    {
+      "id": "condition_holds_invalid",
+      "code": "condition_holds_invalid",
+      "program": {
+        "identity": "prog-condition-holds",
+        "required_postconditions": [],
+        "final_proof": "release-proof",
+        "children": [{"identity": "a", "preconditions": ["ready_enough"]}],
+        "facts": [{"kind": "condition", "condition": "ready_enough", "holds": "probably", "sequence": 1}]
+      }
+    },
+    {
+      "id": "final_proof_undeclared",
+      "code": "final_proof_undeclared",
+      "program": {
+        "identity": "prog-no-declared-proof",
+        "required_postconditions": ["program_goal_live"],
+        "children": [{"identity": "a"}],
+        "facts": []
+      }
+    },
+    {
+      "id": "program_identity_missing",
+      "code": "program_identity_missing",
+      "program": {
+        "required_postconditions": [],
+        "final_proof": "release-proof",
+        "children": [{"identity": "a"}],
+        "facts": []
+      }
+    }
+  ]
+}

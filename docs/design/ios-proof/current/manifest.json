@@ -1,0 +1,1178 @@
+{
+ "build": "Debug simulator; AGENTOS_ENABLE_APNS=NO",
+ "captured_at": "2026-09-18T21:31:13.792037+00:00",
+ "captures": [
+  {
+   "device": "iphone",
+   "file": "iphone-work.png",
+   "sha256": "f2b8073b77ba8e2e9b397cd6ec9f92c72a9c1d4dd0b52c56ed056a43f11df3ed",
+   "surface": "Work collection \u00b7 stable search, global Operator access, older-page control, and neutral Note status"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-builds.png",
+   "sha256": "3607fbd470580b420650b628264c98fc7620bf8272b955a74349f12c63ea31b7",
+   "surface": "Builds collection \u00b7 Needs you, global Operator access, and older-page control"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-builds-accessibility.png",
+   "sha256": "2fa86823f6cb1b925d5eb0a1c320a76d9adaabc5cb4b3d33c03e668b1043acf4",
+   "surface": "Builds collection \u00b7 accessibility XXL with complete requested outcome and state detail before stacked state metadata"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-library.png",
+   "sha256": "a2df70473bf8f3ea29e51e9936803ab19bfdfb5c59baef96182b8bcb8d750fcd",
+   "surface": "Library collection \u00b7 enabled Visual and Knowledge drill-ins, populated-only sections, honest truncation, and Load older Knowledge"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-library-accessibility.png",
+   "sha256": "47cd245c8347543e97c6855507a97567ff139a9e5dd65ece5aa62fcbd66c0a2b",
+   "surface": "Library collection \u00b7 accessibility XXL with full Visual title and description, omitted decorative thumbnail, and preserved drill-in affordance"
+  },
+  {
+   "capture_method": "XCUITest \u00b7 RemainingNativeInteractionsUITests.testWorkHandoffStartsPlanningFromExactRevision",
+   "content_size": "large",
+   "device": "iphone-17-pro",
+   "file": "iphone-work-detail.png",
+   "sha256": "10f4df693045237e518c77e89fb04655d437ea8fbe228a5af1e6976ebc6458d8",
+   "surface": "Work detail \u00b7 document-first hierarchy with title and revision context, compact Note/Canvas control, contextual related-work suggestion, and a compact context composer"
+  },
+  {
+   "capture_method": "XCUITest \u00b7 WorkNoteEditingUITests.testDraftSurvivesRelaunchAndSavesExactRevision",
+   "content_size": "large",
+   "device": "iphone-17-pro",
+   "file": "iphone-work-note-saved.png",
+   "sha256": "ffd357ed08cb8d3d3b58273af3d74bc3a2be8bbd6a615bbc9d90da4d5b6735fd",
+   "surface": "Work Note editing \u00b7 explicit Save appends Revision 2 while keeping the compact composer, saved context, and related-work suggestion visible"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-build-detail.png",
+   "sha256": "0ab453ce3e6f1d7ff62c5a16352904bb7fb713f3dafce971ee4788d5516b3e27",
+   "surface": "Build detail \u00b7 Review Build"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-build-result.png",
+   "sha256": "5acb31a4c82c19311357d4621b4518920d7cb3cf9adaa9f03a3be8b18f50da72",
+   "surface": "Build detail \u00b7 Ready to review opens at the top with navigation, complete summary, guarded delivered-change action, and unambiguous acceptance-criterion count"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-review-decision.png",
+   "sha256": "9a16baa0e90c265dafe8887ae12c32d95525b378802071a97d58d506df5baa4c",
+   "surface": "Review Build decision \u00b7 owner action first with exact specification on demand"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-review-decision-accessibility.png",
+   "sha256": "e4190d83b4524609612d3da81881819556c724ef9be38395e7da13ead70eb5ab",
+   "surface": "Review Build decision \u00b7 accessibility XXL with full-width consequence copy and no internal-ID leakage"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-library-detail.png",
+   "sha256": "92c473ccda267606c470dd619893737bdf82dd14720e19612d76ae707e4d821a",
+   "surface": "Knowledge detail \u00b7 human detail and source Build before disclosed technical provenance and original record"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-first-run.png",
+   "sha256": "3469f3e5a11dc5221b0c306403c6673628645e66a3a9a9443617010c9171d2e9",
+   "surface": "First-run connection \u00b7 focused two-field setup and disabled Connect"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-first-run-accessibility.png",
+   "sha256": "b591eb87b53dd22d2e84b80dd8fd8084e323dc39fc56ff7065492ae915a0a994",
+   "surface": "First-run connection \u00b7 accessibility XXL prioritizing both required fields and Connect over redundant setup prose"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-add-work-sheet.png",
+   "sha256": "97cc1793b9aaee4fa739be5134bfaa844f6c1c3c70a9c8352a22745bb19ce8c9",
+   "surface": "New Work sheet"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-add-work-accessibility.png",
+   "sha256": "aa8f522b26f25542ab1255ea99a938bd2f71164baf12ad88c4036ffd5187160d",
+   "surface": "New Work sheet \u00b7 accessibility XXL keeps the complete draft, Project choice, and Add/Cancel navigation visible in a standard scrolling form"
+  },
+  {
+   "capture_method": "XCUITest \u00b7 RemainingNativeInteractionsUITests.testWorkHandoffRemainsReachableAtAccessibilitySize",
+   "content_size": "accessibility-extra-extra-large",
+   "device": "iphone-17-pro",
+   "file": "iphone-work-accessibility-text.png",
+   "sha256": "ee825186bcab50701737352e51b37c2213db907b925f2b6278029b992669400a",
+   "surface": "Work detail \u00b7 accessibility XXL keeps the complete title, revision context, compact Note/Canvas control, and context composer in the scrollable document"
+  },
+  {
+   "capture_method": "simctl launch and screenshot \u00b7 iPad Pro 13-inch (M5)",
+   "content_size": "large",
+   "device": "ipad",
+   "file": "ipad-work-split.png",
+   "sha256": "b01842675b545fbaabb6dd06f3ba90fc6eea213acb750bea2ad70ba7f2e31b38",
+   "surface": "iPad Work split \u00b7 selection-preserving sidebar beside the same title-first Note document, related-work actions, compact composer, and exact-revision handoff"
+  },
+  {
+   "device": "ipad",
+   "file": "ipad-builds-split.png",
+   "sha256": "d8f49ce9e7faa860581f53d285c9260fc7e04e3f845952b6eba5f50cc222944c",
+   "surface": "Build selection and detail \u00b7 settled split navigation with sidebar chrome, Needs You scope, global Operator access, and older-page control"
+  },
+  {
+   "device": "ipad",
+   "file": "ipad-builds-accessibility.png",
+   "sha256": "fb58104ec5c9c434c99daffb0c227a8a68fd16b726190b7b374a1f8af23d25ee",
+   "surface": "iPad Builds workspace \u00b7 accessibility XXL keeps the sidebar scannable without repeating the selected Build consequence beside its complete detail"
+  },
+  {
+   "device": "ipad",
+   "file": "ipad-library-split.png",
+   "sha256": "eab890b903fe5abd60ddf480ff1e6a22fc7fc5488859ea49eec23fcb526c1aec",
+   "surface": "Library Knowledge selection \u00b7 stable split navigation, navigable source Build, disclosed technical provenance, and visible older-content path"
+  },
+  {
+   "device": "ipad",
+   "file": "ipad-library-accessibility.png",
+   "sha256": "dbc9c3781863d02e1b4407137658b15d62a2ad50de2218944ec48de29e7ea28b",
+   "surface": "iPad Library workspace \u00b7 accessibility XXL keeps Visual identity in the sidebar while its complete description remains in the adjacent detail"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-hub.png",
+   "sha256": "bf0d084bc7ce8fb3f5c16290be82a22a8b1d8afe7ed1b0851caecac93eb24410",
+   "surface": "Operator hub \u00b7 task-based hierarchical navigation"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-hub-accessibility.png",
+   "sha256": "fea650e26fbc86a98e3e9f33fcd5678e00192826ec0ef85500c29b6cf80c261f",
+   "surface": "Operator hub \u00b7 accessibility XXL task-based navigation with full-width names and no decorative-icon pressure"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-operations.png",
+   "sha256": "fb888b7edd8ff81f85844a125b6a09b8f9f019f5b648b5e1b1eea8ee4a34db9a",
+   "surface": "Operator Operations \u00b7 partial-load recovery distinguishes the unavailable mission list from current Brain status"
+  },
+  {
+   "capture_method": "XCUITest \u00b7 RemainingNativeInteractionsUITests.testBrainReviewDecisionStaysInsideOperatorNavigation",
+   "content_size": "large",
+   "device": "iphone-17-pro",
+   "file": "iphone-operator-operations-populated.png",
+   "sha256": "e19d8904727a96e38c6ac46ff6360280ce77bb7eedad097fd0b985e8db24ff74",
+   "source_commit": "7f90ef8c228335d631fd573c2f23f28fa85b5fbd",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/BrainView.swift",
+    "apps/ios/AgentOS/Screens/DecisionCardView.swift",
+    "apps/ios/AgentOS/Screens/WorkView.swift",
+    "apps/ios/AgentOSUITests/RemainingNativeInteractionsUITests.swift",
+    "tools/verify_work_browser.py"
+   ],
+   "surface": "Operator Operations \u00b7 Brain's Review action routes within the existing Operator hierarchy to the exact action-first attention card"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-operations-accessibility.png",
+   "sha256": "dc96da37f4308ad07804738b7e934f67ec9fb83f5818e563ce29a081bd4f492b",
+   "surface": "Operator Operations \u00b7 accessibility XXL with readable bounded status badges, untruncated standing goal, and scalable section hierarchy"
+  },
+  {
+   "capture_method": "XCUITest \u00b7 RemainingNativeInteractionsUITests.testBrainReviewDecisionStaysInsideOperatorNavigation",
+   "content_size": "large",
+   "device": "iphone-17-pro",
+   "file": "iphone-brain-assistant.png",
+   "sha256": "a6fa49dd5902d3ef2495fa5668d41f62f3a64f56193e849735cdfdd8050abed7",
+   "source_commit": "7f90ef8c228335d631fd573c2f23f28fa85b5fbd",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/BrainView.swift",
+    "apps/ios/AgentOSUITests/RemainingNativeInteractionsUITests.swift",
+    "tools/verify_work_browser.py"
+   ],
+   "surface": "Brain Assistant \u00b7 default report-only conversation stays separate from the Operator assignment and its pending decision"
+  },
+  {
+   "capture_method": "XCUITest \u00b7 RemainingNativeInteractionsUITests.testBrainReviewDecisionStaysInsideOperatorNavigation",
+   "content_size": "large",
+   "device": "iphone-17-pro",
+   "file": "iphone-operator-brain.png",
+   "sha256": "fa52c77a684dfd5f58cbb4dde6fbc0c34534c1607db8f35fdfc077eb9279a7c1",
+   "source_commit": "7f90ef8c228335d631fd573c2f23f28fa85b5fbd",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/BrainView.swift",
+    "apps/ios/AgentOSUITests/RemainingNativeInteractionsUITests.swift",
+    "tools/verify_work_browser.py"
+   ],
+   "surface": "Brain Operator \u00b7 current assignment, pending decision, activity, and follow-up controls stay separate from Assistant conversation"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-brain-goal-disclosure.png",
+   "sha256": "eb62d0bf369c31877bb9d2bcb8aa24d467688fee3109d363d88dc5c919257334",
+   "surface": "Operator Brain \u00b7 standing goal expands on demand with its complete value, state, model context, change action, and lifecycle menu"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-brain-accessibility.png",
+   "sha256": "d6581cef567e22e2ac99047559ea09d9b7c99b9dc27e40baa28f7a97762cac71",
+   "surface": "Operator Brain \u00b7 accessibility XXL top-aligned pending decision with scalable local review action, concise speaker label, consequence, and adaptive composer"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-backlog.png",
+   "sha256": "0f60acdc73d3c93ab4f9a4446b00987f7311c299f6d86d02bd05e2289e7092ec",
+   "surface": "Operator Backlog \u00b7 scan-first searchable list with two-line summaries and conventional drill-in rows"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-backlog-accessibility.png",
+   "sha256": "c09eaf0cea0135718ab10e2201bf77097c04ae5437bec46bbd5173d1876aba1a",
+   "surface": "Operator Backlog \u00b7 accessibility XXL with complete Idea summary, wrapping metadata, and bounded disclosure affordance"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-backlog-detail.png",
+   "sha256": "252cbe806acffc7e8aafe97e3b244bb5200599d19c9dac2947f28ab2134e083d",
+   "surface": "Operator Backlog Idea detail \u00b7 pushed hierarchy with system back navigation, one object title, project metadata, and one focused Plan Idea action"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-history.png",
+   "sha256": "25b68764706d62061beea16b16a3dd684ffe8fe774aec1bbea4fe66fab34c426",
+   "surface": "Operator History \u00b7 searchable title-first settled list with canonical displayed states and SF Symbol status cues"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-history-accessibility.png",
+   "sha256": "97972d00d682f4fd188917d2968da2463aa5bd172a3bd50aa7ecf4eec4f2a453",
+   "surface": "Operator History \u00b7 accessibility XXL with complete outcome, stacked canonical state and metadata, and bounded disclosure affordance"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-history-unavailable.png",
+   "sha256": "0a5f9133a4b2ab9ff1e56a728e0af4ffd40c5cc51a88dbbce3940056eb885378",
+   "surface": "Operator History \u00b7 actionable unavailable state with human mission-recovery copy"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-settings.png",
+   "sha256": "5e4ca76d951f73fe9b257959e085bc5796d3343ced134cf59fb20ffd4671b947",
+   "surface": "Operator Settings \u00b7 back navigation, connection, empty repository state, and stateful GitHub disclosure"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-settings-automation.png",
+   "sha256": "1c8aaf1669f86dc6e6c9fb59aaec08f2bcc317701304f46196ed810a7b39819e",
+   "surface": "Operator Settings \u00b7 Automation unavailable recovery without duplicate section heading"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-settings-brain.png",
+   "sha256": "ca0fb7420c1f4c3c1f7014a6a83ee52b9ca8c60e567f2f1922b76646be25136e",
+   "surface": "Operator Settings \u00b7 Brain unavailable recovery without duplicate section heading"
+  },
+  {
+   "device": "iphone-17-pro",
+   "file": "iphone-operator-settings-automation-values.png",
+   "sha256": "20f4a6361c4def6ad06d424c2a219c7c75bbd36858f11c82f961ea02beb9415f",
+   "surface": "Operator Settings \u00b7 Automation controls, High-assurance requirements, and Reset to Default"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-settings-accessibility.png",
+   "sha256": "d68a26812664b934ac5acde42f0795011b128770e85b63275b65225777e73cbf",
+   "surface": "Operator Settings \u00b7 Automation at accessibility XXL with one adaptive section picker, scalable policy controls, and the first control visible"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-settings-brain-values.png",
+   "sha256": "77e18f36fa2a9bb90dd40755833210c3a1f935b65fdbe4e7706dfa705ab7e058",
+   "surface": "Operator Settings \u00b7 Brain controls and Reset to Default"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-new-idea.png",
+   "sha256": "ea19810f1a9913a6f1898bbfb5b8d6fad01084fa3756e312d54ca4ce016016a7",
+   "surface": "Operator Backlog \u00b7 focused New Idea sheet"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-new-idea-accessibility.png",
+   "sha256": "57c21f02f35a00c2561e67a32fe538cfbed7c3892c04ecd26a661acbe85a8ebf",
+   "surface": "Operator Backlog \u00b7 New Idea at accessibility XXL"
+  },
+  {
+   "device": "ipad",
+   "file": "ipad-operator-hub.png",
+   "sha256": "18eea695e0b859243b2730eec49e75e03aa8dec0310099635550ad57cdb7a949",
+   "surface": "iPad Operator hub \u00b7 task-based form-sheet navigation"
+  },
+  {
+   "device": "ipad",
+   "file": "ipad-operator-backlog.png",
+   "sha256": "8097729207a09f1412df3be050fd208e2461f09b0c40c2383932004a792a5118",
+   "surface": "iPad Operator Backlog \u00b7 focused New Idea sheet"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-settings-connection-error.png",
+   "sha256": "f39be2766d7704e8eeaad27bba8048610d469f5778a6e2c30174b91bc2765a04",
+   "surface": "Operator Settings \u00b7 human-readable connection recovery with stable title and section navigation"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-new-idea-planning.png",
+   "sha256": "d32f7817900ce3958c3dbda61c93f7c4957290bec83e8b304c23f1865b8b2e60",
+   "surface": "Operator Backlog \u00b7 settled expanded Planning options with intact sheet toolbar"
+  },
+  {
+   "device": "ipad",
+   "file": "ipad-operator-backlog-planning.png",
+   "sha256": "61f53082564df8aeece0ad9d3f88291ee7c44f459c1be939cb8686c3b8a2a6e4",
+   "surface": "iPad Operator Backlog \u00b7 expanded Planning options"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-brain-goal.png",
+   "sha256": "563ca31acd940ee1e22e8ef5aaffd41915c0266ff0a48e279db7b066ad5d57e4",
+   "surface": "Operator Brain \u00b7 focused multiline standing-goal editor with complete current value and history-preserving consequence"
+  },
+  {
+   "capture_method": "XCUITest \u00b7 RemainingNativeInteractionsUITests.testBrainDashboardKeepsGoalActionsSecondary",
+   "content_size": "large",
+   "device": "iphone-17-pro",
+   "file": "iphone-operator-brain-actions.png",
+   "sha256": "3e8799177a2e06ce564a8d253155daad6107a2136ff01b584eab32b58a59d84a",
+   "source_commit": "7f90ef8c228335d631fd573c2f23f28fa85b5fbd",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/BrainView.swift",
+    "apps/ios/AgentOSUITests/RemainingNativeInteractionsUITests.swift",
+    "tools/verify_work_browser.py"
+   ],
+   "surface": "Brain Operator \u00b7 assignment actions remain secondary and expose Complete assignment through the native menu"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-brain-follow-up.png",
+   "sha256": "dc9438009eed9f7ffe3556a118159046d4b10bb48d25a19030f6c80991a7f37f",
+   "surface": "Operator Brain \u00b7 compact After current Build follow-up delivery over top-aligned grouped conversation"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-brain-steer.png",
+   "sha256": "2c217e8d9bcd6bd7cc3677a57796feed02fecdc7cfbceead6bdd756f3186299e",
+   "surface": "Operator Brain \u00b7 compact safe-boundary approach change delivery over top-aligned grouped conversation"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-brain-branch.png",
+   "sha256": "aa53b1fb82e3900a82d914c1fad4ad4fa6a11299bd07d4cfe2f542a7783865ae",
+   "surface": "Operator Brain \u00b7 branch from prior turn with visible source context above the composer and grouped conversation"
+  },
+  {
+   "device": "ipad",
+   "file": "ipad-builds-attention.png",
+   "sha256": "189e83196be663c21a1765e9187dce0c545abc5a554f8b8bf815d3fe2473bca3",
+   "surface": "iPad Builds \u00b7 Needs You scope, global Operator access, selected Build detail, and acceptance-criterion language"
+  },
+  {
+   "device": "ipad",
+   "file": "ipad-review-decision.png",
+   "sha256": "55d014fe4bdac28cd13ca553c2c3d2dca97dcbe44f24d1c050c18f1b8562ed96",
+   "surface": "iPad Review Build decision \u00b7 adaptive actions in a form sheet over the selection-preserving workspace"
+  },
+  {
+   "device": "iphone-17-pro",
+   "file": "iphone-build-intent-trace.png",
+   "sha256": "a76dc95741968704a06ea4f4122c78d0f3cba43c893c9dd09c7296b7f2ee086a",
+   "surface": "Build Intent Trace \u00b7 criterion review proof, personal confirmation and observed candidate files",
+   "source_commit": "d513786eb8176309f0b8d40cacda40ab9ed8fc40",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOSUITests/IntentTraceUITests.swift",
+    "tests/intent_trace_fixture.py"
+   ],
+   "content_size": "large",
+   "capture_method": "XCUITest \u00b7 IntentTraceUITests.testConfirmationFailureRetryAndRefreshedResult"
+  },
+  {
+   "device": "ipad",
+   "file": "ipad-build-intent-trace.png",
+   "sha256": "6145d9fd546bb1891e530b230255c9f5c1305a90ffbc93c05d6bf25466e2dc35",
+   "surface": "Build Intent Trace \u00b7 criterion review proof, personal confirmation and observed candidate files",
+   "source_commit": "d513786eb8176309f0b8d40cacda40ab9ed8fc40",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOSUITests/IntentTraceUITests.swift",
+    "tests/intent_trace_fixture.py"
+   ],
+   "content_size": "large",
+   "capture_method": "XCUITest \u00b7 IntentTraceUITests.testConfirmationFailureRetryAndRefreshedResult"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-work-canvas.png",
+   "sha256": "719ac38341bc41bbe53333af3df575a5f55b6476493995f5463f26f860a322dd",
+   "surface": "iPhone Work Canvas \u00b7 review-first reading order with metadata de-duplicated and arrangement deferred to larger surfaces"
+  },
+  {
+   "device": "ipad",
+   "file": "ipad-work-canvas.png",
+   "sha256": "6161c41e894a7abfdc6cebf69a31e57f2095e12eb700387e9cab69450811b90a",
+   "surface": "iPad Work Canvas \u00b7 native split workspace with selected section and compact initial arrangement"
+  },
+  {
+   "device": "ipad",
+   "file": "ipad-work-canvas-dragged.png",
+   "sha256": "89c43b412c271a5b1eed25d392ebcef5e9255f73fafb83e0df3c2364a9be90c3",
+   "surface": "iPad Work Canvas \u00b7 direct drag wins over two-axis scrolling and persists both coordinates as revision 2"
+  },
+  {
+   "device": "ipad",
+   "file": "ipad-work-canvas-keyboard.png",
+   "sha256": "4f85dc0591b98f26f18947cb61adf6a5cb82589cefd9653e79982d658666d906",
+   "surface": "iPad Work Canvas \u00b7 hardware right-arrow moves the selected section exactly 20 points and persists revision 3"
+  },
+  {
+   "device": "ipad-landscape",
+   "file": "ipad-work-canvas-landscape.png",
+   "sha256": "215e6cf19cca5376f44a826e8951b81f1c50baa930b40281f5b6e560fd69e7eb",
+   "surface": "iPad Work Canvas landscape \u00b7 native split workspace, selected section, and movement controls remain available after rotation"
+  },
+  {
+   "device": "ipad",
+   "file": "ipad-work-canvas-accessibility.png",
+   "sha256": "47389c5efd72a22408ecb0ed04a5b7076451a5e0cb3bca83cad38559da1e32f1",
+   "surface": "iPad Work Canvas \u00b7 accessibility XXL reflows into complete reading-order cards with selected-section coordinates and move controls"
+  },
+  {
+   "device": "ipad",
+   "file": "ipad-work-canvas-reloaded.png",
+   "sha256": "be9cc5804b95ca3472fb6af3cc518081eee7e6040b3edbf2b42110429bac8d59",
+   "surface": "iPad Work Canvas \u00b7 saved arrangement and Canvas sidebar label restored after app relaunch"
+  },
+  {
+   "device": "ipad",
+   "file": "ipad-work-canvas-conflict.png",
+   "sha256": "17b1d7508fa0a7547281e094360058dd90550741cf1ce031582c5deadb08e46b",
+   "surface": "iPad Work Canvas \u00b7 optimistic conflict preserves the local arrangement and offers Reload"
+  },
+  {
+   "device": "ipad",
+   "file": "ipad-work-canvas-read-only.png",
+   "sha256": "774e65d4ab9640ace12c25b991b11cf0283dceb3934fabc7e41923f0217a3be8",
+   "surface": "iPad Work Canvas \u00b7 read-only recovery reverts unsaved movement and disables arrangement"
+  },
+  {
+   "device": "ipad",
+   "file": "ipad-work-canvas-offline.png",
+   "sha256": "1f9bf51778585cdbb564da0c63a91888a1ccbe5a38cd450a60bd606bd3ae342a",
+   "surface": "iPad Work Canvas \u00b7 offline save keeps the local arrangement and offers Try Again"
+  },
+  {
+   "device": "ipad-mini",
+   "file": "ipad-mini-work-canvas.png",
+   "sha256": "5d4ed20c082ca452414a6364175e36c5b85bf3a5b2c216aee45db3acb9f5c62c",
+   "surface": "iPad mini Work Canvas \u00b7 constrained regular-width split with horizontally scrollable board and preserved move controls"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-library-visual.png",
+   "sha256": "39563d3da2971966de5d687724a1bd851063b2927e54da953dfd7ab11a48845c",
+   "surface": "Library Visual detail \u00b7 accepted result with navigable source Work and Build, proof state, and disclosed technical provenance"
+  },
+  {
+   "device": "ipad",
+   "file": "ipad-library-visual-split.png",
+   "sha256": "0d16ea54e87c096d85d748bcf0a7334db48f69100ec0c7d8c31d6cf197d2eca3",
+   "surface": "iPad Library Visual selection \u00b7 accepted Visual auto-selected with navigable source Work and Build in the persistent split workspace"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-work-older.png",
+   "sha256": "0e933873ec0c5f37c17de7ab50b22e7be5815dcad47083eff56acd4f1e661f51",
+   "surface": "Work collection \u00b7 cursor-loaded older Work appended without duplicates and the completed control removed"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-builds-older.png",
+   "sha256": "93038c0b4e8c18d01a98556e5ab809cc4b3436b3a0baad001cfc8b142f47283d",
+   "surface": "Builds collection \u00b7 cursor-loaded older Finished Build appended with canonical state and no stale page control"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-new-work-no-repositories.png",
+   "sha256": "610bc37c93340d573ea01c23a9bc07ec338c68051961682a2ec7b8934e574b1f",
+   "surface": "New Work sheet \u00b7 visible navigation and Add state, retained draft, and actionable no-repositories recovery"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-new-work-repository-linked.png",
+   "sha256": "6caa87487f03f81d790e64c2354c7a6b7d245c309bd8f339b832d9ce689e83aa",
+   "surface": "New Work repository recovery \u00b7 focused Settings handoff after successful GitHub repository link"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-work-empty.png",
+   "sha256": "cea02d4f165638972cdac0afeabe1483cda77a317b8e50375ddf3b61cbc86fb7",
+   "surface": "Work empty state \u00b7 direct Add Work primary action"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-backlog-empty.png",
+   "sha256": "e61985ff58df343c87d48b865d14b0138e16228837c99bc8403a1f0d695d8cf5",
+   "surface": "Operator Backlog empty state \u00b7 direct Add Idea primary action"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-builds-empty.png",
+   "sha256": "ee88124227868696cae4e93d3bebff9f310486fb24f734ec7b22188a145b0707",
+   "surface": "Builds empty state \u00b7 direct View Work path to the prerequisite workflow"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-backlog-unavailable.png",
+   "sha256": "b1e2c9b39888ade8b3aa27f24ecbe733d66a7d589fd0c90341f6931ae7656076",
+   "surface": "Operator Backlog unavailable \u00b7 explicit failed-read state and local retry instead of false empty"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-collection-recovery.png",
+   "sha256": "60d2be55a7b624cb6f1773a381ef8c00911bf93c7bc95f5ff39ef49866b2bd82",
+   "surface": "Operator Operations partial load \u00b7 decision and planning errors remain distinct from truthful mission content"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-job-retry-failure.png",
+   "sha256": "f18de1639711dfb5795edb139311d4eb766105cfc6fb2e401b159dd199774fc2",
+   "surface": "Operator Operations failed planning job \u00b7 readable original error and action-specific retry failure"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-work-dark.png",
+   "sha256": "e16e38caea8df4a7be032e7b0eabc3de2dec1fc4d216e4aec52f02aecb486026",
+   "surface": "Work collection \u00b7 dark appearance with legible hierarchy and native navigation materials"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-build-detail-dark.png",
+   "sha256": "05831043aed5d5552221364cd5eabc635b6e0f06f2e6ba24db3850c4225a0726",
+   "surface": "Build detail \u00b7 dark appearance preserving Needs You priority, review action, and supporting metadata"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-library-detail-dark.png",
+   "sha256": "0d60b7b747ded1c7c797419582168994b9208f17c9a72a2689b52c6fde41d05d",
+   "surface": "Knowledge detail \u00b7 dark appearance with navigable source Build, disclosed technical provenance, and visible return navigation"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-operator-brain-dark.png",
+   "sha256": "2611f6eb0aeeb0d550d7771b930e55807ddede394006ab81014914949345d212",
+   "surface": "Operator Brain \u00b7 dark appearance preserving the clean top-aligned ordinary, decision, and failure conversation hierarchy"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-builds-six-states.png",
+   "sha256": "e5b89dff46545b37521a198d55914742a605487c639fccb47d9c307836b372e3",
+   "surface": "Builds collection \u00b7 representative Building, Needs you, Ready to review, Finished, Couldn\u2019t finish, and Stopped rows with state-specific SF Symbol cues"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-build-building.png",
+   "sha256": "35a4940c2cfcfb88c72790edbf29ad429daa08f4ca237d20cf6cb583ba79f7e9",
+   "surface": "Build detail \u00b7 Building opens at the top with navigation, complete summary, requested outcome, and intent trace"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-build-finished.png",
+   "sha256": "f4298820cdfa4c5ce9f69b3fc1f97c78fd21b001e0bb4b2d69a1e619c9fd8ef9",
+   "surface": "Build detail \u00b7 Finished opens at the top with navigation, complete summary, result promoted ahead of requested outcome, and supporting proof"
+  },
+  {
+   "capture_method": "XCUITest \u00b7 BuildRecoveryUITests.testFailedBuildRecoveryOpensItsSourceWork",
+   "content_size": "large",
+   "device": "iphone-17-pro",
+   "file": "iphone-build-could-not-finish.png",
+   "sha256": "ad0b58fe128a044ade8514b20746ac940eebe91901ff44ea7661b0bb68353d48",
+   "surface": "Build detail \u00b7 Couldn\u2019t finish opens with recovery reason and a direct, person-controlled path to the source Work"
+  },
+  {
+   "capture_method": "XCUITest \u00b7 BuildRecoveryUITests.testFailedBuildRecoveryOpensItsSourceWork",
+   "content_size": "large",
+   "device": "iphone-17-pro",
+   "file": "iphone-build-recovery-source-work.png",
+   "sha256": "9d3f142f6b243f64c8c6d1ebeb0829f036e23ec304384848656b7daa536d95a5",
+   "surface": "Build recovery \u00b7 tapping View source Work opens the exact originating Work and its context composer without retrying or repeating the failed Build"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-build-stopped.png",
+   "sha256": "47fed5f522c88dc417b7300de7c22e279d76d4cbc6d3a5828fbcfe3c3ab550b8",
+   "surface": "Build detail \u00b7 Stopped opens at the top with navigation, neutral state, requested outcome, and historical proof"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-build-notifications-denied.png",
+   "sha256": "e12ccbaa9648f0190a2842014ebc57fef82c497cc25f6f3ede5af4025a3c5e9d",
+   "surface": "Build detail \u00b7 denied decision-notification permission remains visible with a direct system Settings recovery"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-build-notification-registration-failed.png",
+   "sha256": "0812c084a258c30539c65112e427d77f364ca818074308846d480cc56a147093",
+   "surface": "Build detail \u00b7 APNs or Agent OS device-registration failure remains visible with a retry instead of false readiness"
+  },
+  {
+   "device": "iphone",
+   "file": "iphone-new-work-create-recovery.png",
+   "sha256": "0a4318cbc321943425bee4bbc1260e1dba56fe848a2b2eef35b37458db0cec88",
+   "surface": "New Work sheet \u00b7 transient service failure preserves the complete draft, retry action, project, and contextual recovery"
+  },
+  {
+   "capture_method": "XCUITest \u00b7 WorkCreationUITests.testValidationCancelFailureRetryAndSharedProjection",
+   "content_size": "large",
+   "device": "iphone-17-pro",
+   "file": "iphone-new-work-created.png",
+   "sha256": "ad8b2d192b6af7a4ebdbd03caedd0aa2f971000b9a812935e3c6b4f74b8b860c",
+   "surface": "Newly created Work \u00b7 matching Idea identity opens directly in the current title-first document with revision provenance, context composer, and exact-revision handoff"
+  },
+  {
+   "device": "iphone-pro-max",
+   "file": "iphone-quota-watchdog-choice.png",
+   "sha256": "2c85136fba49a92c77d24431630af54f09809f85c3602d3d2cbfedc30d978cd2",
+   "surface": "Build decision \u00b7 reviewed change offers one explicit Merge once or Keep open choice with visible per-action effects"
+  },
+  {
+   "device": "iphone-pro-max",
+   "file": "iphone-quota-watchdog-kept-paused.png",
+   "sha256": "66a6f36cef2d871d1644940c22cb1e981059f990ff6a1b8158589ed455858f20",
+   "surface": "Build detail \u00b7 Keep open records one defer answer, dismisses the decision, and leaves GitHub work paused without automatic action"
+  },
+  {
+   "device": "ipad",
+   "file": "ipad-quota-watchdog-choice.png",
+   "sha256": "60aa7dd15791c89f2ae3c07c990bdb9527873c7f6eae36e1bdb94df448230667",
+   "surface": "iPad Build decision \u00b7 reviewed change choice stays focused in a native sheet with Merge once and Keep open over the selection-preserving workspace"
+  },
+  {
+   "device": "ipad",
+   "file": "ipad-quota-watchdog-kept-paused.png",
+   "sha256": "67fc1ecd29bbc9a4631c52b005ac99f2a9686ed1147a8498fb7815a494c695d3",
+   "surface": "iPad Build detail \u00b7 Keep open dismisses the decision and preserves the reviewed Build without replaying GitHub work"
+  },
+  {
+   "capture_method": "XCUITest \u00b7 RemainingNativeInteractionsUITests.testWorkHandoffRemainsReachableAtAccessibilitySize",
+   "content_size": "accessibility-extra-extra-large",
+   "device": "iphone-17-pro",
+   "file": "iphone-work-handoff.png",
+   "sha256": "94b5d134eeb5f91da33950ca782ce3063c6b3e1abab0b6769d3448084dd2adf5",
+   "surface": "Work detail \u00b7 accessibility XXL keeps the exact-revision handoff, Handle it, Keep working, and context composer reachable above the native tab bar"
+  },
+  {
+   "capture_method": "XCUITest \u00b7 WorkSuggestionUITests.testAskAddsQuestionToUnsavedDraftWithoutUsingSuggestion",
+   "content_size": "large",
+   "device": "iphone-17-pro",
+   "file": "iphone-work-suggestion-ask.png",
+   "sha256": "6782de20b94d463f1d7fd59c8818b1794ccb7ebf3a81ea70305dcf10d9f6db7e",
+   "surface": "Work related suggestion \u00b7 Ask appends the exact question to the unsaved local draft without accepting context"
+  },
+  {
+   "capture_method": "XCUITest \u00b7 WorkSuggestionUITests.testUseAndUndoAppendExactNativeRevisions",
+   "content_size": "large",
+   "device": "iphone-17-pro",
+   "file": "iphone-work-suggestion-used.png",
+   "sha256": "9174b9eca8eadb46243084133182451abba26598bad766a72f7d57df27eb59a2",
+   "surface": "Work related suggestion \u00b7 Use appends readable accepted context without rewriting the local draft and exposes revision-safe Undo"
+  },
+  {
+   "capture_method": "XCUITest \u00b7 WorkSuggestionUITests.testUseAndUndoAppendExactNativeRevisions",
+   "content_size": "large",
+   "device": "iphone-17-pro",
+   "file": "iphone-work-suggestion-undone.png",
+   "sha256": "b8d86602629c80da1cf4824fbba87d9337cf59d4c6ac78002d6a47d585b98671",
+   "surface": "Work related suggestion \u00b7 Undo appends the restoring revision and returns the suggestion actions without repeating work"
+  },
+  {
+   "capture_method": "XCUITest \u00b7 RemainingNativeInteractionsUITests.testWorkAttentionCardRendersPayloadAndControlRoutesToBuild",
+   "content_size": "large",
+   "device": "iphone-17-pro",
+   "file": "iphone-work-attention.png",
+   "sha256": "e8e1cde0708b174a1bc69978f00d3b39b152b90f2078349c7ee6779e640b51d4",
+   "source_commit": "d513786eb8176309f0b8d40cacda40ab9ed8fc40",
+   "source_files": [
+    "apps/ios/AgentOS/Models/Models.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOSUITests/RemainingNativeInteractionsUITests.swift",
+    "tools/verify_work_browser.py"
+   ],
+   "surface": "Work collection \u00b7 payload-driven attention card exposes server action, reason, consequence, recommendation, affected goal, and safe Build routing"
+  },
+  {
+   "device": "iphone-17-pro",
+   "file": "deeplink-01-cold-route-decision.png",
+   "sha256": "2c15e9ed9073f0a7a2f688b2cee7763bb844455bf0a21c4160870c87545bbd1d",
+   "source_commit": "15d925daf1e65099c9b9ab517dbc0c92ea523f83",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOS/Store/AppStore.swift"
+   ],
+   "surface": "Deep link cold launch \u00b7 agentos://decision/<id> routes to the owning Build's decision sheet"
+  },
+  {
+   "device": "iphone-17-pro",
+   "file": "deeplink-02-warm-before-reroute.png",
+   "sha256": "2c15e9ed9073f0a7a2f688b2cee7763bb844455bf0a21c4160870c87545bbd1d",
+   "source_commit": "15d925daf1e65099c9b9ab517dbc0c92ea523f83",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOS/Store/AppStore.swift"
+   ],
+   "surface": "Deep link warm arrival \u00b7 state before secondary-Build reroute with a sheet presented"
+  },
+  {
+   "device": "iphone-17-pro",
+   "file": "deeplink-03-warm-route-secondary.png",
+   "sha256": "be7e3ae426a0648c32b94e7a666173615fd086a66cb671fcbd239553256d1cf1",
+   "source_commit": "15d925daf1e65099c9b9ab517dbc0c92ea523f83",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOS/Store/AppStore.swift"
+   ],
+   "surface": "Deep link warm arrival \u00b7 sheet dismissed and routed to the secondary Build's decision"
+  },
+  {
+   "device": "iphone-17-pro",
+   "file": "deeplink-04-foreground-before.png",
+   "sha256": "2c15e9ed9073f0a7a2f688b2cee7763bb844455bf0a21c4160870c87545bbd1d",
+   "source_commit": "15d925daf1e65099c9b9ab517dbc0c92ea523f83",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOS/Store/AppStore.swift"
+   ],
+   "surface": "Deep link foreground \u00b7 navigation stack before a no-arrival foreground"
+  },
+  {
+   "device": "iphone-17-pro",
+   "file": "deeplink-05-foreground-preserved.png",
+   "sha256": "c6f3653bdf97128fae651820c3f29776f4509f1b7c6d5280285e667b23e1b33d",
+   "source_commit": "15d925daf1e65099c9b9ab517dbc0c92ea523f83",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOS/Store/AppStore.swift"
+   ],
+   "surface": "Deep link foreground without arrival \u00b7 navigation stack preserved"
+  },
+  {
+   "device": "iphone-17-pro",
+   "file": "deeplink-06-stale-decision-empty.png",
+   "sha256": "5c4043989d42cfbc68c9d282fe98fc22746482c02c5b0b36b0ae23137179d67c",
+   "source_commit": "15d925daf1e65099c9b9ab517dbc0c92ea523f83",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOS/Store/AppStore.swift"
+   ],
+   "surface": "Deep link stale target \u00b7 'no longer available' empty state for a closed decision"
+  },
+  {
+   "file": "iphone-intent-confirmation-error.png",
+   "sha256": "92871ae230c3498ccba82e9595e2f2a4fdd5b303d68e4b66e2f9b9628f5f5c93",
+   "device": "iphone-17-pro",
+   "surface": "Intent trace \u00b7 PostgreSQL result confirmation, recovery and candidate files",
+   "capture_method": "XCUITest screenshot after asserted interaction",
+   "source_commit": "d513786eb8176309f0b8d40cacda40ab9ed8fc40",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOSUITests/IntentTraceUITests.swift",
+    "tests/intent_trace_fixture.py"
+   ],
+   "content_size": "large"
+  },
+  {
+   "file": "iphone-intent-confirmation-recorded.png",
+   "sha256": "293ff5871e97a2087a636e93c93b0ca991cf42244fd1789b661a535c64078e8f",
+   "device": "iphone-17-pro",
+   "surface": "Intent trace \u00b7 PostgreSQL result confirmation, recovery and candidate files",
+   "capture_method": "XCUITest screenshot after asserted interaction",
+   "source_commit": "d513786eb8176309f0b8d40cacda40ab9ed8fc40",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOSUITests/IntentTraceUITests.swift",
+    "tests/intent_trace_fixture.py"
+   ],
+   "content_size": "large"
+  },
+  {
+   "file": "iphone-intent-criterion-files.png",
+   "sha256": "a76dc95741968704a06ea4f4122c78d0f3cba43c893c9dd09c7296b7f2ee086a",
+   "device": "iphone-17-pro",
+   "surface": "Intent trace \u00b7 PostgreSQL result confirmation, recovery and candidate files",
+   "capture_method": "XCUITest screenshot after asserted interaction",
+   "source_commit": "d513786eb8176309f0b8d40cacda40ab9ed8fc40",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOSUITests/IntentTraceUITests.swift",
+    "tests/intent_trace_fixture.py"
+   ],
+   "content_size": "large"
+  },
+  {
+   "file": "ipad-intent-confirmation-error.png",
+   "sha256": "524eec4742f09b3a05ae3c4ad97f9095fcad336c2b483c27d74f017db6a01c6c",
+   "device": "ipad",
+   "surface": "Intent trace \u00b7 PostgreSQL result confirmation, recovery and candidate files",
+   "capture_method": "XCUITest screenshot after asserted interaction",
+   "source_commit": "d513786eb8176309f0b8d40cacda40ab9ed8fc40",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOSUITests/IntentTraceUITests.swift",
+    "tests/intent_trace_fixture.py"
+   ],
+   "content_size": "large"
+  },
+  {
+   "file": "ipad-intent-confirmation-recorded.png",
+   "sha256": "3d390fccfccbd4aa777b972b6cff7d9e01c0a3e685f7aba2d22389e7d3a9a139",
+   "device": "ipad",
+   "surface": "Intent trace \u00b7 PostgreSQL result confirmation, recovery and candidate files",
+   "capture_method": "XCUITest screenshot after asserted interaction",
+   "source_commit": "d513786eb8176309f0b8d40cacda40ab9ed8fc40",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOSUITests/IntentTraceUITests.swift",
+    "tests/intent_trace_fixture.py"
+   ],
+   "content_size": "large"
+  },
+  {
+   "file": "ipad-intent-criterion-files.png",
+   "sha256": "6145d9fd546bb1891e530b230255c9f5c1305a90ffbc93c05d6bf25466e2dc35",
+   "device": "ipad",
+   "surface": "Intent trace \u00b7 PostgreSQL result confirmation, recovery and candidate files",
+   "capture_method": "XCUITest screenshot after asserted interaction",
+   "source_commit": "d513786eb8176309f0b8d40cacda40ab9ed8fc40",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOSUITests/IntentTraceUITests.swift",
+    "tests/intent_trace_fixture.py"
+   ],
+   "content_size": "large"
+  },
+  {
+   "file": "iphone-completion-followup-error.png",
+   "sha256": "49b3231dcb974ef791c38a9e6da6003ee03e0977e9f9c1973e138b2c27e9884a",
+   "device": "iphone-17-pro",
+   "surface": "Completion evidence \u00b7 missing review follow-up, failed save, retry and new Work note",
+   "capture_method": "XCUITest screenshot after asserted interaction",
+   "source_commit": "d513786eb8176309f0b8d40cacda40ab9ed8fc40",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOSUITests/IntentTraceUITests.swift",
+    "tests/intent_trace_fixture.py"
+   ],
+   "content_size": "large"
+  },
+  {
+   "file": "iphone-completion-followup-created.png",
+   "sha256": "9d9754ba16be4fcc5da461414054f7def8986fc8ee0a71d457db0cd258e59643",
+   "device": "iphone-17-pro",
+   "surface": "Completion evidence \u00b7 missing review follow-up, failed save, retry and new Work note",
+   "capture_method": "XCUITest screenshot after asserted interaction",
+   "source_commit": "d513786eb8176309f0b8d40cacda40ab9ed8fc40",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOSUITests/IntentTraceUITests.swift",
+    "tests/intent_trace_fixture.py"
+   ],
+   "content_size": "large"
+  },
+  {
+   "file": "iphone-completion-followup-work.png",
+   "sha256": "c91b29483d74ae048b44cfd008f10f4da82c049c818f37d87b93d4fd5a3fef0b",
+   "device": "iphone-17-pro",
+   "surface": "Completion evidence \u00b7 missing review follow-up, failed save, retry and new Work note",
+   "capture_method": "XCUITest screenshot after asserted interaction",
+   "source_commit": "d513786eb8176309f0b8d40cacda40ab9ed8fc40",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOSUITests/IntentTraceUITests.swift",
+    "tests/intent_trace_fixture.py"
+   ],
+   "content_size": "large"
+  },
+  {
+   "file": "ipad-completion-followup-error.png",
+   "sha256": "b79249c4f10deb3e4a08407b4158c2b1b3bc9532921a11b0076e0fba592d4aa1",
+   "device": "ipad",
+   "surface": "Completion evidence \u00b7 missing review follow-up, failed save, retry and new Work note",
+   "capture_method": "XCUITest screenshot after asserted interaction",
+   "source_commit": "d513786eb8176309f0b8d40cacda40ab9ed8fc40",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOSUITests/IntentTraceUITests.swift",
+    "tests/intent_trace_fixture.py"
+   ],
+   "content_size": "large"
+  },
+  {
+   "file": "ipad-completion-followup-created.png",
+   "sha256": "0869a8fabc6fe2eca5bd1b7c0564c32ab8b5c70000da47bfcb3c0c63592492cb",
+   "device": "ipad",
+   "surface": "Completion evidence \u00b7 missing review follow-up, failed save, retry and new Work note",
+   "capture_method": "XCUITest screenshot after asserted interaction",
+   "source_commit": "d513786eb8176309f0b8d40cacda40ab9ed8fc40",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOSUITests/IntentTraceUITests.swift",
+    "tests/intent_trace_fixture.py"
+   ],
+   "content_size": "large"
+  },
+  {
+   "file": "ipad-completion-followup-work.png",
+   "sha256": "12ed2e4a1e4d6791e208be8b278a93ab0486cd24d1bbb14b235770a9cfcc5988",
+   "device": "ipad",
+   "surface": "Completion evidence \u00b7 missing review follow-up, failed save, retry and new Work note",
+   "capture_method": "XCUITest screenshot after asserted interaction",
+   "source_commit": "d513786eb8176309f0b8d40cacda40ab9ed8fc40",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOSUITests/IntentTraceUITests.swift",
+    "tests/intent_trace_fixture.py"
+   ],
+   "content_size": "large"
+  },
+  {
+   "file": "iphone-intent-proof-before-approval.png",
+   "sha256": "8d0d2015987d5e90d5897ac620ede576423eda8027678fa36169df2d89dfd7de",
+   "device": "iphone-17-pro",
+   "surface": "Criterion proof \u00b7 requirements before approval and during execution",
+   "capture_method": "XCUITest screenshot after asserted requirement visibility",
+   "source_commit": "d513786eb8176309f0b8d40cacda40ab9ed8fc40",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOSUITests/IntentTraceUITests.swift",
+    "tests/intent_trace_fixture.py",
+    "apps/ios/AgentOS/Models/Models.swift",
+    "apps/ios/AgentOS/Screens/DecisionCardView.swift"
+   ],
+   "content_size": "large"
+  },
+  {
+   "file": "iphone-intent-proof-during-execution.png",
+   "sha256": "eaa9fdce33c08ef56c753aa04617200779b0f74289a54eaa9219360bc48c5ed6",
+   "device": "iphone-17-pro",
+   "surface": "Criterion proof \u00b7 requirements before approval and during execution",
+   "capture_method": "XCUITest screenshot after asserted requirement visibility",
+   "source_commit": "d513786eb8176309f0b8d40cacda40ab9ed8fc40",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOSUITests/IntentTraceUITests.swift",
+    "tests/intent_trace_fixture.py",
+    "apps/ios/AgentOS/Models/Models.swift",
+    "apps/ios/AgentOS/Screens/DecisionCardView.swift"
+   ],
+   "content_size": "large"
+  },
+  {
+   "file": "ipad-intent-proof-before-approval.png",
+   "sha256": "f9e9aa74d548df11dd1a75481e75170f2e16b039afb23c3c8b7a281d6e21a74b",
+   "device": "ipad",
+   "surface": "Criterion proof \u00b7 requirements before approval and during execution",
+   "capture_method": "XCUITest screenshot after asserted requirement visibility",
+   "source_commit": "d513786eb8176309f0b8d40cacda40ab9ed8fc40",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOSUITests/IntentTraceUITests.swift",
+    "tests/intent_trace_fixture.py",
+    "apps/ios/AgentOS/Models/Models.swift",
+    "apps/ios/AgentOS/Screens/DecisionCardView.swift"
+   ],
+   "content_size": "large"
+  },
+  {
+   "file": "ipad-intent-proof-during-execution.png",
+   "sha256": "5201c7bf15f7ad992f6c753626e52a8a1e861806f659bf4c94ed0cae2f21896a",
+   "device": "ipad",
+   "surface": "Criterion proof \u00b7 requirements before approval and during execution",
+   "capture_method": "XCUITest screenshot after asserted requirement visibility",
+   "source_commit": "d513786eb8176309f0b8d40cacda40ab9ed8fc40",
+   "source_files": [
+    "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+    "apps/ios/AgentOS/Models/ProductModels.swift",
+    "apps/ios/AgentOSUITests/IntentTraceUITests.swift",
+    "tests/intent_trace_fixture.py",
+    "apps/ios/AgentOS/Models/Models.swift",
+    "apps/ios/AgentOS/Screens/DecisionCardView.swift"
+   ],
+   "content_size": "large"
+  }
+ ],
+ "contract_version": 1,
+ "devices": {
+  "ipad": "iPad Pro 13-inch (M5) \u00b7 iPadOS 26.5 \u00b7 2064x2752",
+  "ipad-landscape": "iPad Pro 13-inch (M5) \u00b7 iPadOS 26.5 \u00b7 2752x2064",
+  "ipad-mini": "iPad mini (A17 Pro) \u00b7 iPadOS 26.5 \u00b7 1488x2266",
+  "iphone": "iPhone 17e \u00b7 iOS 26.5 \u00b7 1170x2532",
+  "iphone-17-pro": "iPhone 17 Pro \u00b7 iOS 26.5 \u00b7 1206x2622",
+  "iphone-pro-max": "iPhone 17 Pro Max \u00b7 iOS 26.5 \u00b7 1320x2868"
+ },
+ "evidence_kind": "iOS Simulator",
+ "fixture": "tools/verify_work_browser.py --serve-only; add --quota-recovery-decision, --without-policy, --without-missions, --without-decisions, --empty-decisions, --without-jobs, --failed-job, --job-retry-fails, --retire-result success|failure|failure-once, --work-create-result success|failure|failure-once|unauthorized|offline|scripted, --decision-answer-result success|failure|failure-once, --repositories empty|unavailable, --backlog empty|unavailable, --empty-work, --empty-builds, or --all-build-states for recovery, empty, and canonical-state coverage",
+ "interactions": [
+  "Rendered the server-owned notification payload as a native Work attention card, verified its payload-derived accessibility summary, and used Review to open the exact current Build without performing a consequential action from the card",
+  "Opened eligible Work on iPhone, verified its title-first scrollable document hierarchy and compact Note/Canvas control, brought the complete Handle it card above the floating tab bar at accessibility XXL, confirmed Revision 1 and ANOTHER-REPOSITORY, submitted one bearer-authenticated exact-digest handoff, and observed Getting ready with no automatic repeat action",
+  "Rendered the reviewed-delivery watchdog decision on iPhone and iPad with one prominent Merge once action, one Keep open action, visible per-action effects, and no preselected option; directly tapped Keep open, observed one authenticated defer answer, dismissed the decision, and reloaded the Build without replaying GitHub work",
+  "Selected each primary tab through the native TabView launch binding",
+  "Opened Work, Build, and Knowledge destinations from fixture identities",
+  "Rendered the server-owned delivered-change result action only for a healthy Ready to review Build and placed it before supporting outcome and proof detail",
+  "Suppressed standalone Work constraints already represented in projected sections while preserving distinct standalone constraints",
+  "Rendered projected and standalone Work conditions as plain selectable List rows instead of oversized bullet or success-like status symbols",
+  "Suppressed exact What we\u2019re working on and Where sections when they only repeated the Work title and repository already present in the header, while preserving distinct overview and location content",
+  "Omitted the native Workspace section when it only reported Note and zero Canvas items, while retaining it for Canvas content, references, or accepted context",
+  "Rendered Library with populated categories only, reserving the empty state for a completely empty Library, and registered the compact typed destination so Visual and Knowledge value links remain enabled",
+  "Opened an accepted Visual on iPhone and selected it in the iPad Library split workspace; both native details expose standard navigation links to the source Work and source Build while preserving proof levels, acceptance time, and disclosed technical provenance",
+  "Focused the accepted Visual\u2019s source Work link in the compact web harness, activated it with the keyboard, and observed the canonical Work route and matching heading; directly tapped the same accepted Visual\u2019s source Work and source Build links in the native simulator and observed each canonical detail and matching title",
+  "Exposed a Knowledge record\u2019s source Build as a standard native destination and a 44-point web link; the browser harness activated the source Build with the keyboard and observed the canonical Build route and matching heading",
+  "Kept owner-facing Knowledge source facts and navigation visible while moving source type and exact source-record identity under a standard Technical provenance disclosure",
+  "Rendered truncated Library pagination on iPhone and iPad; the desktop and compact browser harness exercised successful older-content loading plus retained-content retry after failure",
+  "Directly tapped Load older Work and Load older Builds in the native simulator, appended only new identities from each next opaque-cursor page, and observed each pagination control disappear when the server returned no next cursor",
+  "Opened the conventional New Work sheet",
+  "Exercised native Work creation through the simulator accessibility tree: verified the disabled empty action, cancelled without creating Work, preserved the complete draft through transient, rejected-token, and offline failures, retried the transient failure with the same idempotency key, opened the created Work detail, and observed the same title and Idea provenance in the shared Work projection",
+  "Rendered New Work at accessibility-extra-extra-large Dynamic Type with the complete draft, Project selection, and Add/Cancel navigation visible in the standard scrolling form",
+  "Opened New Work with a populated draft and no linked repositories, exposed a direct Link a Repository recovery, opened Settings at the expanded GitHub repository controls, POSTed the selected repository, and observed the refreshed linked repository without losing the underlying draft",
+  "Rendered empty Work and Backlog collections with their primary Add Work and Add Idea tasks in the empty state while preserving the standard toolbar additions and search no-results behavior",
+  "Opened a long Backlog Idea from its two-line scan row as a pushed detail in the existing Operator navigation stack, preserved the complete selectable text and project metadata, and moved Plan Idea out of every list row into that object-level task",
+  "Rendered an empty Builds collection with a direct View Work action bound to the shared native tab selection, while preserving search no-results behavior for nonempty collections",
+  "Withheld Backlog, decisions, and planning-job routes independently; rendered local retry states without replacing those failed reads with false empty claims or hiding successful mission content",
+  "Invoked a retryable failed planning job against a forced server failure, recorded the POST in the fixture, and preserved the row with distinct inline action feedback",
+  "Rendered Work, Build detail, Knowledge provenance, and Brain conversation in native dark appearance; verified the shared dim-text token at 4.57:1 or better on product grounds and cards while retaining visible system navigation and semantic attention colors",
+  "Rendered the complete six-state Build vocabulary in one native collection plus representative Building, Needs you, Ready to review, Finished, Couldn\u2019t finish, and Stopped details; promoted a finished result and failed-state recovery ahead of historical intent and proof",
+  "Forced denied notification permission on an actionable Build; preserved the Stay informed context and exposed a specific Open Notification Settings recovery instead of silently removing the offer",
+  "Forced notification device-registration failure after authorization; kept Stay informed visible with specific Apple registration copy and Try Again while reserving the ready state for a successful authenticated Agent OS device receipt",
+  "Rendered Work detail at accessibility-extra-extra-large Dynamic Type",
+  "Preserved selection beside detail in each iPad split workspace",
+  "Opened the Operator hub and pushed its Operations, Brain, Backlog, History, and Settings destinations in one navigation hierarchy",
+  "Exposed the same Operator hub entry from the Work, Builds, and Library roots on iPhone and iPad, and loaded the first available Knowledge detail in the regular-width Library workspace",
+  "Directly tapped Review decision in Operator Brain, stayed inside the existing Operator navigation sheet, landed on Operations with the exact Review Build question and legal actions visible, and retained the standard Operator back path without presenting a competing global sheet",
+  "Grouped Operator destinations by Monitor and guide, Plan and review, and App tasks; aligned the History row with its destination title",
+  "Rendered the task-based Operator hierarchy at accessibility-extra-extra-large Dynamic Type with standard List scrolling preserving lower destinations",
+  "Rendered populated Operations with the decision question, consequence, and legal owner actions ahead of exact specification and decision evidence",
+  "Rendered live-update transport failure as a human, recoverable pull-to-refresh message and cleared that episode after a successful event response",
+  "Cold-launched Brain, state-focused the first unread authorization after refresh without elapsed-time logic, verified Review decision was immediately hittable, and routed it to the exact Operations decision",
+  "Directly expanded the compact Standing goal disclosure, observed the complete goal and its status, model context, Change standing goal action, and Goal actions menu, while leaving those secondary controls out of the initial conversation viewport",
+  "Grouped ordinary Brain and owner turns as compact rounded conversation bubbles, reserved full-width amber treatment for pending authorization, used a quiet red recovery bubble for failure, and suppressed repeated speaker labels only when context remains unambiguous",
+  "Rendered a populated History list with title-first rows, canonical Merged/Superseded/Failed states, project and relative time metadata, and clear disclosure affordances",
+  "Rendered truthful Operations and History load failures with visible Try Again controls and without contradictory empty-state copy",
+  "Opened Automation and Brain Settings directly and rendered human-readable missing-route recovery instead of raw HTTP status copy",
+  "Rendered representative Automation and Brain policy controls with 44-point toggles, menus, steppers, model editing, and truthful guarded-path limits on Fast workflow mode",
+  "Rendered Automation Settings at accessibility-extra-extra-large Dynamic Type with the segmented control replaced by a labeled section menu and long explanatory copy wrapping without overlap",
+  "Opened New Idea as a standard grouped iOS form with a multiline Idea field, human-readable Repository row, optional Tags, one toolbar Add action, and collapsed expert Planning options",
+  "Exercised New Idea through the native simulator accessibility tree: verified the empty Add action is disabled, entered a multiline Idea, dismissed the keyboard, scrolled to and expanded Planning options, reached the complete Add and Start Planning path, cancelled without submitting, then relaunched, submitted normally, and observed the created Backlog row plus the exact queue_idea receipt with repository and tags",
+  "Rendered the live populated Backlog as the primary native surface with search and full-width disclosure rows; the pushed Idea detail exposes one Plan Idea action and an object-level overflow menu containing the destructive Remove from Backlog path",
+  "Exercised native Backlog retirement through the simulator accessibility tree: opened the detail menu, verified the reason-gated confirmation, cancelled without losing the detail, submitted a disposable reason, preserved that reason through a forced service failure, retried successfully, and observed both the receipt and resulting empty collection",
+  "Rendered New Idea at accessibility-extra-extra-large Dynamic Type with an adaptive three-line editor minimum and concise helper copy so Project remains in the first viewport while all content stays scrollable",
+  "Rendered the Operator hub and nested New Idea form sheet at the current iPad size",
+  "Tested Connection against a missing server route and rendered standard status iconography with actionable recovery copy",
+  "Expanded New Idea Planning options on iPhone and iPad and kept the advanced engine path contained inside the focused sheet",
+  "Rendered Reset to Default only for modified, writable Automation and Brain settings",
+  "Directly tapped Reset to Default in native Automation Settings and observed workflow mode fast \u2192 POST server default guarded \u2192 returned and re-read modified false, the control disappear, and Workflow saved remain visible",
+  "Opened the Brain standing-goal editor as a focused multiline sheet and verified the complete current goal is visible, the active-goal consequence is explicit, failures remain in place for retry, and prior history is preserved",
+  "Opened the native Goal actions confirmation dialog and verified Pause goal, destructive Complete goal, and explicit lifecycle consequences",
+  "Rendered the Brain delivery picker with After current Build selected, a persistent delivery summary, and a compact Message field; durable queue behavior is proven by the core/API contracts",
+  "Rendered Change approach after current Build as an explicit native delivery choice with a compact New approach composer; core/API contracts prove safe-boundary eligibility and forced owner authorization",
+  "Selected Change approach from here on a prior Brain turn and rendered its concise source above the compact composer without obscuring the message and send controls; core/API contracts prove append-only origin and activation lineage",
+  "Opened the regular-width iPad Builds workspace with Needs You selected, automatically preserved the first attention selection beside canonical Build detail, and kept All Builds as the explicit alternate scope",
+  "Opened the derived Build Intent Trace on iPhone and iPad, kept the iPad Needs You selection visible beside it, disclosed the recorded interpretation and affected files, and rendered mission-only evidence and missing review/outcome links without promoting them to criterion proof",
+  "Opened the full Review Build decision on iPhone and iPad, kept the question, consequence, and human action labels ahead of the exact specification, adapted the actions from a compact vertical stack to an iPad row, and kept implementation evidence in standard native disclosures",
+  "Exercised the native Review Build decision through the simulator accessibility tree: opened both specification and option-effect disclosures, submitted an authenticated answer, preserved the sheet and enabled action through a forced service failure, retried with the recorded idempotency key, automatically dismissed after success, and reloaded the underlying Build into its server-projected Building state with no stale Review decision action",
+  "Rendered Review Build at accessibility-extra-extra-large Dynamic Type with a stacked title and risk header, no broken internal ID, full-width question, and vertically adaptive action layout",
+  "Rendered the unread Brain authorization at accessibility-extra-extra-large Dynamic Type with its Review decision action visible, redundant Action metadata removed, and delivery, message, and send controls condensed into one adaptive composer row",
+  "Re-rendered Work, Builds, Library, Review Build, and Intent Trace after assigning one explicit navigation stack to each iPad split column; sidebar title, search, actions, selection, and detail pushes remain visible together",
+  "Rendered iPad Builds and Library at accessibility-extra-extra-large Dynamic Type with selected-object descriptions de-duplicated from the sidebar while complete text remains in the adjacent detail pane; compact iPhone rows retain their standalone descriptions",
+  "Launched with no saved server or token and rendered a non-dismissible connection-only setup at standard and accessibility-extra-extra-large Dynamic Type; directly exercised URL-to-token Return-key focus, secure token entry, recoverable connection failure, retry, and automatic dismissal into populated Work against the disposable local fixture",
+  "Rendered first-class iPad Canvas section cards beside the selection-preserving Work sidebar with a standard Note/Canvas switch, selected-state label, direct-manipulation affordance, and keyboard move controls",
+  "Rendered iPad Canvas at accessibility-extra-extra-large Dynamic Type as full-width reading-order cards with complete text, selected-section coordinates, and the same four explicit move controls; normal sizes retain the spatial draggable board",
+  "Rotated the running iPad Canvas from portrait to landscape through Simulator UI, invoked Move right on the selected section through its accessibility control, observed Saved \u00b7 Revision 2 from the disposable fixture receipt, and rotated through portrait and back while preserving selection and the saved arrangement",
+  "Directly dragged the selected Canvas card in the iPad simulator and observed its new bounded x/y position persist as Revision 2, then sent a hardware-keyboard right-arrow event and observed an exact 20-point x movement persist as Revision 3",
+  "Moved the selected Canvas section through the native simulator proof rig, POSTed its bounded positions against the exact base revision through the bearer-authenticated Agent API, observed Saved \u00b7 Revision 2, relaunched the app, and restored the same arrangement",
+  "Forced native Canvas conflict, read-only, and offline save outcomes; conflict and offline kept the local arrangement with Reload or Try Again, while read-only reverted the unsaved move and disabled arrangement controls",
+  "Rendered the same Canvas on iPad mini portrait: the Work selection, Note/Canvas switch, selected card, scrollable spatial board, and complete move-control set remain available at the constrained regular width",
+  "Rendered iPhone Canvas as a review-first reading-order composition with full section text, no clipped desktop board, and clear guidance that precision arrangement belongs on iPad or desktop",
+  "2026-09-17: IntentTraceUITests passed on iPhone 17 Pro and iPad Pro 13-inch using tests.intent_trace_fixture with disposable PostgreSQL. Rejected stale confirmation, reloaded, recorded owner confirmation, observed refreshed status and opened candidate files. DecisionDeepLinkUITests and Work attention routing passed on iPhone.",
+  "2026-09-18: PostgreSQL-backed verification follow-up creation tested on iPhone and iPad: failed save preserves retry, successful creation opens a Work note without execution or rewriting the historical Build. Existing confirmation and navigation cases passed."
+ ],
+ "omissions": [
+  "No physical-device (including physical iPad) or VoiceOver gesture proof; simulator source and accessibility contracts only",
+  "APNs permission UI intentionally disabled for product screenshots",
+  "Accessibility XXL Settings scrolling was not touch-exercised because the Mac GUI was locked; the rendered first viewport and SwiftUI scroll contract were inspected, but lower-control reachability remains an explicit interaction omission",
+  "Accessibility XXL Operator hub scrolling was not touch-exercised because the Mac GUI was locked; the rendered first viewport and SwiftUI List contract were inspected, but the below-fold Settings row was not directly tapped",
+  "Universal Clipboard transfer was not exercised; the disposable simulator interaction directly covered secure token entry and persistence through connection failure, but is not physical-device or cross-device clipboard proof",
+  "Pencil input and physical-device keyboard interaction were not exercised; simulator XCUITest directly exercised card drag and a hardware-keyboard right-arrow event, while the visible 44-point move buttons remain the touch and Pencil-sized fallback",
+  "PR #551 (agentos://decision/<id> deep-link routing, ConsumerViews.swift + AppStore.swift): interaction proven 2026-08-08 by DecisionDeepLinkUITests \u2014 4/4 passed on iPhone 17 Pro simulator (iOS 26.5) against tools/verify_work_browser.py --serve-only (cold-launch route, warm dismiss-and-route, foreground preserve, stale-target empty state). Static captures retained from the 2026-08-02 baseline: a routing change with no visual redesign; full 103-capture recapture deferred. Simulator evidence only, not physical-device proof."
+ ],
+ "physical_device": false,
+ "source_digest": "5ca041f610fc34582bc8df1ae65147878b7bd460a787c2389325f094583d6cd9",
+ "source_files": [
+  "apps/ios/AgentOS/App/RootTabView.swift",
+  "apps/ios/AgentOS/Screens/ConsumerViews.swift",
+  "apps/ios/AgentOS/Screens/DecisionCardView.swift",
+  "apps/ios/AgentOS/Screens/WorkView.swift",
+  "apps/ios/AgentOS/Screens/BrainView.swift",
+  "apps/ios/AgentOS/Screens/BacklogView.swift",
+  "apps/ios/AgentOS/Screens/HistoryView.swift",
+  "apps/ios/AgentOS/Screens/SettingsView.swift",
+  "apps/ios/AgentOS/Store/AppStore.swift",
+  "apps/ios/AgentOS/Store/SettingsStore.swift",
+  "apps/ios/AgentOS/API/APIClient.swift",
+  "apps/ios/AgentOS/Models/ProductModels.swift",
+  "apps/ios/AgentOS/Push/PushRegistration.swift",
+  "apps/ios/AgentOS/Models/Format.swift",
+  "apps/ios/AgentOS/Models/Models.swift",
+  "apps/ios/AgentOS/Theme/Tokens.swift",
+  "apps/ios/AgentOS/Theme/Components.swift",
+  "apps/ios/project.yml",
+  "apps/ios/AgentOSUITests/BacklogRetirementUITests.swift",
+  "apps/ios/AgentOSUITests/BuildDecisionUITests.swift",
+  "apps/ios/AgentOSUITests/BuildRecoveryUITests.swift",
+  "apps/ios/AgentOSUITests/CanvasInteractionUITests.swift",
+  "apps/ios/AgentOSUITests/RemainingNativeInteractionsUITests.swift",
+  "apps/ios/AgentOSUITests/WorkCreationUITests.swift",
+  "apps/ios/AgentOSUITests/WorkNoteEditingUITests.swift",
+  "apps/ios/AgentOSUITests/WorkSuggestionUITests.swift",
+  "tools/verify_work_browser.py",
+  "apps/ios/AgentOSUITests/IntentTraceUITests.swift",
+  "tests/intent_trace_fixture.py",
+  "apps/ios/AgentOSUITests/ProjectPickerUITests.swift",
+  "tests/project_picker_fixture.py"
+ ]
+}

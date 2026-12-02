@@ -1,0 +1,20 @@
+{
+  "id": "view-vtm-desktop-compare",
+  "kind": "view",
+  "name": "Canvas · Current versus Known Good",
+  "band": "views",
+  "order": -298,
+  "description": "Full-screen exact-Version comparison with matched capture identity and append-only recovery actions.",
+  "variants": ["Side by side"],
+  "surfaces": ["web"],
+  "states": ["ready"],
+  "dimensions": "1440 × 1024",
+  "figma_node": "159:159",
+  "runtime_status": "Design reference for the implemented browser vertical slice; see docs/design/visual-time-machine-agent-blame/feature-manifest.json for scope and retained proof. Exact element attribution and native capture/reproduction remain future work; this record is not a live-status verdict.",
+  "preview": {
+    "type": "reference-image",
+    "src": "../visual-time-machine-agent-blame/figma-proof/desktop-compare.png",
+    "alt": "Desktop side-by-side comparison of Known Good and current Versions"
+  },
+  "related": ["visual-compare-mode", "visual-compare-identity", "flow-vtm-recover-known-good"]
+}

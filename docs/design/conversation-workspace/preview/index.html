@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="An interactive design proposal for Agent OS. All work and actions use local example data.">
+  <title>Agent OS · Work</title>
+  <link rel="icon" href="assets/layers.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to work</a>
+  <div id="app"></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+  <script>
+    // Load Figma's capture helper only for an explicit design export.
+    if (location.hash.startsWith('#figmacapture=')) {
+      const capture = document.createElement('script');
+      capture.src = 'https://mcp.figma.com/mcp/html-to-design/capture.js';
+      capture.async = true;
+      document.head.append(capture);
+    }
+  </script>
+</body>
+</html>

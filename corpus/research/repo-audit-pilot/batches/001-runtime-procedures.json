@@ -1,0 +1,1921 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "c28ae47b30b70bb59dbbdc4de2c29d5e14b5f2bf",
+  "scope_note": "Batch 001 runtime/procedures slice: 20 tracked files (13 runbook Markdown files, 4 core/worker container files, 3 Fly TOML files), read in full at the stated baseline. Supporting implementations and focused test bodies were read selectively. Records are optional partial reference material, not new requirements, gates, test selections or permissions. The review performs no live inspection, operational command, image build or test execution. Nonmodule purpose/owner/proof references belong to this catalog; canonical Feature labels and existing associations remain in feature_registry.py, and supporting_features includes only reviewed supplemental links. Hashes bind the reviewed working-tree bytes and selected material evidence; they do not establish semantics or runtime success. Coordinator corrections made after baseline capture were re-read and are identified in 001-runtime-procedures-review.md; bindings cover the corrected working-tree bytes. The base commit is the starting source snapshot, not a claim that those later corrections are already committed or deployed. Source meanings are inferred domains, never invented individual maintainers. Separate catalogs may overlap: stale-factory-report.md is intentionally re-reviewed here rather than merged as a duplicate row into the initial 22-file pilot. Composition evidence was rechecked at 7e3d7cf169e460c3e7f32a4846fa138cc74e311e: roadmap disposition text and retired-question filtering changed; cited feature/runbook associations, answer_refusal and viewer eligibility checks did not. Those three evidence hashes were refreshed after reviewing the exact diff; purposes and obligations are unchanged.",
+  "records": [
+    {
+      "path": "containers/core/Dockerfile",
+      "kind": "data",
+      "lifecycle": "active hosted-core image build definition",
+      "meaning_source": "catalog",
+      "supporting_role": "Build definition for the persistent control-plane image, including native storage and report/browser dependencies.",
+      "supporting_features": [
+        "FEAT-010",
+        "FEAT-019"
+      ],
+      "relationships": [
+        {
+          "type": "loaded_by",
+          "path": "fly.core.toml",
+          "note": "The Fly build block selects this Dockerfile."
+        },
+        {
+          "type": "loads",
+          "path": "containers/core/entrypoint.sh",
+          "note": "Sets the volume-preparation/privilege-drop entrypoint."
+        },
+        {
+          "type": "loads",
+          "path": "pyproject.toml",
+          "note": "Installs editable package with postgres, analytics and browser extras."
+        },
+        {
+          "type": "uses",
+          "path": "agentos/core_supervisor.py",
+          "note": "Default image command owns the portable core process tree."
+        },
+        {
+          "type": "used_by",
+          "path": "agentos/core_release.py",
+          "note": "Builds a clean gated candidate with commit/tree build arguments."
+        },
+        {
+          "type": "tested_by",
+          "path": "tools/core_image_proof.sh",
+          "note": "Separate explicit Docker boot/PostgreSQL proof; not run in this review."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "containers/core/Dockerfile",
+          "symbol": "complete file",
+          "note": "Every line read at the review baseline; the source binding also covers subsequent coordinator corrections recorded in the review."
+        },
+        {
+          "path": "tests/test_core_fly.py",
+          "symbol": "CoreImageTest",
+          "note": "Source read: dependency declarations, build stamp, no secret build arguments and entrypoint contract."
+        },
+        {
+          "path": "agentos/core_release.py",
+          "symbol": "_build_image",
+          "note": "Passes exact commit/tree to the Fly remote build and requires a clean candidate afterwards."
+        },
+        {
+          "path": "agentos/deploy.py",
+          "symbol": "_fly_core_snapshot; _require_clean_snapshot",
+          "note": "Production build path uses an exact detached clean candidate snapshot."
+        },
+        {
+          "path": "pyproject.toml",
+          "symbol": "project.optional-dependencies",
+          "note": "Defines postgres, analytics and browser extras consumed by the image."
+        }
+      ],
+      "limits": [
+        "The Dockerfile is not a fully reproducible lock: the base tag and some package ranges/repositories can move. Local review did not resolve or download them.",
+        "COPY . . relies on a clean intended build context; the direct core_image_proof helper uses the supplied checkout. The clean snapshot guard belongs to the deploy path, not Docker COPY itself.",
+        "Source review only. Referenced tests were read, not run; no image build, operational command, API request, deployment or live-state inspection was performed. Owner names a supported domain, not an individual."
+      ],
+      "purpose": "Build the Linux core runtime with PostgreSQL 18, Tailscale, delivery/deploy command dependencies, declared Python extras and Chromium; install the non-root supervisor entrypoint and optional exact source build stamp.",
+      "owner": "release",
+      "proofs": [
+        "test_core_fly",
+        "test_core_supervisor"
+      ],
+      "review": {
+        "content_sha256": "096a4b74325c0a9ec8ea3b1a4133886ab8a23b8773a4a65f88c40a0d729bad48",
+        "meaning_sha256": "5cb7b24a3947c64214764c62570b3de559f6ab4f8591440f5e4ed736a4b77d96",
+        "evidence_sha256": {
+          "agentos/core_release.py": "64fb42198bf5352426e2cf8654ea4679e49c68784b5df5b1dda2d9a4f68ee08b",
+          "agentos/deploy.py": "766deed22da7127f43e7211c59012cfb2751e0f33ea4239e979d546bacbc2c9f",
+          "pyproject.toml": "98e8758f088a027b357c019556e2a22d6d6ca90a14a66eda1427e9dcd970b7e6",
+          "tests/test_core_fly.py": "6060b68bfc007e068a20c1d5d33b4bbaa145ffb69a55e59df7f6b4ad61e083ae"
+        }
+      }
+    },
+    {
+      "path": "containers/core/entrypoint.sh",
+      "kind": "tool",
+      "lifecycle": "active root-to-agentos startup handoff",
+      "meaning_source": "catalog",
+      "supporting_role": "Privileged startup handoff between the volume mount and non-root core supervisor.",
+      "supporting_features": [
+        "FEAT-010",
+        "FEAT-019"
+      ],
+      "relationships": [
+        {
+          "type": "loaded_by",
+          "path": "containers/core/Dockerfile",
+          "note": "Image ENTRYPOINT runs this shell script before the default supervisor command."
+        },
+        {
+          "type": "uses",
+          "path": "agentos/core_supervisor.py",
+          "note": "Default command receives volume-backed HOME/TMPDIR/report root."
+        },
+        {
+          "type": "uses",
+          "path": "agentos/storage/report_walks.py",
+          "note": "AGENTOS_REPORT_ROOT places cache/report files on the volume."
+        },
+        {
+          "type": "tested_by",
+          "path": "tools/core_image_proof.sh",
+          "note": "Explicit image proof checks non-root uid and PostgreSQL startup after this handoff."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "containers/core/entrypoint.sh",
+          "symbol": "complete file",
+          "note": "Every line read at the review baseline; the source binding also covers subsequent coordinator corrections recorded in the review."
+        },
+        {
+          "path": "tests/test_core_fly.py",
+          "symbol": "CoreImageTest.test_entrypoint_hands_the_volume_to_agentos_then_drops_privileges",
+          "note": "Source read: volume ownership, report/tmp/home settings, restore/bytecode repair and final setpriv argv."
+        },
+        {
+          "path": "containers/core/Dockerfile",
+          "symbol": "USER creation; ENTRYPOINT; CMD",
+          "note": "Creates uid 10001 with /data/home and starts this script as root."
+        },
+        {
+          "path": "tools/core_image_proof.sh",
+          "symbol": "docker run proof body",
+          "note": "Source read only: verifies uid 10001 and supervisor/PostgreSQL boot in a disposable container."
+        }
+      ],
+      "limits": [
+        "This script intentionally mutates mounted ownership and permissions and recursively repairs the restore subtree. It is not a read-only startup check.",
+        "The coordinator corrected the obsolete HOME comment without changing execution. Normal deployment assumes the declared /data volume and passwd home contract.",
+        "Source review only. Referenced tests were read, not run; no image build, operational command, API request, deployment or live-state inspection was performed. Owner names a supported domain, not an individual."
+      ],
+      "purpose": "Prepare the mounted core volume, report/temp/home/config directories and restore ownership, repair unreadable pre-existing stdlib bytecode, then replace the root process with the requested command under the agentos uid and no-new-privileges.",
+      "owner": "runtime",
+      "proofs": [
+        "test_core_fly"
+      ],
+      "review": {
+        "content_sha256": "fd16b340e6b272f84c76a4cfb86e74fb3dfeeb6dca807b7c2148458378be9e56",
+        "meaning_sha256": "3cab9c5dfeb572d11973787f087f32f7346578fc24c4e34ef4aebc0e6e8c5232",
+        "evidence_sha256": {
+          "containers/core/Dockerfile": "096a4b74325c0a9ec8ea3b1a4133886ab8a23b8773a4a65f88c40a0d729bad48",
+          "tests/test_core_fly.py": "6060b68bfc007e068a20c1d5d33b4bbaa145ffb69a55e59df7f6b4ad61e083ae",
+          "tools/core_image_proof.sh": "c6e7bc2cbee593d54bb515ef73e58d89326ff124f39b6b6487651c962228e63e"
+        }
+      }
+    },
+    {
+      "path": "containers/worker/Dockerfile",
+      "kind": "data",
+      "lifecycle": "active shared engine-worker/check-cell build definition",
+      "meaning_source": "catalog",
+      "supporting_role": "Common worker/check-cell runtime; CLI version evidence and PostgreSQL capability are consumed by existing compatibility checks.",
+      "supporting_features": [
+        "FEAT-006",
+        "FEAT-007"
+      ],
+      "relationships": [
+        {
+          "type": "loaded_by",
+          "path": "fly.exec.toml",
+          "note": "Shared worker deployment/build template selects this file."
+        },
+        {
+          "type": "loads",
+          "path": "containers/worker/entrypoint.sh",
+          "note": "Entrypoint stages the selected engine credential then drops privileges."
+        },
+        {
+          "type": "loads",
+          "path": "pyproject.toml",
+          "note": "Installs the ordinary package with postgres extra for isolated Python and native tests."
+        },
+        {
+          "type": "read_by",
+          "path": "agentos/runner/worker_contract.py",
+          "note": "Build-input drift and the PostgreSQL 18 label are inspected against pinned source."
+        },
+        {
+          "type": "used_by",
+          "path": "agentos/worker_release.py",
+          "note": "Optional automatic worker release builds the same candidate image and repins only after checks."
+        },
+        {
+          "type": "used_by",
+          "path": "agentos/runner/fly_verify.py",
+          "note": "Disposable check cells use the installed verifier in the pinned image."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "containers/worker/Dockerfile",
+          "symbol": "complete file",
+          "note": "Every line read at the review baseline; the source binding also covers subsequent coordinator corrections recorded in the review."
+        },
+        {
+          "path": "tests/test_worker_image.py",
+          "symbol": "WorkerImageTest",
+          "note": "Source read: exact CLI pins, literal hashes for curl downloads, version probes, restricted COPY list and package/user layout."
+        },
+        {
+          "path": "agentos/runner/worker_contract.py",
+          "symbol": "WORKER_BUILD_INPUTS; CELL_POSTGRES_LABEL",
+          "note": "Declares which build files and PostgreSQL label establish compatibility."
+        },
+        {
+          "path": "tests/test_worker_contract.py",
+          "symbol": "test_an_image_built_before_its_build_files_changed_is_refused; test_only_a_worker_dockerfile_with_the_label_provides_postgres",
+          "note": "Source read: pinned-source drift and capability checks."
+        },
+        {
+          "path": "agentos/worker_release.py",
+          "symbol": "_build; check_cell_env",
+          "note": "Builds fly.exec.toml from the candidate and can supply a verified runtime check-cell pin."
+        }
+      ],
+      "limits": [
+        "The 2026-10-07 Mac-version comparison is a dated pin selection, not current Mac parity. No vendor binary/version was fetched or run.",
+        "Literal SHA256 checks cover direct curl artifacts; npm/apt/pip and the floating base follow their package repositories and are not a complete immutable dependency lock.",
+        "The selected COPY list limits top-level inclusion; it does not inspect every byte beneath the copied agentos and worker directories.",
+        "Source review only. Referenced tests were read, not run; no image build, operational command, API request, deployment or live-state inspection was performed. Owner names a supported domain, not an individual."
+      ],
+      "purpose": "Build the shared Linux engine-worker and disposable check-cell image with six version-pinned engine CLIs, checksum-bound direct binary downloads, PostgreSQL 18 capability labeling and an installed Agent OS package, without embedding runtime credentials.",
+      "owner": "runtime",
+      "proofs": [
+        "test_worker_contract",
+        "test_worker_image"
+      ],
+      "review": {
+        "content_sha256": "05358b505db9b0cdf880d257a00c78fb91e418692c22d99722dbed8a9d4d5747",
+        "meaning_sha256": "75e5e81f54d342630f1ec29bf74f9f2d1b97a849683888b5e843e95e9f11a1e1",
+        "evidence_sha256": {
+          "agentos/runner/worker_contract.py": "392ff83e266265cc8844f916fc5ac4d95f55366ee5f21d0d4fc7717d77157342",
+          "agentos/worker_release.py": "8c803f4ff20aa159edd444f5b27cb5285b7f96e11b8838dd9d5612e7a95d4ec6",
+          "tests/test_worker_contract.py": "a5d6b14d177e5a15338100770885ad8ad39c8bc276456089ca24a3353c6d84ae",
+          "tests/test_worker_image.py": "8119a96a0265573271aab64490ef942aa6446a548d62d1115ddea76ea0ff2628"
+        }
+      }
+    },
+    {
+      "path": "containers/worker/entrypoint.sh",
+      "kind": "tool",
+      "lifecycle": "active worker root-to-run-user handoff",
+      "meaning_source": "catalog",
+      "supporting_role": "Privileged credential-staging and process-identity handoff for worker commands.",
+      "supporting_features": [
+        "FEAT-006",
+        "FEAT-020"
+      ],
+      "relationships": [
+        {
+          "type": "loaded_by",
+          "path": "containers/worker/Dockerfile",
+          "note": "Configured worker image ENTRYPOINT; default command sleeps until work arrives."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/runner/engine_credentials.py",
+          "note": "Stages only the selected engine secret, removes known engine secrets from child env and executes setpriv."
+        },
+        {
+          "type": "used_by",
+          "path": "agentos/runner/fly_exec.py",
+          "note": "Core-launched worker commands use the image runtime contract."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "containers/worker/entrypoint.sh",
+          "symbol": "complete file",
+          "note": "Every line read at the review baseline; the source binding also covers subsequent coordinator corrections recorded in the review."
+        },
+        {
+          "path": "tests/test_worker_image.py",
+          "symbol": "WorkerEntrypointTest",
+          "note": "Source read: supported engines, volume HOME/TMPDIR, -I -B invocation and final privilege drop."
+        },
+        {
+          "path": "agentos/runner/engine_credentials.py",
+          "symbol": "stage; without_secrets; run",
+          "note": "Writes a selected secret atomically as mode 0600 under passwd-defined home and removes all declared engine secret variables."
+        },
+        {
+          "path": "tests/test_engine_credentials.py",
+          "symbol": "EntrypointStepTest.test_child_environment_holds_no_secret_and_argv_passes_through",
+          "note": "Source read: staging, environment stripping and exec argv use disposable fixtures."
+        }
+      ],
+      "limits": [
+        "This is a mutating root entrypoint, not a generic unprivileged runner. No shell entrypoint or staging function was executed.",
+        "The credential stager resolves the run user home from passwd; custom AGENTOS_VOLUME overrides alone do not redefine that identity contract.",
+        "Source review only. Referenced tests were read, not run; no image build, operational command, API request, deployment or live-state inspection was performed. Owner names a supported domain, not an individual."
+      ],
+      "purpose": "Reject an unknown engine, prepare its volume-backed home and temporary directory, invoke the engine credential stager with isolated no-bytecode Python, and exec the requested command as the unprivileged agentos user.",
+      "owner": "runtime",
+      "proofs": [
+        "test_engine_credentials",
+        "test_worker_image"
+      ],
+      "review": {
+        "content_sha256": "d71142db45cb9676f20827b9559df5a8d0e62ca5b46c647586c70583c67c548f",
+        "meaning_sha256": "4773c29829dcc5278bb75559f0e9fd7e294f808a80b2c966c512234573f204f6",
+        "evidence_sha256": {
+          "agentos/runner/engine_credentials.py": "ea86c86c7a4fb8e9919760bad9b859fb6d1e3b28d7d93a4df83a78cbe136531b",
+          "tests/test_engine_credentials.py": "47aaa879f7503db47d49f9b1ba714f7a50ab3b7b79a5876e760938f3bb8bfa98",
+          "tests/test_worker_image.py": "8119a96a0265573271aab64490ef942aa6446a548d62d1115ddea76ea0ff2628"
+        }
+      }
+    },
+    {
+      "path": "docs/runbooks/README.md",
+      "kind": "reference",
+      "lifecycle": "active maintained source",
+      "meaning_source": "catalog",
+      "supporting_role": "Navigation and authoring convention for operator procedures; not a generated feature-status page.",
+      "supporting_features": [
+        "FEAT-025"
+      ],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "docs/runbooks/pause-and-resume-agent-os.md",
+          "note": "Links the task-specific procedure from the operator index."
+        },
+        {
+          "type": "documents",
+          "path": "docs/runbooks/land-a-direct-fix.md",
+          "note": "Links the task-specific procedure from the operator index."
+        },
+        {
+          "type": "documents",
+          "path": "docs/runbooks/failed-merge-gate.md",
+          "note": "Links the task-specific procedure from the operator index."
+        },
+        {
+          "type": "documents",
+          "path": "docs/runbooks/replan-a-build.md",
+          "note": "Links the task-specific procedure from the operator index."
+        },
+        {
+          "type": "documents",
+          "path": "docs/runbooks/answer-cards.md",
+          "note": "Links the task-specific procedure from the operator index."
+        },
+        {
+          "type": "documents",
+          "path": "docs/runbooks/lost-fly-runs.md",
+          "note": "Links the task-specific procedure from the operator index."
+        },
+        {
+          "type": "documents",
+          "path": "docs/runbooks/fly-worker-engine-login.md",
+          "note": "Links the task-specific procedure from the operator index."
+        },
+        {
+          "type": "documents",
+          "path": "docs/runbooks/worker-stack-dump.md",
+          "note": "Links the task-specific procedure from the operator index."
+        },
+        {
+          "type": "documents",
+          "path": "docs/runbooks/release-hold.md",
+          "note": "Links the task-specific procedure from the operator index."
+        },
+        {
+          "type": "documents",
+          "path": "docs/runbooks/core-database-query.md",
+          "note": "Links the task-specific procedure from the operator index."
+        },
+        {
+          "type": "documents",
+          "path": "docs/runbooks/stale-factory-report.md",
+          "note": "Links the task-specific procedure from the operator index."
+        },
+        {
+          "type": "documents",
+          "path": "docs/runbooks/stuck-verification.md",
+          "note": "Links the task-specific procedure from the operator index."
+        },
+        {
+          "type": "uses",
+          "path": "docs/FEATURES.md",
+          "note": "Points to the registry-rendered feature map."
+        },
+        {
+          "type": "uses",
+          "path": "docs/OPERATIONS.md",
+          "note": "Points to the broader runtime reference."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_runbooks.py",
+          "note": "The index and every top-level runbook must agree."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/runbooks/README.md",
+          "symbol": "complete file",
+          "note": "Every line read at the review baseline; the source binding also covers subsequent coordinator corrections recorded in the review."
+        },
+        {
+          "path": "tests/test_runbooks.py",
+          "symbol": "RunbookTest.test_there_are_runbooks_and_every_one_is_indexed",
+          "note": "Checks bidirectional index links for the current top-level Markdown inventory."
+        },
+        {
+          "path": "agentos/feature_registry.py",
+          "symbol": "Feature; FEATURES",
+          "note": "Feature labels and existing runbook associations remain in this registry."
+        }
+      ],
+      "limits": [
+        "last_proven is a dated author assertion; the static check validates ISO date format and non-future dates, not a linked successful execution.",
+        "The path matcher checks selected backticked repository paths and operator/tool names; it does not validate every shell argument, API contract or semantic instruction.",
+        "Source review only. Referenced tests were read, not run; no image build, operational command, API request, deployment or live-state inspection was performed. Owner names a supported domain, not an individual."
+      ],
+      "purpose": "Index the operator task runbooks and explain their common trigger, steps, verification and last-proven fields, while routing readers to feature, rule and operations references.",
+      "owner": "operations",
+      "proofs": [
+        "test_runbooks"
+      ],
+      "review": {
+        "content_sha256": "3da018a3b7b7a245685a0d38fb2141e201f718b98223afb152ccee16c6a6d3f3",
+        "meaning_sha256": "af400a558703ebcfb8a7872cbfee870cbe3c1dceb8292cf3004ada13f25a7c16",
+        "evidence_sha256": {
+          "agentos/feature_registry.py": "635d2ace72c8c6e8790766338720d9b54179b0235172b05cb239ede02ab60027",
+          "tests/test_runbooks.py": "7506d36cbfd7ef4ecdf21f80cddbcc6302ed217c6725cf7965d64fc0752e62c2"
+        }
+      }
+    },
+    {
+      "path": "docs/runbooks/answer-cards.md",
+      "kind": "procedure",
+      "lifecycle": "active maintained source",
+      "meaning_source": "catalog",
+      "supporting_role": "Task recipe for existing decision and approval APIs, with owner-channel boundaries.",
+      "supporting_features": [
+        "FEAT-009",
+        "FEAT-014"
+      ],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "agentos/server.py",
+          "note": "Names agent decision-answer and mission-approval routes."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/questions.py",
+          "note": "Answer eligibility depends on the viewer channel and decision kind."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/gate_reissue.py",
+          "note": "Automatic corrective/reissue work can already own a recovery attempt."
+        },
+        {
+          "type": "documented_by",
+          "path": "docs/runbooks/README.md",
+          "note": "Indexed operator task."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_runbooks.py",
+          "note": "Static index, front-matter, command-name and selected path checks; no procedure execution."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/runbooks/answer-cards.md",
+          "symbol": "complete file",
+          "note": "Every line read at the review baseline; the source binding also covers subsequent coordinator corrections recorded in the review."
+        },
+        {
+          "path": "agentos/server.py",
+          "symbol": "_post_agent_decision_answer",
+          "note": "Uses the current principal channel and service answer path; a pipeline resume can be backgrounded."
+        },
+        {
+          "path": "agentos/questions.py",
+          "symbol": "answer_refusal",
+          "note": "Owner-only decisions require an owner-marked channel; goal ratification requires the owner browser."
+        },
+        {
+          "path": "tests/test_questions.py",
+          "symbol": "QuestionsTest.test_each_viewer_may_answer_exactly_what_its_answer_route_accepts",
+          "note": "Source read: unmarked token, owner-marked token and browser eligibility differ."
+        },
+        {
+          "path": "tests/test_runbooks.py",
+          "symbol": "RunbookTest",
+          "note": "Source read: structural and reference checks only; not an operational success receipt."
+        }
+      ],
+      "limits": [
+        "Use the returned card options/effects and current can_answer/answer_at fields; a generic agent token is not owner authority.",
+        "Closing an acknowledgement is not evidence that its infrastructure cause is repaired. The review did not verify the dated live card state.",
+        "Source review only. Referenced tests were read, not run; no image build, operational command, API request, deployment or live-state inspection was performed. Owner names a supported domain, not an individual."
+      ],
+      "purpose": "Guide an operator through listing decision cards, acknowledging resolved infrastructure notices, resuming a reviewed delivery attempt, approving a bound spec, and handing owner-only decisions to the owner channel.",
+      "owner": "attention",
+      "proofs": [
+        "test_questions",
+        "test_runbooks"
+      ],
+      "review": {
+        "content_sha256": "dcd35b41911e7fb9e2a91a6ebf2d817636697ef4380858ee3929c45cb7feea44",
+        "meaning_sha256": "81a8b8b66b96e8d05b3b2054060ccdd61ffb859114e6a6c6bba8234e7a003a5a",
+        "evidence_sha256": {
+          "agentos/questions.py": "5bc0ce252379f14594f6330567dee9b03de3e66b302daf3f54cb9a6a319c9f0c",
+          "agentos/server.py": "cd9cc0595bd92a7233d4d207a5ca67a272bcc75136f67719cdd7ecbbca239a8b",
+          "tests/test_questions.py": "3316b9f07a2b37f2772d70e3aec58f267c0acdd649d569ca338b6f4027b1d55e",
+          "tests/test_runbooks.py": "7506d36cbfd7ef4ecdf21f80cddbcc6302ed217c6725cf7965d64fc0752e62c2"
+        }
+      }
+    },
+    {
+      "path": "docs/runbooks/core-database-query.md",
+      "kind": "procedure",
+      "lifecycle": "active maintained source",
+      "meaning_source": "catalog",
+      "supporting_role": "Database observation procedure using the existing aos_readonly login rather than the administration DSN.",
+      "supporting_features": [
+        "FEAT-019"
+      ],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "tools/operator_core.py",
+          "note": "core_sql implements the operator command transport and SQL input handling."
+        },
+        {
+          "type": "documents",
+          "path": "tools/operator.py",
+          "note": "CLI dispatch delegates core-sql to operator_core."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/storage/deploy_state.py",
+          "note": "readonly_login provisions the restricted SQL role and timeout."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/storage/schema.py",
+          "note": "Declares the native missions/graph table shapes used in example queries."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_runbooks.py",
+          "note": "Static index, front-matter, command-name and selected path checks; no procedure execution."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/runbooks/core-database-query.md",
+          "symbol": "complete file",
+          "note": "Every line read at the review baseline; the source binding also covers subsequent coordinator corrections recorded in the review."
+        },
+        {
+          "path": "tools/operator_core.py",
+          "symbol": "core_sql",
+          "note": "Read the transport, SQL prefix check and psql invocation; baseline input-handling mismatch and coordinator repair are recorded in the review."
+        },
+        {
+          "path": "agentos/storage/deploy_state.py",
+          "symbol": "READONLY_SETTINGS; readonly_login",
+          "note": "Defines aos_readonly, SELECT grants, 15-second statement timeout and withheld push token column."
+        },
+        {
+          "path": "tests/test_operator_core.py",
+          "symbol": "CoreSqlTest",
+          "note": "Source read: command construction and refusal fixtures, not a live SQL execution."
+        },
+        {
+          "path": "tests/test_deploy_migration_native.py",
+          "symbol": "test_release_creates_a_read_only_login_for_query_evidence",
+          "note": "Source read: PostgreSQL role, timeouts, SELECT and denied writes even after lifting the transaction default."
+        },
+        {
+          "path": "tests/test_runbooks.py",
+          "symbol": "RunbookTest",
+          "note": "Source read: structural and reference checks only; not an operational success receipt."
+        }
+      ],
+      "limits": [
+        "A leading SQL keyword check is not a full SQL parser or a guarantee that arbitrary database functions are harmless; database grants and server-side controls remain material.",
+        "The baseline helper used psql -f on a shared temporary script, contradicting the strongest preflight claim. See the review for its exact source locations and repair status.",
+        "Source review only. Referenced tests were read, not run; no image build, operational command, API request, deployment or live-state inspection was performed. Owner names a supported domain, not an individual."
+      ],
+      "purpose": "Describe the operator core-sql query route and direct read-only psql session for inspecting PostgreSQL graph and mission state when the API lacks the needed projection.",
+      "owner": "storage",
+      "proofs": [
+        "test_deploy_migration_native",
+        "test_operator_core",
+        "test_runbooks"
+      ],
+      "review": {
+        "content_sha256": "0004041bf1ab74a6c893f9cf30c5acdde74b86b5ed232d24b1f0fe95dec6a27f",
+        "meaning_sha256": "b6c443f5fa624d32e9510726e01dc0e24d956825a21961addb5ef61d9855983d",
+        "evidence_sha256": {
+          "agentos/storage/deploy_state.py": "b2cfbc237cc07642fe39dda6537ad5f2612209a6168f4bdc5c9419c7801be8bf",
+          "tests/test_deploy_migration_native.py": "bf29cffed128b8d22f6c7b19f1b4ba636a3ed2c4ecad6d019438f9eb948f839d",
+          "tests/test_operator_core.py": "db23546207b641a4c0b69dcc6113cfb1749887be6039f39e4037f4cd6526be04",
+          "tests/test_runbooks.py": "7506d36cbfd7ef4ecdf21f80cddbcc6302ed217c6725cf7965d64fc0752e62c2",
+          "tools/operator_core.py": "6f8a85b50542bbf441279100b8abcc3b0642b5a0e50ef86d9293fd94766ef5dc"
+        }
+      }
+    },
+    {
+      "path": "docs/runbooks/failed-merge-gate.md",
+      "kind": "procedure",
+      "lifecycle": "active maintained source",
+      "meaning_source": "catalog",
+      "supporting_role": "Recovery recipe for DRAFT_READY gate refusals and their retained evidence.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "agentos/test_impact.py",
+          "note": "The release planner distinguishes missing focused proofs from inspection failures."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/release_checks.py",
+          "note": "Existing SUPPORT_CHECKS owns explicit proof selection for supported nonmodules. Names SUPPORT_CHECKS for a blocked changed-file mapping."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/gate_reissue.py",
+          "note": "One correction/reissue budget per lineage and evidence ownership."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/deploy.py",
+          "note": "Gate receipts retain bounded failure evidence and infrastructure blockers."
+        },
+        {
+          "type": "uses",
+          "path": "docs/runbooks/land-a-direct-fix.md",
+          "note": "Direct repair of a demonstrated base defect."
+        },
+        {
+          "type": "uses",
+          "path": "docs/runbooks/replan-a-build.md",
+          "note": "Request a bounded successor when candidate/spec work is needed."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_runbooks.py",
+          "note": "Static index, front-matter, command-name and selected path checks; no procedure execution. Checks indexing, required sections/date, and resolvable command/tool/path names."
+        },
+        {
+          "type": "documented_by",
+          "path": "docs/runbooks/README.md",
+          "note": "Listed as the procedure for a failed pre-landing merge gate."
+        },
+        {
+          "type": "documented_by",
+          "path": "agentos/feature_registry.py",
+          "note": "FEAT-009 runbooks includes this exact path."
+        },
+        {
+          "type": "documents",
+          "path": "docs/runbooks/land-a-direct-fix.md",
+          "note": "Routes failures already present on main to the direct-fix procedure."
+        },
+        {
+          "type": "documents",
+          "path": "tools/operator.py",
+          "note": "Uses core-sql to observe the Build state."
+        },
+        {
+          "type": "used_by",
+          "path": "agentos/test_impact.py",
+          "note": "Any runbook edit selects test_runbooks when the test file exists."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/runbooks/failed-merge-gate.md",
+          "symbol": "complete file",
+          "note": "Every line read at the review baseline; the source binding also covers subsequent coordinator corrections recorded in the review."
+        },
+        {
+          "path": "agentos/test_impact.py",
+          "symbol": "plan_release_impact",
+          "note": "Returns focused_proof_missing separately from impact_classification_unavailable."
+        },
+        {
+          "path": "agentos/gate_reissue.py",
+          "symbol": "corrective_eligible; _failure_output; _output_tail",
+          "note": "Uses selected proof ownership and bounded receipt output, with legacy fallbacks."
+        },
+        {
+          "path": "agentos/deploy.py",
+          "symbol": "failure_output",
+          "note": "Keeps up to 2000 characters per failing test within an 8000-character total."
+        },
+        {
+          "path": "tests/test_gate_reissue.py",
+          "symbol": "ReplyTest.test_evidence_owned_red_queues_one_corrective_reply",
+          "note": "Source read: retained evidence can establish that a failure concerns the Build."
+        },
+        {
+          "path": "tests/test_continuous_deploy.py",
+          "symbol": "test_gate_image_is_built_remotely_where_docker_is_absent",
+          "note": "Source read: remote gate image preparation and candidate binding are stubbed, not live."
+        },
+        {
+          "path": "tests/test_runbooks.py",
+          "symbol": "RunbookTest",
+          "note": "Source read: structural and reference checks only; not an operational success receipt. Index/front matter/sections and command/path existence. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "docs/runbooks/failed-merge-gate.md",
+          "symbol": "# A Build's pre-landing merge gate failed",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "docs/runbooks/failed-merge-gate.md",
+          "symbol": "## Steps",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "docs/runbooks/failed-merge-gate.md",
+          "symbol": "## Verify",
+          "note": "Names recovery checks. The source review did not execute these procedures."
+        },
+        {
+          "path": "tests/test_release_gate.py",
+          "symbol": "FocusedScopeTest.test_a_runbook_edit_runs_the_runbook_check",
+          "note": "FocusedScopeTest.test_a_runbook_edit_runs_the_runbook_check. Source reference only; not executed by the purpose review."
+        }
+      ],
+      "limits": [
+        "Operational failure is broader than a missing mapping. Do not infer a SUPPORT_CHECKS repair from the disposition alone.",
+        "A local pass does not identify the remote cause. Historical receipts may omit output or move it to a diagnostics artifact; current receipts can retain bounded failure_output.",
+        "Source review only. Referenced tests were read, not run; no image build, operational command, API request, deployment or live-state inspection was performed. Owner names a supported domain, not an individual.",
+        "last_proven is an authored date, not a proof receipt checked in this review.",
+        "The recipe contains composition, repair and remote-operation steps. It is documentation, not authority for a read-only lookup to execute them.",
+        "The runbook checker confirms shape and reference existence, not the correctness of every recovery branch or the current log/receipt behavior.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review."
+      ],
+      "purpose": "Triage a Build pre-landing gate failure by comparing the composed candidate, its base and execution environment; route a demonstrated defect to a direct fix, one corrective replan, or the exact missing proof declaration.",
+      "owner": "delivery",
+      "proofs": [
+        "test_continuous_deploy",
+        "test_gate_reissue",
+        "test_runbooks",
+        "test_release_gate"
+      ],
+      "review": {
+        "content_sha256": "36f13741adf695358934b45d078e51cd6e87320b98e3805575738d781b6f982e",
+        "meaning_sha256": "f214b360cc69bbe0917017a3d044643614d33f9861b5e2155a36c24df1e0547b",
+        "evidence_sha256": {
+          "agentos/deploy.py": "766deed22da7127f43e7211c59012cfb2751e0f33ea4239e979d546bacbc2c9f",
+          "agentos/gate_reissue.py": "3601001566fe77edb915cc99c4295869aec1dbc87dc1c74f6be97328341b37e4",
+          "agentos/test_impact.py": "c37ad20ec2256fdda3b74a7d9c9a99d9f9994839ba1f80ca578f06473a987100",
+          "tests/test_continuous_deploy.py": "6eec489becef59c3512e91de58c37e6db99bcac91d76e74c52b126aa775aa93a",
+          "tests/test_gate_reissue.py": "e265c8d2e16939cd52a1f6a9a5a8a101b6657c103d2ae7cba0128a3f02779a45",
+          "tests/test_release_gate.py": "9bfb91c1def0794e672a19a43c3182d0b69e58a82a6b7cf79069157130f049c7",
+          "tests/test_runbooks.py": "7506d36cbfd7ef4ecdf21f80cddbcc6302ed217c6725cf7965d64fc0752e62c2"
+        }
+      }
+    },
+    {
+      "path": "docs/runbooks/fly-worker-engine-login.md",
+      "kind": "procedure",
+      "lifecycle": "active maintained source",
+      "meaning_source": "catalog",
+      "supporting_role": "Owner-assisted Codex device-login repair on an existing worker; not general engine provisioning.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "tools/operator_core.py",
+          "note": "codex_login owns hold/start/login/release/requalify orchestration."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/runner/host_lease.py",
+          "note": "The held lease excludes launches and idle-stop work."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/runner/engine_credentials.py",
+          "note": "Claude app-secret staging differs from Codex persistent device-login state."
+        },
+        {
+          "type": "uses",
+          "path": "docs/runbooks/core-database-query.md",
+          "note": "Read subsequent host/run events for recovery evidence."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_runbooks.py",
+          "note": "Static index, front-matter, command-name and selected path checks; no procedure execution."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/runbooks/fly-worker-engine-login.md",
+          "symbol": "complete file",
+          "note": "Every line read at the review baseline; the source binding also covers subsequent coordinator corrections recorded in the review."
+        },
+        {
+          "path": "tools/operator_core.py",
+          "symbol": "HOLD_PROGRAM; codex_login; requalify",
+          "note": "Lease hold is bounded at 25 minutes; failed device login is not requalified."
+        },
+        {
+          "path": "tests/test_operator_core.py",
+          "symbol": "CodexLoginTest",
+          "note": "Source read: successful command order and busy-host refusal with fake Fly calls."
+        },
+        {
+          "path": "agentos/runner/engine_credentials.py",
+          "symbol": "ENGINE_SECRETS; stage",
+          "note": "Only secret-backed engines stage a key/token; device-login engines do not."
+        },
+        {
+          "path": "tests/test_runbooks.py",
+          "symbol": "RunbookTest",
+          "note": "Source read: structural and reference checks only; not an operational success receipt."
+        }
+      ],
+      "limits": [
+        "App/Machine IDs and the device-code expiry are dated operational instructions, not verified current inventory or provider behavior.",
+        "No login, secret read, credential rotation, Machine start or requalification was performed. Claude token rotation is outside this Codex procedure.",
+        "Source review only. Referenced tests were read, not run; no image build, operational command, API request, deployment or live-state inspection was performed. Owner names a supported domain, not an individual."
+      ],
+      "purpose": "Walk an operator through holding a Fly host lease, starting the selected Codex Machine, having the owner complete device authentication, then releasing the hold and requalifying that host engine pool.",
+      "owner": "runtime",
+      "proofs": [
+        "test_operator_core",
+        "test_runbooks"
+      ],
+      "review": {
+        "content_sha256": "8f76ceab4594270ca8b08ee01808a004fa39e8232c6eea98c47b89047addf713",
+        "meaning_sha256": "2a5283dd5a4d71bbb6e2dae591f7a6925aa4468c0ef7f0dcab22213d24c1394a",
+        "evidence_sha256": {
+          "agentos/runner/engine_credentials.py": "ea86c86c7a4fb8e9919760bad9b859fb6d1e3b28d7d93a4df83a78cbe136531b",
+          "tests/test_operator_core.py": "db23546207b641a4c0b69dcc6113cfb1749887be6039f39e4037f4cd6526be04",
+          "tests/test_runbooks.py": "7506d36cbfd7ef4ecdf21f80cddbcc6302ed217c6725cf7965d64fc0752e62c2",
+          "tools/operator_core.py": "6f8a85b50542bbf441279100b8abcc3b0642b5a0e50ef86d9293fd94766ef5dc"
+        }
+      }
+    },
+    {
+      "path": "docs/runbooks/land-a-direct-fix.md",
+      "kind": "procedure",
+      "lifecycle": "active maintained source",
+      "meaning_source": "catalog",
+      "supporting_role": "Direct-repair delivery path when a harness defect blocks normal work; uses existing gate selection and queue authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "tools/operator.py",
+          "note": "prove, land and drain expose the supported operator flow."
+        },
+        {
+          "type": "documents",
+          "path": "tools/landing_queue.py",
+          "note": "The CLI queues the requested exact commit set for the host landing worker."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/test_impact.py",
+          "note": "Committed base/head manifest defines selected proof scope."
+        },
+        {
+          "type": "documents",
+          "path": "tools/slopcheck.py",
+          "note": "Explains existing structure-ratchet conditions and baseline recording."
+        },
+        {
+          "type": "uses",
+          "path": "docs/runbooks/release-hold.md",
+          "note": "Pushed source and deployed behavior require separate observations."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_runbooks.py",
+          "note": "Static index, front-matter, command-name and selected path checks; no procedure execution."
+        },
+        {
+          "type": "documents",
+          "path": "tools/release_gate.py",
+          "note": "Current procedure uses the existing --plan entry point from the committed candidate checkout."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/runbooks/land-a-direct-fix.md",
+          "symbol": "complete file",
+          "note": "Every line read at the review baseline; the source binding also covers subsequent coordinator corrections recorded in the review."
+        },
+        {
+          "path": "tools/operator.py",
+          "symbol": "prove; land; main",
+          "note": "Prove reports the child exit; CLI land queues unless foreground is requested."
+        },
+        {
+          "path": "agentos/release_checks.py",
+          "symbol": "candidate_scope alias",
+          "note": "Resolves to plan_release_impact, not a working-tree diff planner."
+        },
+        {
+          "path": "agentos/test_impact.py",
+          "symbol": "plan_release_impact",
+          "note": "Builds generate_manifest(root, base, candidate) before proof selection."
+        },
+        {
+          "path": "tests/test_operator_tool.py",
+          "symbol": "ProveTest",
+          "note": "Source read: disposable proof environment and command behavior; not run by this review."
+        },
+        {
+          "path": "tests/test_runbooks.py",
+          "symbol": "RunbookTest",
+          "note": "Source read: structural and reference checks only; not an operational success receipt."
+        }
+      ],
+      "limits": [
+        "A committed-plan query cannot account for edits made after that commit. The reviewed baseline ordered this query before commit; the review records the correction.",
+        "Ratchet conflicts and examples of affected Builds are dated incident context. This guide does not grant new permission to bypass proof or alter another Build.",
+        "Source review only. Referenced tests were read, not run; no image build, operational command, API request, deployment or live-state inspection was performed. Owner names a supported domain, not an individual."
+      ],
+      "purpose": "Describe landing an operator repair through an isolated worktree, committed release-impact plan, disposable focused proof and the existing landing queue, then confirm the pushed and deployed commit separately.",
+      "owner": "delivery",
+      "proofs": [
+        "test_operator_tool",
+        "test_runbooks"
+      ],
+      "review": {
+        "content_sha256": "1c879723628612c3362937be40f0263cea761755d946baad18f30176ff2495c2",
+        "meaning_sha256": "b5aea8d76f7e5140e495402f0477db3434b6f86786ab3b2093aa588b3a00e7a3",
+        "evidence_sha256": {
+          "agentos/release_checks.py": "58095616645412acd4814e766a6a50787ad5acbe651808e2cb2fb557c0bda85e",
+          "agentos/test_impact.py": "c37ad20ec2256fdda3b74a7d9c9a99d9f9994839ba1f80ca578f06473a987100",
+          "tests/test_operator_tool.py": "dff4180b315ad159640d2789be7e38de120c241c2d8fb441efe64a431c2ea594",
+          "tests/test_runbooks.py": "7506d36cbfd7ef4ecdf21f80cddbcc6302ed217c6725cf7965d64fc0752e62c2",
+          "tools/operator.py": "e2fb59ee17c3910e6e757f18de6822cf4c5bd0ebe3edccd0602a6627797c9c81"
+        }
+      }
+    },
+    {
+      "path": "docs/runbooks/lost-fly-runs.md",
+      "kind": "procedure",
+      "lifecycle": "active maintained source",
+      "meaning_source": "catalog",
+      "supporting_role": "Incident-oriented investigation recipe for remote.supervisor_lost and inaccessible worker bytecode.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "agentos/runner/fly_exec.py",
+          "note": "Idle census includes host and per-repository roots and retains live/uncollected work."
+        },
+        {
+          "type": "documents",
+          "path": "containers/worker/entrypoint.sh",
+          "note": "Root Python credential staging uses -I -B before dropping privileges."
+        },
+        {
+          "type": "documents",
+          "path": "containers/core/entrypoint.sh",
+          "note": "Core boot repairs unreadable pre-existing stdlib pyc files."
+        },
+        {
+          "type": "uses",
+          "path": "tools/operator_core.py",
+          "note": "core_sql reads recorded losses for a bounded time window."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_runbooks.py",
+          "note": "Static index, front-matter, command-name and selected path checks; no procedure execution."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/runbooks/lost-fly-runs.md",
+          "symbol": "complete file",
+          "note": "Every line read at the review baseline; the source binding also covers subsequent coordinator corrections recorded in the review."
+        },
+        {
+          "path": "agentos/runner/fly_exec.py",
+          "symbol": "_IDLE_PROGRAM",
+          "note": "Counts supervisors and candidates in the declared root and enrolled repository roots."
+        },
+        {
+          "path": "tests/test_fly_exec.py",
+          "symbol": "test_a_live_run_under_a_per_repository_root_keeps_the_machine",
+          "note": "Source read: an enrolled repository run prevents idle stop until its process disappears."
+        },
+        {
+          "path": "containers/worker/entrypoint.sh",
+          "symbol": "exec python3 -I -B -m agentos.runner.engine_credentials",
+          "note": "Current worker root staging prevents fresh bytecode creation."
+        },
+        {
+          "path": "containers/core/entrypoint.sh",
+          "symbol": "find /usr/local/lib/python3*",
+          "note": "Current core entrypoint fixes existing unreadable pyc before setpriv."
+        },
+        {
+          "path": "tests/test_runbooks.py",
+          "symbol": "RunbookTest",
+          "note": "Source read: structural and reference checks only; not an operational success receipt."
+        }
+      ],
+      "limits": [
+        "Historical commit references are diagnostic context, not evidence of the deployed worker image. Check the actual image before treating a pre-fix manual repair as necessary.",
+        "A Machine event labelled user alone does not establish who requested the stop; correlate it with the core idle census and lease evidence. This review made no provider observation.",
+        "Source review only. Referenced tests were read, not run; no image build, operational command, API request, deployment or live-state inspection was performed. Owner names a supported domain, not an individual."
+      ],
+      "purpose": "Guide diagnosis of lost Fly run supervisors and root-only Python bytecode, identify the two historical fixes, and verify a subsequent retry advances without new losses.",
+      "owner": "runtime",
+      "proofs": [
+        "test_engine_credentials",
+        "test_fly_exec",
+        "test_runbooks"
+      ],
+      "review": {
+        "content_sha256": "b8a5756b36474ec07faceeba8104ac16b237e2366637ffe9829bb833f74495a5",
+        "meaning_sha256": "e784c57af623918385bf6615e5a421b3925b2d4699f77b3d2477ee0f9f2a80d3",
+        "evidence_sha256": {
+          "agentos/runner/fly_exec.py": "137bef5ec7efeeb63a362333850e744ccfd1ffa695c39d480dbee63dbc7f0b90",
+          "containers/core/entrypoint.sh": "fd16b340e6b272f84c76a4cfb86e74fb3dfeeb6dca807b7c2148458378be9e56",
+          "containers/worker/entrypoint.sh": "d71142db45cb9676f20827b9559df5a8d0e62ca5b46c647586c70583c67c548f",
+          "tests/test_fly_exec.py": "d40409af1da30a02c7a58e4734442fb615da5651850f2487735718bfe497ba5b",
+          "tests/test_runbooks.py": "7506d36cbfd7ef4ecdf21f80cddbcc6302ed217c6725cf7965d64fc0752e62c2"
+        }
+      }
+    },
+    {
+      "path": "docs/runbooks/pause-and-resume-agent-os.md",
+      "kind": "procedure",
+      "lifecycle": "active maintained source",
+      "meaning_source": "catalog",
+      "supporting_role": "Operator policy-control procedure; does not cancel already accepted work or stop a service.",
+      "supporting_features": [
+        "FEAT-013",
+        "FEAT-033"
+      ],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "agentos/server.py",
+          "note": "Agent policy route checks whether the specific key would void bound approvals."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/policy.py",
+          "note": "brain.enabled and engine.slots have different policy-authorization effects."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/approval_binding.py",
+          "note": "Only authorizing changes can void or strand current approvals."
+        },
+        {
+          "type": "uses",
+          "path": "docs/runbooks/core-database-query.md",
+          "note": "Read observed mission states; counts do not themselves prove no new transition occurred."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_runbooks.py",
+          "note": "Static index, front-matter, command-name and selected path checks; no procedure execution."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/runbooks/pause-and-resume-agent-os.md",
+          "symbol": "complete file",
+          "note": "Every line read at the review baseline; the source binding also covers subsequent coordinator corrections recorded in the review."
+        },
+        {
+          "path": "agentos/server.py",
+          "symbol": "_post_agent_policy",
+          "note": "Computes voided cards and stranded approved missions for the requested key before mutation."
+        },
+        {
+          "path": "agentos/approval_binding.py",
+          "symbol": "voided_by_policy_change; stranded_by_policy_change",
+          "note": "Returns no affected approvals for a non-authorizing key."
+        },
+        {
+          "path": "agentos/policy.py",
+          "symbol": "authorizing_key; REGISTRY[brain.enabled]",
+          "note": "Classifies authorization-relevant policy separately from operational Brain settings."
+        },
+        {
+          "path": "tests/test_approval_binding.py",
+          "symbol": "test_authorizing_policy_change_refuses_and_cosmetic_change_does_not",
+          "note": "Source read: brain.enabled changes leave the approval binding valid."
+        },
+        {
+          "path": "tests/test_runbooks.py",
+          "symbol": "RunbookTest",
+          "note": "Source read: structural and reference checks only; not an operational success receipt."
+        }
+      ],
+      "limits": [
+        "Turning the Brain off does not revoke other actors or already approved work. Absence of new APPROVED counts is not a complete event-history proof.",
+        "The baseline said any policy change voided cards and unconditionally resumed to true despite promising exact restoration; see the recorded repair.",
+        "Source review only. Referenced tests were read, not run; no image build, operational command, API request, deployment or live-state inspection was performed. Owner names a supported domain, not an individual."
+      ],
+      "purpose": "Describe recording the current Brain/runtime policy, pausing Brain-generated planning and approvals while accepted work finishes, and restoring the intended policy state after a quiet maintenance interval.",
+      "owner": "brain",
+      "proofs": [
+        "test_approval_binding",
+        "test_runbooks"
+      ],
+      "review": {
+        "content_sha256": "707ea025544c44cf93c57709978d7d91c65d8360a6660a4ac87b8cd4cd0bb245",
+        "meaning_sha256": "68aaa6c87356220aae2c34ec7d56637876c54751fe36108f79bbb2742a8de127",
+        "evidence_sha256": {
+          "agentos/approval_binding.py": "b4c2a885bc383fd6b4aa813a38c09e69fa433d18bd886dc9bcee19c90834958e",
+          "agentos/policy.py": "1d99a6475db3b58e76a1a74a8724a430daa415d0480def90561afd76c04c421d",
+          "agentos/server.py": "cd9cc0595bd92a7233d4d207a5ca67a272bcc75136f67719cdd7ecbbca239a8b",
+          "tests/test_approval_binding.py": "cfa438dd0e58a2c5955e84f5c56fda82ff35607d2fd6bce04742084351eff810",
+          "tests/test_runbooks.py": "7506d36cbfd7ef4ecdf21f80cddbcc6302ed217c6725cf7965d64fc0752e62c2"
+        }
+      }
+    },
+    {
+      "path": "docs/runbooks/release-hold.md",
+      "kind": "procedure",
+      "lifecycle": "active maintained source",
+      "meaning_source": "catalog",
+      "supporting_role": "Troubleshooting procedure for core self-release delay and parked release candidates.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "agentos/core_release.py",
+          "note": "Maintains the same-deployed-core hold clock and releases its work deferral at the six-hour cap."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/deploy.py",
+          "note": "Persists failed candidate and deployment attestation evidence."
+        },
+        {
+          "type": "uses",
+          "path": "docs/runbooks/failed-merge-gate.md",
+          "note": "Reproduction and cause classification for a failed release gate."
+        },
+        {
+          "type": "documents",
+          "path": "fly.core.toml",
+          "note": "Selects the hosted core release repository and runtime posture."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_runbooks.py",
+          "note": "Static index, front-matter, command-name and selected path checks; no procedure execution."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/server.py",
+          "note": "The infra-status response exposes the deploy object at top level."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/runbooks/release-hold.md",
+          "symbol": "complete file",
+          "note": "Every line read at the review baseline; the source binding also covers subsequent coordinator corrections recorded in the review."
+        },
+        {
+          "path": "agentos/core_release.py",
+          "symbol": "IDLE_HOLD_MAX_SECONDS; _planning_deferral; _end_gated_drain",
+          "note": "The work-active hold is bounded and a red candidate clears the drain marker without resetting since."
+        },
+        {
+          "path": "tests/test_core_release.py",
+          "symbol": "test_a_red_candidate_keeps_the_hold_clock_of_the_same_deployed_core",
+          "note": "Source read: a failed newer candidate retains the deployed core clock."
+        },
+        {
+          "path": "tests/test_core_release.py",
+          "symbol": "test_failed_build_is_retried_on_later_ticks_then_parks",
+          "note": "Source read: transient image builds retry before becoming a parked failed candidate."
+        },
+        {
+          "path": "tests/test_runbooks.py",
+          "symbol": "RunbookTest",
+          "note": "Source read: structural and reference checks only; not an operational success receipt."
+        },
+        {
+          "path": "agentos/server.py",
+          "symbol": "_get_infra_status",
+          "note": "Source read: _send_json includes top-level deploy.deployed_commit and deploy.failed_candidate; no API call was made by this reviewer."
+        }
+      ],
+      "limits": [
+        "The six-hour cap applies to the work-active hold, not to failed gates, disk checks, locks, readiness, or an end-to-end deployment SLA.",
+        "The d0e57583 state-edit workaround is conditional historical recovery. Do not apply it to current code without deployed-commit evidence; a standalone test pass does not establish load as the original cause.",
+        "Source review only. Referenced tests were read, not run; no image build, operational command, API request, deployment or live-state inspection was performed. Owner names a supported domain, not an individual."
+      ],
+      "purpose": "Guide inspection of the hosted core release attestation, deploy logs and persisted work-hold clock, distinguish a parked candidate from an active release, and verify the expected commit and behavior after deployment.",
+      "owner": "release",
+      "proofs": [
+        "test_core_release",
+        "test_runbooks"
+      ],
+      "review": {
+        "content_sha256": "138fc42b38a22b315e6cb7feb13de91d05ed01c89bbf79a19574d8eb4c8a2888",
+        "meaning_sha256": "88bb92c5dabac9a91d7048ed9d69284c6591b7f069d8317c789ec71d9505a43e",
+        "evidence_sha256": {
+          "agentos/core_release.py": "64fb42198bf5352426e2cf8654ea4679e49c68784b5df5b1dda2d9a4f68ee08b",
+          "agentos/server.py": "cd9cc0595bd92a7233d4d207a5ca67a272bcc75136f67719cdd7ecbbca239a8b",
+          "tests/test_core_release.py": "beb0e7dd86351acc18d3b0bc95393748ae9e463bd7f0a0f3b29c25dab8de5cd7",
+          "tests/test_runbooks.py": "7506d36cbfd7ef4ecdf21f80cddbcc6302ed217c6725cf7965d64fc0752e62c2"
+        }
+      }
+    },
+    {
+      "path": "docs/runbooks/replan-a-build.md",
+      "kind": "procedure",
+      "lifecycle": "active maintained source",
+      "meaning_source": "catalog",
+      "supporting_role": "Operator request path for a successor spec rather than blindly retrying an unrepairable execution.",
+      "supporting_features": [
+        "FEAT-002"
+      ],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "agentos/server.py",
+          "note": "Agent conversation reply route accepts a planning message."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/oracle/planner.py",
+          "note": "Planner.reply creates the next planning revision/spec."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/gate_reissue.py",
+          "note": "Automatic correction/reissue may already own the conversation reply."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/spec_gate.py",
+          "note": "Existing oversized check bounds behavioral criteria and work paths."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_runbooks.py",
+          "note": "Static index, front-matter, command-name and selected path checks; no procedure execution."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/runbooks/replan-a-build.md",
+          "symbol": "complete file",
+          "note": "Every line read at the review baseline; the source binding also covers subsequent coordinator corrections recorded in the review."
+        },
+        {
+          "path": "agentos/server.py",
+          "symbol": "_post_agent_conversation_reply",
+          "note": "The public agent route delegates conversation reply work."
+        },
+        {
+          "path": "agentos/oracle/planner.py",
+          "symbol": "Planner.reply",
+          "note": "Existing planning revision entry point; no planner or model was invoked."
+        },
+        {
+          "path": "agentos/spec_gate.py",
+          "symbol": "OVERSIZED_MAX_CRITERIA; OVERSIZED_MAX_WORK_PATHS; _oversized",
+          "note": "Five behavioral criteria/six work paths, with defined mechanical and move-only exemptions."
+        },
+        {
+          "path": "tests/test_gate_reissue.py",
+          "symbol": "ReplyTest.test_evidence_owned_red_queues_one_corrective_reply",
+          "note": "Source read: one automatic corrective reply is spent per eligible lineage."
+        },
+        {
+          "path": "tests/test_runbooks.py",
+          "symbol": "RunbookTest",
+          "note": "Source read: structural and reference checks only; not an operational success receipt."
+        }
+      ],
+      "limits": [
+        "The five/six limits apply to behavioral/work counts after defined exemptions, not every raw list item. A move-only deliverable has a specific exemption.",
+        "A reply and SPEC_READY successor do not themselves authorize approval or prove delivery. Owner rulings and preflight still apply.",
+        "Source review only. Referenced tests were read, not run; no image build, operational command, API request, deployment or live-state inspection was performed. Owner names a supported domain, not an individual."
+      ],
+      "purpose": "Explain how to inspect a failed Build and its planning conversation, avoid concurrent replies or automatic corrections, submit one bounded revision request, and verify its successor Build link and progress.",
+      "owner": "planning",
+      "proofs": [
+        "test_gate_reissue",
+        "test_runbooks",
+        "test_spec_gate"
+      ],
+      "review": {
+        "content_sha256": "12d8d278a55fbe399e787ee39010bf8b9dca898f20c57c260084a2ad75661df7",
+        "meaning_sha256": "e87f7454e5d5cf746721a5f1ab650bb4c2724a278f11093e67cf82b145161d77",
+        "evidence_sha256": {
+          "agentos/oracle/planner.py": "f3944ed6612d2bf93a44c550cd91232dddb020e2f2bd082343bd91491ebdba8c",
+          "agentos/server.py": "cd9cc0595bd92a7233d4d207a5ca67a272bcc75136f67719cdd7ecbbca239a8b",
+          "agentos/spec_gate.py": "ff28fc05c8aa7f319189555243286f8e4a50edef444f3a088cfa0f1f26969e12",
+          "tests/test_gate_reissue.py": "e265c8d2e16939cd52a1f6a9a5a8a101b6657c103d2ae7cba0128a3f02779a45",
+          "tests/test_runbooks.py": "7506d36cbfd7ef4ecdf21f80cddbcc6302ed217c6725cf7965d64fc0752e62c2"
+        }
+      }
+    },
+    {
+      "path": "docs/runbooks/stale-factory-report.md",
+      "kind": "procedure",
+      "lifecycle": "active maintained source",
+      "meaning_source": "catalog",
+      "supporting_role": "Recovery recipe for the daily factory walk and the user-visible report it publishes.",
+      "supporting_features": [
+        "FEAT-024"
+      ],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "agentos/storage/report_walks.py",
+          "note": "Factory cadence, retry deadlines, resource limits, refresh child and cleanup. Explains factory workspace status, memory/time caps, retries and cleanup."
+        },
+        {
+          "type": "documents",
+          "path": "tools/graphmart.py",
+          "note": "Manual refresh producer and its lock/output behavior. Provides manual refresh command and expected local repair/test location."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/core_supervisor.py",
+          "note": "run_serve starts and supervises the reports plane on the core. Identifies run_serve as the core reports-child startup path."
+        },
+        {
+          "type": "used_by",
+          "path": "tools/infra_watchdog.py",
+          "note": "Factory-report finding points an operator at this runbook. Freshness evaluator embeds this exact runbook path."
+        },
+        {
+          "type": "uses",
+          "path": "agentos/pulse.py",
+          "note": "Pulse consumes the newest report and labels freshness. Pulse snapshot freshness is the user-visible recovery signal."
+        },
+        {
+          "type": "uses",
+          "path": "tools/feature_status.py",
+          "note": "Existing computed factory_report check is one verification surface. Computed factory_report pass is a recovery check."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_runbooks.py",
+          "note": "Static index, front-matter, command-name and selected path checks; no procedure execution."
+        },
+        {
+          "type": "documents",
+          "path": "docs/runbooks/land-a-direct-fix.md",
+          "note": "Existing landing path for a repaired producer."
+        },
+        {
+          "type": "registered_by",
+          "path": "agentos/feature_registry.py",
+          "note": "Runbook relationship already has a canonical home."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/runbooks/stale-factory-report.md",
+          "symbol": "complete file",
+          "note": "Every line read at the review baseline; the source binding also covers subsequent coordinator corrections recorded in the review."
+        },
+        {
+          "path": "agentos/storage/report_walks.py",
+          "symbol": "Walker.__init__; run_due; enforce",
+          "note": "Walker.__init__ restores saved completion deadlines; current runbook wording matches hourly failure retry and daily success cadence."
+        },
+        {
+          "path": "tests/test_report_walks.py",
+          "symbol": "test_a_failure_retries_in_an_hour_and_a_success_waits_a_day_across_restarts",
+          "note": "Source read: hourly failure/day success scheduling and restart persistence."
+        },
+        {
+          "path": "tools/infra_watchdog.py",
+          "symbol": "observe_factory_report; factory_report_finding; evaluate_factory_report",
+          "note": "Source read: observation, bounded active refresh and report age determine the finding; HOLD keeps an existing finding unchanged when recovery was not observed."
+        },
+        {
+          "path": "tests/test_runbooks.py",
+          "symbol": "RunbookTest",
+          "note": "Source read: structural and reference checks only; not an operational success receipt. Checks structure and references; it does not execute recovery."
+        },
+        {
+          "path": "docs/runbooks/stale-factory-report.md",
+          "symbol": "# The factory report is stale",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "docs/runbooks/stale-factory-report.md",
+          "symbol": "## Steps",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "docs/runbooks/stale-factory-report.md",
+          "symbol": "## Verify",
+          "note": "Names recovery checks. The source review did not execute these procedures."
+        },
+        {
+          "path": "tests/test_feature_registry.py",
+          "symbol": "RegistryTest.test_every_feature_and_roadmap_item_resolves_and_every_module_is_claimed",
+          "note": "Registry/document reference checks; not runbook command execution. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tests/test_infra_watchdog.py",
+          "symbol": "FactoryReportTest.test_a_report_past_36_hours_pages_with_its_age_and_runbook",
+          "note": "Alarm includes the runbook and suppresses a bounded active refresh. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/storage/report_walks.py",
+          "symbol": "Walker.__init__",
+          "note": "Walker.__init__ restores saved completion deadlines; current runbook wording matches hourly failure retry and daily success cadence."
+        }
+      ],
+      "limits": [
+        "Restart does not always cause an immediate attempt: a finished failed walk retains its retry deadline; unfinished interrupted state without finished can be due immediately.",
+        "The approximately 5 GB mart size and last_proven date are historical observations. No manual refresh, database walk or resource-limit change was made.",
+        "Source review only. Referenced tests were read, not run; no image build, operational command, API request, deployment or live-state inspection was performed. Owner names a supported domain, not an individual.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review.",
+        "Walker restores saved due times after restart: failed factory walks retry after one hour and successful walks after 24 hours; a release does not by itself force an immediate retry.",
+        "Numeric disk-size observations in the procedure are dated operational context, not current measurements."
+      ],
+      "purpose": "Guide an operator from a stale or missing Pulse factory report through reports-plane status, bounded refresh failure diagnosis and cause repair, then verify report freshness and the watchdog finding independently.",
+      "owner": "analytics",
+      "proofs": [
+        "test_infra_watchdog",
+        "test_report_walks",
+        "test_runbooks"
+      ],
+      "review": {
+        "content_sha256": "04f9edf6649d8ac6daeaf1bc09ab30ef33738ef4d28fcda86ef7042d1cce3a93",
+        "meaning_sha256": "b7c703d01b48bb463cfcc800747c4fec7e70b2c50557e804fba0162609849b6d",
+        "evidence_sha256": {
+          "agentos/storage/report_walks.py": "137c60b09b33b29a33ac5e51b95c7cd87211ccf74fd555d6c22a14b6bbe53399",
+          "tests/test_feature_registry.py": "9acd17f78090b767b956728b6b85905d3c8aee6486854d323b3025f555ac8f4d",
+          "tests/test_infra_watchdog.py": "07fc78f8c75d677ebd6429900a5ebc41898f5a39cc67874b3c8e4ce407e25a33",
+          "tests/test_report_walks.py": "fe433396c8f83d996bb917409e1f0b394cf2f7b7119d4a24b7e355c33de7e9ca",
+          "tests/test_runbooks.py": "7506d36cbfd7ef4ecdf21f80cddbcc6302ed217c6725cf7965d64fc0752e62c2",
+          "tools/infra_watchdog.py": "17fb0f7c827fe59c1e24e53272fe3eedfa7b5c0af33b9216559cfe4371393842"
+        }
+      }
+    },
+    {
+      "path": "docs/runbooks/stuck-verification.md",
+      "kind": "procedure",
+      "lifecycle": "active maintained source",
+      "meaning_source": "catalog",
+      "supporting_role": "Recovery procedure for interrupted Driver verification; distinguishes recorded state from an active provider operation.",
+      "supporting_features": [
+        "FEAT-007",
+        "FEAT-011"
+      ],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "agentos/service.py",
+          "note": "Detects failed advances and stalled verification from journal/registry state."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/storage/pipeline_restart.py",
+          "note": "Resume refuses a changed candidate binding."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/storage/pipeline_choices.py",
+          "note": "Consumes resume/defer/abandon decisions and records the corresponding state transition."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/runner/fly_verify.py",
+          "note": "Check-cell intents carry request argv; results identify the terminal record."
+        },
+        {
+          "type": "uses",
+          "path": "tools/mcpcall.py",
+          "note": "The documented retry_run invocation uses the existing MCP client."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_runbooks.py",
+          "note": "Static index, front-matter, command-name and selected path checks; no procedure execution."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/runbooks/stuck-verification.md",
+          "symbol": "complete file",
+          "note": "Every line read at the review baseline; the source binding also covers subsequent coordinator corrections recorded in the review."
+        },
+        {
+          "path": "agentos/service.py",
+          "symbol": "_observe_stalled_verification; _verification_idle_from; _unanswered_command_wait",
+          "note": "Requires no live supervisor and accounts for command duration, mission timeout and 300-second grace."
+        },
+        {
+          "path": "agentos/runner/fly_verify.py",
+          "symbol": "verification.command.intent / verification.command.result recording",
+          "note": "Intent binds request/argv; result records terminal evidence after retained-output collection."
+        },
+        {
+          "path": "agentos/storage/pipeline_choices.py",
+          "symbol": "choice == abandon",
+          "note": "Abandon records verification_failed and preserves the candidate rather than claiming a successful check."
+        },
+        {
+          "path": "tests/test_pipeline_write_recovery.py",
+          "symbol": "StalledVerificationSweepTest; RestartedVerificationResumeTest",
+          "note": "Source read: live/grace exclusions, dead-before-command recovery and restart-bound candidate checks."
+        },
+        {
+          "path": "tests/test_runbooks.py",
+          "symbol": "RunbookTest",
+          "note": "Source read: structural and reference checks only; not an operational success receipt."
+        }
+      ],
+      "limits": [
+        "No new event by the raw mission timeout alone does not prove a dead advance; supervisor identity, unanswered-command duration and grace also matter.",
+        "Abandon is an explicit failing outcome. Recovery hints and candidate bindings must be observed before a retry; no card was answered in this review.",
+        "Source review only. Referenced tests were read, not run; no image build, operational command, API request, deployment or live-state inspection was performed. Owner names a supported domain, not an individual."
+      ],
+      "purpose": "Help diagnose a Build stalled in VERIFYING, correlate its journalled command intents/results and live operation state, and use the existing pipeline recovery decision to resume, defer or abandon before an eligible new run.",
+      "owner": "verification",
+      "proofs": [
+        "test_pipeline_write_recovery",
+        "test_runbooks"
+      ],
+      "review": {
+        "content_sha256": "6dd61923b3d46a8e76de672c1ad50af46f1b0ece174bcd13f09bde4f670d8dbd",
+        "meaning_sha256": "d0dc70f8e7187ff78aa8b67e0ca841b0e7cba06446c00c8377bbeb4e520f1ef2",
+        "evidence_sha256": {
+          "agentos/runner/fly_verify.py": "7c7aa4748ece68e8ca920c20954dca4f8ad37161d2eb130fea76e5c4820dd056",
+          "agentos/service.py": "f74f5ea987d14b99f2f61542d1c262c0d7f12050ba5b3e3738c77a1097803962",
+          "agentos/storage/pipeline_choices.py": "2dad838e0590f0f3b7ebd304913343b22aa511286735b0e120b3c85dcad8388e",
+          "tests/test_pipeline_write_recovery.py": "41341bc85427f56b0d1110e6340ee6b4542593e65cd991a74f954e61fb3df8aa",
+          "tests/test_runbooks.py": "7506d36cbfd7ef4ecdf21f80cddbcc6302ed217c6725cf7965d64fc0752e62c2"
+        }
+      }
+    },
+    {
+      "path": "docs/runbooks/worker-stack-dump.md",
+      "kind": "procedure",
+      "lifecycle": "active maintained source",
+      "meaning_source": "catalog",
+      "supporting_role": "Bounded core diagnosis for a quiet Brain, worker or Serve process; not a restart or liveness verdict by itself.",
+      "supporting_features": [
+        "FEAT-024"
+      ],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "tools/operator_core.py",
+          "note": "stack_dump selects process identity and executes the diagnostic traceback injection."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/worker.py",
+          "note": "Heartbeat carries startup and Driver tick state; worker also registers a state-root SIGUSR1 dump handler."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/server.py",
+          "note": "Serve registers its own state-root all-thread dump handler."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/storage/startup_reconcile.py",
+          "note": "Startup reconciliation can explain work before normal Driver progress."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_runbooks.py",
+          "note": "Static index, front-matter, command-name and selected path checks; no procedure execution."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/runbooks/worker-stack-dump.md",
+          "symbol": "complete file",
+          "note": "Every line read at the review baseline; the source binding also covers subsequent coordinator corrections recorded in the review."
+        },
+        {
+          "path": "tools/operator_core.py",
+          "symbol": "PID_SOURCES; stack_dump",
+          "note": "Uses heartbeat pid or Serve pattern, sys.remote_exec and faulthandler to collect tracebacks."
+        },
+        {
+          "path": "agentos/worker.py",
+          "symbol": "write_heartbeat; _register_thread_dump; run_worker",
+          "note": "Separates heartbeat freshness/startup completion and registers the worker diagnostic handler."
+        },
+        {
+          "path": "agentos/server.py",
+          "symbol": "serve SIGUSR1 registration",
+          "note": "Registers the Serve handler when state_root is absolute; the baseline blanket no-handler claim was inaccurate."
+        },
+        {
+          "path": "tests/test_operator_core.py",
+          "symbol": "StackDumpTest",
+          "note": "Source read: process-specific identity sources and unknown-process refusal with fake transport."
+        },
+        {
+          "path": "tests/test_worker.py",
+          "symbol": "HeartbeatTest",
+          "note": "Source read: stale/incomplete heartbeat interpretation and per-project startup observations."
+        },
+        {
+          "path": "tests/test_runbooks.py",
+          "symbol": "RunbookTest",
+          "note": "Source read: structural and reference checks only; not an operational success receipt."
+        }
+      ],
+      "limits": [
+        "A heartbeat or sampled stack is an observation, not proof of forward progress. Do not infer a deadlock solely from one waiting stack.",
+        "The preferred sys.remote_exec recipe does not mean every process lacks a signal handler; runtime registration and process identity still require care.",
+        "Source review only. Referenced tests were read, not run; no image build, operational command, API request, deployment or live-state inspection was performed. Owner names a supported domain, not an individual."
+      ],
+      "purpose": "Describe reading worker startup/Driver heartbeat facts, collecting all-thread stacks for a named core process through the operator diagnostic helper, and verifying that startup or dispatch progress resumes after a repair.",
+      "owner": "runtime",
+      "proofs": [
+        "test_operator_core",
+        "test_runbooks",
+        "test_worker"
+      ],
+      "review": {
+        "content_sha256": "103df2cd396ae8517a6b78f66588de425c37e2cea3be7686261f568293d3c6be",
+        "meaning_sha256": "4a0ca2c6cc417e1ac5446eff169ada3707939e978b2c6621f7cb2bb22f5346be",
+        "evidence_sha256": {
+          "agentos/server.py": "cd9cc0595bd92a7233d4d207a5ca67a272bcc75136f67719cdd7ecbbca239a8b",
+          "agentos/worker.py": "a48b172fe10afd9d9dd358544ae20869949c7167cd8a56c7610f4927bd0a5c8f",
+          "tests/test_operator_core.py": "db23546207b641a4c0b69dcc6113cfb1749887be6039f39e4037f4cd6526be04",
+          "tests/test_runbooks.py": "7506d36cbfd7ef4ecdf21f80cddbcc6302ed217c6725cf7965d64fc0752e62c2",
+          "tests/test_worker.py": "05fb5fc7ed37ee4a8471cfedca79d739b3c1d9bc2c347355453ef2ec53456743",
+          "tools/operator_core.py": "6f8a85b50542bbf441279100b8abcc3b0642b5a0e50ef86d9293fd94766ef5dc"
+        }
+      }
+    },
+    {
+      "path": "fly.core.toml",
+      "kind": "data",
+      "lifecycle": "active hosted-core deployment and bootstrap defaults",
+      "meaning_source": "catalog",
+      "supporting_role": "Persistent core platform configuration and bootstrap environment; not a live Machine inventory.",
+      "supporting_features": [
+        "FEAT-007",
+        "FEAT-010"
+      ],
+      "relationships": [
+        {
+          "type": "loads",
+          "path": "containers/core/Dockerfile",
+          "note": "Build block selects the persistent core image."
+        },
+        {
+          "type": "read_by",
+          "path": "agentos/deploy.py",
+          "note": "Candidate configuration supplies app, Dockerfile and public readiness URL for the release path."
+        },
+        {
+          "type": "read_by",
+          "path": "agentos/core_release.py",
+          "note": "Core self-release builds this candidate configuration and supervises the Machine update."
+        },
+        {
+          "type": "uses",
+          "path": "agentos/core_supervisor.py",
+          "note": "Environment controls checkpoint boot, Tailscale and readiness relay."
+        },
+        {
+          "type": "used_by",
+          "path": "agentos/worker_release.py",
+          "note": "Runtime check-cell pin may be moved independently after worker image qualification."
+        },
+        {
+          "type": "documented_by",
+          "path": "docs/OPERATIONS.md",
+          "note": "Hosted-core setup, deployment and backup procedures."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "fly.core.toml",
+          "symbol": "complete file",
+          "note": "Every line read at the review baseline; the source binding also covers subsequent coordinator corrections recorded in the review."
+        },
+        {
+          "path": "tests/test_core_fly.py",
+          "symbol": "FlyCoreConfigTest",
+          "note": "Source read: app/region, one volume, no service blocks, machine size, restart and readiness contract."
+        },
+        {
+          "path": "agentos/deploy.py",
+          "symbol": "_fly_core_settings",
+          "note": "Reads the candidate TOML and validates app/path/HTTPS shape."
+        },
+        {
+          "path": "agentos/core_supervisor.py",
+          "symbol": "ReadinessRelay",
+          "note": "Serves cached loopback readiness on the separate private check port."
+        },
+        {
+          "path": "agentos/worker_release.py",
+          "symbol": "check_cell_env",
+          "note": "Source configuration image is a bootstrap default; runtime release can use a qualified worker-derived check-cell image."
+        }
+      ],
+      "limits": [
+        "Absence of public-service blocks is a checked declaration, not proof of actual provider networking, machine count, deployed image or secret state.",
+        "The literal check-cell image is a bootstrap pin, not guaranteed current worker compatibility. Sizing and capacity comments are historical guidance; the coordinator removed the incorrect one-quarter-memory comment without changing the 2 GB allocation or 12 GB VM.",
+        "Source review only. Referenced tests were read, not run; no image build, operational command, API request, deployment or live-state inspection was performed. Owner names a supported domain, not an individual."
+      ],
+      "purpose": "Declare the hosted core Fly deployment: core image build, durable volume, private readiness relay, restart/shutdown policy, machine sizing and boot/release/check-cell environment defaults.",
+      "owner": "release",
+      "proofs": [
+        "test_core_fly",
+        "test_core_release"
+      ],
+      "review": {
+        "content_sha256": "764ac856b6c97aef06f158813123621ebec98b385ee17ab397da755113b155ef",
+        "meaning_sha256": "44efc83abccd1b5c46bed1b00acf45935d81989976ae0201fe6dab49dc006248",
+        "evidence_sha256": {
+          "agentos/core_supervisor.py": "5cffd4610ad0688ab6583b738349b6d8a80d44a3fbe0259ded58db385ce5852a",
+          "agentos/deploy.py": "766deed22da7127f43e7211c59012cfb2751e0f33ea4239e979d546bacbc2c9f",
+          "agentos/worker_release.py": "8c803f4ff20aa159edd444f5b27cb5285b7f96e11b8838dd9d5612e7a95d4ec6",
+          "tests/test_core_fly.py": "6060b68bfc007e068a20c1d5d33b4bbaa145ffb69a55e59df7f6b4ad61e083ae"
+        }
+      }
+    },
+    {
+      "path": "fly.exec.toml",
+      "kind": "data",
+      "lifecycle": "active shared Fly worker deployment template",
+      "meaning_source": "catalog",
+      "supporting_role": "Parameterised worker app template whose lifecycle is controlled by the core.",
+      "supporting_features": [
+        "FEAT-006"
+      ],
+      "relationships": [
+        {
+          "type": "loads",
+          "path": "containers/worker/Dockerfile",
+          "note": "Build block selects the common six-engine worker image."
+        },
+        {
+          "type": "read_by",
+          "path": "tools/fly_exec_provision.py",
+          "note": "Reads machine_size and deploys the selected app with AGENTOS_EXEC_ENGINE."
+        },
+        {
+          "type": "used_by",
+          "path": "agentos/worker_release.py",
+          "note": "Automatic worker image build uses this same configuration."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/runner/fly_exec.py",
+          "note": "Core transport owns on-demand starts and idle stops."
+        },
+        {
+          "type": "documented_by",
+          "path": "docs/OPERATIONS.md",
+          "note": "Explains app/volume provisioning, owner logins and runtime secrets."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "fly.exec.toml",
+          "symbol": "complete file",
+          "note": "Every line read at the review baseline; the source binding also covers subsequent coordinator corrections recorded in the review."
+        },
+        {
+          "path": "tests/test_worker_image.py",
+          "symbol": "FlyExecConfigTest",
+          "note": "Source read: no app/public-service blocks, volume/machine sizing and never-restart policy."
+        },
+        {
+          "path": "tools/fly_exec_provision.py",
+          "symbol": "CONFIG; machine_size; Fly.run",
+          "note": "The helper reads this template, supplies app/engine and separately creates volumes."
+        },
+        {
+          "path": "tests/test_fly_exec_provision.py",
+          "symbol": "ProvisionToolTest.test_dry_run_prints_commands_and_reads_no_token",
+          "note": "Source read: fake command logs verify this config and explicit app/engine selection."
+        },
+        {
+          "path": "agentos/worker_release.py",
+          "symbol": "WORKER_CONFIG; _build",
+          "note": "Reuses the template for candidate-tagged worker image builds."
+        }
+      ],
+      "limits": [
+        "This template does not name a deployed app, engine or current Machine. A missing selected engine is refused by the entrypoint.",
+        "Its 5 GB initial volume default differs from the provision helper documented 10 GB pre-created volume. The selected provisioning path determines which default is used.",
+        "Source review only. Referenced tests were read, not run; no image build, operational command, API request, deployment or live-state inspection was performed. Owner names a supported domain, not an individual."
+      ],
+      "purpose": "Provide the shared Fly worker template with the worker Dockerfile, private volume mount, region, CPU/memory size and never-restart policy; app and selected engine are supplied by the provisioning/deploy caller.",
+      "owner": "runtime",
+      "proofs": [
+        "test_fly_exec_provision",
+        "test_worker_image"
+      ],
+      "review": {
+        "content_sha256": "940c2a4750a6dae04f4097597554868c3ed6b8b02a0b9d06d48e1b6f6305193d",
+        "meaning_sha256": "0f64d3ea22643d7526ee01f93afd1271d036fbbab35231eb5e1aaa7b6f137d02",
+        "evidence_sha256": {
+          "agentos/worker_release.py": "8c803f4ff20aa159edd444f5b27cb5285b7f96e11b8838dd9d5612e7a95d4ec6",
+          "tests/test_fly_exec_provision.py": "12ecd950d01bb909c23183f03dabc4eb8c57cd03cffb4b30001f554cc07d2729",
+          "tests/test_worker_image.py": "8119a96a0265573271aab64490ef942aa6446a548d62d1115ddea76ea0ff2628",
+          "tools/fly_exec_provision.py": "ba1f741b28fb4de7c83953edb82d86691f683094b1744daa0192f1114689812e"
+        }
+      }
+    },
+    {
+      "path": "fly.gate.toml",
+      "kind": "data",
+      "lifecycle": "active build-only gate image selector",
+      "meaning_source": "catalog",
+      "supporting_role": "Build-selector configuration prevents accidentally using the engine-worker image for a release/merge gate.",
+      "supporting_features": [
+        "FEAT-009",
+        "FEAT-010"
+      ],
+      "relationships": [
+        {
+          "type": "loads",
+          "path": "tools/fly-gate/Dockerfile",
+          "note": "Its sole build section selects the candidate proof image."
+        },
+        {
+          "type": "used_by",
+          "path": "agentos/deploy.py",
+          "note": "Remote gate build passes this config plus app, image label and CANDIDATE_COMMIT."
+        },
+        {
+          "type": "documented_by",
+          "path": "docs/OPERATIONS.md",
+          "note": "Explains why a separate gate config is required when Fly config overrides a Dockerfile flag."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "fly.gate.toml",
+          "symbol": "complete file",
+          "note": "Every line read at the review baseline; the source binding also covers subsequent coordinator corrections recorded in the review."
+        },
+        {
+          "path": "agentos/deploy.py",
+          "symbol": "_prepare_fly_gate remote build argv",
+          "note": "Uses --config fly.gate.toml, --build-only, --push and the exact candidate build argument."
+        },
+        {
+          "path": "tests/test_continuous_deploy.py",
+          "symbol": "test_gate_image_is_built_remotely_where_docker_is_absent",
+          "note": "Source read: exact flyctl argv and the TOML Dockerfile selection are asserted with fake transport."
+        },
+        {
+          "path": "tools/fly-gate/Dockerfile",
+          "symbol": "CANDIDATE_COMMIT; synthetic commit; ENTRYPOINT",
+          "note": "Builds a separate Linux proof environment and starts tools/test_gate.py; it is not the worker runtime."
+        }
+      ],
+      "limits": [
+        "This file declares neither a running service nor an app identity. The caller and image labels carry candidate binding.",
+        "The separate core, worker and gate build configurations have different privilege/identity roles; their overlap is not evidence that one can be deleted.",
+        "Source review only. Referenced tests were read, not run; no image build, operational command, API request, deployment or live-state inspection was performed. Owner names a supported domain, not an individual."
+      ],
+      "purpose": "Select the candidate gate Dockerfile for Fly remote build-only deployment, while the deployer supplies the app, candidate commit build argument and immutable image label.",
+      "owner": "release",
+      "proofs": [
+        "test_continuous_deploy"
+      ],
+      "review": {
+        "content_sha256": "979212e5c8d548b7d1a87ad4287b9622481048447a86ab227812f202a8d5539d",
+        "meaning_sha256": "cc4c1a201c72a95a9130fafa3471a8b28e9ba56854afbf2d24271e7c40d985fa",
+        "evidence_sha256": {
+          "agentos/deploy.py": "766deed22da7127f43e7211c59012cfb2751e0f33ea4239e979d546bacbc2c9f",
+          "tests/test_continuous_deploy.py": "6eec489becef59c3512e91de58c37e6db99bcac91d76e74c52b126aa775aa93a",
+          "tools/fly-gate/Dockerfile": "413bdac272317f967d98489025466961a2bf5cb02e7a27c47152a88fff8db5b9"
+        }
+      }
+    }
+  ]
+}

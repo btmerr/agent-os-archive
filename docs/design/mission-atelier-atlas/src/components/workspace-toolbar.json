@@ -1,0 +1,1 @@
+{"id":"workspace-toolbar","kind":"component","name":"Workspace Toolbar","band":"controls","figma_node":"46:72","description":"Platform-shaped workspace chrome with project identity, search, and restrained tools.","variants":["iPad","Mac"],"surfaces":["ipados","macos"],"states":["neutral"],"related":["view-ipad-recovery","view-mac-recovery"]}

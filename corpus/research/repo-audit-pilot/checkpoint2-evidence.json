@@ -1,0 +1,495 @@
+{
+  "schema": "repo-audit-checkpoint2-evidence.v1",
+  "observed_at": "2026-11-07T23:35:57.949845+00:00",
+  "candidate_base": "095ced23e07a774b874fce0b1de256540c3c2770",
+  "scope": "Observation-only direct maintenance requirements from the existing 22-file pilot; not exhaustive impact coverage or a model-performance result.",
+  "integration": {
+    "planner": "agentos.test_impact.plan_release_impact",
+    "transport": "tools.release_gate.release_plan and --plan",
+    "advisory_field": "scope.change_requirements",
+    "input": "Existing ChangedFileManifest with exact committed base/head/digest",
+    "original_scope": "Tests compare canonical JSON after stripping only the new advisory field; original modules, missing-proof reasons and verdicts are unchanged.",
+    "authority": "No enforcement, command execution, proof completion, grant or runtime policy changes."
+  },
+  "development_matrix": {
+    "schema": "repo-audit-checkpoint2-development-cases.v1",
+    "declared_budget_seconds": 10,
+    "kind": "development controls, not held-out model evaluation",
+    "cases": [
+      {
+        "id": "C2-01",
+        "theme": "ordinary prose",
+        "expected": "A prose-only change has bounded claim/link review and no additional executable modules."
+      },
+      {
+        "id": "C2-02",
+        "theme": "path lifecycle",
+        "expected": "Add, edit, rename, copy and delete keep both committed paths and identify review or retirement work."
+      },
+      {
+        "id": "C2-03",
+        "theme": "metadata removal",
+        "expected": "Removing or rewriting candidate catalog relationships or proof links cannot erase base-derived requirements."
+      },
+      {
+        "id": "C2-04",
+        "theme": "metadata noise",
+        "expected": "Note-only changes, reorderings and unrelated map-row edits do not create semantic obligations."
+      },
+      {
+        "id": "C2-05",
+        "theme": "generation",
+        "expected": "Explicit generator/output relationships create regeneration and consumer review with sources and completion evidence."
+      },
+      {
+        "id": "C2-06",
+        "theme": "schema composition",
+        "expected": "A schema change and independently changed consumer are recomputed against the actual composed base/head pair."
+      },
+      {
+        "id": "C2-07",
+        "theme": "runtime maintenance",
+        "expected": "Explicit scheduler/resource relationships name post-deployment observation instead of claiming a local pass."
+      },
+      {
+        "id": "C2-08",
+        "theme": "evidence reuse",
+        "expected": "Changed input evidence is identified while unaffected input evidence stays reusable; new hashes do not close obligations."
+      },
+      {
+        "id": "C2-09",
+        "theme": "partial knowledge",
+        "expected": "Unknown edges, bad records, missing sources and overflow remain visible without full-suite fallback."
+      },
+      {
+        "id": "C2-10",
+        "theme": "core behavior",
+        "expected": "Core proof selection and existing block reasons match before/after advisory attachment, including adapter failures."
+      },
+      {
+        "id": "C2-11",
+        "theme": "normal path",
+        "expected": "The ordinary release planner and --plan transport expose the advisory from committed trees; dirty files cannot substitute authority."
+      },
+      {
+        "id": "C2-12",
+        "theme": "overhead",
+        "expected": "Additional warm metadata/impact observation remains under the predeclared ten-second budget, measured separately from behavioral proof."
+      }
+    ]
+  },
+  "new_fixture_tests": [
+    "test_valid_unchanged_metadata_is_available_and_does_not_add_checks",
+    "test_changed_source_reports_direct_consumers_docs_proofs_and_generated_output",
+    "test_base_relationships_and_proofs_survive_candidate_metadata_removal",
+    "test_rename_retains_old_subject_and_reports_new_path_without_changing_refusal",
+    "test_copy_is_not_treated_as_retiring_the_original",
+    "test_delete_retains_base_requirements_and_the_existing_missing_proof_verdict",
+    "test_dirty_worktree_bytes_cannot_change_committed_advisory_identity",
+    "test_stale_base_evidence_is_visible_without_hiding_unchanged_evidence",
+    "test_unknown_path_keeps_ordinary_missing_proof_behavior",
+    "test_note_and_order_changes_do_not_invent_requirements",
+    "test_unrelated_canonical_row_change_does_not_stale_or_expand_selected_records",
+    "test_explanatory_document_edit_does_not_walk_into_runtime_generation_or_proofs",
+    "test_catalog_test_registration_never_becomes_runtime_advice",
+    "test_catalog_watchdog_runbook_link_targets_docs_without_runtime_proofs",
+    "test_expected_digest_restamps_require_review_without_discarding_unchanged_bytes",
+    "test_new_selected_module_needs_purpose_and_evidence_review",
+    "test_changed_generated_output_and_prose_use_committed_attributes_without_runtime_advice",
+    "test_broad_uses_stays_a_relation_review_while_explicit_schedule_needs_live_evidence",
+    "test_test_and_navigation_cycles_stop_at_one_hop",
+    "test_removed_evidence_key_or_record_preserves_unchanged_base_evidence",
+    "test_literal_unknown_and_tbd_meaning_cannot_match_a_forged_review_digest",
+    "test_missing_catalog_limits_keeps_unrelated_valid_requirements",
+    "test_metadata_only_runtime_edge_retirement_names_exact_target_without_live_proof",
+    "test_lifecycle_and_material_limit_changes_produce_review_advice_only",
+    "test_relation_and_requirement_overflow_remain_explicit_advisory_limits",
+    "test_adapter_exception_invalid_type_and_unserializable_value_are_isolated",
+    "test_missing_adapter_and_broken_catalog_do_not_add_a_gate_refusal",
+    "test_manifest_failure_retains_original_refusal_and_never_calls_adapter",
+    "test_real_plan_transport_binds_composed_schema_and_consumer_without_running_checks"
+  ],
+  "focused_proof": {
+    "tests_run": 229,
+    "runner_exit": 0,
+    "real_child_exit": 0,
+    "test_seconds": 106.637,
+    "log": "/var/folders/xd/f42gj59x0l71nsgj4gzxhw8w0000gn/T/operator-prove-v3x2w__f/proof.log",
+    "log_sha256": "6e1d9d3136ba390d650ab099c7806f2b5c6d99a6e76de02cca531661e25445af",
+    "modules": [
+      "tests.test_change_requirements",
+      "tests.test_file_purpose",
+      "tests.test_test_impact",
+      "tests.test_gate_scope_declarations",
+      "tests.test_proof_import_selection",
+      "tests.test_release_gate.FocusedScopeTest",
+      "tests.test_release_gate.RunnerTest.test_plan_prints_this_checkouts_release_plan_and_runs_nothing",
+      "tests.test_release_gate.RunnerTest.test_release_plan_drops_host_inapplicable_proofs_with_reasons",
+      "tests.test_architecture_contract",
+      "tests.test_feature_registry",
+      "tests.test_structure_ratchet_lane",
+      "tests.test_structure_ratchet"
+    ],
+    "candidate_commit": "0daf363e8690b2ae39f8c22a41ca1acf0ec20659"
+  },
+  "baseline_replay": {
+    "observed_at": "2026-11-07T23:02:40.218062+00:00",
+    "case_ids": [
+      "P1",
+      "P2",
+      "L1",
+      "L2",
+      "M1",
+      "M2"
+    ],
+    "checks": [
+      "tests.test_spec_gate.UnconfirmableCriteriaTest.test_a_test_impact_plan_criterion_blocks",
+      "tests.test_spec_gate.UnconfirmableCriteriaTest.test_ordinary_criteria_pass",
+      "tests.test_proof_stages.LandingCapabilityTest.test_approval_accepts_each_known_case_on_the_core",
+      "tests.test_proof_stages.LandingCapabilityTest.test_approval_refuses_a_host_proof_no_landing_host_can_run_and_names_why",
+      "tests.test_release_gate.FocusedScopeTest.test_candidate_cannot_replace_protected_driver_checks",
+      "tests.test_release_gate.FocusedScopeTest.test_candidate_may_declare_coverage_for_the_tool_it_touches",
+      "tests.test_release_gate.FocusedScopeTest.test_deleted_protected_module_keeps_bound_base_checks",
+      "tests.test_remote_lifecycle.RemoteLifecycleServiceTests.test_retry_pipeline_resumes_from_the_collected_candidate_without_the_engine",
+      "tests.test_remote_lifecycle.RemoteLifecycleServiceTests.test_retry_pipeline_without_a_matching_collected_ref_keeps_todays_refusal",
+      "tests.test_report_walks.FactoryWalkTest.test_the_factory_report_is_a_daily_workspace_walk_retried_hourly",
+      "tests.test_report_walks.FactoryWalkTest.test_a_failure_retries_in_an_hour_and_a_success_waits_a_day_across_restarts",
+      "tests.test_pulse.PulseSnapshotTest.test_old_report_is_labeled_stale_without_losing_evidence",
+      "tests.test_pulse.PulseSnapshotTest.test_latest_report_is_projected_without_private_coverage_paths",
+      "tests.test_infra_watchdog.FactoryReportTest.test_a_fresh_report_is_quiet",
+      "tests.test_infra_watchdog.FactoryReportTest.test_a_report_past_36_hours_pages_with_its_age_and_runbook"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 33.45,
+    "log": "/Users/owner/.codex/artifacts/repo-audit-checkpoint2-20261107-n0bei9zk/baseline-replay.log",
+    "tests_run": 15,
+    "real_child_exit": 0,
+    "warning": "One SQLite unclosed-connection ResourceWarning appeared. The source was not traced and the tests passed. Timing is not a controlled before/after comparison."
+  },
+  "independent_review": {
+    "reviewer": "proposal_review",
+    "status": "resolved",
+    "findings": [
+      {
+        "id": "C2-R1",
+        "issue": "Actual catalog scheduled_by test registration was misread as runtime scheduling; watchdog documents->runbook orientation also produced wrong-target advice.",
+        "reproduction": "Ordinary planner on a disposable test-only edit emitted verify_runtime_operation for a test file, stage post_deploy. Runbook-only edit targeted watchdog code as documentation."
+      },
+      {
+        "id": "C2-R2",
+        "issue": "Expected review binding restamp without source change emitted no review requirement.",
+        "reproduction": "Stale baseline SOURCE plus candidate-only content digest update produced available/complete with empty requirements and preserved status despite baseline_stale true."
+      }
+    ],
+    "core_selection": "Reviewer confirmed byte-equivalent original proof selection and block verdicts.",
+    "scope": "Requested adapter/integration/fixture/catalog/proposal slice; no runtime actions or held-out evaluation material.",
+    "verification": {
+      "targeted_checks": 7,
+      "exit_code": 0,
+      "outcome": "Both original findings resolved; legacy aliases and corrected labels behave the same on base/head. Content, meaning and evidence restamps request review; unchanged valid evidence is retained. Original scope invariance holds.",
+      "scope": "Exact original reproductions only; no broader second review or runtime actions."
+    }
+  },
+  "performance": {
+    "observed_at": "2026-11-07T23:25:42.456281+00:00",
+    "budget_seconds": 10,
+    "measurement": "Only the added advisory attachment, including committed data reads and JSON validation; existing manifest and behavioral proof excluded. Four invocations per fixed historical manifest, first cold and three warm. Not an agent outcome or controlled machine-speed comparison.",
+    "environment": {
+      "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+      "machine": "arm64",
+      "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+      "load_average": [
+        3.04541015625,
+        3.64892578125,
+        4.2353515625
+      ]
+    },
+    "source_sha256": {
+      "agentos/change_requirements.py": "8c5f4254ca127dd899022115d1af1a29484cab44d2adc1c318c4d6d759a61648",
+      "agentos/test_impact.py": "90cbaadcdc9444e7694e571ef4d78d41d676b2228b3fd1c338e86f2d60712eea"
+    },
+    "scenarios": [
+      {
+        "name": "unchanged",
+        "base_commit": "095ced23e07a774b874fce0b1de256540c3c2770",
+        "head_commit": "095ced23e07a774b874fce0b1de256540c3c2770",
+        "manifest_digest": "60445d49b25a2968516a8671ccbba825122ef51b5da822262d371ff9d9e808b5",
+        "cold_seconds": 1.3050400000065565,
+        "warm_seconds": [
+          1.2836764578241855,
+          1.2850867079105228,
+          1.2937299169134349
+        ],
+        "warm_max_seconds": 1.2937299169134349,
+        "warm_median_seconds": 1.2850867079105228,
+        "status": "available",
+        "requirements": 0,
+        "diagnostics": 0
+      },
+      {
+        "name": "binding_update",
+        "base_commit": "0f5c1b796a186fd500a3edae410fac413772b3eb",
+        "head_commit": "a80003f22e2183272bc2ecfcd7cd3a9478156aea",
+        "manifest_digest": "f9f8fd6eeaac4d886120d19499871bd0ecd6fcc98b701208e69ba25297c8c867",
+        "cold_seconds": 2.6788168328348547,
+        "warm_seconds": [
+          2.6657628749962896,
+          2.617240625200793,
+          2.73129529110156
+        ],
+        "warm_max_seconds": 2.73129529110156,
+        "warm_median_seconds": 2.6657628749962896,
+        "status": "partial",
+        "requirements": 1,
+        "diagnostics": 2
+      },
+      {
+        "name": "preflight_and_cli_changes",
+        "base_commit": "720f83811c78dfa4fb45c76f98d4691ee648d0cd",
+        "head_commit": "095ced23e07a774b874fce0b1de256540c3c2770",
+        "manifest_digest": "d17fe2ae08487abd2d1eaa901081f02678e486da41317dfa4be55b6619332f85",
+        "cold_seconds": 2.678799791028723,
+        "warm_seconds": [
+          2.666771125048399,
+          2.611749333096668,
+          2.619110208004713
+        ],
+        "warm_max_seconds": 2.666771125048399,
+        "warm_median_seconds": 2.619110208004713,
+        "status": "partial",
+        "requirements": 6,
+        "diagnostics": 11
+      }
+    ],
+    "within_budget": true
+  },
+  "catalog_review": {
+    "observed_at": "2026-11-07T23:01:35.376551+00:00",
+    "changes": [
+      {
+        "record": "agentos/architecture_modules.json",
+        "old_source_sha256": "d0150faa840fb26f533e29750edf1626f1362f9325f5a75977ac7b35ef1df43f",
+        "new_source_sha256": "bbfbf6eac8f83eff0fe621efb2f0b581a99ba0d7521240e6d710eb01ebfd9ea0"
+      },
+      {
+        "record": "agentos/test_impact.py",
+        "old_source_sha256": "38d0943877bb738346c3334b8a84e0113abfcc622d2d4f418bffcc8d6ea2f373",
+        "new_source_sha256": "5f024972796f6b69726289aaa6086289612cddbf7d91ef84919d08ed1ef8d48a"
+      }
+    ],
+    "review": "Read the new isolated planner attachment, adapter and fixtures. Existing proof selection remains unchanged. Added the adapter call, its integration test and committed-map consumer to the existing two catalog records. Refreshed only those reviewed source/meaning bindings.",
+    "result": "22 current records; zero catalog diagnostics.",
+    "legacy_relation_corrections": [
+      {
+        "record": "tests/test_graphmart.py",
+        "target": "tests/gate_manifest.json",
+        "old": "scheduled_by",
+        "new": "registered_by"
+      },
+      {
+        "record": "tests/test_pulse.py",
+        "target": "tests/gate_manifest.json",
+        "old": "scheduled_by",
+        "new": "registered_by"
+      },
+      {
+        "record": "tests/test_report_walks.py",
+        "target": "tests/gate_manifest.json",
+        "old": "scheduled_by",
+        "new": "registered_by"
+      },
+      {
+        "record": "tools/infra_watchdog.py",
+        "target": "docs/runbooks/stale-factory-report.md",
+        "old": "documents",
+        "new": "documented_by"
+      }
+    ],
+    "final_lookup": {
+      "records": 22,
+      "current": 22,
+      "diagnostics": [],
+      "source_commit": "0359c5114a8f045f66114cb07ae74ef5a4f09b91",
+      "metadata": "working-tree evidence refresh, to be published through normal landing"
+    },
+    "final_catalog_sha256": "c4efdc86b7bc44d844332c160b84e1bb441dbd7db3b055089f33e198f7419904",
+    "final_revalidation": {
+      "observed_at": "2026-11-07T23:27:26.142260+00:00",
+      "reviewed_inputs": {
+        "agentos/architecture_modules.json": {
+          "content_sha256": "bbfbf6eac8f83eff0fe621efb2f0b581a99ba0d7521240e6d710eb01ebfd9ea0",
+          "meaning_sha256": "40343c723c0ec742337124f639290479bddc0febc3bd69f19dd68915e02d82ab",
+          "evidence_sha256": {
+            "agentos/architecture_contract.py": "0e5bb91b5552d6eaa86dd443f4fab47320e98e1fe0f8092e5595ed396090d0b3",
+            "tests/test_architecture_contract.py": "7e9bbf8c0b0c489a33768b98ec52b2bab07089447b691eb92c032757232152c2",
+            "tests/test_gate_scope_declarations.py": "7613858f74c3c39e633a21bc9f0f6ae588b649f000dec32161e816bc7a0dd1b7"
+          }
+        },
+        "agentos/test_impact.py": {
+          "content_sha256": "90cbaadcdc9444e7694e571ef4d78d41d676b2228b3fd1c338e86f2d60712eea",
+          "meaning_sha256": "80bb6189babee3447d83363f0877d0e7f07da04fd6165a52f1c0463e7048f1d7",
+          "evidence_sha256": {
+            "agentos/candidate_pipeline.py": "8d863ca81945dc0cfb7e700348b35cc838a275f573377e2841d9bd89ef9753a7",
+            "tests/test_gate_scope_declarations.py": "7613858f74c3c39e633a21bc9f0f6ae588b649f000dec32161e816bc7a0dd1b7",
+            "tests/test_test_impact.py": "727ac9be2976f10d1c83beb84b9d09f734443ecf28f54bb92d56b5a76e512e1c",
+            "agentos/change_requirements.py": "8c5f4254ca127dd899022115d1af1a29484cab44d2adc1c318c4d6d759a61648",
+            "tests/test_change_requirements.py": "d567049473fafd2edea3959de2072cba952af474795cfe1933d25ace240260e6"
+          }
+        }
+      },
+      "result": "Final field-validation repair and29-case fixture source reviewed;22 current lookup bindings and zero diagnostics."
+    }
+  },
+  "prior_checkpoint_regression": {
+    "report": "Claude reported test_file_purpose blocked PR1617 during its merge gate.",
+    "initial_diagnosis": "Stale catalog bindings; corrected after obtaining the actual traceback.",
+    "actual_failure": {
+      "test": "tests.test_file_purpose.FilePurposeTest.test_actual_cli_help_and_json_use_script_root_without_live_catalog",
+      "base": "2042b2cd",
+      "candidate": "23418ca0",
+      "receipt_created_at": "2026-11-07T22:33:05.424Z",
+      "exception": "AttributeError: partially initialized module re has no attribute compile",
+      "mechanism": "Direct script execution exposed tools/operator.py as stdlib operator during argparse import."
+    },
+    "local_reproduction": {
+      "command": "python3 -S -B tools/file_purpose.py --help",
+      "before_exit": 1,
+      "interpreter": "Python3.14.6 on macOS; -S prevents site startup hiding the import collision"
+    },
+    "repair": {
+      "commit": "095ced23e07a774b874fce0b1de256540c3c2770",
+      "changes": [
+        "Remove direct script directory before standard-library imports unless safe-path mode already does so.",
+        "Run actual CLI help and custom-catalog test with -S."
+      ],
+      "tests_run": 27,
+      "proof_exit": 0,
+      "proof_log": "/var/folders/xd/f42gj59x0l71nsgj4gzxhw8w0000gn/T/operator-prove-tikg5rze/proof.log",
+      "landing_exit": 0,
+      "landing_modules_passed": 7
+    },
+    "limitation": "The Linux merge receipt came from Claude; clean-interpreter reproduction and local landing were verified by Codex. No new live Linux rerun was claimed.",
+    "lesson": "A passing site-initialized Mac CLI test did not prove clean interpreter startup. Obtain the exact failure before changing policy or adding broader test-selection obligations."
+  },
+  "source_sha256": {
+    "agentos/change_requirements.py": "8c5f4254ca127dd899022115d1af1a29484cab44d2adc1c318c4d6d759a61648",
+    "agentos/test_impact.py": "90cbaadcdc9444e7694e571ef4d78d41d676b2228b3fd1c338e86f2d60712eea",
+    "tests/test_change_requirements.py": "d567049473fafd2edea3959de2072cba952af474795cfe1933d25ace240260e6",
+    "tools/file_purpose.py": "cc18abdaef116054472612999d6dca712bb5230b93aa6870795f574949f25ae3",
+    "tests/test_file_purpose.py": "a6a7835c6da17fb874133c2e223434c91db272455072eb71d8057a5a2282e694",
+    "agentos/architecture_modules.json": "bbfbf6eac8f83eff0fe621efb2f0b581a99ba0d7521240e6d710eb01ebfd9ea0",
+    "agentos/feature_registry.py": "8aa1658a29782956329c4f5602925dbcf8552a5f05d5ecc07592c42afbcbf29c",
+    "docs/FEATURES.md": "dd8c86903ed34bb6454126f96ef318c3490288e8637b71e5b02c3592e993d3ba",
+    "tests/gate_manifest.json": "19c3a7eec9dbe67f16aa6cb6011f3bdd37f2040501046e9f41f089c5a68ada58",
+    "corpus/research/repo-audit-pilot/file-purpose-catalog.v1.json": "c4efdc86b7bc44d844332c160b84e1bb441dbd7db3b055089f33e198f7419904",
+    "agentos/spec_gate.py": "ff28fc05c8aa7f319189555243286f8e4a50edef444f3a088cfa0f1f26969e12",
+    "tests/test_spec_gate.py": "93ff17c9f7d31c8ae5c7efe44422e9c21b172f62c3e1f1562731fd6e99b17e7a"
+  },
+  "limits": [
+    "Direct one-hop relationships from a partial catalog, with unknown paths and bounds exposed.",
+    "Stages identify review or operational observation; referenced tests retain existing proof placement and are never run by this adapter.",
+    "Matching hashes and source references do not establish semantic correctness or completed review.",
+    "No deployment, maintained Graphmart operation or improved agent outcomes is claimed.",
+    "The publication record identifies the code landing. This later evidence/catalog update does not alter runtime code."
+  ],
+  "coordination": "Claude confirmed no overlapping writes in test_impact, release_gate, architecture_modules or feature_registry. Codex owns this adapter, tests and audit records; Claude retains release/runtime/iOS work. No service restart or intervention in its jobs.",
+  "artifact_directory": "/Users/owner/.codex/artifacts/repo-audit-checkpoint2-20261107-n0bei9zk",
+  "next_checkpoint": "3: preflight and run the frozen fresh-agent comparison only after Brian resumes.",
+  "landing_compatibility_fix": {
+    "first_landing_exit": 3,
+    "first_landing_pushed": false,
+    "first_landing_log": "/Users/owner/.codex/artifacts/repo-audit-checkpoint2-20261107-n0bei9zk/landing.log",
+    "failure": "test_mission_get_census_cannot_rise counted two catalog limits .get calls as Mission field reads (317 versus315).",
+    "fix": "Validate the required catalog limits field, then use it and normalized fact fields directly. The Mission reader, census scanner and ceiling were not changed.",
+    "current_census": 315,
+    "followup_tests": 41,
+    "catalog_fixture_tests": 29,
+    "mission_contract_tests": 12,
+    "runner_exit": 0,
+    "real_child_exit": 0,
+    "log": "/var/folders/xd/f42gj59x0l71nsgj4gzxhw8w0000gn/T/operator-prove-zw6uu9yc/proof.log",
+    "log_sha256": "fa0a8762fc417ff77d1a018ddbd80c3c1964f7cdde4783ccb7a7d8b79b794541",
+    "lesson": "Include the existing release-wide checks early alongside focused cases when changing planner or catalog code; do not invent a separate catalog gate."
+  },
+  "publication": {
+    "code_commit": "0359c5114a8f045f66114cb07ae74ef5a4f09b91",
+    "observed_at": "2026-11-07T23:30:01.285743+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 127.508,
+    "pushed": "0359c5114a8f",
+    "log": "/Users/owner/.codex/artifacts/repo-audit-checkpoint2-20261107-n0bei9zk/landing-attempt2.log",
+    "local_landing_modules_passed": 18,
+    "executed_checks": [
+      "test_architecture_contract",
+      "test_change_requirements",
+      "test_docs_consistency",
+      "test_failure_cause",
+      "test_feature_registry",
+      "test_file_purpose",
+      "test_gate_contracts",
+      "test_gate_scope_declarations",
+      "test_impact",
+      "test_ios_contract",
+      "test_mission_contract",
+      "test_native_evidence",
+      "test_proof_import_selection",
+      "test_runbooks",
+      "test_structure_ratchet",
+      "test_test_liveness",
+      "test_verification_preflight",
+      "test_structure_ratchet_lane"
+    ],
+    "native_checks_deferred": [
+      "test_test_impact",
+      "test_workflow_profiles"
+    ],
+    "deferral_reason": "Normal landing path: Fly preparation unavailable; no host, gate configuration or fallback permission changed.",
+    "live_deployment_claim": false
+  },
+  "concurrent_change_revalidation": {
+    "changed_by_commit": "0dde7d17b7bc",
+    "reviewed_at_commit": "0359c5114a8f045f66114cb07ae74ef5a4f09b91",
+    "record": "agentos/spec_gate.py",
+    "inputs": [
+      "agentos/spec_gate.py",
+      "tests/test_spec_gate.py"
+    ],
+    "previous_hashes": {
+      "source": "e7a0449df7331038606c542af4973235d2e3f7bbd22878e27b3f68fbe46377b4",
+      "tests": "3fcd393a4b09d9665425742624aac0e441b0874490a8da2e695de7ea62800768"
+    },
+    "review": "The diff adds host-only test-claim checks inside the existing unconfirmable-criteria role. Purpose, owner, dependency direction and existing focused proof remain appropriate. Inspected its three new positive/negative fixture methods before refreshing these two inputs.",
+    "result": "22 current records; zero diagnostics.",
+    "description_update": "Updated the prior criteria-coverage limitation to distinguish newly enforced named test-pass claims from other named-test prose.",
+    "proof": {
+      "observed_at": "2026-11-07T23:34:00.771353+00:00",
+      "published_commit": "0359c5114a8f045f66114cb07ae74ef5a4f09b91",
+      "checks": [
+        "tests.test_spec_gate.UnconfirmableCriteriaTest.test_a_test_impact_plan_criterion_blocks",
+        "tests.test_spec_gate.UnconfirmableCriteriaTest.test_ordinary_criteria_pass",
+        "tests.test_proof_stages.LandingCapabilityTest.test_approval_accepts_each_known_case_on_the_core",
+        "tests.test_proof_stages.LandingCapabilityTest.test_approval_refuses_a_host_proof_no_landing_host_can_run_and_names_why",
+        "tests.test_release_gate.FocusedScopeTest.test_candidate_cannot_replace_protected_driver_checks",
+        "tests.test_release_gate.FocusedScopeTest.test_candidate_may_declare_coverage_for_the_tool_it_touches",
+        "tests.test_release_gate.FocusedScopeTest.test_deleted_protected_module_keeps_bound_base_checks",
+        "tests.test_remote_lifecycle.RemoteLifecycleServiceTests.test_retry_pipeline_resumes_from_the_collected_candidate_without_the_engine",
+        "tests.test_remote_lifecycle.RemoteLifecycleServiceTests.test_retry_pipeline_without_a_matching_collected_ref_keeps_todays_refusal",
+        "tests.test_report_walks.FactoryWalkTest.test_the_factory_report_is_a_daily_workspace_walk_retried_hourly",
+        "tests.test_report_walks.FactoryWalkTest.test_a_failure_retries_in_an_hour_and_a_success_waits_a_day_across_restarts",
+        "tests.test_pulse.PulseSnapshotTest.test_old_report_is_labeled_stale_without_losing_evidence",
+        "tests.test_pulse.PulseSnapshotTest.test_latest_report_is_projected_without_private_coverage_paths",
+        "tests.test_infra_watchdog.FactoryReportTest.test_a_fresh_report_is_quiet",
+        "tests.test_infra_watchdog.FactoryReportTest.test_a_report_past_36_hours_pages_with_its_age_and_runbook",
+        "tests.test_spec_gate.UnconfirmableCriteriaTest.test_a_generic_pass_claim_with_only_a_host_proof_blocks",
+        "tests.test_spec_gate.UnconfirmableCriteriaTest.test_a_named_module_no_command_runs_blocks",
+        "tests.test_spec_gate.UnconfirmableCriteriaTest.test_a_bound_or_contained_module_passes"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 35.233,
+      "log": "/Users/owner/.codex/artifacts/repo-audit-checkpoint2-20261107-n0bei9zk/published-baseline-replay.log",
+      "tests_run": 18,
+      "real_child_exit": 0,
+      "scope": "15 frozen baseline checks plus the three new spec-gate controls; all passed. The known SQLite cleanup warning reappeared."
+    }
+  }
+}

@@ -1,0 +1,1087 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "a107f1d6af1a493eb01e59f67cd8278fd26aa1ca",
+  "scope_note": "Individual source-backed test-purpose review with explicit read limits; no executed proof.",
+  "records": [
+    {
+      "path": "tests/test_heap_report.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify heap threshold sampling, bounded report cadence and optional supervisor exit/GC posture.",
+      "owner": "verification",
+      "proofs": [
+        "test_heap_report"
+      ],
+      "supporting_role": "Warm tracing before reports, avoid work below threshold and preserve configured exit behavior even if reporting fails.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/heap_report.py",
+          "note": "Uses fake RSS/clock/tracer/exit seams and temporary output."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_heap_report.py",
+          "symbol": "HeapMonitorTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[78, 115], [130, 174]]. Warm tracing before reports, avoid work below threshold and preserve configured exit behavior even if reporting fails."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[78, 115], [130, 174]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "aaff0d2b435953feae95c535235d2dd91ba46b5858b4383e8d741d714c123cf3",
+        "meaning_sha256": "d05b95c22c993c0846e6833e253ecb53a8cbbd1c05bd6b87cb7b4fe40b543fcf",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_hermes.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify retained Hermes oneshot launch, inherited environment and unstructured stream behavior.",
+      "owner": "verification",
+      "proofs": [
+        "test_hermes"
+      ],
+      "supporting_role": "Keep prompt text in argv, ignore unsupported model/network flags and leave unobserved session/usage fields unset.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/hermes.py",
+          "note": "Exercises the compatibility adapter with fake executables and text streams."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_hermes.py",
+          "symbol": "HermesAdapterTest",
+          "note": "full; source ranges [[1, 110]]. Keep prompt text in argv, ignore unsupported model/network flags and leave unobserved session/usage fields unset."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: full [[1, 110]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "bc3b8cd72b7c06934689e2acccec894a27604ce2eeeb359c1879f6aff6a9a6c0",
+        "meaning_sha256": "2ec1010b0ec0d170ed553e092bdb8ca9dce8ea45322a5aed4f6cbcc433805d4a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_history.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify compact Mission status, settled history search, lineage and truthful story rendering.",
+      "owner": "verification",
+      "proofs": [
+        "test_history"
+      ],
+      "supporting_role": "Match the full detail's compact projection without constructing heavy evidence and keep repeated story reads deterministic and non-mutating.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/mission_queries.py",
+          "note": "Checks service read projections and browser/native history contracts."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_history.py",
+          "symbol": "HistoryTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[40, 80], [335, 346]]. Match the full detail's compact projection without constructing heavy evidence and keep repeated story reads deterministic and non-mutating."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[40, 80], [335, 346]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "1ed226c1cea42db47353bd43742983c81c3d2d7558551a4abe6c648957e8b2f0",
+        "meaning_sha256": "28e35537abce24b53b8a67746f50336cd0da50f95b46c129e7b67e19386759bb",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_history_scale.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify bounded latency for common Brain and Mission reads at large synthetic history sizes.",
+      "owner": "verification",
+      "proofs": [
+        "test_history_scale"
+      ],
+      "supporting_role": "Seed multi-repository Idea/Event/Mission histories and enforce scaled timing budgets for current views.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/service.py",
+          "note": "Uses a temporary large SQLite graph and real read paths."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_history_scale.py",
+          "symbol": "HistoryScaleTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[32, 99]]. Seed multi-repository Idea/Event/Mission histories and enforce scaled timing budgets for current views."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[32, 99]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "0272e9cf2e4c31dbb873a0b412b0a8d637e63118650f07a99f22119301add296",
+        "meaning_sha256": "6dfe28d7e98dc06475b1004db8352fc04f38319f115fe8fc467ba822f62127ea",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_history_scale_native.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify history-independent row and memory cost of ordinary native reads.",
+      "owner": "verification",
+      "proofs": [
+        "test_history_scale_native"
+      ],
+      "supporting_role": "Compare warmed views at one and ten times historical data while preserving active Build visibility.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/database.py",
+          "note": "Measures query counters and tracemalloc over disposable PostgreSQL service reads."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_history_scale_native.py",
+          "symbol": "HistoryScaleNativeTest.reads; HistoryScaleNativeTest.measure; HistoryScaleNativeTest.test_ordinary_reads_do_not_grow_with_history",
+          "note": "Class inventory and selected assertion bodies; source ranges [[129, 173]]. Compare warmed views at one and ten times historical data while preserving active Build visibility."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[129, 173]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "b72180b1f4299e8a694845cff4e884512ea2d1dd7ae73b886e1c6d83efedff48",
+        "meaning_sha256": "52b85ffeafeeda7b35a4c95d2b57768cfc70ed47b858ab90975c44f46719e05b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_host_proof.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify registered host-proof execution with disposable environment and true child verdicts.",
+      "owner": "verification",
+      "proofs": [
+        "test_host_proof"
+      ],
+      "supporting_role": "Scrub ambient secrets/state, reject skipped/empty checks and refuse unregistered modules before subprocess launch.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/host_proof.py",
+          "note": "Runs real release-worker fixtures in temporary checkouts and homes."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_host_proof.py",
+          "symbol": "HostProofTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[33, 79]]. Scrub ambient secrets/state, reject skipped/empty checks and refuse unregistered modules before subprocess launch."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[33, 79]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "16c2135ee4e46b87c2525e705bb404deb31d6c4f65c552a06563ac3364320a51",
+        "meaning_sha256": "9a590dd93ae9ff51a23a64fc3808dca7bd8435426018f5f1cdd20eedb66c212e",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_housekeeping.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify confirmed housekeeping plans, immediate identity rechecks and honest partial-failure reporting.",
+      "owner": "verification",
+      "proofs": [
+        "test_housekeeping"
+      ],
+      "supporting_role": "Refuse a changed worktree before removal and report zero reclaimed bytes when Git cleanup fails.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/housekeeping.py",
+          "note": "Uses fake HTTP observations and disposable real Git resources."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_housekeeping.py",
+          "symbol": "HousekeepingTests",
+          "note": "Class inventory and selected assertion bodies; source ranges [[1318, 1344], [1369, 1393]]. Refuse a changed worktree before removal and report zero reclaimed bytes when Git cleanup fails."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[1318, 1344], [1369, 1393]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "b1e08811fc2bf2ce2eb5a1b4b18d755542302294b812a3d60c1d453aeadf8e31",
+        "meaning_sha256": "f948909d6936fd152f1238da4729ce3a1ff8bd3bda2c47107b11083f6ee6ffd8",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_http_hardening.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify loopback HTTP security headers, bounded long polls and webhook body deadlines.",
+      "owner": "verification",
+      "proofs": [
+        "test_http_hardening"
+      ],
+      "supporting_role": "Apply headers to static/API/error responses while preserving the documented inline-script page policy.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/server.py",
+          "note": "Drives local fixture HTTP routes and controlled stalled requests."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_http_hardening.py",
+          "symbol": "HttpHardeningServerTest; WebhookBodyDeadlineTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[126, 154]]. Apply headers to static/API/error responses while preserving the documented inline-script page policy."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[126, 154]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "319952ecb10f516931df896951c60b2a09ef4d544e509d8db7c8137b054cd0ec",
+        "meaning_sha256": "26fdccda91798db7230f48faf6d74b42e9ab01b65aa797df41aef75eb3473d6d",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_hygiene_audit.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify authority-sourced repository posture and memory-index diagnostics.",
+      "owner": "verification",
+      "proofs": [
+        "test_hygiene_audit"
+      ],
+      "supporting_role": "Read origin/main contract evidence, report an unfetchable authority as blindness and name dead or unindexed memory pointers.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/hygiene_audit.py",
+          "note": "Uses fake Git responses and a disposable memory directory."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_hygiene_audit.py",
+          "symbol": "PostureReadsOriginTest; MemoryIndexTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[34, 68], [88, 115]]. Read origin/main contract evidence, report an unfetchable authority as blindness and name dead or unindexed memory pointers."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[34, 68], [88, 115]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "0d335b583f0cc6f1e182dc9a4d529c61005d790fae11209c82255d0c58395d85",
+        "meaning_sha256": "1370fa846ba385e4662ca9acc5e88fc15996342cbee75318deb93300071ec7fa",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_idea_branched_retirement.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify safe Idea retirement across Conversation branches without weakening settlement guards.",
+      "owner": "verification",
+      "proofs": [
+        "test_idea_branched_retirement"
+      ],
+      "supporting_role": "Retire terminal branches by append-only revision but refuse active branch work or branched Idea lifecycle authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/idea_queue.py",
+          "note": "Exercises both legacy and native retirement entry paths on fixture families."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_idea_branched_retirement.py",
+          "symbol": "BranchedRetirementTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[78, 114], [143, 161]]. Retire terminal branches by append-only revision but refuse active branch work or branched Idea lifecycle authority."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[78, 114], [143, 161]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "6ad0636c90468caf4c4e87e502fba3a8df9ecc9e14967298805c3d801a79eed2",
+        "meaning_sha256": "4d28a4c3e9ea2515a7596579bc7b5abaa1a1fd61f33cfa08c2fdd05ebf727fdd",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_idea_follow_ups.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify bounded one-at-a-time follow-up Idea queuing after merged work.",
+      "owner": "verification",
+      "proofs": [
+        "test_idea_follow_ups"
+      ],
+      "supporting_role": "Retain the original recorded sequence through revisions and deduplicate repeated merge or alternate-origin events.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/idea_settlement.py",
+          "note": "Exercises queue_follow_up with append-only graph lineage."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_idea_follow_ups.py",
+          "symbol": "IdeaFollowUpsTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[46, 91]]. Retain the original recorded sequence through revisions and deduplicate repeated merge or alternate-origin events."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[46, 91]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "6301bdc32231ea52537d53002243c7ac022f4bc1d60600604fdae8dd6b21dfe1",
+        "meaning_sha256": "de4268d7bdf5a0e203778aaf61dd5d46cd7487e0efb364e0b513d53a67584983",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_idea_requirements.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify complete Idea requirement coverage through planning, proof and close-out.",
+      "owner": "verification",
+      "proofs": [
+        "test_idea_requirements"
+      ],
+      "supporting_role": "Requeue remaining requirements after partial delivery, retire only after all are delivered and never use a failed piece to close open scope.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/idea_requirements.py",
+          "note": "Uses graph-native requirement ledgers and terminal settlement fixtures."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_idea_requirements.py",
+          "symbol": "CloseOutTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[334, 384]]. Requeue remaining requirements after partial delivery, retire only after all are delivered and never use a failed piece to close open scope."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[334, 384]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "6a9f0d8791b58ad4f306f12e899a2c5382223b20743ef8ac34c3c0b1d8ef9d84",
+        "meaning_sha256": "704976d03087bd68273762427707ad02295ec9156036f0c664816c7ec269b80b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_idea_supersession_settlement.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify origin-Idea settlement when cancelled work names a successor.",
+      "owner": "verification",
+      "proofs": [
+        "test_idea_supersession_settlement"
+      ],
+      "supporting_role": "Retire on a merged successor, wait for live successor work and requeue when no viable successor is recorded.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/idea_queue.py",
+          "note": "Tests successor Mission/PR references against current lifecycle facts."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_idea_supersession_settlement.py",
+          "symbol": "IdeaSupersessionSettlementTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[76, 127]]. Retire on a merged successor, wait for live successor work and requeue when no viable successor is recorded."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[76, 127]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "c2d22431a7a3a7be9e591d1cb8252d99e63615e830b33e39c78244abb860f69c",
+        "meaning_sha256": "d2648972d9b01ec2b0b02e8f6cc682e89db3a459dce06c916ad77746efa6dcb1",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_idempotency.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify durable principal-scoped Agent API replay and ambiguous interrupted reservations.",
+      "owner": "verification",
+      "proofs": [
+        "test_idempotency"
+      ],
+      "supporting_role": "Replay exact response bytes after restart, reject route/body conflicts and never reexecute uncertain or legacy unscoped requests.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/idempotency.py",
+          "note": "Uses temporary SQLite stores with explicit server instance identities."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_idempotency.py",
+          "symbol": "RequestIdempotencyTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[30, 65], [98, 117], [139, 163]]. Replay exact response bytes after restart, reject route/body conflicts and never reexecute uncertain or legacy unscoped requests."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[30, 65], [98, 117], [139, 163]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "9c79bc45e2d94ca0f38b98a8b73594f50230063ef8645779cee47af7d4a09774",
+        "meaning_sha256": "91f031cb22194f96d3dcb07947140f292a23eeb787ca9ffc1ce4dd21c4773318",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_impact.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify base-bound static repository indexing and advisory impact dossier recording.",
+      "owner": "verification",
+      "proofs": [
+        "test_impact"
+      ],
+      "supporting_role": "Refuse any candidate binding mismatch before Evidence writes and expose precision/recall without creating approval authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/impact.py",
+          "note": "Uses disposable Git/index fixtures and graph evidence records."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_impact.py",
+          "symbol": "ImpactDossierTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[725, 768]]. Refuse any candidate binding mismatch before Evidence writes and expose precision/recall without creating approval authority."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[725, 768]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "7469d0a9fab1def48054aac431b45410ef51c659b14e6ec850878c5451319ffa",
+        "meaning_sha256": "6daf51def6c315f388bdf0de4ed1eb145cc976fc83b418ea03f2ccc38df72931",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_impact_map.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify source-bound code/criterion impact traces and explicit unknown coverage.",
+      "owner": "verification",
+      "proofs": [
+        "test_impact_map"
+      ],
+      "supporting_role": "Preserve criterion order, map only relevant commands/tests and distinguish observed unplanned versus untouched paths.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/impact_map.py",
+          "note": "Reads repository declarations and supplied candidate changes into trace rows."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_impact_map.py",
+          "symbol": "ImpactTraceTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[57, 112]]. Preserve criterion order, map only relevant commands/tests and distinguish observed unplanned versus untouched paths."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[57, 112]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "135617e0d76895845438c24f10d7776bffc8b3648557e31aebc767e5fb83581a",
+        "meaning_sha256": "5a92fbbe99493f51eddab6125183fc022694ba6682cf879ca2b0054694ca2718",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_infra_watchdog.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify independent watchdog observations, paging episodes, liveness recovery and bounded kill authority.",
+      "owner": "verification",
+      "proofs": [
+        "test_infra_watchdog"
+      ],
+      "supporting_role": "Retry undelivered pages across restart and recheck kill authority before each escalation without falsely reporting a kill.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/infra_watchdog.py",
+          "note": "Injects all observations, network responses and process signal effects."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_infra_watchdog.py",
+          "symbol": "PagerDedupeTest; KillAuthorityAndGraceTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[620, 650], [3003, 3035]]. Retry undelivered pages across restart and recheck kill authority before each escalation without falsely reporting a kill."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[620, 650], [3003, 3035]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "07fc78f8c75d677ebd6429900a5ebc41898f5a39cc67874b3c8e4ce407e25a33",
+        "meaning_sha256": "b0829dbafbe4cea66e096e3d2676c8b3a566132b5045fccb8a9542ac5b003216",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_instruction_experiments.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify isolated paired instruction replay preparation, protected acceptance and identity-bound comparison.",
+      "owner": "verification",
+      "proofs": [
+        "test_instruction_experiments"
+      ],
+      "supporting_role": "Preserve source/other instructions, reject unsafe or unpinned experiments and never infer automatic promotion from fixture acceptance.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/instruction_experiments.py",
+          "note": "Uses disposable repositories and injected replay runners without provider spend."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_instruction_experiments.py",
+          "symbol": "InstructionExperimentTests",
+          "note": "Class inventory and selected assertion bodies; source ranges [[85, 132]]. Preserve source/other instructions, reject unsafe or unpinned experiments and never infer automatic promotion from fixture acceptance."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[85, 132]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "e719b6836f1523ef1ce1269494516d9b17bd40f7a3816f96227ae9c2f7020123",
+        "meaning_sha256": "c01e9d99cb13a20365b0c5deb98b584c858a1e32abfb8ff31010f0ca56f47cc3",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_instruction_native.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify the native instruction-evaluation bridge with protected verifier separation.",
+      "owner": "verification",
+      "proofs": [
+        "test_instruction_native"
+      ],
+      "supporting_role": "Keep acceptance text outside provider requests and reject changed runner identity, unpinned verifier or absent execution opt-in.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/instruction_native.py",
+          "note": "Uses fake transfer commands and a fake verifier."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_instruction_native.py",
+          "symbol": "NativeInstructionTests",
+          "note": "full; source ranges [[1, 55]]. Keep acceptance text outside provider requests and reject changed runner identity, unpinned verifier or absent execution opt-in."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: full [[1, 55]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "7344b93176d3927c0326f1b3394578feaa09de63be9bd425795627b4c57ab58a",
+        "meaning_sha256": "dd4527d894d1aeb8c41ba4183867536404888506432282bc9f9b8d4cfd140d8f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_intent_trace.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify exact intent/proof lineage and conservative completion traceability.",
+      "owner": "verification",
+      "proofs": [
+        "test_intent_trace"
+      ],
+      "supporting_role": "Unlinked artifacts cannot satisfy criteria, and changed or superseded source text is disclosed from graph facts without narration.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/intent_trace.py",
+          "note": "Uses fixture graph lineages and candidate evidence with deliberate missing links."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_intent_trace.py",
+          "symbol": "IntentTraceTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[33, 76], [129, 158]]. Unlinked artifacts cannot satisfy criteria, and changed or superseded source text is disclosed from graph facts without narration."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[33, 76], [129, 158]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "67d0f1d9d626d6cc30a757a33c9436a7a29e6ea10b595c586e791fd1cca8a21f",
+        "meaning_sha256": "38f5b9a099ba753a9fd5b5aca6d1b95707c6476dbab3692bece3acc895e6a83a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_intent_trace_native.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify native intent/result criteria, real manifest changes and trusted browser proof binding.",
+      "owner": "verification",
+      "proofs": [
+        "test_intent_trace_native"
+      ],
+      "supporting_role": "Keep owner acceptance separate from review-supported criteria and reject untrusted or mismatched browser claims without rewriting Build truth.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/intent_trace.py",
+          "note": "Uses disposable PostgreSQL and real Git manifests with controlled browser observations."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_intent_trace_native.py",
+          "symbol": "IntentTraceNativeTests",
+          "note": "Class inventory and selected assertion bodies; source ranges [[95, 125], [461, 490]]. Keep owner acceptance separate from review-supported criteria and reject untrusted or mismatched browser claims without rewriting Build truth."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[95, 125], [461, 490]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "dfe0cac78fea477d59553d0e36693851bf91e8bc0c99daa2ab3918688ae04159",
+        "meaning_sha256": "46c13212e7de83a8ff6d53199d1a9e17eaaa2926e0b8ff8afcd2d534f18d2b25",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_invariants.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify invariant-registry anti-vacuity, proof references and core approval/path/growth boundaries.",
+      "owner": "verification",
+      "proofs": [
+        "test_invariants"
+      ],
+      "supporting_role": "Require current sequential entries with both proof polarities and distinguish advisory growth from the exact hard-stop boundary.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/invariants.py",
+          "note": "Validates source references and direct boundary behavior rather than trusting labels."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_invariants.py",
+          "symbol": "RegistryTest; AntiVacuityTest; LiveBoundsTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[35, 77], [333, 350]]. Require current sequential entries with both proof polarities and distinguish advisory growth from the exact hard-stop boundary."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[35, 77], [333, 350]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "9c6332e976cb7bc51aae4008fd9125bc5c0fea9d668bbb17578584f5a0498357",
+        "meaning_sha256": "5730040a426a77407653585c2d5b5347ef711a01bb5338cce520252ba2eefa81",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_ios_contract.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify iOS/server collection-detail parity and source-bound native proof fixtures.",
+      "owner": "verification",
+      "proofs": [
+        "test_ios_contract"
+      ],
+      "supporting_role": "Keep summary and detail types distinct, match emitted keys and reject stale checked-in Mission/Decision fixture shapes.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/verify_ios_contract.py",
+          "note": "Compares actual server projection shapes with Swift source and retained fixtures."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_ios_contract.py",
+          "symbol": "IosMissionEnvelopeContractTest; FixtureStalenessTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[152, 190], [1074, 1092]]. Keep summary and detail types distinct, match emitted keys and reject stale checked-in Mission/Decision fixture shapes."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[152, 190], [1074, 1092]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "2da03a534d73f31400599bb814011ab6a2f2db4a4cbb25e5c1751ad9ced6bc9f",
+        "meaning_sha256": "d23702bb025e58fac86fe0f9d42a69e7b627970b28ed8d9dfc027b1efe4baf56",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_ios_theme.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify source-bound iOS design tokens, icons/fonts, screenshot provenance and cross-surface interaction contracts.",
+      "owner": "verification",
+      "proofs": [
+        "test_ios_theme"
+      ],
+      "supporting_role": "Detect stale capture sources and require generated tokens to match the checked-in design authority.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/verify_ios_proof.py",
+          "note": "Includes generator/font/native-contract and Canvas fixture checks; no visual rerun is claimed here."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_ios_theme.py",
+          "symbol": "NativeProofFreshnessTest; IosTokensTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[35, 77], [186, 202]]. Detect stale capture sources and require generated tokens to match the checked-in design authority."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[35, 77], [186, 202]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "e53af03f032c03cddf399f38ebd22761e5f87c848de906bc8124ebd8b970e1fb",
+        "meaning_sha256": "1711e23a2664de5d3e562c9ae7cbe073086205e90d5f851208d899777fba331c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_jamburgr_vm_setup.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify convergent Linux VM setup and explicit refusal of unsafe existing state.",
+      "owner": "verification",
+      "proofs": [
+        "test_jamburgr_vm_setup"
+      ],
+      "supporting_role": "Leave an exact guest unchanged and refuse wrong VM type or unexpected mounts without destructive correction.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/setup-jamburgr-linux-vm.sh",
+          "note": "Runs the real shell script against fake host/guest command executables."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_jamburgr_vm_setup.py",
+          "symbol": "GuestConvergenceTests",
+          "note": "Class inventory and selected assertion bodies; source ranges [[365, 416]]. Leave an exact guest unchanged and refuse wrong VM type or unexpected mounts without destructive correction."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[365, 416]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "b7258486f07f6920040fdd7f5251afc65b46a3cecdc61ee31821d37d919bd86b",
+        "meaning_sha256": "1d73592e5a2bf586fe974abb20bb6fe53c90cb3a1ffd8023d16f130ac0afc41b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_kimi.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify Kimi execution/Oracle argv, recorded streams, provider exit authority and integration eligibility.",
+      "owner": "verification",
+      "proofs": [
+        "test_kimi"
+      ],
+      "supporting_role": "Match redacted stream expectations and preserve terminal process exit independently of rendered text; malformed Oracle replies do not retry silently.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/kimi.py",
+          "note": "Uses recorded streams and fake Oracle execution with disposable supervisor fixtures."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_kimi.py",
+          "symbol": "KimiAdapterTest; KimiOracleTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[98, 140], [168, 193]]. Match redacted stream expectations and preserve terminal process exit independently of rendered text; malformed Oracle replies do not retry silently."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[98, 140], [168, 193]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "3b9f9531748224a354c78e41fb7275f217834f693cc333cdf5e460c247484ca0",
+        "meaning_sha256": "5357051e801146c29f6fc33f161daaf9f76c2162dcaff3fcd43eb9576d06a91a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_kimi_inspection.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify offline acceptance inspection of Kimi evidence.",
+      "owner": "verification",
+      "proofs": [
+        "test_kimi_inspection"
+      ],
+      "supporting_role": "Require authoritative success, usage and independent review while preserving snapshot bytes.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/verify_kimi_live.py",
+          "note": "Inspects invented evidence in a closed disposable graph, not a provider run."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_kimi_inspection.py",
+          "symbol": "KimiInspectionTest",
+          "note": "full; source ranges [[1, 36]]. Require authoritative success, usage and independent review while preserving snapshot bytes."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: full [[1, 36]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "63cf6b57c7ac525f974073f1735b867ea709296a4bc5bc3e8b89321d5f6142b9",
+        "meaning_sha256": "e61edcef6295b85ba1b3cc4ca727ca7f79489b36574e72721a31ad778f7e1d47",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_knowledge_analytics.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify memory-selection cohorts and provenance-backed ship history.",
+      "owner": "verification",
+      "proofs": [
+        "test_knowledge_analytics"
+      ],
+      "supporting_role": "Keep instrumentation gaps and unsettled outcomes explicit and join newest bounded ship records within the correct epoch.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/knowledge_analytics.py",
+          "note": "Uses synthetic conversation, Memory, Mission and Receipt rows."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_knowledge_analytics.py",
+          "symbol": "KnowledgeAnalyticsTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[39, 65], [92, 128]]. Keep instrumentation gaps and unsettled outcomes explicit and join newest bounded ship records within the correct epoch."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[39, 65], [92, 128]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "8987dc6ebf79a9994693f5a6b2f305481aa62ae87d9348f6d88b578803fdd386",
+        "meaning_sha256": "1564a811d47b47f76b761a663720732376cc94a7005b340088f3ad10d6a5bb9a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_landing_continuation_operator.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify durable operator landing continuation and conservative interrupted-push reconciliation.",
+      "owner": "verification",
+      "proofs": [
+        "test_landing_continuation_operator"
+      ],
+      "supporting_role": "Resume retained candidates after the submitter exits, but require remote and immutable gate proof before classifying a recovered push.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/landing_queue.py",
+          "note": "Uses disposable bare Git remotes and restarted fixture workers."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_landing_continuation_operator.py",
+          "symbol": "OperatorContinuationTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[58, 115]]. Resume retained candidates after the submitter exits, but require remote and immutable gate proof before classifying a recovered push."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[58, 115]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "bb74c9bc036c5a58dd3600cf5aa01ce90251af9e209b6bb208b2dbbe75bd8a18",
+        "meaning_sha256": "2632d8a4f5248fd6b1ca96b6be29a5a154cce94443263b9c45dad9808a82bcab",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_landing_lock.py",
+      "kind": "test",
+      "lifecycle": "Retained test specification or supporting fixture.",
+      "meaning_source": "catalog",
+      "purpose": "Specify cross-process landing exclusion, crash release, reentrancy and truthful lock status.",
+      "owner": "verification",
+      "proofs": [
+        "test_landing_lock"
+      ],
+      "supporting_role": "Treat flock as authority, preserve the lock inode and permit acquisition after a killed holder releases it.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/landing.py",
+          "note": "Uses actual child-process flock holders in a temporary state root."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_landing_lock.py",
+          "symbol": "LandingLockTest",
+          "note": "Class inventory and selected assertion bodies; source ranges [[89, 144]]. Treat flock as authority, preserve the lock inode and permit acquisition after a killed holder releases it."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only; no test, fixture process, network or runtime action was executed.",
+        "Read scope: Class inventory and selected assertion bodies [[89, 144]]. Unselected bodies and fixture fields were not read line by line."
+      ],
+      "review": {
+        "content_sha256": "5c2fca5b539f784c5027309eb756560b452f924567e22ecc4a1c88aa276a70be",
+        "meaning_sha256": "0f1310e2467a63e73da40f6bc562f0df99cf80fce08c04ffdb2e25af70e4b1a3",
+        "evidence_sha256": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,2191 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "0359c5114a8f045f66114cb07ae74ef5a4f09b91",
+  "scope_note": "This catalog supports a partial, read-only lookup of purpose and important direct relationships for 22 pre-existing repository files. It adds no runtime gate, permission, automatic freshness requirement or delivery claim. Package-module purpose, owner and proofs stay in architecture_modules.json; feature labels and existing associations stay in feature_registry.py. Supplemental supporting_features only adds reviewed associations absent from that registry. The source review began at reviewed_base_commit; the bindings include the approved purpose/owner and proof-placement metadata refinements in this candidate. Two source reviews inspected purpose-critical definitions, necessary callers and proof references. Large files received inventories and representative-body inspection. The reviews did not execute tests, inspect live behavior, render the UI or complete a semantic/security audit. Hash agreement means only that reviewed bytes and resolved meaning still match. Selected material evidence is hash-bound; relationship targets are navigation references, not an exhaustive dependency graph. The new lookup tool, its tests and this catalog describe their own purpose separately and are outside the 22-file reviewed count. Review artifact provenance: proof-purpose-review.json SHA256 68dac186b68c16455276fb66737d3a7d7a37350c45704f0a1c68df330a437691; graphmart-purpose-review.json SHA256 f0bde63de58be39edc31cf681fc53f08fb5163e0b04a3dbc659618f8d3d6b4a7.",
+  "records": [
+    {
+      "path": "agentos/architecture_contract.py",
+      "kind": "module",
+      "lifecycle": "Planning/review metadata projection and Evidence persistence helpers.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Architecture declarations and their planning/review projection.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "reads",
+          "path": "agentos/architecture_modules.json",
+          "note": "Loads schema/version/modules and validates complete agentos Python inventory and focused test references."
+        },
+        {
+          "type": "reads",
+          "path": "agentos/policy.py",
+          "note": "Projects protected surfaces and guarded-path defaults; it does not grant a Mission authority."
+        },
+        {
+          "type": "reads",
+          "path": "agentos/invariants.py",
+          "note": "Projects the existing invariant registry and checks its shape."
+        },
+        {
+          "type": "reads",
+          "path": "agentos/architecture_half_life.py",
+          "note": "Classifies only the dependency rule this source declares; observations remain advisory."
+        },
+        {
+          "type": "reads",
+          "path": "agentos/sunsets.py",
+          "note": "Reads literal sunset catalogs without executing the candidate file."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/manifest.py",
+          "note": "Projects artifact_policy as the existing artifact policy authority."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/static_facts.py",
+          "note": "Reads proof, gate and structure catalogs through the shared static-fact readers."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/oracle/planner.py",
+          "note": "Builds, stores, and resolves architecture projections for planning."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/review_lenses.py",
+          "note": "Checks the supplied projection against the review binding."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/storage/node_reads.py",
+          "note": "Uses scoped Evidence selection when finding a stored projection; store_projection can call graph.put_node."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/architecture_contract.py",
+          "symbol": "build_architecture_projection",
+          "note": "Projects existing repository authorities without granting Mission permission."
+        },
+        {
+          "path": "agentos/architecture_contract.py",
+          "symbol": "require_projection_binding",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/architecture_contract.py",
+          "symbol": "store_projection",
+          "note": "Stores one Evidence projection per digest; the whole module is not side-effect free."
+        },
+        {
+          "path": "tests/test_architecture_contract.py",
+          "symbol": "ArchitectureProjectionTest",
+          "note": "Projection binding, authority provenance, module-map inventory, malformed references, advisory dependency and sunset behavior. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/oracle/planner.py",
+          "symbol": "module declarations",
+          "note": "Builds, stores, and resolves architecture projections for planning."
+        },
+        {
+          "path": "agentos/architecture_modules.json",
+          "symbol": "modules[path='agentos/architecture_contract.py']",
+          "note": "Canonical purpose, domain owner and focused proof references, bound by the resolved meaning digest rather than the whole registry."
+        }
+      ],
+      "limits": [
+        "The construction/projection interface does not create architecture permission, but the whole module is not side-effect free: store_projection writes an Evidence node.",
+        "Commit/tree binding is observed through Git; this review does not certify all working-tree cleanliness assumptions or every imported authority against that commit.",
+        "No live planning run or test was executed. Dependency findings are advisory and narrow."
+      ],
+      "review": {
+        "content_sha256": "0e5bb91b5552d6eaa86dd443f4fab47320e98e1fe0f8092e5595ed396090d0b3",
+        "meaning_sha256": "38d04388b288caf9a7cc92bc4beb1779998fdcc93f16e7f4761023579f12cd9d",
+        "evidence_sha256": {
+          "agentos/oracle/planner.py": "e41994841dcbf29f32b5032ad37b3e24e076fcbeeb14150eec226591c9ee0dba",
+          "tests/test_architecture_contract.py": "7e9bbf8c0b0c489a33768b98ec52b2bab07089447b691eb92c032757232152c2"
+        }
+      }
+    },
+    {
+      "path": "agentos/architecture_modules.json",
+      "kind": "data",
+      "lifecycle": "Manually maintained source registry, not generated status.",
+      "meaning_source": "catalog",
+      "supporting_role": "Canonical module descriptions and declaration validation. Declared focused test selection for candidates. Focused release-check selection.",
+      "supporting_features": [
+        "FEAT-007",
+        "FEAT-010",
+        "FEAT-026"
+      ],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "agentos/architecture_contract.py",
+          "note": "Owns the field set, validation, canonical digest and computed module/known/unknown counts."
+        },
+        {
+          "type": "read_by",
+          "path": "agentos/test_impact.py",
+          "note": "Uses focused_test_modules; candidate and trusted driver declarations have different roles for protected paths."
+        },
+        {
+          "type": "read_by",
+          "path": "agentos/spec_gate.py",
+          "note": "Adds the declared tests for writable paths while closing planning mechanics."
+        },
+        {
+          "type": "read_by",
+          "path": "agentos/impact_map.py",
+          "note": "Supplies per-path purpose, owner and tests for the existing code-map view."
+        },
+        {
+          "type": "read_by",
+          "path": "agentos/feature_registry.py",
+          "note": "Defines the module inventory used for the feature coverage ratchet."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_architecture_contract.py",
+          "note": "Checks inventory equality, known/unknown accounting, malformed fields and absent test references."
+        },
+        {
+          "type": "read_by",
+          "path": "agentos/change_requirements.py",
+          "note": "Resolves selected purpose/owner/proof facts from committed base and candidate maps for observation-only maintenance advice."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/architecture_modules.json",
+          "symbol": "schema",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/architecture_modules.json",
+          "symbol": "modules",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_architecture_contract.py",
+          "symbol": "CanonicalCoverageTest",
+          "note": "ArchitectureProjectionTest and CanonicalCoverageTest; map shape, inventory, and executable test declarations. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tests/test_gate_scope_declarations.py",
+          "symbol": "module declarations",
+          "note": "Protected declaration trust and new protected modules. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/architecture_contract.py",
+          "symbol": "load_architecture_module_map",
+          "note": "The loader owns shape, inventory validation and computed counts."
+        }
+      ],
+      "limits": [
+        "Covers agentos/**/*.py only, not all repository files; tools, tests, docs and this JSON file are outside its inventory.",
+        "Some fields are unknown. Field existence and schema validity do not prove semantic accuracy or delivery.",
+        "module_count, known_count, unknown_count and digest are loader outputs, not stored JSON fields.",
+        "No author/maintainer identity or file lifecycle field exists in this schema.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review."
+      ],
+      "purpose": "Declare one ownership, purpose, interface, artifact, platform, and focused-test record for every Python module under agentos/. Its focused-test declarations feed planning and release selection.",
+      "owner": "architecture",
+      "proofs": [
+        "test_architecture_contract",
+        "test_gate_scope_declarations",
+        "test_test_impact"
+      ],
+      "review": {
+        "content_sha256": "bbfbf6eac8f83eff0fe621efb2f0b581a99ba0d7521240e6d710eb01ebfd9ea0",
+        "meaning_sha256": "40343c723c0ec742337124f639290479bddc0febc3bd69f19dd68915e02d82ab",
+        "evidence_sha256": {
+          "agentos/architecture_contract.py": "0e5bb91b5552d6eaa86dd443f4fab47320e98e1fe0f8092e5595ed396090d0b3",
+          "tests/test_architecture_contract.py": "7e9bbf8c0b0c489a33768b98ec52b2bab07089447b691eb92c032757232152c2",
+          "tests/test_gate_scope_declarations.py": "7613858f74c3c39e633a21bc9f0f6ae588b649f000dec32161e816bc7a0dd1b7"
+        }
+      }
+    },
+    {
+      "path": "agentos/graphmart_incremental.py",
+      "kind": "module",
+      "lifecycle": "maintained library",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Incremental mart refresh: reuse compatible private output and re-extract all rows connected to changes.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "called_by",
+          "path": "tools/graphmart.py",
+          "note": "Caller owns snapshotting, transactions, row re-extraction and final atomic publication; this helper seeds and removes affected analytical rows."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_graphmart.py",
+          "note": "Tests empty-change detection and equivalence after changed payload and late edge."
+        },
+        {
+          "type": "tested_by",
+          "path": "tools/postgres_maintenance_proof.py",
+          "note": "Exercises native seed path, later usage relationships and interrupted refresh preservation."
+        },
+        {
+          "type": "used_by",
+          "path": "agentos/storage/report_walks.py",
+          "note": "Daily factory walk deletes the previous mart, preventing seed reuse on that path."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/graphmart_incremental.py",
+          "symbol": "seed",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/graphmart_incremental.py",
+          "symbol": "changed_component",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_graphmart.py",
+          "symbol": "GraphMartTest.test_an_incremental_load_equals_a_full_load_of_the_changed_graph",
+          "note": "Full/incremental analytical table equivalence. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tools/postgres_maintenance_proof.py",
+          "symbol": "prove",
+          "note": "Native compatible seed and previous-output preservation at caller boundary. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tools/graphmart.py",
+          "symbol": "_load_source",
+          "note": "Caller owns snapshotting, transactions, row re-extraction and final atomic publication; this helper seeds and removes affected analytical rows."
+        },
+        {
+          "path": "agentos/architecture_modules.json",
+          "symbol": "modules[path='agentos/graphmart_incremental.py']",
+          "note": "Canonical purpose, domain owner and focused proof references, bound by the resolved meaning digest rather than the whole registry."
+        }
+      ],
+      "limits": [
+        "Existing purpose, domain owner and focused test fields are authoritative and sufficient; the file record should reference them rather than copy them.",
+        "The listed preservation guarantee is implemented jointly with build_mart atomic publication, not by this helper alone.",
+        "It streams payload bytes but retains identity/digest/neighborhood sets; this audit does not establish constant memory or production-scale performance."
+      ],
+      "review": {
+        "content_sha256": "d72384293dc294278b064e24d7137d84fec9925f491c6ef0ee7e39f4f62b52b6",
+        "meaning_sha256": "04701a45d722c64d9e51d0880010fea7e420de833c01b430d42dfe6b1a0fe103",
+        "evidence_sha256": {
+          "tests/test_graphmart.py": "009a05d66d2f1b6c1216307e013dbf384013a41486089518571e0b8d36dc2d0e",
+          "tools/graphmart.py": "db7f32f853f4aab834b49fe4c7fb73587056a67707071b818a8e5188266b3a0b",
+          "tools/postgres_maintenance_proof.py": "f027c82d66264467f4a21ca50ddc071cb67594d04ec16f66b2792aae8723b90e"
+        }
+      }
+    },
+    {
+      "path": "agentos/manifest.py",
+      "kind": "module",
+      "lifecycle": "Candidate observation and verification/review binding.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Candidate change identity and artifact-review coverage.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "calls",
+          "path": "agentos/git_inspection.py",
+          "note": "Uses read-only Git config/environment, revision validation and structured inspection errors."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/candidate_pipeline.py",
+          "note": "Generates and enforces the canonical manifest before verification/review."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/test_impact.py",
+          "note": "Supplies changed paths/content identities for release selection."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/service.py",
+          "note": "Compares recorded and fresh manifests before trusting candidate evidence."
+        },
+        {
+          "type": "read_by",
+          "path": "agentos/architecture_contract.py",
+          "note": "Exposes artifact_policy as the artifact authority, without copying it."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/manifest.py",
+          "symbol": "generate_manifest",
+          "note": "Observes committed trees and attributes, not mutable worktree file contents."
+        },
+        {
+          "path": "agentos/manifest.py",
+          "symbol": "enforce_artifact_policy",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/manifest.py",
+          "symbol": "compare_observation",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_changed_manifest.py",
+          "symbol": "ChangedManifestTests.test_real_history_covers_change_metadata_and_is_deterministic",
+          "note": "Real Git history, deterministic metadata, malformed records, failure propagation and shared manifest publication. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tests/test_artifact_identity.py",
+          "symbol": "ContentIdentityTests.test_policy_and_content_descriptors_are_bound_into_the_digest",
+          "note": "Content hashes, committed-tree reads, metadata coverage and pre-verification binary refusal. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/candidate_pipeline.py",
+          "symbol": "module declarations",
+          "note": "Generates and enforces the canonical manifest before verification/review."
+        },
+        {
+          "path": "agentos/architecture_modules.json",
+          "symbol": "modules[path='agentos/manifest.py']",
+          "note": "Canonical purpose, domain owner and focused proof references, bound by the resolved meaning digest rather than the whole registry."
+        }
+      ],
+      "limits": [
+        "A content hash establishes identity, not artifact correctness or human review quality.",
+        "Gitlinks record the referenced commit but do not hash the external repository contents.",
+        "Writes no generated repository file itself; callers persist the returned observation.",
+        "Artifact identity and coverage policy have additional direct proof references beyond the declared focused suite. None ran during this review.",
+        "Committed .gitattributes in inspected candidate repositories are runtime inputs, not tracked files in this pilot checkout."
+      ],
+      "review": {
+        "content_sha256": "05f292873321f6deb4bab37ff973750fad685ca2139863204c99e2e382c6e84b",
+        "meaning_sha256": "d2633700a4b81ec0fa0c6bd38c3ef2d37c467a641afbfbe8d7cf23bd0d37d607",
+        "evidence_sha256": {
+          "agentos/candidate_pipeline.py": "8d863ca81945dc0cfb7e700348b35cc838a275f573377e2841d9bd89ef9753a7",
+          "tests/test_artifact_identity.py": "e317e02fb4a21ef0a0288b43eafc6caa94b694c1e177df6c3fe51498c4bce058",
+          "tests/test_changed_manifest.py": "f8922421cc9e9177b9466d54acec9e78c3f6581a8cfa61e0da76bd6790b1b6c6"
+        }
+      }
+    },
+    {
+      "path": "agentos/proof_stages.py",
+      "kind": "module",
+      "lifecycle": "Shared proof placement rules used in planning, contract compilation, review and host verification.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Stage-aware proof obligations and host capability routing.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "reads",
+          "path": "agentos/runner/fly_gate.py",
+          "note": "Derives Mac-only module routing from MACOS_PINNED_MODULES instead of copying that list."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/mission_contract.py",
+          "note": "Reads canonical success criteria to exclude explicitly later-stage criteria from candidate review."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/host_proof.py",
+          "note": "Supplies authored findings, exact command names, requirements and host_route."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/mission.py",
+          "note": "criterion_enforcement supplies evidence shapes in the executable obligation contract."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/spec_gate.py",
+          "note": "Places and validates required host proofs while closing planning mechanics."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/overseer.py",
+          "note": "review_payload hides later criteria from candidate verdicts while preserving mandatory later evidence."
+        },
+        {
+          "type": "read_by",
+          "path": "tools/release_gate.py",
+          "note": "Uses CONTAINED_VERIFICATION_CHECKS in gate placement."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/proof_stages.py",
+          "symbol": "STAGES",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/proof_stages.py",
+          "symbol": "landing_capabilities",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/proof_stages.py",
+          "symbol": "host_route",
+          "note": "Routes checks using declared platform capabilities, not a live availability probe."
+        },
+        {
+          "path": "agentos/proof_stages.py",
+          "symbol": "review_payload",
+          "note": "Keeps required later proof visible without asking candidate review to claim it passed."
+        },
+        {
+          "path": "tests/test_proof_stages.py",
+          "symbol": "ProofStageTest",
+          "note": "Unsupported commands, host availability, receipt bindings, missing proof, and Mac/Fly routing. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tests/test_overseer.py",
+          "symbol": "GateSiteMappingTests.test_host_proof_is_deferred_without_inventing_review_confirmation",
+          "note": "Existing declared integration proof; consumes the shared proof-stage fixture. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/host_proof.py",
+          "symbol": "module declarations",
+          "note": "Supplies authored findings, exact command names, requirements and host_route."
+        },
+        {
+          "path": "agentos/architecture_modules.json",
+          "symbol": "modules[path='agentos/proof_stages.py']",
+          "note": "Canonical purpose, domain owner and focused proof references, bound by the resolved meaning digest rather than the whole registry."
+        }
+      ],
+      "limits": [
+        "This module checks placement and command syntax. host_proof owns execution-time registration and receipt validation.",
+        "Placement uses in-memory Mission rows and capability declarations; host_proof owns persisted receipt validation.",
+        "host_contains_verification uses sys.platform, not a live host capability probe.",
+        "Proof route declarations and tests do not establish current Mac/Fly availability."
+      ],
+      "review": {
+        "content_sha256": "46fd68ca0f038ee3213320b0a5a132e6bba18ddc84b6bbef2de4b46025e53138",
+        "meaning_sha256": "b5efb773f8bfbec78b319b3404c939b1d25ee5549978cec17157bb0a066d908b",
+        "evidence_sha256": {
+          "agentos/host_proof.py": "f5aa3c0d26c88d46be4f1fdcb9c5a60889655bcca5aeb4cbda8afdaed1237d25",
+          "tests/test_overseer.py": "55e83a8d556b464bb0d2901f3d331b4a261fe144df45eef5b441e141acd00230",
+          "tests/test_proof_stages.py": "35799cb5c2b7d7f8a98f22950db990891f0e7091f7a264ae76decdcf635c8221"
+        }
+      }
+    },
+    {
+      "path": "agentos/pulse.py",
+      "kind": "module",
+      "lifecycle": "maintained request and monitor library",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Read-only file-to-API adapter for factory analytics. Browser HTTP endpoint consumer.",
+      "supporting_features": [
+        "FEAT-016"
+      ],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "tools/graphmart.py",
+          "note": "Consumes factory-YYYY-MM-DD.json with agentos-factory-report.v1 schema."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/server.py",
+          "note": "GET /api/v1/pulse invokes the projection under browser authentication."
+        },
+        {
+          "type": "called_by",
+          "path": "tools/infra_watchdog.py",
+          "note": "Uses status and age for the native factory-report freshness finding."
+        },
+        {
+          "type": "called_by",
+          "path": "tools/feature_status.py",
+          "note": "Runs this projection on the core to compute the factory_report check."
+        },
+        {
+          "type": "used_by",
+          "path": "agentos/web/pulse.js",
+          "note": "Renderer polls the /api/v1/pulse contract."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/pulse.py",
+          "symbol": "_read_report",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/pulse.py",
+          "symbol": "pulse_snapshot",
+          "note": "Projects allowed sections from the newest dated report and labels freshness."
+        },
+        {
+          "path": "tests/test_pulse.py",
+          "symbol": "PulseSnapshotTest.test_missing_report_is_explicit",
+          "note": "Missing/newest/private-path exclusion/stale/invalid/schema-section behavior. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tests/test_server.py",
+          "symbol": "PulseHTTPTest",
+          "note": "HTTP missing-snapshot response shape. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/server.py",
+          "symbol": "_get_pulse_snapshot",
+          "note": "GET /api/v1/pulse invokes the projection under browser authentication."
+        },
+        {
+          "path": "agentos/architecture_modules.json",
+          "symbol": "modules[path='agentos/pulse.py']",
+          "note": "Canonical purpose, domain owner and focused proof references, bound by the resolved meaning digest rather than the whole registry."
+        }
+      ],
+      "limits": [
+        "The section whitelist removes coverage paths; it is not a general redaction pass over every nested value.",
+        "The inspected test module does not exercise oversize bytes or every timestamp rejection branch. No browser, API or live proof ran."
+      ],
+      "review": {
+        "content_sha256": "a9bc39625477a1fd435baaeac834b7170810d05a18735fca1e966254d0483460",
+        "meaning_sha256": "e45db58b65c817b51a7048b8bdced2fccf69274f87a70e6bfe36d1ef3ecb972b",
+        "evidence_sha256": {
+          "agentos/server.py": "dc36442dd3de283d0d6da38481a78a75c33de3ad2ec5562afbac7f0fbea0395e",
+          "tests/test_pulse.py": "1899728304b9db817da825c450bc77e7f4ed670e0211651bad43419d1701662d",
+          "tests/test_server.py": "acc9e98d4e777077792351a7e4e7be9cb088401b7dbc976c5b0b770b4fcbb2a2"
+        }
+      }
+    },
+    {
+      "path": "agentos/spec_gate.py",
+      "kind": "module",
+      "lifecycle": "Planning normalization, pre-approval readiness, and board projection.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Mechanical readiness and planning repair. Close mechanical proof requirements before plan routing and digesting.",
+      "supporting_features": [
+        "FEAT-002"
+      ],
+      "relationships": [
+        {
+          "type": "calls",
+          "path": "agentos/verification_preflight.py",
+          "note": "Consumes canonical approval preflight findings and shares one hazard inventory per evaluation."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/mission_contract.py",
+          "note": "Uses canonical mission views for checks and planning repair."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/planning_consistency.py",
+          "note": "Checks structured planning consistency and scope exclusions after closure."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/static_facts.py",
+          "note": "Reads source proof manifests, structure baselines, and test lane registries."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/test_impact.py",
+          "note": "Uses declared focus and repository gate selection without executing tests."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/proof_stages.py",
+          "note": "Validates and places later-stage obligations rather than letting candidate review invent future evidence."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/oracle/planner.py",
+          "note": "Produces readiness and normalized requirements for model-authored plans."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/service.py",
+          "note": "Adds readiness to active board rows and checks specs before approval."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/spec_gate.py",
+          "symbol": "evaluate",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/spec_gate.py",
+          "symbol": "close_planning_requirements",
+          "note": "Returns a closed copy of the authored plan plus mechanical repairs."
+        },
+        {
+          "path": "agentos/spec_gate.py",
+          "symbol": "_criteria_test_coverage",
+          "note": "Distinguishes writable and host-bound modules from prose-only references."
+        },
+        {
+          "path": "tests/test_spec_gate.py",
+          "symbol": "BaseFreshnessIgnoredOverlapTest",
+          "note": "Readiness findings, explicit execution requests, excluded scope, writable test coverage and closure behavior. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/oracle/planner.py",
+          "symbol": "Planner._readiness_verdict",
+          "note": "Produces readiness and normalized requirements for model-authored plans."
+        },
+        {
+          "path": "agentos/architecture_modules.json",
+          "symbol": "modules[path='agentos/spec_gate.py']",
+          "note": "Canonical purpose, domain owner and focused proof references, bound by the resolved meaning digest rather than the whole registry."
+        }
+      ],
+      "limits": [
+        "evaluate reports readiness; MissionService.approve canonical preflight remains approval authority.",
+        "close_planning_requirements returns a modified deep copy; some explicit helper APIs such as restore_execution_requests mutate their supplied proposal. Do not describe every function as pure.",
+        "Local origin/main observation does not fetch or establish remote freshness.",
+        "Named test-pass claims need a covering contained command or a matching pre-landing host-proof row under _unconfirmable_criteria. Other non-writable named-test prose can still be prose_only in _criteria_test_coverage; not every mention requires execution.",
+        "This review does not reconcile that narrower implementation with every external instruction or audit its semantic false positives."
+      ],
+      "review": {
+        "content_sha256": "ff28fc05c8aa7f319189555243286f8e4a50edef444f3a088cfa0f1f26969e12",
+        "meaning_sha256": "920e1ca08a8ea260ed67ab1dd3b11a2fe340bfc2053d38d91b81198a2ee93100",
+        "evidence_sha256": {
+          "agentos/oracle/planner.py": "e41994841dcbf29f32b5032ad37b3e24e076fcbeeb14150eec226591c9ee0dba",
+          "tests/test_spec_gate.py": "93ff17c9f7d31c8ae5c7efe44422e9c21b172f62c3e1f1562731fd6e99b17e7a"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/report_walks.py",
+      "kind": "module",
+      "lifecycle": "maintained supervised runtime process",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Background analytics and daily Pulse report producer. Native workspace integrity report isolation.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "called_by",
+          "path": "agentos/server.py",
+          "note": "Supervisor spawns reports, enforces resource limits and respawns exited children."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/core_supervisor.py",
+          "note": "Core run_serve installs file-backed reads and retains reports child ownership in Serve."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/cli.py",
+          "note": "serve/worker/brain setup installs report-file readers on native graphs."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/storage/scoreboard_report.py",
+          "note": "Computes native scoreboard in the plane; read path consumes last-good files."
+        },
+        {
+          "type": "used_by",
+          "path": "agentos/storage/integrity_background.py",
+          "note": "Replaces in-process observation scheduling with workspace report reads."
+        },
+        {
+          "type": "calls",
+          "path": "tools/graphmart.py",
+          "note": "Loads adjacent tool and invokes refresh_report; factory output is not the ordinary scoreboard report file."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/storage/runtime.py",
+          "note": "Opens the selected native graph for the reports process."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/storage/blobs.py",
+          "note": "Installs BlobStore when the native graph has no blob reader."
+        },
+        {
+          "type": "read_by",
+          "path": "tools/infra_watchdog.py",
+          "note": "Running factory status suppresses stale-report paging only within the walk time limit."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/report_walks.py",
+          "symbol": "_factory_walk",
+          "note": "Refreshes dated factory reports and drops the temporary mart before and after the walk."
+        },
+        {
+          "path": "agentos/storage/report_walks.py",
+          "symbol": "Walker",
+          "note": "Runs due walks sequentially and preserves completion/retry scheduling through status files."
+        },
+        {
+          "path": "agentos/storage/report_walks.py",
+          "symbol": "enforce",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_report_walks.py",
+          "symbol": "ServeStartsNoWalkTest",
+          "note": "No Serve walk thread; actual fixture child stop on memory/time; last-good result retained. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tests/test_core_supervisor.py",
+          "symbol": "CoreServeTest",
+          "note": "Hosted-core wiring installs report readers and spawns reports child. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/server.py",
+          "symbol": "_WorkerSupervisor._spawn",
+          "note": "Supervisor spawns reports, enforces resource limits and respawns exited children."
+        },
+        {
+          "path": "agentos/architecture_modules.json",
+          "symbol": "modules[path='agentos/storage/report_walks.py']",
+          "note": "Canonical purpose, domain owner and focused proof references, bound by the resolved meaning digest rather than the whole registry."
+        }
+      ],
+      "limits": [
+        "Native runtime and configured state root are required; legacy graphs retain prior behavior. Policy controls integrity and scoreboard; factory is always enabled in this module.",
+        "The private deletion and locking interaction with a concurrent manually launched refresh was not dynamically tested in this review. No production resource-cap adequacy claim is made."
+      ],
+      "review": {
+        "content_sha256": "3234819e088f22c780e7786776e773a41eac1835e871560aea5a22d876342426",
+        "meaning_sha256": "902d28c5b415566bc0d26a9938327886da7acd545d731c4667403316ab0b0439",
+        "evidence_sha256": {
+          "agentos/server.py": "dc36442dd3de283d0d6da38481a78a75c33de3ad2ec5562afbac7f0fbea0395e",
+          "tests/test_core_supervisor.py": "1504411e9c18dc241a60386ca1bc4ad9e674948ca7d253898bdd8251ca8ae9d4",
+          "tests/test_report_walks.py": "4134abc4ac0a9049685208195cc8e616a5dcba82188a6b28af756743e6f71fd0"
+        }
+      }
+    },
+    {
+      "path": "agentos/test_impact.py",
+      "kind": "module",
+      "lifecycle": "Candidate proof closure and release impact planning.",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Candidate test selection and execution integration. Focused release scope with a separate advisory maintenance report.",
+      "supporting_features": [
+        "FEAT-010"
+      ],
+      "relationships": [
+        {
+          "type": "calls",
+          "path": "agentos/manifest.py",
+          "note": "Builds the committed change manifest for release planning."
+        },
+        {
+          "type": "reads",
+          "path": "tests/gate_manifest.json",
+          "note": "Reads registered/hermetic modules from candidate Git history and disposable command proofs from the selected root."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/architecture_contract.py",
+          "note": "Loads canonical module maps; uses their focused_test_modules declarations."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/repository_index.py",
+          "note": "Indexes callable changes, references and import provenance."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/verification_preflight.py",
+          "note": "Hazard inventory vetoes otherwise allowlisted contained additions and contributes repository gate obligations."
+        },
+        {
+          "type": "reads",
+          "path": "agentos/release_checks.py",
+          "note": "Uses trusted support/safety checks and protected-path rules; candidate support additions cannot replace existing trusted mappings."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/candidate_pipeline.py",
+          "note": "Executes authored and selected commands on one manifest binding."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/spec_gate.py",
+          "note": "Uses declared_focus and repository_gates for planning mechanics."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/change_requirements.py",
+          "note": "Attaches a bounded committed-tree maintenance observation without changing selected proof or blocking decisions."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_change_requirements.py",
+          "note": "Temporary Git histories and release-plan transport verify unchanged gate behavior and advisory requirements."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/test_impact.py",
+          "symbol": "plan_test_impact",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/test_impact.py",
+          "symbol": "execute_impacted_verification",
+          "note": "Executes the selected commands through a supplied verifier; selection alone is not proof."
+        },
+        {
+          "path": "agentos/test_impact.py",
+          "symbol": "plan_release_impact",
+          "note": "Selects focused release obligations while preserving trusted declaration floors."
+        },
+        {
+          "path": "tests/test_test_impact.py",
+          "symbol": "ChangedSymbolTestImpactTest",
+          "note": "Changed-symbol selection, hermetic deferral, bounded fanout and binding precision. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tests/test_gate_scope_declarations.py",
+          "symbol": "ProtectedDeclarationScopeTest",
+          "note": "Candidate/trusted declaration boundaries and disposable command additions. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/candidate_pipeline.py",
+          "symbol": "module declarations",
+          "note": "Executes authored and selected commands on one manifest binding."
+        },
+        {
+          "path": "agentos/architecture_modules.json",
+          "symbol": "modules[path='agentos/test_impact.py']",
+          "note": "Canonical purpose, domain owner and focused proof references, bound by the resolved meaning digest rather than the whole registry."
+        },
+        {
+          "path": "agentos/change_requirements.py",
+          "symbol": "observe",
+          "note": "Reads explicit base/head trees and preserves base metadata and unaffected evidence in direct advisory requirements."
+        },
+        {
+          "path": "tests/test_change_requirements.py",
+          "symbol": "ChangeRequirementsIntegrationTest",
+          "note": "Fixture-backed planner and CLI transport proof; this reference itself does not execute tests."
+        }
+      ],
+      "limits": [
+        "Static imports and symbol references are bounded heuristics, not a complete semantic dependency graph.",
+        "The file contains execution helpers as well as selectors; do not call it from the read-only file lookup.",
+        "Candidate and release paths intentionally use different declaration roots and trust rules.",
+        "A named selected/deferred check is not evidence that it ran or passed."
+      ],
+      "review": {
+        "content_sha256": "90cbaadcdc9444e7694e571ef4d78d41d676b2228b3fd1c338e86f2d60712eea",
+        "meaning_sha256": "80bb6189babee3447d83363f0877d0e7f07da04fd6165a52f1c0463e7048f1d7",
+        "evidence_sha256": {
+          "agentos/candidate_pipeline.py": "8d863ca81945dc0cfb7e700348b35cc838a275f573377e2841d9bd89ef9753a7",
+          "tests/test_gate_scope_declarations.py": "7613858f74c3c39e633a21bc9f0f6ae588b649f000dec32161e816bc7a0dd1b7",
+          "tests/test_test_impact.py": "727ac9be2976f10d1c83beb84b9d09f734443ecf28f54bb92d56b5a76e512e1c",
+          "agentos/change_requirements.py": "8c5f4254ca127dd899022115d1af1a29484cab44d2adc1c318c4d6d759a61648",
+          "tests/test_change_requirements.py": "d567049473fafd2edea3959de2072cba952af474795cfe1933d25ace240260e6"
+        }
+      }
+    },
+    {
+      "path": "agentos/web/pulse.html",
+      "kind": "asset",
+      "lifecycle": "maintained static page source",
+      "meaning_source": "catalog",
+      "supporting_role": "User-facing shell for report evidence. Browser page served at /pulse.",
+      "supporting_features": [
+        "FEAT-016",
+        "FEAT-023"
+      ],
+      "relationships": [
+        {
+          "type": "used_by",
+          "path": "agentos/server.py",
+          "note": "/pulse route sends pulse.html with browser authentication."
+        },
+        {
+          "type": "loads",
+          "path": "agentos/web/pulse.js",
+          "note": "Provides DOM ids consumed by renderer and loads the script."
+        },
+        {
+          "type": "loads",
+          "path": "agentos/web/pulse.css",
+          "note": "Page layout, styling and responsive rules."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_pulse.py",
+          "note": "Checks analytics headings and advisory wording."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_server.py",
+          "note": "/pulse page signature, HTTP status and cache/cookie behavior."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_product_smoke.py",
+          "note": "Checks this page and its referenced static assets."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/pulse.html",
+          "symbol": "#pulse-main",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/web/pulse.html",
+          "symbol": "#pulse-title",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/web/pulse.html",
+          "symbol": "#state-banner",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_pulse.py",
+          "symbol": "PulseSnapshotTest.test_phone_pulse_renders_new_analytics_without_inventing_scores",
+          "note": "Required sections and advisory copy. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tests/test_server.py",
+          "symbol": "ServerTest.test_staged_work_preview_and_operator_routes",
+          "note": "Route content contract. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/web/pulse.js",
+          "symbol": "renderReport",
+          "note": "Fills and refreshes the static placeholders."
+        }
+      ],
+      "limits": [
+        "No rendered mobile/desktop evidence was captured. Semantic markup and static assertions do not establish visual accessibility.",
+        "Stage bars are explicitly labeled evidence counts rather than a strict conversion funnel. The page is private operator analytics, not an acceptance or deployment attestation.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review."
+      ],
+      "purpose": "Define the Pulse operator page structure: snapshot status, delivery measures, active-Build rail, flow/stage charts, owner attention, model comparison, learning evidence, ship log and advisory cohorts, with semantic headings and script-owned data placeholders.",
+      "owner": "analytics",
+      "proofs": [
+        "test_product_smoke",
+        "test_pulse",
+        "test_server"
+      ],
+      "review": {
+        "content_sha256": "f759fbfdf3afd3fca54fafdbd4a948f260266ad8e756725e51e42338830e7697",
+        "meaning_sha256": "8502208e23539c74d627e5b9278d5897d343c41933c202f7c42b7ef5d195d1c5",
+        "evidence_sha256": {
+          "agentos/web/pulse.js": "4fb1a0b2dc0da81085819002a701d4f8f4dcf94076a460d42368c9228716cec6",
+          "tests/test_pulse.py": "1899728304b9db817da825c450bc77e7f4ed670e0211651bad43419d1701662d",
+          "tests/test_server.py": "acc9e98d4e777077792351a7e4e7be9cb088401b7dbc976c5b0b770b4fcbb2a2"
+        }
+      }
+    },
+    {
+      "path": "agentos/web/pulse.js",
+      "kind": "asset",
+      "lifecycle": "maintained served browser script",
+      "meaning_source": "catalog",
+      "supporting_role": "Browser rendering and refresh controller for factory analytics. Hosted browser surface.",
+      "supporting_features": [
+        "FEAT-016",
+        "FEAT-023"
+      ],
+      "relationships": [
+        {
+          "type": "loaded_by",
+          "path": "agentos/web/pulse.html",
+          "note": "HTML supplies the named DOM targets and loads /pulse.js."
+        },
+        {
+          "type": "uses",
+          "path": "agentos/web/pulse.css",
+          "note": "Renderers assign CSS classes and use shared color variables."
+        },
+        {
+          "type": "uses",
+          "path": "agentos/pulse.py",
+          "note": "Consumes selected sections, freshness and unavailable reasons from projection contract."
+        },
+        {
+          "type": "uses",
+          "path": "agentos/server.py",
+          "note": "Fetches /api/v1/pulse and /api/v1/builds?limit=100."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_pulse.py",
+          "note": "Static contract strings for field access; does not execute this script."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_product_smoke.py",
+          "note": "Pulse belongs to page/asset closure test."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/web/pulse.js",
+          "symbol": "refresh",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/web/pulse.js",
+          "symbol": "renderReport",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/web/pulse.js",
+          "symbol": "renderLiveBuilds",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_pulse.py",
+          "symbol": "PulseSnapshotTest.test_phone_pulse_renders_new_analytics_without_inventing_scores",
+          "note": "Static field/copy contract. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tests/test_product_smoke.py",
+          "symbol": "LoopbackPageServeTest.test_pages_and_full_asset_closure_serve",
+          "note": "Page and referenced asset serving. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/web/pulse.html",
+          "symbol": "#pulse-main",
+          "note": "Provides the DOM targets used by the script."
+        }
+      ],
+      "limits": [
+        "No browser rendering, interaction or accessibility check ran. Static checks and serving checks do not prove chart correctness or refresh transitions.",
+        "The live rail filters at most 100 fetched Builds to Building/Needs you and shows at most five cards; it is not a whole-factory authoritative census.",
+        "This source contains no individual risk gate; displayed risk/ETA cohorts remain advisory.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review."
+      ],
+      "purpose": "Poll the Pulse report and existing Build list every minute, render historical delivery/attention/model/learning evidence beside active Builds, and expose unavailable, stale, retry and previous-snapshot states without issuing graph writes.",
+      "owner": "analytics",
+      "proofs": [
+        "test_product_smoke",
+        "test_pulse"
+      ],
+      "review": {
+        "content_sha256": "4fb1a0b2dc0da81085819002a701d4f8f4dcf94076a460d42368c9228716cec6",
+        "meaning_sha256": "18cb6a676cdab750a95c85fcfe51c1cec1e1688842b888dd4249efeb066704c8",
+        "evidence_sha256": {
+          "agentos/web/pulse.html": "f759fbfdf3afd3fca54fafdbd4a948f260266ad8e756725e51e42338830e7697",
+          "tests/test_product_smoke.py": "c5822ad8d50b59bd8a8a016a9d389e4ec101d5ed65d8f35e37d61f814e2c5a00",
+          "tests/test_pulse.py": "1899728304b9db817da825c450bc77e7f4ed670e0211651bad43419d1701662d"
+        }
+      }
+    },
+    {
+      "path": "docs/runbooks/failed-merge-gate.md",
+      "kind": "procedure",
+      "lifecycle": "Human/operator procedure with trigger, steps and verification section.",
+      "meaning_source": "catalog",
+      "supporting_role": "Recovery instructions for failed Build merge gates.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "documented_by",
+          "path": "docs/runbooks/README.md",
+          "note": "Listed as the procedure for a failed pre-landing merge gate."
+        },
+        {
+          "type": "documented_by",
+          "path": "agentos/feature_registry.py",
+          "note": "FEAT-009 runbooks includes this exact path."
+        },
+        {
+          "type": "documents",
+          "path": "docs/runbooks/land-a-direct-fix.md",
+          "note": "Routes failures already present on main to the direct-fix procedure."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/release_checks.py",
+          "note": "Names SUPPORT_CHECKS for a blocked changed-file mapping."
+        },
+        {
+          "type": "documents",
+          "path": "tools/operator.py",
+          "note": "Uses core-sql to observe the Build state."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_runbooks.py",
+          "note": "Checks indexing, required sections/date, and resolvable command/tool/path names."
+        },
+        {
+          "type": "used_by",
+          "path": "agentos/test_impact.py",
+          "note": "Any runbook edit selects test_runbooks when the test file exists."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/runbooks/failed-merge-gate.md",
+          "symbol": "# A Build's pre-landing merge gate failed",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "docs/runbooks/failed-merge-gate.md",
+          "symbol": "## Steps",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "docs/runbooks/failed-merge-gate.md",
+          "symbol": "## Verify",
+          "note": "Names recovery checks. The source review did not execute these procedures."
+        },
+        {
+          "path": "tests/test_runbooks.py",
+          "symbol": "RunbookTest",
+          "note": "Index/front matter/sections and command/path existence. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tests/test_release_gate.py",
+          "symbol": "FocusedScopeTest.test_a_runbook_edit_runs_the_runbook_check",
+          "note": "FocusedScopeTest.test_a_runbook_edit_runs_the_runbook_check. Source reference only; not executed by the purpose review."
+        }
+      ],
+      "limits": [
+        "last_proven is an authored date, not a proof receipt checked in this review.",
+        "The recipe contains composition, repair and remote-operation steps. It is documentation, not authority for a read-only lookup to execute them.",
+        "The runbook checker confirms shape and reference existence, not the correctness of every recovery branch or the current log/receipt behavior.",
+        "Current session edit ownership belongs to Claude.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review."
+      ],
+      "purpose": "Guide an operator from a failed pre-landing gate to a diagnosis of candidate, main, environment, or missing check mapping, then verify a merge or corrected successor.",
+      "owner": "delivery",
+      "proofs": [
+        "test_release_gate",
+        "test_runbooks"
+      ],
+      "review": {
+        "content_sha256": "0ed8d36fd35fba0208b19c81d1194a56887395d8da31102ac2421bb2bd6f501a",
+        "meaning_sha256": "82476f14f8bccdfa6bece3e3288fcb2183385c8165cb7ddeec8050f73da55c28",
+        "evidence_sha256": {
+          "tests/test_release_gate.py": "9bfb91c1def0794e672a19a43c3182d0b69e58a82a6b7cf79069157130f049c7",
+          "tests/test_runbooks.py": "7506d36cbfd7ef4ecdf21f80cddbcc6302ed217c6725cf7965d64fc0752e62c2"
+        }
+      }
+    },
+    {
+      "path": "docs/runbooks/stale-factory-report.md",
+      "kind": "procedure",
+      "lifecycle": "maintained operator runbook",
+      "meaning_source": "catalog",
+      "supporting_role": "Repair and verification procedure for daily report availability. Target referenced in stale-report alert text.",
+      "supporting_features": [
+        "FEAT-024"
+      ],
+      "relationships": [
+        {
+          "type": "documents",
+          "path": "agentos/storage/report_walks.py",
+          "note": "Explains factory workspace status, memory/time caps, retries and cleanup."
+        },
+        {
+          "type": "documents",
+          "path": "tools/graphmart.py",
+          "note": "Provides manual refresh command and expected local repair/test location."
+        },
+        {
+          "type": "documents",
+          "path": "agentos/core_supervisor.py",
+          "note": "Identifies run_serve as the core reports-child startup path."
+        },
+        {
+          "type": "used_by",
+          "path": "tools/infra_watchdog.py",
+          "note": "Freshness evaluator embeds this exact runbook path."
+        },
+        {
+          "type": "uses",
+          "path": "tools/feature_status.py",
+          "note": "Computed factory_report pass is a recovery check."
+        },
+        {
+          "type": "uses",
+          "path": "agentos/pulse.py",
+          "note": "Pulse snapshot freshness is the user-visible recovery signal."
+        },
+        {
+          "type": "documents",
+          "path": "docs/runbooks/land-a-direct-fix.md",
+          "note": "Existing landing path for a repaired producer."
+        },
+        {
+          "type": "registered_by",
+          "path": "agentos/feature_registry.py",
+          "note": "Runbook relationship already has a canonical home."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/runbooks/stale-factory-report.md",
+          "symbol": "# The factory report is stale",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "docs/runbooks/stale-factory-report.md",
+          "symbol": "## Steps",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "docs/runbooks/stale-factory-report.md",
+          "symbol": "## Verify",
+          "note": "Names recovery checks. The source review did not execute these procedures."
+        },
+        {
+          "path": "tests/test_feature_registry.py",
+          "symbol": "RegistryTest.test_every_feature_and_roadmap_item_resolves_and_every_module_is_claimed",
+          "note": "Registry/document reference checks; not runbook command execution. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tests/test_infra_watchdog.py",
+          "symbol": "FactoryReportTest.test_a_report_past_36_hours_pages_with_its_age_and_runbook",
+          "note": "Alarm includes the runbook and suppresses a bounded active refresh. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/storage/report_walks.py",
+          "symbol": "Walker.__init__",
+          "note": "Recent completed failure deadlines survive restart, which limits the runbook retry wording."
+        },
+        {
+          "path": "tests/test_runbooks.py",
+          "symbol": "RunbookTest",
+          "note": "Checks structure and references; it does not execute recovery."
+        }
+      ],
+      "limits": [
+        "The runbook says a release retries at once, but Walker.__init__ preserves a recent completed failure deadline. This discrepancy is recorded, not repaired by the pilot.",
+        "No Fly command, live status check or manual refresh in the runbook was executed. Numeric disk-size observations are dated operational context.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review."
+      ],
+      "purpose": "Guide an operator from the factory_report alarm or stale/missing Pulse report through status inspection, resource-limit diagnosis, manual refresh and cause repair, then verify freshness and alarm recovery.",
+      "owner": "analytics",
+      "proofs": [
+        "test_infra_watchdog",
+        "test_report_walks",
+        "test_runbooks"
+      ],
+      "review": {
+        "content_sha256": "d4ecab9d8afdfc6dcde6761aff2ae852fca1b886e4f28ec2c55e738169faf540",
+        "meaning_sha256": "83f3d04e09c28e86c56583f875fac95f0277032af9a75946dd9476fd1871ca24",
+        "evidence_sha256": {
+          "agentos/storage/report_walks.py": "3234819e088f22c780e7786776e773a41eac1835e871560aea5a22d876342426",
+          "tests/test_feature_registry.py": "9acd17f78090b767b956728b6b85905d3c8aee6486854d323b3025f555ac8f4d",
+          "tests/test_infra_watchdog.py": "646868f9bca57a06fcfcae248a9b1d8023f99bd0403ada6489c996d06236536d",
+          "tests/test_runbooks.py": "7506d36cbfd7ef4ecdf21f80cddbcc6302ed217c6725cf7965d64fc0752e62c2"
+        }
+      }
+    },
+    {
+      "path": "tests/test_graphmart.py",
+      "kind": "test",
+      "lifecycle": "maintained test source",
+      "meaning_source": "catalog",
+      "supporting_role": "Primary small-fixture behavioral regression suite for graphmart and related artifacts.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "tests",
+          "path": "tools/graphmart.py",
+          "note": "Loads actual tool; exercises build/report/refresh and exported film helpers."
+        },
+        {
+          "type": "tests",
+          "path": "agentos/graphmart_incremental.py",
+          "note": "Compares incremental and full analytical tables."
+        },
+        {
+          "type": "tests",
+          "path": "tools/install-factory-report.py",
+          "note": "Checks generated launch agent with a fake checkout."
+        },
+        {
+          "type": "tests",
+          "path": "agentos/graph_film.py",
+          "note": "Tests bounded/private/redacted artifacts through tool exports."
+        },
+        {
+          "type": "uses",
+          "path": "agentos/context_assembly.py",
+          "note": "Builds a stored prompt reference for context accounting."
+        },
+        {
+          "type": "uses",
+          "path": "agentos/service.py",
+          "note": "Uses actual executor prompt template identity."
+        },
+        {
+          "type": "registered_by",
+          "path": "agentos/feature_registry.py",
+          "note": "Canonical feature test registration."
+        },
+        {
+          "type": "registered_by",
+          "path": "tests/gate_manifest.json",
+          "note": "Included in release-gate test inventory."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_graphmart.py",
+          "symbol": "load_tool",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_graphmart.py",
+          "symbol": "load_installer",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_graphmart.py",
+          "symbol": "GraphMartTest",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        }
+      ],
+      "limits": [
+        "Test definitions were inspected; this audit did not run them.",
+        "Synthetic graph coverage is not a native PostgreSQL or production-scale proof; the native maintenance proof is separate.",
+        "Renderer assertions inspect generated strings, not a real browser. The engine-named test uses a hard-coded engine tuple, not a live registry enumeration.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review."
+      ],
+      "purpose": "Use disposable two-epoch SQLite fixtures to prove private read-side mart extraction, incremental equivalence, usage/review attribution, conservative report accounting, graph-film rendering/redaction, overlap exclusion and the Mac scheduler command.",
+      "owner": "analytics",
+      "proofs": [
+        "test_graphmart"
+      ],
+      "review": {
+        "content_sha256": "009a05d66d2f1b6c1216307e013dbf384013a41486089518571e0b8d36dc2d0e",
+        "meaning_sha256": "99e4134e334de7e0841d512b1a905b02723ba3642528035ae5bc319c4055c3cd",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_proof_stages.py",
+      "kind": "test",
+      "lifecycle": "Disposable graph and mocked host/gate proof suite.",
+      "meaning_source": "catalog",
+      "supporting_role": "Stage placement and host evidence regression proof.",
+      "supporting_features": [
+        "FEAT-007"
+      ],
+      "relationships": [
+        {
+          "type": "tests",
+          "path": "agentos/proof_stages.py",
+          "note": "Validates placement, command parsing, host capability routing and review payload behavior."
+        },
+        {
+          "type": "tests",
+          "path": "agentos/host_proof.py",
+          "note": "Validates composition gating and receipt provenance/binding."
+        },
+        {
+          "type": "tests",
+          "path": "agentos/mission.py",
+          "note": "Checks compiled obligation evidence shape matches later placement."
+        },
+        {
+          "type": "tests",
+          "path": "agentos/outcome.py",
+          "note": "Uses a disposable Graph and mission bundle to show executor claims cannot replace missing host proof."
+        },
+        {
+          "type": "reads",
+          "path": "agentos/runner/fly_gate.py",
+          "note": "Checks capability routing derives the current Mac-pinned test list."
+        },
+        {
+          "type": "used_by",
+          "path": "tests/test_overseer.py",
+          "note": "Exports spec() reused by review tests."
+        },
+        {
+          "type": "registered_by",
+          "path": "tests/gate_manifest.json",
+          "note": "Canonical test module registration."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_proof_stages.py",
+          "symbol": "ProofStageTest",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_proof_stages.py",
+          "symbol": "LandingCapabilityTest",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        }
+      ],
+      "limits": [
+        "Uses disposable graphs and mocked platform/command execution. It does not prove a live Mac/Fly host is available.",
+        "The spec() helper is shared by another suite; edits can affect that consumer.",
+        "Source registration is not proof of a green run; this review ran no tests.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review."
+      ],
+      "purpose": "Prove that later-stage obligations stay required, invalid host commands and unrunnable placements are refused, and only correctly bound local or merge-gate receipts satisfy host proof.",
+      "owner": "verification",
+      "proofs": [
+        "test_proof_stages"
+      ],
+      "review": {
+        "content_sha256": "35799cb5c2b7d7f8a98f22950db990891f0e7091f7a264ae76decdcf635c8221",
+        "meaning_sha256": "e24096e742d976e5c0da70a566cbee3b13bc61d29ba4f22d5cfd096fa3019140",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tests/test_pulse.py",
+      "kind": "test",
+      "lifecycle": "maintained test source",
+      "meaning_source": "catalog",
+      "supporting_role": "Projection unit tests plus static Pulse UI contract checks.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "tests",
+          "path": "agentos/pulse.py",
+          "note": "Exercises pulse_snapshot with missing, dated, stale and invalid fixtures."
+        },
+        {
+          "type": "tests",
+          "path": "agentos/web/pulse.html",
+          "note": "Checks insight section copy and advisory-only wording."
+        },
+        {
+          "type": "tests",
+          "path": "agentos/web/pulse.js",
+          "note": "Checks presence of report field access and absence of individual_score."
+        },
+        {
+          "type": "tests",
+          "path": "agentos/web/pulse.css",
+          "note": "Checks mobile breakpoint and single-column learning grid."
+        },
+        {
+          "type": "registered_by",
+          "path": "agentos/feature_registry.py",
+          "note": "Canonical feature test registration."
+        },
+        {
+          "type": "registered_by",
+          "path": "tests/gate_manifest.json",
+          "note": "Included in release-gate inventory."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_pulse.py",
+          "symbol": "PulseSnapshotTest",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/web/pulse.js",
+          "symbol": "renderReport",
+          "note": "The UI assertions inspect source strings; they do not execute or render this script."
+        }
+      ],
+      "limits": [
+        "No executed proof in this audit.",
+        "The last test name says renders, but its assertions search source text; it does not execute JavaScript, measure layout, inspect accessibility or exercise refresh/retry.",
+        "Oversize input and all timestamp-validation paths are not covered in this file.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review."
+      ],
+      "purpose": "Prove the Pulse report adapter rejects unavailable or malformed newest files, preserves stale evidence, omits private coverage paths, and keeps selected analytics labels and responsive CSS hooks in the page sources.",
+      "owner": "analytics",
+      "proofs": [
+        "test_pulse"
+      ],
+      "review": {
+        "content_sha256": "1899728304b9db817da825c450bc77e7f4ed670e0211651bad43419d1701662d",
+        "meaning_sha256": "0d99e465a3ef083685d4c0af3b6b1dde4ec29dfffeb09247f99c1a2fb5e0ccfb",
+        "evidence_sha256": {
+          "agentos/web/pulse.js": "4fb1a0b2dc0da81085819002a701d4f8f4dcf94076a460d42368c9228716cec6"
+        }
+      }
+    },
+    {
+      "path": "tests/test_release_gate.py",
+      "kind": "test",
+      "lifecycle": "Registered gate test module; fixture process and native-proof coverage.",
+      "meaning_source": "catalog",
+      "supporting_role": "Focused release gate and receipt reuse regression evidence. Prospective landing coverage and protected declarations.",
+      "supporting_features": [
+        "FEAT-009",
+        "FEAT-010"
+      ],
+      "relationships": [
+        {
+          "type": "tests",
+          "path": "agentos/test_impact.py",
+          "note": "FocusedScopeTest reaches plan_release_impact through release_checks.candidate_scope and patches manifest/map inputs."
+        },
+        {
+          "type": "tests",
+          "path": "tools/release_gate.py",
+          "note": "load_runner imports the gate tool; RunnerTest and PrelandingTest execute its interfaces with controlled seams."
+        },
+        {
+          "type": "tests",
+          "path": "agentos/release_checks.py",
+          "note": "Verifies receipt creation, successful push binding, transfer and coverage eligibility."
+        },
+        {
+          "type": "tests",
+          "path": "agentos/deploy.py",
+          "note": "Checks cached gate receipt acceptance/rejection and prospective merge authority."
+        },
+        {
+          "type": "tests",
+          "path": "tools/mac_gate.py",
+          "note": "RemoteContainedProofTest substitutes a bound remote Mac and verifies remote failures stay visible."
+        },
+        {
+          "type": "tests",
+          "path": "tools/release_browser_proof.py",
+          "note": "Checks artifact names, hashes, binding and refusal of zero-exit invalid evidence."
+        },
+        {
+          "type": "tests",
+          "path": "tools/postgres_browser_sessions_proof.py",
+          "note": "Runs disposable child-process suites for result attribution, interruption and cleanup."
+        },
+        {
+          "type": "registered_by",
+          "path": "tests/gate_manifest.json",
+          "note": "Canonical test module registration and its lane weight."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_release_gate.py",
+          "symbol": "FocusedScopeTest",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_release_gate.py",
+          "symbol": "RunnerTest",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_release_gate.py",
+          "symbol": "BrowserSuiteProcessTest",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_release_gate.py",
+          "symbol": "LandingReceiptTest",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "agentos/verification_preflight.py",
+          "symbol": "NON_HERMETIC_MODULES",
+          "note": "This suite is explicitly unsuitable for contained candidate verification."
+        }
+      ],
+      "limits": [
+        "Disposable does not mean safe inside candidate containment: verification_preflight explicitly lists this suite as non-hermetic.",
+        "Some tests use real subprocesses and disposable PostgreSQL fixtures; some platform/remote paths are mocked.",
+        "A passing suite would establish the fixture behaviors it exercises, not current Fly/Mac availability, browser quality, a push, or a deployed result.",
+        "Full source was parsed for classes and test cases; representative bodies and each major class role were inspected. This is not a line-by-line semantic audit and no tests ran.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review."
+      ],
+      "purpose": "Exercise focused release selection, trusted coverage boundaries, local/remote check routing, runner failure and cancellation behavior, browser-evidence validation, and exact landing/deploy receipt reuse using disposable fixtures and controlled substitutes.",
+      "owner": "release",
+      "proofs": [
+        "test_release_gate"
+      ],
+      "review": {
+        "content_sha256": "9bfb91c1def0794e672a19a43c3182d0b69e58a82a6b7cf79069157130f049c7",
+        "meaning_sha256": "0615b64af16e11aff0a87d5e23e079bd6e3a08a4619381ddbf4ddc2a5e1cf11a",
+        "evidence_sha256": {
+          "agentos/verification_preflight.py": "8c5245aacf62943865ea594f235c0f2478a9876671e439959b2e1352233c91e0"
+        }
+      }
+    },
+    {
+      "path": "tests/test_report_walks.py",
+      "kind": "test",
+      "lifecycle": "maintained test source",
+      "meaning_source": "catalog",
+      "supporting_role": "Background-report runtime isolation and factory integration proof. Native integrity/scoreboard read behavior.",
+      "supporting_features": [
+        "FEAT-019"
+      ],
+      "relationships": [
+        {
+          "type": "tests",
+          "path": "agentos/storage/report_walks.py",
+          "note": "Exercises installation, resource enforcement, Walker, factory cleanup and scheduling."
+        },
+        {
+          "type": "tests",
+          "path": "agentos/server.py",
+          "note": "Calls actual supervisor spawn logic and scoreboard handler with fixture request objects."
+        },
+        {
+          "type": "tests",
+          "path": "agentos/storage/scoreboard_report.py",
+          "note": "Checks file observation results and no in-process walk thread."
+        },
+        {
+          "type": "tests",
+          "path": "agentos/storage/integrity_background.py",
+          "note": "Verifies retained integrity report reads do not walk or block."
+        },
+        {
+          "type": "uses",
+          "path": "tests/native_case.py",
+          "note": "NativeCase provisions a private PostgreSQL cluster/database/scope."
+        },
+        {
+          "type": "uses",
+          "path": "tests/support.py",
+          "note": "Bounded wait_until coordinates fixture activity."
+        },
+        {
+          "type": "uses",
+          "path": "agentos/storage/read_budget.py",
+          "note": "Runs the HTTP read under the request read budget."
+        },
+        {
+          "type": "uses",
+          "path": "agentos/web/app.js",
+          "note": "Node harness executes renderScoreboard with a minimal fake DOM. This is not pulse.js."
+        },
+        {
+          "type": "registered_by",
+          "path": "tests/gate_manifest.json",
+          "note": "Included in native gate inventory."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tests/test_report_walks.py",
+          "symbol": "WalkLimitsTest",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_report_walks.py",
+          "symbol": "FactoryWalkTest",
+          "note": "The happy-path producer is injected; this is not proof of a complete native factory refresh."
+        },
+        {
+          "path": "tests/test_report_walks.py",
+          "symbol": "HungWalkNativeTest",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        }
+      ],
+      "limits": [
+        "No tests executed here. NativeCase requires PostgreSQL 18 and Node cases require node.",
+        "Factory happy-path test injects a fake graphmart; the native plane integration intentionally lacks runtime config and expects factory failure. It is not a full native daily factory-refresh proof.",
+        "The Node harness is not a rendered browser or Pulse visual proof.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review."
+      ],
+      "purpose": "Prove report history walks stay outside Serve, bounded walks preserve last-good files on failure, factory refresh follows cleanup/cadence rules, and native readers remain responsive with stale/failed/missing states while a walk hangs.",
+      "owner": "analytics",
+      "proofs": [
+        "test_report_walks"
+      ],
+      "review": {
+        "content_sha256": "4134abc4ac0a9049685208195cc8e616a5dcba82188a6b28af756743e6f71fd0",
+        "meaning_sha256": "a7e768f1af7ba2c669e40d21d9c43ea71f68a8d81b756edea9aacbba38b66473",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/graphmart.py",
+      "kind": "tool",
+      "lifecycle": "maintained source with runtime and manual entry points",
+      "meaning_source": "catalog",
+      "supporting_role": "Primary factory-report producer and operator CLI.",
+      "supporting_features": [
+        "FEAT-023"
+      ],
+      "relationships": [
+        {
+          "type": "called_by",
+          "path": "agentos/storage/report_walks.py",
+          "note": "Dynamically loads this tool and calls refresh_report for the factory walk."
+        },
+        {
+          "type": "scheduled_by",
+          "path": "tools/install-factory-report.py",
+          "note": "Generated Mac LaunchAgent runs this tool with refresh and an explicit state root."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/report_graph.py",
+          "note": "snapshot_graph chooses native export or read-only legacy SQLite backup."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/storage/runtime.py",
+          "note": "selected_config decides whether the native source and incremental seed apply."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/storage/report_snapshot.py",
+          "note": "Allocates the disposable snapshot directory beside the export cache when configured."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/graphmart_incremental.py",
+          "note": "Seeds a compatible mart and computes which connected graph rows need re-extraction."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/usage.py",
+          "note": "Normalizes usage facts and parses times before metrics are derived."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/factory_analytics.py",
+          "note": "Computes throughput, notification, usage, gate, recovery and review-round evidence."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/knowledge_analytics.py",
+          "note": "Computes context accounting, selected-memory cohorts and provenance-backed ship log."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/advisory_analytics.py",
+          "note": "Adds advisory approval cohorts, duration estimates, retry economics and signal drift."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/artifact_analytics.py",
+          "note": "Ranks Idea lineage over streamed node and edge rows."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/engine_health.py",
+          "note": "Compares versioned engine signal semantics."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/graph_film.py",
+          "note": "Builds and renders private films; film CLI can request redacted aggregates."
+        },
+        {
+          "type": "reads",
+          "path": "agentos/attention.py",
+          "note": "Uses the established routine-decision exclusions for attention accounting."
+        },
+        {
+          "type": "reads",
+          "path": "agentos/paths.py",
+          "note": "Uses state-root defaults and private file mode."
+        },
+        {
+          "type": "used_by",
+          "path": "agentos/pulse.py",
+          "note": "Pulse projects the newest generated factory JSON, not the mart."
+        },
+        {
+          "type": "used_by",
+          "path": "agentos/verification_edit_report.py",
+          "note": "A separate report reads this mart schema and default mart path."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/graphmart.py",
+          "symbol": "build_mart",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tools/graphmart.py",
+          "symbol": "factory_report",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tools/graphmart.py",
+          "symbol": "refresh_report",
+          "note": "Owns refresh exclusion and dated report/film publication."
+        },
+        {
+          "path": "tests/test_graphmart.py",
+          "symbol": "GraphMartTest.test_builds_epoch_aware_private_mart_without_mutating_live_graph",
+          "note": "Epoch separation, source graph unchanged and mart mode 0600. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tools/postgres_maintenance_proof.py",
+          "symbol": "prove",
+          "note": "Disposable PostgreSQL selection, native incremental equivalence, no graph mutation and preserving a prior mart on failed refresh. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/storage/report_walks.py",
+          "symbol": "_graphmart",
+          "note": "Dynamically loads this tool and calls refresh_report for the factory walk."
+        }
+      ],
+      "limits": [
+        "Architecture map exclusion is expected: that schema inventories agentos Python modules only. Do not add a tools path there.",
+        "The normal core factory walk deletes the mart before and after refresh, so its daily refresh is a full rebuild; incremental reuse belongs to callers that retain a compatible native mart.",
+        "No whole-history memory/correctness audit or live refresh was performed. Metrics include explicit observational proxies, not accepted delivery or causal proof.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review."
+      ],
+      "purpose": "Snapshot the selected graph authority and verified epoch archives into a private SQLite analytical mart, then produce the rolling factory report and graph-film artifacts. It preserves unknown evidence and distinguishes observations from causal or correctness claims.",
+      "owner": "analytics",
+      "proofs": [
+        "test_graphmart"
+      ],
+      "review": {
+        "content_sha256": "db7f32f853f4aab834b49fe4c7fb73587056a67707071b818a8e5188266b3a0b",
+        "meaning_sha256": "6720beb90d70944897ccabd93b10b34e208bbfec85b56a0af985b7ade6966aa3",
+        "evidence_sha256": {
+          "agentos/storage/report_walks.py": "3234819e088f22c780e7786776e773a41eac1835e871560aea5a22d876342426",
+          "tests/test_graphmart.py": "009a05d66d2f1b6c1216307e013dbf384013a41486089518571e0b8d36dc2d0e",
+          "tools/postgres_maintenance_proof.py": "f027c82d66264467f4a21ca50ddc071cb67594d04ec16f66b2792aae8723b90e"
+        }
+      }
+    },
+    {
+      "path": "tools/infra_watchdog.py",
+      "kind": "tool",
+      "lifecycle": "maintained runtime tool",
+      "meaning_source": "catalog",
+      "supporting_role": "Independent infrastructure alarms, diagnostic maintenance and live-check tick host. Consumer that raises the daily factory-report freshness alarm.",
+      "supporting_features": [
+        "FEAT-023",
+        "FEAT-024"
+      ],
+      "relationships": [
+        {
+          "type": "called_by",
+          "path": "agentos/core_supervisor.py",
+          "note": "Loads adjacent watchdog once per child and supplies runtime root/checkout."
+        },
+        {
+          "type": "scheduled_by",
+          "path": "tools/install-infra-watchdog.py",
+          "note": "Mac LaunchAgent invokes --tick."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/pulse.py",
+          "note": "Reads report age/status without recomputing analytics."
+        },
+        {
+          "type": "reads",
+          "path": "agentos/storage/report_walks.py",
+          "note": "Reads factory status files and time-limit constant to suppress a bounded active refresh."
+        },
+        {
+          "type": "documented_by",
+          "path": "docs/runbooks/stale-factory-report.md",
+          "note": "Stale/missing report page supplies exact recovery runbook."
+        },
+        {
+          "type": "calls",
+          "path": "tools/e2e_check.py",
+          "note": "Advances live test workflow; this dependency can create/plan/approve/cancel trial Builds through API."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/report_graph.py",
+          "note": "Keeps bounded-age native graph snapshots for observation, subject to write budget."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/storage/write_budget.py",
+          "note": "Limits repeated snapshot export writes and reports own write count."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/storage/maintenance.py",
+          "note": "Reads protected runs and native planning snapshot facts for retention safety."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/storage/runtime.py",
+          "note": "Selects native mode and opens a scoped fallback graph for attention delivery."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/system_health.py",
+          "note": "Fallback condition delivery/clearing when Serve attention endpoint is unavailable."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/attention.py",
+          "note": "Builds existing notifier for the scoped outage delivery fallback."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/log_signals.py",
+          "note": "Merges supervised log alarms and uses their re-page policy."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/live_proof.py",
+          "note": "Includes existing opt-in feature observations in status context."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/detectors.py",
+          "note": "Uses canonical silent-park episode confirmation."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/planning_retry_transient.py",
+          "note": "Excludes planning failures already eligible for transient retry."
+        },
+        {
+          "type": "registered_by",
+          "path": "agentos/monitor_registry.py",
+          "note": "Canonical monitor descriptions include factory freshness and temp sweep authority."
+        },
+        {
+          "type": "read_by",
+          "path": "agentos/server.py",
+          "note": "Server merges watchdog status for /api/v1/infra-status."
+        },
+        {
+          "type": "registered_by",
+          "path": "agentos/release_checks.py",
+          "note": "Explicit tool change mapping selects test_infra_watchdog."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/infra_watchdog.py",
+          "symbol": "run_tick",
+          "note": "Orchestrates observations, specific maintenance actions, attention delivery and live-check advancement."
+        },
+        {
+          "path": "tools/infra_watchdog.py",
+          "symbol": "observe_factory_report",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tools/infra_watchdog.py",
+          "symbol": "evaluate_factory_report",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_infra_watchdog.py",
+          "symbol": "FactoryReportTest",
+          "note": "Fresh/stale/missing report, bounded running suppression and alert priority. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tests/test_watchdog_native.py",
+          "symbol": "WatchdogOutageDeliveryNativeTest",
+          "note": "Disposable native outage-delivery coverage. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/core_supervisor.py",
+          "symbol": "watchdog_module",
+          "note": "Loads adjacent watchdog once per child and supplies runtime root/checkout."
+        },
+        {
+          "path": "tools/e2e_check.py",
+          "symbol": "_start",
+          "note": "Delegated live checks can create, plan and approve Builds; the watchdog is not wholly read-only."
+        }
+      ],
+      "limits": [
+        "Purpose audit only: this large tool was examined through its function inventory, observation/action boundaries, orchestrator and direct dependencies; not every evaluator received a semantic or security audit.",
+        "The opening read-only/one-kill description conflicts with current code: armed Serve-group termination, unconditional scoped temp sweep, armed artifact retention, worker SIGUSR1, attention mutations and delegated live check are present.",
+        "observe_factory_report returns None on observation error, and evaluate_factory_report(None) is quiet; absence of an alarm is not proof of freshness.",
+        "No tick, network request, signal, prune, live check or external page was executed.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review."
+      ],
+      "purpose": "Run infrastructure observation ticks outside Serve, evaluate liveness/freshness/capacity/stall conditions, page and clear deduplicated owner attention, write status evidence, and perform its specific diagnostic and guarded maintenance actions while advancing the hourly live pipeline check.",
+      "owner": "operations",
+      "proofs": [
+        "test_infra_watchdog",
+        "test_watchdog_native"
+      ],
+      "review": {
+        "content_sha256": "4ea0fae1a333e996f3d5e6d90477dc2f55a7f4d9fe2794384dd35fa4bfef246b",
+        "meaning_sha256": "c83667cca620baa2d47fd77a8a3e53c5d8cd83a5d4410a85bc4d28241783dafb",
+        "evidence_sha256": {
+          "agentos/core_supervisor.py": "5cffd4610ad0688ab6583b738349b6d8a80d44a3fbe0259ded58db385ce5852a",
+          "tests/test_infra_watchdog.py": "646868f9bca57a06fcfcae248a9b1d8023f99bd0403ada6489c996d06236536d",
+          "tests/test_watchdog_native.py": "75c8c33f743ad05d731afca34113140dc771323b9c85ffdfc4dc68ec44823475",
+          "tools/e2e_check.py": "9df16bc72066284074cc038205436e6647e39157c96f1b11c0d75eccab9b78f3"
+        }
+      }
+    },
+    {
+      "path": "tools/install-factory-report.py",
+      "kind": "tool",
+      "lifecycle": "retained platform specific tool",
+      "meaning_source": "catalog",
+      "supporting_role": "Optional macOS scheduling adapter for the report producer.",
+      "supporting_features": [
+        "FEAT-023"
+      ],
+      "relationships": [
+        {
+          "type": "schedules",
+          "path": "tools/graphmart.py",
+          "note": "Plist runs refresh --state-root using selected Python and checkout."
+        },
+        {
+          "type": "uses",
+          "path": "agentos/storage/report_walks.py",
+          "note": "Core uses a supervised native factory walk; this tool supplies the retained Mac/SQLite path."
+        },
+        {
+          "type": "used_by",
+          "path": "agentos/uninstall.py",
+          "note": "Global uninstall inventory includes the factory-report LaunchAgent label suffix."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_graphmart.py",
+          "note": "Loads installer by path and checks generated plist command, interval, load behavior, umask, environment and logs."
+        },
+        {
+          "type": "documented_by",
+          "path": "docs/OPERATIONS.md",
+          "note": "Documents installation/removal, intended platform, schedule, shared lock and logs."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/install-factory-report.py",
+          "symbol": "launch_agent",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tools/install-factory-report.py",
+          "symbol": "install",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tools/install-factory-report.py",
+          "symbol": "remove",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_graphmart.py",
+          "symbol": "GraphMartTest.test_daily_launch_agent_runs_refresh_from_deployed_checkout",
+          "note": "Pure plist construction contract; no launchctl call. Source reference only; not executed by the purpose review."
+        }
+      ],
+      "limits": [
+        "No authoritative per-file module record exists because tools paths are outside the architecture schema.",
+        "The selected test covers plist construction, not install/remove/bootstrap rollback or an installed agent. Lifecycle is retained support, not evidence that an agent is installed now.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review."
+      ],
+      "purpose": "Install or remove the user macOS LaunchAgent that runs graphmart refresh from the chosen deployed checkout at load and every day, with private umask/logs and restoration of a prior plist if bootstrap fails.",
+      "owner": "analytics",
+      "proofs": [
+        "test_graphmart"
+      ],
+      "review": {
+        "content_sha256": "28461f882090fc185e7499e9ba04ee7ecd02ad945a77aaf4e96948c176b637f1",
+        "meaning_sha256": "ee3a94266ad0b3a4f9fa55c744dc5baf5da1fc12d767ed8056f471bf5c3b0be2",
+        "evidence_sha256": {
+          "tests/test_graphmart.py": "009a05d66d2f1b6c1216307e013dbf384013a41486089518571e0b8d36dc2d0e"
+        }
+      }
+    },
+    {
+      "path": "tools/operator.py",
+      "kind": "tool",
+      "lifecycle": "Explicit operator CLI; mixed read and write commands.",
+      "meaning_source": "catalog",
+      "supporting_role": "Direct-fix landing submission and queue operations. Operator diagnosis and recovery entry points.",
+      "supporting_features": [
+        "FEAT-009"
+      ],
+      "relationships": [
+        {
+          "type": "calls",
+          "path": "tools/fastlane.py",
+          "note": "run_landclean is the foreground push/gate path; strict prelanding obtains the deploy-job environment."
+        },
+        {
+          "type": "calls",
+          "path": "tools/landing_queue.py",
+          "note": "Default CLI land submits a durable exact commit set; drain/status/cancel use the queue authority."
+        },
+        {
+          "type": "calls",
+          "path": "tools/release_gate.py",
+          "note": "Optional strict prelanding runs the existing prelanding gate in the target worktree."
+        },
+        {
+          "type": "calls",
+          "path": "tools/mcpcall.py",
+          "note": "answer_decision and post-landing retire_idea go through the canonical client."
+        },
+        {
+          "type": "calls",
+          "path": "tools/operator_core.py",
+          "note": "Handles core-sql, stack-dump and codex-login."
+        },
+        {
+          "type": "tested_by",
+          "path": "tests/test_operator_tool.py",
+          "note": "Uses temporary repositories and patched subprocess/API seams for proof, landing, audit and dispatch behavior."
+        },
+        {
+          "type": "registered_by",
+          "path": "agentos/release_checks.py",
+          "note": "SUPPORT_CHECKS names test_operator_tool and test_landing_continuation_operator."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/operator.py",
+          "symbol": "prove",
+          "note": "Restricts environment, uses disposable state and preserves the real child exit; it is not an OS sandbox."
+        },
+        {
+          "path": "tools/operator.py",
+          "symbol": "land",
+          "note": "Delegates to the existing landing queue or foreground gate; admission alone does not mean pushed."
+        },
+        {
+          "path": "tools/operator.py",
+          "symbol": "main",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_operator_tool.py",
+          "symbol": "ProveTest",
+          "note": "Prove real child exit/environment, land delegation, queue behavior and CLI dispatch. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/release_checks.py",
+          "symbol": "SUPPORT_CHECKS",
+          "note": "Existing support-check declaration owns tool proof registration."
+        }
+      ],
+      "limits": [
+        "prove restricts the child environment and creates disposable state; it is not an operating-system sandbox.",
+        "CLI land defaults to queued admission, so exit 0 from admission does not establish PUSHED or live deployment.",
+        "audit and inspect can fetch Git refs; answer/land/drain/codex-login can mutate state. The file-purpose lookup must not call them.",
+        "Current session edit ownership belongs to Claude; permanent named ownership was not established.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review.",
+        "Operator diagnostics support operations, but no explicit watchdog-feature membership was established; that inferred feature edge is omitted."
+      ],
+      "purpose": "Provide operator commands for isolated proof, durable landing admission and status, origin/main audits, decision answers, diagnostics, and delegated core/worker operations while preserving subprocess verdicts and existing landing authority.",
+      "owner": "operations",
+      "proofs": [
+        "test_landing_continuation_operator",
+        "test_operator_tool"
+      ],
+      "review": {
+        "content_sha256": "bdb6efceb737c5b9cd50f9624ac8a15512700de1b23faf37cafe6fdf63ea9720",
+        "meaning_sha256": "623f682d18cff8520c903dd8cceb5e4f502d459ecafa50853422d5f964852b7a",
+        "evidence_sha256": {
+          "agentos/release_checks.py": "97fed5d722b7af9a6417beaa747fa0fa55fa04e69223d9ea3857ea2e23974e97",
+          "tests/test_operator_tool.py": "965341adf83c20e105374e07c923e80c243c93373d97e27ca5039f7d382110a9"
+        }
+      }
+    }
+  ]
+}

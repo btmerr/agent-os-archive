@@ -1,0 +1,3486 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "a107f1d6af1a493eb01e59f67cd8278fd26aa1ca",
+  "scope_note": "Specific responsibilities of remaining Python operator tools, Linux decoders and rewrite fixtures, reviewed by declaration/interface/effect analysis and selected source bodies. Runtime proof, provider qualification and exhaustive algorithm auditing are separate.",
+  "records": [
+    {
+      "path": "apps/linux/agentos_linux/__init__.py",
+      "kind": "module",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Mark the GTK-free package for the headless Agent OS Linux client contract decoders.",
+      "owner": "Linux client",
+      "proofs": [],
+      "supporting_role": "Define the package boundary and document that contract decoding uses the Python standard library without importing GTK.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "apps/linux/agentos_linux/__init__.py",
+          "symbol": "module body",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "63c9d3c430bfb6a9912be8ca3e523706d6789a6aa114fd9d242146655f6c9c09",
+        "meaning_sha256": "7dbd0fdba2a9edf7a0be0270dc7c3f704f12f0b089d1d66b740b1ccc57d7043f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "apps/linux/agentos_linux/contract.py",
+      "kind": "module",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Typed decode of the agent /missions and /decisions JSON contracts.",
+      "owner": "Linux client",
+      "proofs": [],
+      "supporting_role": "Provides ContractError, MissionPagination, MissionIntegrity, MissionSummary, MissionPage, Decision, _is, _Row, _load, _mission, _pagination, _integrity, _decision, decode_missions for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "apps/linux/agentos_linux/contract.py",
+          "symbol": "ContractError; MissionPagination; MissionIntegrity; MissionSummary; MissionPage; Decision; _is; _Row; _load; _mission; _pagination; _integrity; _decision; decode_missions; decode_decisions",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "252b48f895e202a9bd7208b1104af8e36d3ebc8bc1613a9a1fe8f95f6b2d193d",
+        "meaning_sha256": "790a2b2e703869363f0111c341190b07f55884fca71d0614a534bb767f4c1df0",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/attention.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Page Brian about owner-blocking work through one central GitHub issue.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides AttentionError, repository_identity, attention_key, issue_body, issue_title, gh, find_open_issue, raise_attention, parser, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/attention.py",
+          "symbol": "AttentionError; repository_identity; attention_key; issue_body; issue_title; gh; find_open_issue; raise_attention; parser; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "ba8a4a896db4eaeda9d20cc346df3d22cd65509f0112ea314556c81d8baa008e",
+        "meaning_sha256": "f54bce27926f5373fbc1898ccddba4aa40f47799426665159d1482fa67a5b3c1",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/bench_graph.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Read-side benchmark for the Agent OS graph and its projections (P0).",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides _time, build_workloads, _demote_to_readonly, _open_benchmark_service, run, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/report_graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/service.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/work_product.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/bench_graph.py",
+          "symbol": "_time; build_workloads; _demote_to_readonly; _open_benchmark_service; run; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "cd2a606fd0f5e0275e810e3f2f3943c1936376e39167f35040f5bda15827230e",
+        "meaning_sha256": "6ffe72da27580f7c5699c59f9c39c3b181299abad4080a04ae6015c0150f00bd",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/brain_continuity_drill.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Seed, checkpoint, verify and explicitly clean up a graph-authorized Brain continuity drill across provider changes through the existing API.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides APIError, AgentAPI, _token, _open_graph, _read_manifest, _write_manifest, _open_decisions, _continuity_authorization, _authorization_is_derived_from, _assert_seed_preflight, _checkpoint, seed, verify, _answer_choice for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/brain_continuity.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/paths.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/runtime.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/brain_continuity_drill.py",
+          "symbol": "APIError; AgentAPI; _token; _open_graph; _read_manifest; _write_manifest; _open_decisions; _continuity_authorization; _authorization_is_derived_from; _assert_seed_preflight; _checkpoint; seed; verify; _answer_choice; cleanup; parser; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "c4eb40f979343187f248b32a8ddccac4c23c245219ff4640a0015a18a7b02e77",
+        "meaning_sha256": "6141f5e476dba379b719c16cf121aa00ca9d6e8dd071edbd0a1d3c50db80d217",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/brain_eval.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Run and compare isolated Brain evaluation cases, retain their results, and manage the explicitly requested Brain canary evaluation commands.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides _codex_transport, _transport, _summary, _parser, _self_test, _cases, _compare, _canary_start, _canary_report, _run, _write_graph, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/brain_canary.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/brain_eval.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/oracle/transport.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/brain_eval.py",
+          "symbol": "_codex_transport; _transport; _summary; _parser; _self_test; _cases; _compare; _canary_start; _canary_report; _run; _write_graph; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "275d7287bb721b25bb48f6b5ddb41276b161c53ba2011202cc937b3edaeabb16",
+        "meaning_sha256": "5ab2c5df124ad2ebc71cafab189c1c83670bd701e8188e9b9f2630637dfbc4cb",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/brain_zero_touch_report.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Read-only zero-touch report for one goal-delegated Operator Brain run.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides default_state_root, open_graph, audit_graph, acceptance_events, _payload, _provenance, _creator, internal_actor, _node, find_delegation, supersedes_family, idea_family, planned_mission_id, owner_queued_ideas for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/brain_canary.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/brain_delegation.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/report_graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/brain_zero_touch_report.py",
+          "symbol": "default_state_root; open_graph; audit_graph; acceptance_events; _payload; _provenance; _creator; internal_actor; _node; find_delegation; supersedes_family; idea_family; planned_mission_id; owner_queued_ideas; covered_missions; covered_conversations; _decision_targets; touch_category; _touch; foreign_actor; owner_touches; silent_touches; brain_actions; transitions; delivery; family_root; mission_origin; per_idea; chain_links; report",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "18f4295b1dc5247f6447f14abd5daeec62a6cb9567b290e1136918d62c698ebc",
+        "meaning_sha256": "f3788fae34b1b343fbcf53482df52106efa43fcda02e782ad47cbc36764214bf",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/checkpoint_delta.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Move a final recovery checkpoint to the Linux core as a delta against a seed.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides _summary, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/storage/database.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/checkpoint_delta.py",
+          "symbol": "_summary; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "2760fbc46898cd8084b9787807a3290112be1fea9b0369c737f74c4bdcb20018",
+        "meaning_sha256": "a548a90745cb2b0980d79469ad43d3114a56e9fc3663e15a8dd8ce0cbce30104",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/closed_loop_eval.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Stage 0 frozen, offline evaluation (no service imports or connections).",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides encoded, digest_file, commitment, safe_id, timestamp, no_symlinks, finite, parse_json, object_json, bound_time, source_records, source_edges, assign_families, observation for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/transitions.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/usage.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/closed_loop_eval.py",
+          "symbol": "encoded; digest_file; commitment; safe_id; timestamp; no_symlinks; finite; parse_json; object_json; bound_time; source_records; source_edges; assign_families; observation; baseline_report; write_private; snapshot_coverage; reject_wal; build; require; validate_node; verify; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "fb4dcff4e72a32ecb41315f229641466c45aba53978475b2cf78e514c88c83a3",
+        "meaning_sha256": "24d5de51ec03d6c680425983a45c98ce134193d07f81dc2ea0d172ab87a4791b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/credential_broker_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Synthetic Linux UID/process drill; no credentials, state or network inherited.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides require, source_identity, fixture_grant, DiskProvider, broker_role, worker_role, report_role, drop, child, settled, start, stop, setup_case, inside for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/access_broker.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/credential_broker.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/credential_broker_client.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/credential_broker_proof.py",
+          "symbol": "require; source_identity; fixture_grant; DiskProvider; broker_role; worker_role; report_role; drop; child; settled; start; stop; setup_case; inside; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "194989e15d2ccbd9777a8953007c5f7265ac716bd138402ec5bca7929f55cfa1",
+        "meaning_sha256": "1b54425e004a02da4f6d64037f6554e1a00bdaab0a216beb000e2e09efd69c68",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/db_cost_report.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Report what the database spends its time on, from pg_stat_statements.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides default_dsn_file, live_snapshot, _short, _number, report, _change, diff_report, _load, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/paths.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/db_cost.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/runtime.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/db_cost_report.py",
+          "symbol": "default_dsn_file; live_snapshot; _short; _number; report; _change; diff_report; _load; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "27c74b88492e8978361c6f4eccef70b4bbe830bca9ff5f0e2eb8acb22aa086dd",
+        "meaning_sha256": "454a221377e8eb2c235d1723b2cfdfd96bcb8f8958cd2dd69ad1d9a9898ef4f2",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/delegation_frontier_report.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Advisory Delegation Frontier report for historical missions.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides build_report, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/delegation_frontier.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/projections.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/report_graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/scoreboard.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/delegation_frontier_report.py",
+          "symbol": "build_report; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "1d86b9b62bef93347fa8f2e588dc6e8e7efec27b7cc2144616e2b5f32ef6a283",
+        "meaning_sha256": "3de88c3e3709d6723ab786138badc4c92c0b86174a105e4c1aed099e6b12380c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/design_fabrication_gate.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Score a generated design artifact against the anti-fabrication gate.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/design_fabrication_gate.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/design_fabrication_gate.py",
+          "symbol": "main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "c4f680b2cf180377a4f49f0123d7937b54889c9bc331f8c8937912344dd243ab",
+        "meaning_sha256": "40a2a70b1307c51e26f5c7ce1e0797a9333aa5a00be7db85c926706c879b79de",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/dev_cockpit.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Dev-only cockpit with stub engines and seeded data.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides DevCodexStub, DevCockpitHarness, construct_harness, seed_harness, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/engine_health.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/runner/adapter.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/server.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/dev_cockpit.py",
+          "symbol": "DevCodexStub; DevCockpitHarness; construct_harness; seed_harness; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "78d61f5aeb09c81c160773476e1b63e1421829f1b5a99bf75d635d5bbd0f0606",
+        "meaning_sha256": "b04de04b653feea628b297c7267e7ea8be07c8b9128fa63fd20f1a691884c23b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/e2e_check.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Hourly end-to-end check of the live core (owner reset, 2026-10-28, step 2).",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides Api, _read, _write, repository_root, verification_commands, idea_text, tick, skip_reason, _start, _advance, _sweep_retries, _finish, _supersede, _retire for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/planning_retry_transient.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/e2e_check.py",
+          "symbol": "Api; _read; _write; repository_root; verification_commands; idea_text; tick; skip_reason; _start; _advance; _sweep_retries; _finish; _supersede; _retire; summary; page",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "9df16bc72066284074cc038205436e6647e39157c96f1b11c0d75eccab9b78f3",
+        "meaning_sha256": "5d045e406159dda4f95c1ed463d2b091be9992a740e2862a96f72b40aaab2e83",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/epoch.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Graph epoch tooling: archive the live graph, seed a successor, prove both.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides _sha256_file, _counts, _refuse, _quiesced, _port_owner_alive, _require_legacy_epoch, archive, _load_manifest, _archive_db, seed, verify, export, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/paths.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/runtime.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/epoch.py",
+          "symbol": "_sha256_file; _counts; _refuse; _quiesced; _port_owner_alive; _require_legacy_epoch; archive; _load_manifest; _archive_db; seed; verify; export; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "85f2d9cf70f4ca20b45f8acde5819402a924989739cdcafca5cd5198321fa672",
+        "meaning_sha256": "8793168e3f9b0139667f2a99ef36aa1cab47bcde560dcf90f4d2c16e56851b18",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/fastlane.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Drive explicit submission, observation, proof, PR or commit composition and serialized landing steps through existing Agent OS and Git interfaces, including conservative recovery after uncertain pushes.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides ensure_native_driver, mcp, latest_state, _groom_repository_identity, groom, _agent_token, _server_repositories, _canonical_submission_root, _sync_repo, _sync_resolved_repo, _post_push_canonical_handoff, _drift_gate_modules, _drift_gate_base_failures, surface_guards for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/deploy.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/git_inspection.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/queue_groom.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/release_checks.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/fastlane.py",
+          "symbol": "ensure_native_driver; mcp; latest_state; _groom_repository_identity; groom; _agent_token; _server_repositories; _canonical_submission_root; _sync_repo; _sync_resolved_repo; _post_push_canonical_handoff; _drift_gate_modules; _drift_gate_base_failures; surface_guards; _submission_request; _idempotency_path; _record_submission_key; _ambiguous_transport; _submit_spec; _active_duplicate; ship; _assurance_disposition; _assurance_segment; _run_binding; watch; state; lineage; _lineage; _readiness; _readiness_failure_reason",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "0eb1a67143d8dd2031f73c549b48db2cafc8d0ebef8b7692132ac4ec6c20601b",
+        "meaning_sha256": "78e5880954e189edaf4df2b22fcc9f84df741783c531cf420ae6fb50f577b9df",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/fetch_commit_mono.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Vendor Commit Mono into the iOS app bundle. Run-once provenance tool.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides _download, postscript_name, _is_font_path, _expected_ps_name, _license_valid, fetch_all, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/fetch_commit_mono.py",
+          "symbol": "_download; postscript_name; _is_font_path; _expected_ps_name; _license_valid; fetch_all; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "5bc4db26e4410c433eb9f82a869c38acc824954be23bd1708035ca1dcf17ecc9",
+        "meaning_sha256": "65836607c272c32f5d3deb3009436e814da6d3cd4848a1b5048fba4d5c9d5c52",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/fly_exec_provision.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Provision the Fly engine worker apps (docs/OPERATIONS.md, \"Fly engine workers\").",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides ProvisionError, app_for, machine_size, _field, Fly, _volumes, _machines, host_entry, provision, read_token, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/paths.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/runner/fly_exec.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/runner/remote.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/fly_exec_provision.py",
+          "symbol": "ProvisionError; app_for; machine_size; _field; Fly; _volumes; _machines; host_entry; provision; read_token; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "ba1f741b28fb4de7c83953edb82d86691f683094b1744daa0192f1114689812e",
+        "meaning_sha256": "dea085b3232fffba9f8e95fac0b970185dfaae2b57367004feac58b2788ea2b7",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/gen_ios_icon.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Generate the iOS app icon (1024x1024 PNG) in the system's voice.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides _table_rows, _ticks, _token_colors, icon_colors, _chunk, generate, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/gen_ios_icon.py",
+          "symbol": "_table_rows; _ticks; _token_colors; icon_colors; _chunk; generate; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "6379a6dc9900fbf3657993838977d0bafa1cf6c896f0f3c659d6cd2125a98866",
+        "meaning_sha256": "302155ea72c9094678e8e833e1903c0bf553600c8b6908b4372978e87924ddfc",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/gen_ios_tokens.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Generate apps/ios/AgentOS/Theme/Tokens.swift from the design authority.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides _table_rows, _ticks, _camel, _job, _colors, _grid, _type_roles, generate, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/gen_ios_tokens.py",
+          "symbol": "_table_rows; _ticks; _camel; _job; _colors; _grid; _type_roles; generate; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "cf5e0da96d8e482c9269d3631c6648d17eb4260f002167e0bbece29de740f509",
+        "meaning_sha256": "8b654e220237007ef225eefe3a29d955437cbd0df89d96828e77c00ba017eeb3",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/gen_sweqb_fixed_specs.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Deterministically convert the public SWEQB manifest into fixed specs.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides build_fixed_specs, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/gen_sweqb_fixed_specs.py",
+          "symbol": "build_fixed_specs; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "eeb7477e98488a1cd40e113efe88ca9d54d7f8583fcb1c5d020be836d4470908",
+        "meaning_sha256": "78997eaf7ea34016d264d4f20e6ccc8e9827ce025b0910f4136f944d38f4c346",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/governance_browser_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Real HTTPS/WebAuthn UI proof on disposable PostgreSQL and a virtual authenticator.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides prove for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "tests/governance_http_fixture.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "tests/test_governance_owner_setup.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/governance_browser_proof.py",
+          "symbol": "prove",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "d351848480c6ad3e4c36de2905ed404ee4222deaa45da3f228fc5df32e9d8ba2",
+        "meaning_sha256": "99dc88405e6eff34b5b39a52da6d39e68b78354fd5d6b558fbeac5780ef107b0",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/governance_contract_probe.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Read-only JSON probe for private governance acceptance; synthetic inputs only.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides passkey_probe, storage_probe, owner_probe, probe, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/governance_authorization.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/governance_http_transport.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/governance_signing.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/ids.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/governance_contract_probe.py",
+          "symbol": "passkey_probe; storage_probe; owner_probe; probe; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "b5e972d430831deb1d1c06b8f9a155cc1ff17bdc2e5f789e93e248c7dcb1ff55",
+        "meaning_sha256": "0c7de7e9df8afbbaf897d21644a376c70384ce88e1a52f7b5a714bf90019c555",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/graphmart.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Build a private analytics mart from retained Agent OS graph sources, calculate factory, attention, reviewer and prompt-cohort reports, and refresh private report outputs with the existing lock and atomic-write path.",
+      "owner": "operator tooling",
+      "proofs": [
+        "test_graphmart"
+      ],
+      "supporting_role": "Provides GraphMartError, Source, _sha256, _read_object, _text, _archive_sources, _current_epoch, _connect_source, _table_exists, _usage_fact_value, _reviewed_candidate, _logical_run_projection, _load_source, _load_rows for the responsibility stated above.",
+      "supporting_features": [
+        "FEAT-023"
+      ],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/advisory_analytics.py",
+          "note": "Direct source dependency used by the named command or helper entry points. Adds advisory approval cohorts, duration estimates, retry economics and signal drift."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/artifact_analytics.py",
+          "note": "Direct source dependency used by the named command or helper entry points. Ranks Idea lineage over streamed node and edge rows."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/attention.py",
+          "note": "Direct source dependency used by the named command or helper entry points. Uses the established routine-decision exclusions for attention accounting."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/context_assembly.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/storage/report_walks.py",
+          "note": "Dynamically loads this tool and calls refresh_report for the factory walk."
+        },
+        {
+          "type": "scheduled_by",
+          "path": "tools/install-factory-report.py",
+          "note": "Generated Mac LaunchAgent runs this tool with refresh and an explicit state root."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/report_graph.py",
+          "note": "snapshot_graph chooses native export or read-only legacy SQLite backup."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/storage/runtime.py",
+          "note": "selected_config decides whether the native source and incremental seed apply."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/storage/report_snapshot.py",
+          "note": "Allocates the disposable snapshot directory beside the export cache when configured."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/graphmart_incremental.py",
+          "note": "Seeds a compatible mart and computes which connected graph rows need re-extraction."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/usage.py",
+          "note": "Normalizes usage facts and parses times before metrics are derived."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/factory_analytics.py",
+          "note": "Computes throughput, notification, usage, gate, recovery and review-round evidence."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/knowledge_analytics.py",
+          "note": "Computes context accounting, selected-memory cohorts and provenance-backed ship log."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/engine_health.py",
+          "note": "Compares versioned engine signal semantics."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/graph_film.py",
+          "note": "Builds and renders private films; film CLI can request redacted aggregates."
+        },
+        {
+          "type": "reads",
+          "path": "agentos/paths.py",
+          "note": "Uses state-root defaults and private file mode."
+        },
+        {
+          "type": "used_by",
+          "path": "agentos/pulse.py",
+          "note": "Pulse projects the newest generated factory JSON, not the mart."
+        },
+        {
+          "type": "used_by",
+          "path": "agentos/verification_edit_report.py",
+          "note": "A separate report reads this mart schema and default mart path."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/graphmart.py",
+          "symbol": "GraphMartError; Source; _sha256; _read_object; _text; _archive_sources; _current_epoch; _connect_source; _table_exists; _usage_fact_value; _reviewed_candidate; _logical_run_projection; _load_source; _load_rows; build_mart; _duration_seconds; _percentile; _rate; _coverage; _covered_comparison; _usage_analysis; _comparison; _median; _comparison_block; _wilson; _json_row; _rows_in_window; _admission_kind; _planning_view; _admission_evidence_in_window",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        },
+        {
+          "path": "tools/graphmart.py",
+          "symbol": "build_mart",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tools/graphmart.py",
+          "symbol": "factory_report",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tools/graphmart.py",
+          "symbol": "refresh_report",
+          "note": "Owns refresh exclusion and dated report/film publication."
+        },
+        {
+          "path": "tests/test_graphmart.py",
+          "symbol": "GraphMartTest.test_builds_epoch_aware_private_mart_without_mutating_live_graph",
+          "note": "Epoch separation, source graph unchanged and mart mode 0600. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tools/postgres_maintenance_proof.py",
+          "symbol": "prove",
+          "note": "Disposable PostgreSQL selection, native incremental equivalence, no graph mutation and preserving a prior mart on failed refresh. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/storage/report_walks.py",
+          "symbol": "_graphmart",
+          "note": "Dynamically loads this tool and calls refresh_report for the factory walk."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed.",
+        "Architecture map exclusion is expected: that schema inventories agentos Python modules only. Do not add a tools path there.",
+        "The normal core factory walk deletes the mart before and after refresh, so its daily refresh is a full rebuild; incremental reuse belongs to callers that retain a compatible native mart.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review.",
+        "Factory metrics include observational proxies; they do not establish accepted delivery or causal performance improvements."
+      ],
+      "review": {
+        "content_sha256": "db7f32f853f4aab834b49fe4c7fb73587056a67707071b818a8e5188266b3a0b",
+        "meaning_sha256": "20b8af67041f0ac0bada1ce4fba71168148ce892b8dc2f06907a9d50b9d25d10",
+        "evidence_sha256": {
+          "agentos/storage/report_walks.py": "137c60b09b33b29a33ac5e51b95c7cd87211ccf74fd555d6c22a14b6bbe53399",
+          "tests/test_graphmart.py": "75500b0a8c7c703b51d6affc8bcd64982cc0041775ebfe715480ba0900791c84",
+          "tools/postgres_maintenance_proof.py": "f027c82d66264467f4a21ca50ddc071cb67594d04ec16f66b2792aae8723b90e"
+        }
+      }
+    },
+    {
+      "path": "tools/hooks/session_guard.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Inspect Claude Bash hook payloads for the supported shared-checkout test and direct-main-push patterns, refusing or warning according to the existing session rules; this is a bounded command-text check, not a shell parser.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides _resolve, _effective_checkout_dir, _is_shared_checkout, _is_test_command, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/hooks/session_guard.py",
+          "symbol": "_resolve; _effective_checkout_dir; _is_shared_checkout; _is_test_command; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "c13a663ad72e9fab806e89741e176c74c16e08a1c1af919ebbf468a324709d08",
+        "meaning_sha256": "b8be563b4a0df775abf2f153c8bea41c2a4e6929de671bde9a33584764beb8be",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/housekeeping.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Plan and optionally execute evidence-bound cleanup of terminal Agent OS worktrees and completed remote branches while checking ownership, retained work and exact plan identity.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides HousekeepingError, HTTP, Evidence, OwnershipSnapshot, Worktree, PRIdentity, WorktreePlan, UnownedWorktreePlan, BranchPlan, Report, _required_string, _below, _size, _git for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/runner/process.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/runtime.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/housekeeping.py",
+          "symbol": "HousekeepingError; HTTP; Evidence; OwnershipSnapshot; Worktree; PRIdentity; WorktreePlan; UnownedWorktreePlan; BranchPlan; Report; _required_string; _below; _size; _git; _registered_worktrees; _isolated_git; _git_http_auth; _redact_git_auth_error; _isolated_push; _worktree_has_content; _repo_settings; RemoteIdentity; _valid_slug; _remote_identity; _configured_origin; Housekeeper; _parser; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "49f0c30c45e17f227dee75f8fdcff296836c6353546bb6a5b8a65431075ba0bd",
+        "meaning_sha256": "aaafb065498ec11a7a30783890b34bab0cef74e29fd9a6252d1559102a2fb5c4",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/hygiene_audit.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Report repository posture, memory, CLI-document and parked-work findings, optionally executing the existing containment-parity proof.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides _run, posture_findings, memory_findings, cli_doc_findings, parked_findings, parity_findings, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/report_graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/database.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/runtime.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/hygiene_audit.py",
+          "symbol": "_run; posture_findings; memory_findings; cli_doc_findings; parked_findings; parity_findings; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "5429c784d7df93bc15cd81ca9c487c56a642614156f0e0db27f3773b4c9a2ff7",
+        "meaning_sha256": "d1ae24ed7ba88ce693f49e8ee5850a4a8a9b9d22b211850b935f32afb0d7792e",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/infra_watchdog.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Observe core and worker infrastructure independently of serve, publish status and owner findings, and perform only the existing explicitly enabled cleanup or recovery actions.",
+      "owner": "operator tooling",
+      "proofs": [
+        "test_infra_watchdog",
+        "test_watchdog_native"
+      ],
+      "supporting_role": "Provides parse_etime, evaluate_heartbeat, evaluate_red_park, superseded_red, latest_gate_failed_modules, observe_deploy_lag, evaluate_deploy_lag, evaluate_selfheal, find_deploy_once, _kill_authority_enabled, _report_only_kill, _terminate, _kill_process_group, _serve_group for the responsibility stated above.",
+      "supporting_features": [
+        "FEAT-023",
+        "FEAT-024"
+      ],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/attention.py",
+          "note": "Direct source dependency used by the named command or helper entry points. Builds existing notifier for the scoped outage delivery fallback."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/backup.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/detectors.py",
+          "note": "Direct source dependency used by the named command or helper entry points. Uses canonical silent-park episode confirmation."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/ids.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "called_by",
+          "path": "agentos/core_supervisor.py",
+          "note": "Loads adjacent watchdog once per child and supplies runtime root/checkout."
+        },
+        {
+          "type": "scheduled_by",
+          "path": "tools/install-infra-watchdog.py",
+          "note": "Mac LaunchAgent invokes --tick."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/pulse.py",
+          "note": "Reads report age/status without recomputing analytics."
+        },
+        {
+          "type": "reads",
+          "path": "agentos/storage/report_walks.py",
+          "note": "Reads factory status and time limits; bounded active refresh or unreadable observation holds any open factory page instead of asserting recovery."
+        },
+        {
+          "type": "documented_by",
+          "path": "docs/runbooks/stale-factory-report.md",
+          "note": "Stale/missing report page supplies exact recovery runbook."
+        },
+        {
+          "type": "calls",
+          "path": "tools/e2e_check.py",
+          "note": "Advances live test workflow; this dependency can create/plan/approve/cancel trial Builds through API."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/report_graph.py",
+          "note": "Keeps bounded-age native graph snapshots for observation, subject to write budget."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/storage/write_budget.py",
+          "note": "Limits repeated snapshot export writes and reports own write count."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/storage/maintenance.py",
+          "note": "Reads protected runs and native planning snapshot facts for retention safety."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/storage/runtime.py",
+          "note": "Selects native mode and opens a scoped fallback graph for attention delivery."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/system_health.py",
+          "note": "Fallback condition delivery/clearing when Serve attention endpoint is unavailable."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/log_signals.py",
+          "note": "Merges supervised log alarms and uses their re-page policy."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/live_proof.py",
+          "note": "Includes existing opt-in feature observations in status context."
+        },
+        {
+          "type": "calls",
+          "path": "agentos/planning_retry_transient.py",
+          "note": "Excludes planning failures already eligible for transient retry."
+        },
+        {
+          "type": "registered_by",
+          "path": "agentos/monitor_registry.py",
+          "note": "Canonical monitor descriptions include factory freshness and temp sweep authority."
+        },
+        {
+          "type": "read_by",
+          "path": "agentos/server.py",
+          "note": "Server merges watchdog status for /api/v1/infra-status."
+        },
+        {
+          "type": "registered_by",
+          "path": "agentos/release_checks.py",
+          "note": "Explicit tool change mapping selects test_infra_watchdog."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/infra_watchdog.py",
+          "symbol": "parse_etime; evaluate_heartbeat; evaluate_red_park; superseded_red; latest_gate_failed_modules; observe_deploy_lag; evaluate_deploy_lag; evaluate_selfheal; find_deploy_once; _kill_authority_enabled; _report_only_kill; _terminate; _kill_process_group; _serve_group; _kill_serve_group; _armed_kill; _kill_not_done; _append_action; _port_owner; evaluate_serve_hung; evaluate_wedged_deploy_once; release_window_hold; _hold_age; silent_park_hold; evaluate_silent_park; evaluate_wedge; evaluate_orphans; evaluate_orphaned_workers; evaluate_disk; stale_temp_roots",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        },
+        {
+          "path": "tools/infra_watchdog.py",
+          "symbol": "run_tick",
+          "note": "Orchestrates observations, specific maintenance actions, attention delivery and live-check advancement."
+        },
+        {
+          "path": "tools/infra_watchdog.py",
+          "symbol": "observe_factory_report",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tools/infra_watchdog.py",
+          "symbol": "evaluate_factory_report",
+          "note": "Source-reviewed implementation or declaration of the file role; this citation does not claim execution."
+        },
+        {
+          "path": "tests/test_infra_watchdog.py",
+          "symbol": "FactoryReportTest",
+          "note": "Fresh/stale/missing report, bounded running suppression and alert priority. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "tests/test_watchdog_native.py",
+          "symbol": "WatchdogOutageDeliveryNativeTest",
+          "note": "Disposable native outage-delivery coverage. Source reference only; not executed by the purpose review."
+        },
+        {
+          "path": "agentos/core_supervisor.py",
+          "symbol": "watchdog_module",
+          "note": "Loads adjacent watchdog once per child and supplies runtime root/checkout."
+        },
+        {
+          "path": "tools/e2e_check.py",
+          "symbol": "_start",
+          "note": "Delegated live checks can create, plan and approve Builds; the watchdog is not wholly read-only."
+        },
+        {
+          "path": "tools/infra_watchdog.py",
+          "symbol": "factory_report_finding",
+          "note": "Returns HOLD for unknown or bounded active non-ready refresh observations; _run_tick leaves an existing finding untouched."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed.",
+        "The opening read-only/one-kill description conflicts with current code: armed Serve-group termination, unconditional scoped temp sweep, armed artifact retention, worker SIGUSR1, attention mutations and delegated live check are present.",
+        "Owner names a supporting area, not a named human maintainer. Proofs are source references, not green results from this review.",
+        "An unreadable factory report or a bounded running refresh with a non-ready report yields HOLD: the tick neither repeats nor clears an existing factory-report page. Absence of a new alarm is not proof of freshness."
+      ],
+      "review": {
+        "content_sha256": "17fb0f7c827fe59c1e24e53272fe3eedfa7b5c0af33b9216559cfe4371393842",
+        "meaning_sha256": "2b65c3a9b4d8f4df5a417c7db9d1fb722d08c52e5c4b96b7e55aa5b29bccb171",
+        "evidence_sha256": {
+          "agentos/core_supervisor.py": "5cffd4610ad0688ab6583b738349b6d8a80d44a3fbe0259ded58db385ce5852a",
+          "tests/test_infra_watchdog.py": "07fc78f8c75d677ebd6429900a5ebc41898f5a39cc67874b3c8e4ce407e25a33",
+          "tests/test_watchdog_native.py": "75c8c33f743ad05d731afca34113140dc771323b9c85ffdfc4dc68ec44823475",
+          "tools/e2e_check.py": "9df16bc72066284074cc038205436e6647e39157c96f1b11c0d75eccab9b78f3"
+        }
+      }
+    },
+    {
+      "path": "tools/install-continuous-deploy.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Install or remove the per-user Agent OS continuous deploy LaunchAgent.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides deploy_posture, managed_environment, resolved_deploy_posture, launch_agent, plist_path, deployment_transaction, _git, _output, _remove_python_cache_artifacts, _attested_commit, prepare_deploy_checkout, _existing_plist, _replace_plist, _restore_launch_agent for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/install-continuous-deploy.py",
+          "symbol": "deploy_posture; managed_environment; resolved_deploy_posture; launch_agent; plist_path; deployment_transaction; _git; _output; _remove_python_cache_artifacts; _attested_commit; prepare_deploy_checkout; _existing_plist; _replace_plist; _restore_launch_agent; install; uninstall; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "a501ceb754bb38ee43ab03f6ee81d8ca0888624eb4a6c3a65144cdc065467bfd",
+        "meaning_sha256": "b62b1e3ba78e5d4b2d1c432c75436dc1ba542ff44831f987f059afcbe93ead12",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/install-infra-watchdog.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Install or remove the independent infrastructure watchdog LaunchAgent.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides _launch_agents_dir, _bootout, remove, retire_tripwire, launch_agent, install, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/install-infra-watchdog.py",
+          "symbol": "_launch_agents_dir; _bootout; remove; retire_tripwire; launch_agent; install; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "34dd623357f26bf09034b432c58a138de6a2c8f38fe0ffc689fc21f0af211bf2",
+        "meaning_sha256": "13eb0882d3a9190df009024b7ef3590ee9e0804835c7ed392cb2b81132008b5f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/instruction_experiments.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Prepare and compare frozen paired instruction experiments, run the local offline Docker arm or the explicit native read-only worker arm, and keep independent acceptance separate from agent-reported measurements.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides _read, _write, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "tools/instruction_native.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/instruction_experiments.py",
+          "symbol": "_read; _write; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "e5b5764e9decee49e515b7eaaf9f6b42d659addf757957342a8031db2850b54e",
+        "meaning_sha256": "775724daa0d2e7b952f92bf805dd948073bd280878885661c06034271bef8fbf",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/instruction_native.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Read-only paired replay through an existing core and registered Claude worker.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides NativeRunner, core_turn for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/ids.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/instruction_experiments.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/oracle/remote_turn.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/oracle/transport.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/instruction_native.py",
+          "symbol": "NativeRunner; core_turn",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "e408ec97d539c4c1e66425d1027a325778ae42d9773f965a3eab30e3c54f9980",
+        "meaning_sha256": "21054a3c63bace2d4527c8090c6a607493a7b5c52f9fee9ca9c8ea1affa4734e",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/landing_candidate.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Immutable, host-local operator candidates and conservative push recovery.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides host, git, retain, validate, observed_push for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/release_checks.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/landing_candidate.py",
+          "symbol": "host; git; retain; validate; observed_push",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "ac4f30d79edf7466c45cf7613c930c4bc21ac8bfd2b43d523aa6326ff692fb89",
+        "meaning_sha256": "0417c9b334c84cc0dc5e507317a921b2af3a494a93ce97d155fcf001ed58075f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/landing_queue.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Persist and drain host-local operator landing requests, retain their candidate and result identity, and recover interrupted continuations without replacing native Brain or Mission jobs.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides default_root, _dirs, locked, _write_json, submit, pending, status, supervisor_available, cancel, take, run_land, land_request, _settle, _recover for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/landing_queue.py",
+          "symbol": "default_root; _dirs; locked; _write_json; submit; pending; status; supervisor_available; cancel; take; run_land; land_request; _settle; _recover; drain",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "039b9db5777279113b98e2e300c991e0f43efdc6a8320874ed2db04d7005e200",
+        "meaning_sha256": "6688f671f5fd2d38363c5d7b46f57f11c9a9e32d4b0283c302899176281a84fd",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/library_agent_review_fixture.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Disposable native Library UI fixture. Provider output is explicitly scripted.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides fixture for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/oracle/transport.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/server.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/service.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/bearer.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/library_agent_review_fixture.py",
+          "symbol": "fixture",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "15812f39f29d9f57c5dc4203c9116217bbaa93438391318261cbfde50850b8a4",
+        "meaning_sha256": "420333168d219cdc5e7dfa47367203226c38b00422e8436c04abd1f4e16af594",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/library_review_browser_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Local review-flow fixture using real routes/assets and disposable graph state.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/oracle/jobs.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/server.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/service.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/library_review_browser_proof.py",
+          "symbol": "main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "c61b986f7a60f57329ff934f4dc4b6a942fb9c59237a26d872ea10025baef7ee",
+        "meaning_sha256": "077d10e81965ef1d445726270d42bbe4a6bb752dd335828a22916f2c323f19f1",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/mac_gate.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Run native gate groups on an SSH-connected Mac in a disposable checkout.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides MacGateError, native_runtime_probe, load_config, remote_shards, _run, snapshot_git, RemoteMac, decode_result, _execute_proof_group, _worker_module_allowed, _execute_worker_group, worker for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/proof_stages.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/runner/fly_gate.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/mac_gate.py",
+          "symbol": "MacGateError; native_runtime_probe; load_config; remote_shards; _run; snapshot_git; RemoteMac; decode_result; _execute_proof_group; _worker_module_allowed; _execute_worker_group; worker",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "1f239ffb4ec573c54b8577a09e6e4089daf0b9e0dfed29a36637a6b43123623a",
+        "meaning_sha256": "5509fd09f15fc4ad393650eb552d379df63b9e2644a2d61b6f870778194c7bda",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/maintenance.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Build evidence-based maintenance reports and prepare or explicitly queue native repair proposals using the existing maintenance and instruction-experiment interfaces.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides read_input, make_report, repair_request, queue_request, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/ids.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/maintenance_ci.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/maintenance_feedback.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/maintenance_models.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/maintenance.py",
+          "symbol": "read_input; make_report; repair_request; queue_request; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "bb2155b546759dccdb54412e3a14286e31663846ae99e3bab63628fc943c0cd5",
+        "meaning_sha256": "6b3d472c48215f9c073048c2db79dce5d5bdb75a5da156bd96c64cf14ba5b5cd",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/maintenance_history.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Read native deployment receipts without exporting the operational graph.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides _seconds, collect, _records for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/brain_gate.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/ids.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/maintenance_ci.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/maintenance_history.py",
+          "symbol": "_seconds; collect; _records",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "2af583b0b12385c7b21c67ad32d13233eae18ec517520ccb4a48de2774f65c4e",
+        "meaning_sha256": "2b0e7faa3c02b0777286f801a21fd967786e8f451a9494b432d381bdd9029e2c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/mcpcall.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "One-shot MCP tool call against the Agent OS MCP server.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides mcp_call for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/mcpcall.py",
+          "symbol": "mcp_call",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "b75d55da9c7396a634be9af1134df96f5166f8fcc8ae5c79314482ba8dc1d9c7",
+        "meaning_sha256": "d5943939f42afebeb11e02283cd9c727fd248a0561524548b2c2bd9166f4ef68",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/mission_cost.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Report recorded mission costs without changing durable graph data.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides _source, _summary, mission_cost, format_text, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/report_graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/usage.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/mission_cost.py",
+          "symbol": "_source; _summary; mission_cost; format_text; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "fdb8de86b55d79313fc00b3c90a93dbd110777759f5aafea2fe162930962503f",
+        "meaning_sha256": "7d688e5a24a904ce8c5659728fd28d7a2af85fcccdabee3c3515db920aae4a79",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/mission_timeline.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Report graph-observed mission wall time without opening run artifacts.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides timestamp, formatted, event_time, event_order, linked, union, seconds, mission_timeline, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/report_graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/usage.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/mission_timeline.py",
+          "symbol": "timestamp; formatted; event_time; event_order; linked; union; seconds; mission_timeline; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "31a08330da6d45653d735f92197f271eb29c8e294d72b00f762548c82d4c5447",
+        "meaning_sha256": "cc10505a6b4322adcf8e847c7cdfc3a791c6c4128552d123706a256245008a83",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/plan_lift_report.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Advisory mission-difficulty and plan-lift report (read-only).",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides run, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/plan_lift.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/report_graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/routing_ledger.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/plan_lift_report.py",
+          "symbol": "run; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "35c4239b65980b3f8e6918b6f7f60f4b1546415441c85e91930786d91f3a5dbb",
+        "meaning_sha256": "da48dc91d92bea6e40c47b834b24202f839d4a0554b8e6697c2ac8649d5a1345",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/planning_cost.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "What each planning turn actually cost, from the Oracle's own streams.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides summarize, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/planning_cost.py",
+          "symbol": "summarize; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "9120bbee81d130cb4b93bf7b7ef3db535d1624ee5960cee8e1c48b24e3c316fd",
+        "meaning_sha256": "743f17e3eeac361007472486d8cf646116b7915307a85561a4f067812439fde4",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/pr_landing.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Compose, prove and push an exact PR merge in a disposable checkout.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides image_stage, gate_transport, merge, merge_train for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/deploy.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/release_checks.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/pr_landing.py",
+          "symbol": "image_stage; gate_transport; merge; merge_train",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "2b5112495b1b3ee35b7812469a54134975849afa8b359e764454ac0895186ad0",
+        "meaning_sha256": "91e0012b1b12abc0cdd29069070bd98ff7b8e66887e8666fb08453d9b65e7414",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/preview_library.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Serve real Library assets and source reads with disposable, read-only state.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/oracle/jobs.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/server.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/service.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/preview_library.py",
+          "symbol": "main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "31aa82a3b688d2db03ee81bb67f605d27e915b5947b5620bd77fab073e87f251",
+        "meaning_sha256": "3d9e5564dcde572b53eee169dcb4da49b9ae9d072fab6c5cea7b320767afb829",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/probe-grok-sandbox.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Live proof that real headless Grok works inside Agent OS write containment.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides _real_grok, _end_events, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/runner/grok.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/probe-grok-sandbox.py",
+          "symbol": "_real_grok; _end_events; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "5f6192161a7ffd7fced8936adb93be9830fb1adc85c150d2d98b1be637441d8f",
+        "meaning_sha256": "c723023d534a1b35d4493136eb937a4fd1ed10a8d66146cf25a1822756b60cc6",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/program_bench.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Validate and replay versioned long-horizon and bounded-maintenance Program benchmark cases, persist resumable results and report deterministic per-case and per-engine measures.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides ProgramBenchError, CaseValidationError, CorpusValidationError, PromptHygieneError, RunNotFoundError, RunIdentityError, RunIncompleteError, _require_mapping, _require_text, _is_number, _validate_check, _validate_authority, _validate_transcript_event, validate_case for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/program_bench.py",
+          "symbol": "ProgramBenchError; CaseValidationError; CorpusValidationError; PromptHygieneError; RunNotFoundError; RunIdentityError; RunIncompleteError; _require_mapping; _require_text; _is_number; _validate_check; _validate_authority; _validate_transcript_event; validate_case; _validated_constraint_ids; _validate_long_horizon_case; _require_nonempty_strings; _validate_maintenance_case; _validate_maintenance_history; _validate_ground_truth; _validate_observations; _validate_observation; candidate_facing_text; assert_prompt_hygiene; corpus_body_digest; merged_cases; validate_corpus; load_corpus; _event_number; evaluate_check",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "90408faad942d80bc48b5c42646fde9905f98cdc54db3b8f9ec574fa397ef1da",
+        "meaning_sha256": "7f6c6198d7c233cb7a9f00489517ef1e93fb7ac262b7c134498e56785b1e0de9",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/protected_acceptance_pilot.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Real contained bug-repair and local release pilot; no production connections.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides run for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/protected_acceptance.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/runner/deliver.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "tests/support.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "tests/test_protected_acceptance.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/protected_acceptance_pilot.py",
+          "symbol": "run",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "b6e2b561b612d759238083487d5bcbf8b434b6da77afddb78a1dc7ab8b9ed84d",
+        "meaning_sha256": "f978931f39e0f32ae4dc6d19c193ccae76e8c6d233239853b5dbe10d31320ab9",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/release_browser_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Qualified browser hosts and retained evidence for registered browser proofs.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides qualified_selection, BrowserProofUnavailable, digest, prepare, environment, options, collect, _complete_recovery, _complete_sessions for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/paths.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/visual_capture.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/release_browser_proof.py",
+          "symbol": "qualified_selection; BrowserProofUnavailable; digest; prepare; environment; options; collect; _complete_recovery; _complete_sessions",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "ad713898e407e889fb9bd47c7109b51bf1260f636e79371a89882635cb2129ce",
+        "meaning_sha256": "af71277eb1c5e52369352c96298bedf1e897235bdd5a439dbb72c94b5cb2ccc2",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/reviewer_calibration.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Reviewer calibration harness \u2014 harvest / replay / report.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides _stub_invoker, _reviewer_config, _load_or_fail, _print_coverage, cmd_harvest, cmd_replay, _human_rate, _build_bundle_for_report, cmd_report, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/calibration.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/ids.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/report_graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/reviewer_calibration.py",
+          "symbol": "_stub_invoker; _reviewer_config; _load_or_fail; _print_coverage; cmd_harvest; cmd_replay; _human_rate; _build_bundle_for_report; cmd_report; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "cfe23cf82a028bee342478d74c68a52924ee2725a684d66f300cd58f4e543a70",
+        "meaning_sha256": "e848e8c534bdf7f0f650a7f5017238fe845b538501217db60b10d01abf3b7169",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/rule_firings.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Count how often each learned rule fired, and how often its firing was overridden.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides fired_codes, count, fetch, render, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/rule_registry.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/rule_firings.py",
+          "symbol": "fired_codes; count; fetch; render; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "dc99b8bb5dd035b7f173cabea18986ae886a1927f3b8b30a3702cca28964ba9d",
+        "meaning_sha256": "53b4401a870c4dee7da3f372f2c5b79af6e55dc9e5399e717c06ee1148a21767",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/slop-rules/fixtures/assign-then-return.in.py",
+      "kind": "data",
+      "lifecycle": "retained fixture",
+      "meaning_source": "catalog",
+      "purpose": "Retain the input fixture for the assign-then-return rewrite rule, including the exact example functions used by the rewrite tests.",
+      "owner": "code quality",
+      "proofs": [],
+      "supporting_role": "Provides keep, mid for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "tests",
+          "path": "tools/slop-rules/assign-then-return.yml",
+          "note": "This fixture preserves the named rule example; advisory-only rules are not automatically enabled by the fixture."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/slop-rules/fixtures/assign-then-return.in.py",
+          "symbol": "keep; mid",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "391061de0ad64c6015b548d114c1125184f35dca7702440d992b0acd6f798ffb",
+        "meaning_sha256": "6a5769aa8fbc2e20b36ae728347f9416f0cbb77dafd650fd3a6ee2424db430bb",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/slop-rules/fixtures/assign-then-return.out.py",
+      "kind": "data",
+      "lifecycle": "retained fixture",
+      "meaning_source": "catalog",
+      "purpose": "Retain the expected rewrite output fixture for the assign-then-return rewrite rule, including the exact example functions used by the rewrite tests.",
+      "owner": "code quality",
+      "proofs": [],
+      "supporting_role": "Provides keep, mid for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "tests",
+          "path": "tools/slop-rules/assign-then-return.yml",
+          "note": "This fixture preserves the named rule example; advisory-only rules are not automatically enabled by the fixture."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/slop-rules/fixtures/assign-then-return.out.py",
+          "symbol": "keep; mid",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "66fce730e1c16f45f201fbf368388843007d16556165c04b4189d02bfafcab2d",
+        "meaning_sha256": "65285738b0964dfa1d99472d34cd04eebcdb878dc89d837bef17bc50b294d09b",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/slop-rules/fixtures/boolean-return-ladder.in.py",
+      "kind": "data",
+      "lifecycle": "retained fixture",
+      "meaning_source": "catalog",
+      "purpose": "Retain the input fixture for the boolean-return-ladder rewrite rule, including the exact example functions used by the rewrite tests.",
+      "owner": "code quality",
+      "proofs": [],
+      "supporting_role": "Provides is_big, is_small for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "tests",
+          "path": "tools/slop-rules/boolean-return-ladder.yml",
+          "note": "This fixture preserves the named rule example; advisory-only rules are not automatically enabled by the fixture."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/slop-rules/fixtures/boolean-return-ladder.in.py",
+          "symbol": "is_big; is_small",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "b59cd4b41dd1e7988650bf1a209cd114a60a9d82e095aacbd04b93271d83f63d",
+        "meaning_sha256": "e3187417941dd058656d3fba3ceaa54428770635b443c291155010b8c0952497",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/slop-rules/fixtures/boolean-return-ladder.out.py",
+      "kind": "data",
+      "lifecycle": "retained fixture",
+      "meaning_source": "catalog",
+      "purpose": "Retain the expected rewrite output fixture for the boolean-return-ladder rewrite rule, including the exact example functions used by the rewrite tests.",
+      "owner": "code quality",
+      "proofs": [],
+      "supporting_role": "Provides is_big, is_small for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "tests",
+          "path": "tools/slop-rules/boolean-return-ladder.yml",
+          "note": "This fixture preserves the named rule example; advisory-only rules are not automatically enabled by the fixture."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/slop-rules/fixtures/boolean-return-ladder.out.py",
+          "symbol": "is_big; is_small",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "c21af637b0308634dcacc285d6528aa7524bb10f926b1a2aaccc269f94a6342b",
+        "meaning_sha256": "bbc184bd5f378349a642e32dbe9d99fc2f84d7892fffcbecb5e1f842e4f61330",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/slop-rules/fixtures/compare-to-bool-literal.in.py",
+      "kind": "data",
+      "lifecycle": "retained fixture",
+      "meaning_source": "catalog",
+      "purpose": "Retain the input fixture for the compare-to-bool-literal rewrite rule, including the exact example functions used by the rewrite tests.",
+      "owner": "code quality",
+      "proofs": [],
+      "supporting_role": "Provides gate_open, gate_shut, legacy_yes, legacy_no, deny_true, deny_false, not_true, not_false for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "tests",
+          "path": "tools/slop-rules/compare-to-bool-literal.yml",
+          "note": "This fixture preserves the named rule example; advisory-only rules are not automatically enabled by the fixture."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/slop-rules/fixtures/compare-to-bool-literal.in.py",
+          "symbol": "gate_open; gate_shut; legacy_yes; legacy_no; deny_true; deny_false; not_true; not_false",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "a4165f8a590763be5c7ec760cd279a85047d54c5b7a8ee8f3e5e725b53d1969d",
+        "meaning_sha256": "509da55a92a41978338ba7971b66ec7a642810aabd4e54d6eb92b53e39d2c6a7",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/slop-rules/fixtures/compare-to-bool-literal.out.py",
+      "kind": "data",
+      "lifecycle": "retained fixture",
+      "meaning_source": "catalog",
+      "purpose": "Retain the expected rewrite output fixture for the compare-to-bool-literal rewrite rule, including the exact example functions used by the rewrite tests.",
+      "owner": "code quality",
+      "proofs": [],
+      "supporting_role": "Provides gate_open, gate_shut, legacy_yes, legacy_no, deny_true, deny_false, not_true, not_false for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "tests",
+          "path": "tools/slop-rules/compare-to-bool-literal.yml",
+          "note": "This fixture preserves the named rule example; advisory-only rules are not automatically enabled by the fixture."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/slop-rules/fixtures/compare-to-bool-literal.out.py",
+          "symbol": "gate_open; gate_shut; legacy_yes; legacy_no; deny_true; deny_false; not_true; not_false",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "9b924b4a198505a850be319b590c6db9b8b16f3d8bffa3af4ce4fcf872d025da",
+        "meaning_sha256": "1120f87c44210b3ec1d141158358b6602aea0ecfe179e212119d81d68f0930f3",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/slop-rules/fixtures/identity-comprehension.in.py",
+      "kind": "data",
+      "lifecycle": "retained fixture",
+      "meaning_source": "catalog",
+      "purpose": "Retain the input fixture for the identity-comprehension rewrite rule, including the exact example functions used by the rewrite tests.",
+      "owner": "code quality",
+      "proofs": [],
+      "supporting_role": "Provides keep, unique for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "tests",
+          "path": "tools/slop-rules/identity-comprehension.yml",
+          "note": "This fixture preserves the named rule example; advisory-only rules are not automatically enabled by the fixture."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/slop-rules/fixtures/identity-comprehension.in.py",
+          "symbol": "keep; unique",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "b8e38f1628a1e4d76bd9235ae9c511ca952891b100fa8ecb91c715d50fca432c",
+        "meaning_sha256": "919436c1983cb9f115e859dba47d62fc9e1567153107d7da3052fb0c75f79c1d",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/slop-rules/fixtures/identity-comprehension.out.py",
+      "kind": "data",
+      "lifecycle": "retained fixture",
+      "meaning_source": "catalog",
+      "purpose": "Retain the expected rewrite output fixture for the identity-comprehension rewrite rule, including the exact example functions used by the rewrite tests.",
+      "owner": "code quality",
+      "proofs": [],
+      "supporting_role": "Provides keep, unique for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "tests",
+          "path": "tools/slop-rules/identity-comprehension.yml",
+          "note": "This fixture preserves the named rule example; advisory-only rules are not automatically enabled by the fixture."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/slop-rules/fixtures/identity-comprehension.out.py",
+          "symbol": "keep; unique",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "1aaa83344a79d71503c37d3733d278d41bfc62656b64f80ac0ad5899a3c7ca33",
+        "meaning_sha256": "fab4d6b2ba19db951961c73eae98aa9f066a9ecac19c1fdfb00cd0d06ade7aaa",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/slop-rules/fixtures/len-zero-check.in.py",
+      "kind": "data",
+      "lifecycle": "retained fixture",
+      "meaning_source": "catalog",
+      "purpose": "Retain the input fixture for the len-zero-check rewrite rule, including the exact example functions used by the rewrite tests.",
+      "owner": "code quality",
+      "proofs": [],
+      "supporting_role": "Provides empty_check for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "tests",
+          "path": "tools/slop-rules/len-zero-check.yml",
+          "note": "This fixture preserves the named rule example; advisory-only rules are not automatically enabled by the fixture."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/slop-rules/fixtures/len-zero-check.in.py",
+          "symbol": "empty_check",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "1ed565607944ae502eb8003aa91fad0bb333e8c949f6bf71c93726db66d0825b",
+        "meaning_sha256": "72fe4a6399c9284f446305e01721b60ef59ab1aede3cb5e7e39bc8befc6e2a03",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/slop-rules/fixtures/len-zero-check.out.py",
+      "kind": "data",
+      "lifecycle": "retained fixture",
+      "meaning_source": "catalog",
+      "purpose": "Retain the expected rewrite output fixture for the len-zero-check rewrite rule, including the exact example functions used by the rewrite tests.",
+      "owner": "code quality",
+      "proofs": [],
+      "supporting_role": "Provides empty_check for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "tests",
+          "path": "tools/slop-rules/len-zero-check.yml",
+          "note": "This fixture preserves the named rule example; advisory-only rules are not automatically enabled by the fixture."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/slop-rules/fixtures/len-zero-check.out.py",
+          "symbol": "empty_check",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "c15d3bcdc7bda344e3eac9705bc44ac30bbb14ee44189ac79c043c84ad352319",
+        "meaning_sha256": "98280a863189498bb88e97be9e6ecdb88dcc8343bc3cab9f961a0f21c689c28d",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/slopcheck.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Measure Python structure, verbosity, duplication and declared architecture unknowns, compare ratchet ceilings, and generate or inspect the existing structure baseline data.",
+      "owner": "code quality",
+      "proofs": [],
+      "supporting_role": "Provides _cyclomatic_complexity, _functions, _is_docstring, _trivial_wrapper, _elif_chain_length, _bool_constant_return, _flag_python, _code_lines, _clone_windows, analyze, _wanted, tracked_paths, tracked_listing, load_worktree for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/slopcheck.py",
+          "symbol": "_cyclomatic_complexity; _functions; _is_docstring; _trivial_wrapper; _elif_chain_length; _bool_constant_return; _flag_python; _code_lines; _clone_windows; analyze; _wanted; tracked_paths; tracked_listing; load_worktree; load_revision; _tracked_text; _method_body; _composed_owner_call; measure_mission_service_forwarding_methods; measure_required_dependency_getattr_fallbacks; measure_unknown_architecture_module_fields; measure_deletion_counters; ratchet_values; _canonical_number; canonical_json; load_debt_ledger; _ceiling_authorized; loc_growth_allowed; ceiling_growth_failures; previous_ratchet_baselines",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "e108c6e30851995503ec838410b5305f79fdde07f7a3f0839b1e6d2a0c0e429f",
+        "meaning_sha256": "6c29b9ba9d8d961576c4e480aeb2921efd429fcd0df3ad2007f82ddaea4075ae",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/slopfix.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Apply the selected deterministic code-rewrite rules within a captured worktree transaction, remeasure verbosity, and restore captured state when the attempt fails.",
+      "owner": "code quality",
+      "proofs": [],
+      "supporting_role": "Provides _die, _find_ast_grep, _rule_files, _resolve_paths, _git, _git_toplevel, _rel_to, _path_in_scope, _parse_status_z, _git_status_records, _status_rels, _PathState, _capture_state, _remove for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/slopfix.py",
+          "symbol": "_die; _find_ast_grep; _rule_files; _resolve_paths; _git; _git_toplevel; _rel_to; _path_in_scope; _parse_status_z; _git_status_records; _status_rels; _PathState; _capture_state; _remove; _restore_state; _walk_files; _build_transaction; _reconcile_unknown; _rollback; _post_run_diff; _measure_verbosity; _apply_rules; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "5cc946c93de1435ed91cb369885f03696f7231c393e1096c19ca5d03db0a3795",
+        "meaning_sha256": "029a9697b01bd6052b18e413e2a2f28772d85fe5d4f076ee62205a148035a00d",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/software_eval.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Prepare pinned public software-task manifests, serve fixed-task verification, run and resume paired direct-agent versus Agent OS experiments, record settled evidence and compare measured outcomes.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides SoftwareEvalError, DatasetError, DockerUnavailableError, QualificationInconsistentError, UnderfilledLanguageError, ManifestValidationError, BrokerError, JudgeUnavailableError, ExperimentError, ProductionPathError, ExperimentNotFoundError, ExperimentValidationError, FixedSpecValidationError, CandidateRecord for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/engine_health.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/engine_quota.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/oracle/transport.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/software_eval.py",
+          "symbol": "SoftwareEvalError; DatasetError; DockerUnavailableError; QualificationInconsistentError; UnderfilledLanguageError; ManifestValidationError; BrokerError; JudgeUnavailableError; ExperimentError; ProductionPathError; ExperimentNotFoundError; ExperimentValidationError; FixedSpecValidationError; CandidateRecord; load_candidate; load_candidates; DatasetSource; HuggingFaceDatasetSource; check_docker_available; DockerRunResult; DockerRunner; DockerCLIRunner; _docker_cli_remove_image; _combine_patches; QualificationOutcome; _run_phase; LogParserError; _evaluate_run; qualify_candidate; _cleanup_image",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "ef7d39a3103bda6dae1c197d99de4d4fd4586331f7e107056e9b7ebdce410d74",
+        "meaning_sha256": "6561b43b2014d152140fa41251a367f659a97257b84ca198ff460e20b07c1528",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/software_eval_cell_driver.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "In-machine driver for one Agent OS bench cell (fly-native arm).",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides _service, _env_paths, _provision_repo, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/engine_health.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/oracle/transport.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/runner/claude.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/software_eval_cell_driver.py",
+          "symbol": "_service; _env_paths; _provision_repo; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "685412a35c2f9de009232f0eb2fb371c23c239ff55b7d33824c1d9227d2ea078",
+        "meaning_sha256": "785418d185a04177d6b8e4f4b56749c660e7036d1ab488802ffe0e329d8f27fc",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/software_eval_fly.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Fly-native execution primitives for software_eval bench cells.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides FlyCellError, _default_http, FlyCellMachines, credential_files, build_cell_image, FlyDirectCellBackend, load_cell_images, FlyAgentOSCellBackend, CompositeFlyCellBackend for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/software_eval_fly.py",
+          "symbol": "FlyCellError; _default_http; FlyCellMachines; credential_files; build_cell_image; FlyDirectCellBackend; load_cell_images; FlyAgentOSCellBackend; CompositeFlyCellBackend",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "043f2becc6e00ce439b9444e7c53f436c5de83621030f57402d7dd9f8f39aaa5",
+        "meaning_sha256": "dfa900ae66db05f2e4110030ec1cfda7d11b41bbd560e3378817f659581c3712",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/test_gate.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Portable, fail-closed process-sharded runner for the complete test suite.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides timing_identity, UnittestTiming, measured_unittest, _measurement_command, _read_measurement, collection_inventory, _fallback_lane_pythonpath_entries, shard_environment, GateRegistry, _validate_gate_manifest, load_gate_registry, discover_modules, native_test_modules, _stable_lane for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/policy.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/runner/fly_gate.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/runner/verify.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/test_impact.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/test_gate.py",
+          "symbol": "timing_identity; UnittestTiming; measured_unittest; _measurement_command; _read_measurement; collection_inventory; _fallback_lane_pythonpath_entries; shard_environment; GateRegistry; _validate_gate_manifest; load_gate_registry; discover_modules; native_test_modules; _stable_lane; _identity_git; requires_calibration; partition_modules; partial_lane_map; _terminate_and_reap; _env_truthy; scrub_ambient_agentos_env; base_timeout; load_scaling_enabled; load_scale_factor; resolve_timeout; _read_output; _test_count; _test_duration; _legacy_override_notice; _load_diagnostic",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "d1df7283e539e358e68bdbb192cdc787966c631c750aafb8245f43324f3634b0",
+        "meaning_sha256": "4270a813dc1b5841d40a362b2788d07b25b827f1eb5eb8c875f72f4e09ab54eb",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/vendor_cli_docs.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Vendor engine-CLI --help output into corpus/clis/ verbatim.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides env_bin_key, resolve_binary, apply_binary, grok_binary, opencode_candidate_paths, tool_commands, version_binaries, _default_runner, _first_line, probe_version, version_skew_table, render, _body_without_fetched, _front_matter_value for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/vendor_cli_docs.py",
+          "symbol": "env_bin_key; resolve_binary; apply_binary; grok_binary; opencode_candidate_paths; tool_commands; version_binaries; _default_runner; _first_line; probe_version; version_skew_table; render; _body_without_fetched; _front_matter_value; _recorded_binary; _check_commands; vendor_image; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "1e81b19c215de50a87431771c207faf334bd3923642629dcf339bf97ce5f4312",
+        "meaning_sha256": "f54f65b5ccf71d7499da4f457d92f794bf4d77f6a2a6f5d5585b733d55f9a580",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/verify_build_explanation_browser.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Browser proof for the Build detail \"What happened\" section.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides node, Handler, _exercise, _exercise_checks, _checks_verdict, _verdict, run for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/build_explanation.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/verify_build_explanation_browser.py",
+          "symbol": "node; Handler; _exercise; _exercise_checks; _checks_verdict; _verdict; run",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "e2fce74a69704209ddd0116ad7562a19434389cc81fc9840219a8f83996ebc68",
+        "meaning_sha256": "a2f8766703a737ada442204ed60ab6d198e56b11de5f56f9ced81d34c3afee9a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/verify_builds_lineage_browser.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Browser proof for the Builds lineage control.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides _summary, _detail, FixtureServer, Handler, _output_dir, _inventory, _exercise, _verdict, run, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/verify_builds_lineage_browser.py",
+          "symbol": "_summary; _detail; FixtureServer; Handler; _output_dir; _inventory; _exercise; _verdict; run; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "4c8133192f967aeb0bc5170e406f097885046dfe31fe01dd75d0181fd871cfb1",
+        "meaning_sha256": "b37230e63dba8e20008b746aafffeb615e54ef71df2a37b15e1c2d00d90270cc",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/verify_cockpit_transport_browser.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Assertion-driven browser proof for the production cockpit refresh client.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides Fixture, handler_type, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/verify_cockpit_transport_browser.py",
+          "symbol": "Fixture; handler_type; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "c9ebefdfa359c17451714907403ea7e08008a8599dd77d20dc70fdcf9da2d086",
+        "meaning_sha256": "66b4ddf41552864f09513cf28c7fd9c08aa3505fd304bc90304d48462eb24a73",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/verify_command_center_browser.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Deterministic M-E3v2 operator proof using production cockpit assets.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides _interruptions_fixture, fixture_snapshot, FixtureHandler, static_preflight, discover_browser, load_playwright, _fulfill_interruptions, run_interruptions_proof, run_playwright_proof, validate_current_run, validate_observations, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/verify_command_center_browser.py",
+          "symbol": "_interruptions_fixture; fixture_snapshot; FixtureHandler; static_preflight; discover_browser; load_playwright; _fulfill_interruptions; run_interruptions_proof; run_playwright_proof; validate_current_run; validate_observations; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "7d69086e4f8e575c1dc526412ef4de722aa9522524f133134dccc3ee23804c2e",
+        "meaning_sha256": "3b4010c16b74b59ff0cb6af99d8e1a89ee846ab9fcaed2e6fe831f689c76c20c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/verify_engine_mixer_browser.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Operator-run real-Chrome proof against the production cockpit assets.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides Handler, capture, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/verify_engine_mixer_browser.py",
+          "symbol": "Handler; capture; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "999a53b9729100f012fef69caa9b6a26023a9ad49bd64569a016649efe45bda2",
+        "meaning_sha256": "7cec12942cedb3e3e886a106e89aba556bd9d9599bc56d8445c1bd99a12fb3ab",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/verify_github_quota_browser.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Operator proof for Fleet's last-observed GitHub quota at both layouts.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides fixture, Handler, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/verify_github_quota_browser.py",
+          "symbol": "fixture; Handler; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "b1c6c04cab2bc9834343a4240dc9ffb61e30d6b66492edb18f7036aa307535d6",
+        "meaning_sha256": "525ef5ff8e5b6de02118a934ccf85978ace83e3706f928edd4444d3046325ea5",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/verify_ios_contract.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Select and run relevant native iOS response-decoding proof, capture API fixtures when explicitly requested, and generate deliberately broken payload fixtures for rejection tests.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides _git, detect_changed_paths, _is_relevant, relevant_paths, run_native_proof, evaluate, _fetch_json, capture_live_payloads, break_missions_payload, break_decisions_payload, _write, regenerate_fixtures, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/oracle/jobs.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/server.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/service.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/verify_ios_contract.py",
+          "symbol": "_git; detect_changed_paths; _is_relevant; relevant_paths; run_native_proof; evaluate; _fetch_json; capture_live_payloads; break_missions_payload; break_decisions_payload; _write; regenerate_fixtures; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "cad7a5e9eae39185c4c26ea972c6c8616124fee63b2b31c9e72127bfaf39bb8c",
+        "meaning_sha256": "2a32d3ebe1521b14ac3b5ddb94477357183095834ba0d4b650e23ead6547ec88",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/verify_ios_proof.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Check retained iOS screenshot files and source provenance, and support an explicit source-digest advance for eligible nonvisual changes.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides _non_visual_sources, _digest_sources, _png_size, _png_nonwhite_ratio, _capture_source_provenance_failures, verify, advance_source_digest, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/verify_ios_proof.py",
+          "symbol": "_non_visual_sources; _digest_sources; _png_size; _png_nonwhite_ratio; _capture_source_provenance_failures; verify; advance_source_digest; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "7c5abb90317bfdc4b3754db3d0246c568c036b38e540f5f50e9921490d60a533",
+        "meaning_sha256": "1a41092235f0e918c9bdb91aa9d2c67e3d92ec362777ee0c93227a51e0923066",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/verify_kimi_live.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Read-only, post-deploy acceptance inspection for one real Kimi mission.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides inspect, _inspect_snapshot, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/paths.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/report_graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/runner/process.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/storage/database.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/verify_kimi_live.py",
+          "symbol": "inspect; _inspect_snapshot; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "b94c8387f27498511482c4489a3e9e18fa523285e0829841a9efa435ce6642a0",
+        "meaning_sha256": "d15af0e41bdbc19c4a97a5cbf10a038f94a2c400688fafe0d20d92732bb8f32a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/verify_mission_collection_browser.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Operator browser proof for the bounded mission collection cockpit.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides _mission, _integrity, _page, _detail, ProofState, _make_handler, _resolve_out_dir, run, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/verify_mission_collection_browser.py",
+          "symbol": "_mission; _integrity; _page; _detail; ProofState; _make_handler; _resolve_out_dir; run; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "a0afee3f33692143a1f16e54627572259576d3295c36540e41dfbb8a5f74a176",
+        "meaning_sha256": "8bc29158747159056022a57343a49408cba281d0b80781fc16be4ddae3988b2f",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/verify_mobile_layout.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Rendered containment proof: python3 tools/verify_mobile_layout.py.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides assert_contained, MobileLayoutTest for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/verify_mobile_layout.py",
+          "symbol": "assert_contained; MobileLayoutTest",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "1ac18db9b72dc03f5843e53c761431559a1980fc70e47944a8b3d8cce3ec1d49",
+        "meaning_sha256": "04fe3b4e11a51936bab4718fab66dfc7b835babd3ca297a737300011739c48e3",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/verify_queue_legibility_ui.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Define queue-layout fixtures, capture requested desktop/mobile/iOS screenshots through external tools, and validate a supplied observation report; capture alone leaves the behavior-check flags unconfirmed.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides fixtures, validate_observations, run_external, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/verify_queue_legibility_ui.py",
+          "symbol": "fixtures; validate_observations; run_external; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed.",
+        "External capture initializes all behavioral checks to false; a separate evidence-producing check is needed before the supplied observations can validate."
+      ],
+      "review": {
+        "content_sha256": "5d4f6e7646b62fda7ff5327f13d80b0f1079e01d1b7eb6b9a5bf2d63dbd835b2",
+        "meaning_sha256": "426a4c2c1910526ec0836e2d98eba56bfc09fc760dc7ae6315a766243a627cf2",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/verify_recovery_actions_browser.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Fixture-driven browser proof for recovery actions (never a gate command).",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides mission_view, mission_summary, decision_fixture, assert_case, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/verify_recovery_actions_browser.py",
+          "symbol": "mission_view; mission_summary; decision_fixture; assert_case; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "4f36268a096361df345ce58de7d9c0030453f02d734ff3884bad750cafdab981",
+        "meaning_sha256": "4845cf258fc9f240f03c3232cf1eadbf7bbfccfba91d79f0a8973b689cc50d6d",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/verify_remote_runner_browser.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Inspect production remote-runner source contracts and emit fixture/viewport observations; explicitly refuse the unsupported browser-capture mode rather than reporting rendered proof.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides observations, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/verify_remote_runner_browser.py",
+          "symbol": "observations; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed.",
+        "The browser flag does not run Playwright or create a screenshot. Source-contract success must not be interpreted as rendered UI proof; this wording and unsupported-mode result are queued for correction."
+      ],
+      "review": {
+        "content_sha256": "273dc8dd3fe89b0395275bf971a58ab68092a42849e56a0d3779b3e75ffa902d",
+        "meaning_sha256": "231e8d1970ab47221e9d9ea9a54435a83fa0ad759a0062e7a0771d8c1608953a",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/verify_settings_page.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Interaction proof for the /settings policy control panel (M4).",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides Results, _request, _csrf, _browser_proof, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/graph.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/policy.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/server.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        },
+        {
+          "type": "imports",
+          "path": "agentos/service.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/verify_settings_page.py",
+          "symbol": "Results; _request; _csrf; _browser_proof; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "545b1c4b4c2362b8f9d2485344ed8231845eb85a000c90213a48efc9747f6228",
+        "meaning_sha256": "98bd13fff9c5f6987ed4561cfde31b2ac37145f0fc0a3a3dbc491f552876658c",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/verify_tui_visual.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Render and interaction-check the Agent OS Textual cockpit.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides FixtureAPI, _labels, _plain, _png, _capture, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/tui_app.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/verify_tui_visual.py",
+          "symbol": "FixtureAPI; _labels; _plain; _png; _capture; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "1ee2cabf31c3c9905105952b93054697ede073faf18114caf574deb2e69947c4",
+        "meaning_sha256": "f79b7c58ed81ba64d74fdf182280ef0c3657854e6516dd6f0b3333b785ee2be1",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/verify_visual_capture_adapter.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "End-to-end proof for the contained automatic browser capture adapter.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides git, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "imports",
+          "path": "agentos/visual_capture.py",
+          "note": "Direct source dependency used by the named command or helper entry points."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "tools/verify_visual_capture_adapter.py",
+          "symbol": "git; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "16ec08d76cc6a9f413c9fb0e0d7bb8c9f1ed5666295435137e7832906c53abe8",
+        "meaning_sha256": "c31547c64f1106204b08f1f3789cbe25fbca40e15db415f39bf5eb84c5b14fc5",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/verify_visual_history_browser.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Browser proof for the Visual Time Machine Canvas vertical slice.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides svg_preview, live_page, Handler, check_no_horizontal_overflow, run, main for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/verify_visual_history_browser.py",
+          "symbol": "svg_preview; live_page; Handler; check_no_horizontal_overflow; run; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "fff7308a7c32042d12f1a0fca80579e52f48ec3e51da43b2a5d30417417c3cab",
+        "meaning_sha256": "8c92482fdf8bdbafcc3dd77c929f133c277b3dd581b0d262ba740381afc05bcb",
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "path": "tools/verify_work_browser.py",
+      "kind": "tool",
+      "lifecycle": "retained implementation or explicit operator command",
+      "meaning_source": "catalog",
+      "purpose": "Browser proof for the real Work surface.",
+      "owner": "operator tooling",
+      "proofs": [],
+      "supporting_role": "Provides _build_state_proof_detail, _build_state_proof_summaries, _work_detail, FixtureConfig, FixtureRuntime, FixtureServer, Handler, _output_dir, _layout_observation, _home_composer_observation, _approval_specification_observation, _proof_spine_observation, _long_content_overflow_observation, _exercise_live_contract for the responsibility stated above.",
+      "supporting_features": [],
+      "relationships": [],
+      "evidence": [
+        {
+          "path": "tools/verify_work_browser.py",
+          "symbol": "_build_state_proof_detail; _build_state_proof_summaries; _work_detail; FixtureConfig; FixtureRuntime; FixtureServer; Handler; _output_dir; _layout_observation; _home_composer_observation; _approval_specification_observation; _proof_spine_observation; _long_content_overflow_observation; _exercise_live_contract; _exercise_edge_contracts; _state_matrix; _intent_trace_observation; _work_status_observation; run; main",
+          "note": "The review compared declared responsibility with interfaces, imports and selected implementation evidence; fixture pairs were read as data."
+        }
+      ],
+      "limits": [
+        "Source-purpose review using the module declaration, complete top-level interface/import index and selected effect/call or assertion excerpts. This does not claim every algorithm line was reviewed or any command was executed."
+      ],
+      "review": {
+        "content_sha256": "e9de4188c76b0d7a5054e0cf851d89645100fced686cccd3b5858cc63803a4f3",
+        "meaning_sha256": "07268836e71bad6deea84bb9905727ae8848eb7ec63f97719f566105ddd515d5",
+        "evidence_sha256": {}
+      }
+    }
+  ]
+}

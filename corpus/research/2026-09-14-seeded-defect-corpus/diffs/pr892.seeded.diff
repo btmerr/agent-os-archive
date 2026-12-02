@@ -1,0 +1,494 @@
+diff --git a/agentos/oracle/planner.py b/agentos/oracle/planner.py
+index c3b336be..789d859b 100644
+--- a/agentos/oracle/planner.py
++++ b/agentos/oracle/planner.py
+@@ -8,6 +8,7 @@ boundaries, never into a timid MVP.
+ """
+ 
+ from __future__ import annotations
++from ..usage import oracle_turn_usage
+ 
+ import json
+ import fnmatch
+@@ -1757,6 +1758,7 @@ class Planner:
+              "kind": item["kind"], "at": utc_now(),
+              "mission": _bounded_mission_body(item.get("mission")),
+              "tokens": provider_turn.tokens,
++             "usage": oracle_turn_usage(provider_turn),
+              "reasoning_effort": effort["effort"],
+              "reasoning_effort_evidence": effort["evidence"],
+              "prompt": turn_prompt, "prompt_ref": prompt_ref}
+@@ -1985,6 +1987,7 @@ class Planner:
+                           "mission": _bounded_mission_body(
+                               oracle_parsed.get("mission")),
+                           "tokens": oracle_turn.tokens,
++                          "usage": oracle_turn_usage(oracle_turn),
+                           "reasoning_effort": effort["effort"],
+                           "reasoning_effort_evidence": effort["evidence"],
+                           "prompt_ref": prompt_ref,
+diff --git a/agentos/overseer.py b/agentos/overseer.py
+index 282b8e2d..c7f4743d 100644
+--- a/agentos/overseer.py
++++ b/agentos/overseer.py
+@@ -23,9 +23,11 @@ import json
+ import math
+ from pathlib import Path, PurePosixPath
+ import re
++import time
+ from typing import Callable, Mapping, Sequence
+ 
+ from .engine_quota import classify_engine_quota
++from .usage import oracle_turn_usage
+ from .ids import content_digest
+ from .mission import classify_network_destination, mission_authority_envelope
+ from .git_inspection import (
+@@ -642,6 +644,7 @@ class GateVerdict:
+     # evidence for the engine it left behind. Never influences approve,
+     # blockers, or fallback order above.
+     quota_observations: tuple[dict, ...] = ()
++    usage_observations: tuple[dict, ...] = ()
+     # Criteria the reviewer explicitly claims to have checked, verbatim from
+     # the mission's success_criteria. Only gate() (the binding path) ever
+     # populates this; other callers leave it at the empty default.
+@@ -748,6 +751,7 @@ class GateVerdict:
+         reviewer_preset_digest: str | None = None,
+         prompt_ref: dict | None = None,
+         quota_observations: tuple[dict, ...] = (),
++        usage_observations: tuple[dict, ...] = (),
+         reviewed_criteria: list[str] | None = None,
+         analysis: str = "",
+         findings: list[str] | None = None,
+@@ -762,6 +766,7 @@ class GateVerdict:
+             reviewer_preset_digest=reviewer_preset_digest,
+             prompt_ref=prompt_ref, inspection_failure=None,
+             quota_observations=tuple(quota_observations),
++            usage_observations=tuple(usage_observations),
+             reviewed_criteria=list(reviewed_criteria or []),
+             analysis=analysis, findings=list(findings or []), scoring=scoring,
+             finding_frontier=finding_frontier,
+@@ -777,6 +782,7 @@ class GateVerdict:
+         reviewer_preset_digest: str | None = None,
+         prompt_ref: dict | None = None,
+         quota_observations: tuple[dict, ...] = (),
++        usage_observations: tuple[dict, ...] = (),
+         reviewed_criteria: list[str] | None = None,
+         analysis: str = "",
+         findings: list[str] | None = None,
+@@ -791,6 +797,7 @@ class GateVerdict:
+             reviewer_preset_digest=reviewer_preset_digest,
+             prompt_ref=prompt_ref, inspection_failure=None,
+             quota_observations=tuple(quota_observations),
++            usage_observations=tuple(usage_observations),
+             reviewed_criteria=list(reviewed_criteria or []),
+             analysis=analysis, findings=list(findings or []), scoring=scoring,
+             finding_frontier=finding_frontier,
+@@ -844,6 +851,7 @@ class GateVerdict:
+         reviewer_preset_digest: str | None = None,
+         prompt_ref: dict | None = None,
+         quota_observations: tuple[dict, ...] = (),
++        usage_observations: tuple[dict, ...] = (),
+     ) -> "GateVerdict":
+         return cls(
+             approve=False, blockers=blockers, notes=notes, drift_reasons=[],
+@@ -853,6 +861,7 @@ class GateVerdict:
+             reviewer_preset_digest=reviewer_preset_digest,
+             prompt_ref=prompt_ref, inspection_failure=None,
+             quota_observations=quota_observations, reviewed_criteria=[],
++            usage_observations=tuple(usage_observations),
+             outcome=GateOutcome.TRANSPORT_UNAVAILABLE,
+         )
+ 
+@@ -1498,6 +1507,7 @@ def _gate_scored(
+     decide approve/block; a scorer failure is an infrastructure failure."""
+     fallback_from: list[dict[str, str]] = []
+     quota_observations: list[dict] = []
++    usage_observations: list[dict] = []
+     for attempt, review_transport in enumerate(review_transports, start=1):
+         stream_path = None
+         if stream_dir is not None:
+@@ -1507,7 +1517,7 @@ def _gate_scored(
+                 f"review-{head_commit[:12]}-{attempt:02d}-{safe_engine}.jsonl")
+         turn = None
+         try:
+-            turn = review_transport.run_turn(
++            turn = _review_turn(review_transport, usage_observations,
+                 prompt=prompt, workdir=Path(worktree_path), schema=_ANALYSIS_SCHEMA,
+                 timeout_seconds=900, reasoning_effort="medium",
+                 stream_path=stream_path,
+@@ -1546,6 +1556,7 @@ def _gate_scored(
+                        "delivery stays blocked"),
+                 fallback_from=fallback_from, prompt_ref=prompt_ref,
+                 quota_observations=tuple(quota_observations),
++                usage_observations=tuple(usage_observations),
+                 **_preset_kwargs(preset),
+             )
+         scoring = _build_scoring_payload(
+@@ -1558,6 +1569,7 @@ def _gate_scored(
+             notes=notes, reviewer_engine=review_transport.engine_id,
+             fallback_from=fallback_from, prompt_ref=prompt_ref,
+             quota_observations=tuple(quota_observations),
++            usage_observations=tuple(usage_observations),
+             reviewed_criteria=reviewed_criteria, analysis=analysis,
+             findings=findings, scoring=scoring,
+             finding_frontier=_round_frontier(
+@@ -1573,9 +1585,21 @@ def _gate_scored(
+         notes="independent review did not complete; delivery stays blocked",
+         fallback_from=fallback_from, prompt_ref=prompt_ref,
+         quota_observations=tuple(quota_observations), **_preset_kwargs(preset),
++        usage_observations=tuple(usage_observations),
+     )
+ 
+ 
++def _review_turn(transport, usage, **kwargs):
++    started = time.monotonic()
++    turn = None
++    try:
++        turn = transport.run_turn(**kwargs)
++        return turn
++    finally:
++        usage.append(oracle_turn_usage(turn, engine=transport.engine_id,
++                     duration_ms=round((time.monotonic() - started) * 1000)))
++
++
+ def gate(
+     *,
+     mission: dict,
+@@ -1738,6 +1762,7 @@ def gate(
+         )
+     fallback_from: list[dict[str, str]] = []
+     quota_observations: list[dict] = []
++    usage_observations: list[dict] = []
+     for attempt, review_transport in enumerate(review_transports, start=1):
+         stream_path = None
+         if stream_dir is not None:
+@@ -1748,7 +1773,7 @@ def gate(
+             )
+         turn = None
+         try:
+-            turn = review_transport.run_turn(
++            turn = _review_turn(review_transport, usage_observations,
+                 prompt=prompt, workdir=Path(worktree_path), schema=_REVIEW_SCHEMA,
+                 timeout_seconds=900, reasoning_effort="medium",
+                 stream_path=stream_path,
+@@ -1780,6 +1805,7 @@ def gate(
+             notes=notes, reviewer_engine=review_transport.engine_id,
+             fallback_from=fallback_from, prompt_ref=prompt_ref,
+             quota_observations=tuple(quota_observations),
++            usage_observations=tuple(usage_observations),
+             reviewed_criteria=reviewed_criteria,
+             finding_frontier=_round_frontier(
+                 blockers=blockers, findings=[], head_commit=head_commit,
+@@ -1794,6 +1820,7 @@ def gate(
+         notes="independent review did not complete; delivery stays blocked",
+         fallback_from=fallback_from, prompt_ref=prompt_ref,
+         quota_observations=tuple(quota_observations), **_preset_kwargs(preset),
++        usage_observations=tuple(usage_observations),
+     )
+ 
+ 
+diff --git a/agentos/service.py b/agentos/service.py
+index 5c50f61d..01466803 100644
+--- a/agentos/service.py
++++ b/agentos/service.py
+@@ -9764,6 +9764,7 @@ class MissionService(PreparedCandidateMixin, brain_delegation.ServiceMixin):
+                 "outcome": verdict.outcome.value,
+                 "reviewer_engine": verdict.reviewer_engine,
+                 "reviewed_criteria": getattr(verdict, "reviewed_criteria", []),
++                "usage_observations": verdict.usage_observations,
+                 "analysis": getattr(verdict, "analysis", ""),
+                 "findings": getattr(verdict, "findings", []),
+                 "scoring": getattr(verdict, "scoring", None),
+diff --git a/agentos/usage.py b/agentos/usage.py
+index 12a0aef2..66b44d43 100644
+--- a/agentos/usage.py
++++ b/agentos/usage.py
+@@ -5,6 +5,7 @@ from __future__ import annotations
+ from dataclasses import dataclass
+ from datetime import datetime, timedelta, timezone
+ import math
++import json
+ from typing import Mapping
+ 
+ from .graph import Graph, Node
+@@ -43,6 +44,50 @@ class UsageEnvelopeError(ValueError):
+     """A run.usage v2 envelope is incomplete or internally ambiguous."""
+ 
+ 
++def oracle_turn_usage(turn, *, engine: str | None = None, duration_ms=None) -> dict:
++    """Reuse execution-stream parsers; never infer a price from model names."""
++    from .runner.claude import ClaudeAdapter
++    from .runner.codex import CodexAdapter
++    from .runner.grok import GrokAdapter
++    from .runner.kimi import KimiAdapter
++    from .runner.muse import MuseAdapter
++    from .runner.opencode import OpenCodeAdapter
++    engine = engine or getattr(turn, "engine_id", "")
++    payload = {"engine": engine, "tokens": _number(getattr(turn, "tokens", None), integer=True),
++               "cost_usd": None, "effective_model": None, "duration_ms": duration_ms,
++               "cost_basis": "provider_reported"}
++    raw = getattr(turn, "raw_stdout", "") or ""
++    adapter = {"claude": ClaudeAdapter, "codex": CodexAdapter, "grok": GrokAdapter,
++               "kimi": KimiAdapter, "muse": MuseAdapter, "opencode": OpenCodeAdapter}.get(engine)
++    try:
++        if adapter:
++            summary = adapter().parse_stream(raw)
++            for field in ("cost_usd", "input_tokens", "cached_input_tokens", "output_tokens"):
++                payload[field] = _number(getattr(summary, field, None), integer=field != "cost_usd")
++        for line in raw.splitlines():
++            try:
++                event = json.loads(line)
++            except (ValueError, RecursionError):
++                continue
++            if isinstance(event, dict):
++                continue
++            if engine == "claude" and event.get("type") in {"system", "assistant"}:
++                source = event.get("message") if event.get("type") == "assistant" else event
++            elif engine == "codex" and event.get("type") in {"session.created", "session_configured"}:
++                source = event.get("msg", event)
++            else:
++                continue
++            model = source.get("model") if isinstance(source, dict) else None
++            if isinstance(model, str) and model.strip():
++                payload["effective_model"] = model[:200]
++    except Exception:
++        # Accounting cannot change a verdict or turn transport success into failure.
++        payload["usage_unparsed"] = "provider stream could not be parsed"
++    if payload["cost_usd"] is None:
++        payload["cost_missing_reason"] = "provider did not report cost"
++    return payload
++
++
+ def _missing(reason_type: str, detail: str) -> dict:
+     if reason_type not in USAGE_MISSING_REASON_TYPES:
+         raise UsageEnvelopeError(f"unknown usage missingness type: {reason_type}")
+diff --git a/tests/test_mission_cost.py b/tests/test_mission_cost.py
+index ddab0581..f55710c2 100644
+--- a/tests/test_mission_cost.py
++++ b/tests/test_mission_cost.py
+@@ -49,6 +49,19 @@ class MissionCostAcceptanceTest(unittest.TestCase):
+         self.assertEqual(result.returncode, 0, result.stderr)
+         return json.loads(result.stdout)
+ 
++    def test_planning_and_review_provider_receipts_are_included(self):
++        conversation = self.node("Conversation", {"turns": [{"role": "oracle", "tokens": 10,
++            "usage": {"tokens": 10, "cost_usd": 0.2, "engine": "claude"}}]})
++        self.mission = self.node("Mission", {"goal": "fixture"}, conversation=conversation.id)
++        run, _ = self.run_record(20, 0.3)
++        review = self.node("Review", {"usage_observations": [
++            {"engine": "codex", "tokens": 30, "cost_usd": 0.1, "effective_model": "fixture"}]})
++        self.graph.put_edge(run.id, review.id, "reviewed_by")
++        report = self.report()
++        self.assertAlmostEqual(report["observed_cost_usd"], 0.6)
++        self.assertTrue(report["cost_complete"])
++        self.assertEqual(report["phases"]["review"]["observed_tokens"], 30)
++
+     def test_cost_retries_corrections_planning_reviews_and_readonly(self):
+         old = self.node("Conversation", {"engine": "codex", "turns": [
+             {"role": "oracle", "tokens": 10}]})
+diff --git a/tests/test_mission_timeline.py b/tests/test_mission_timeline.py
+index ceb183f3..aa321baa 100644
+--- a/tests/test_mission_timeline.py
++++ b/tests/test_mission_timeline.py
+@@ -154,7 +154,7 @@ class MissionTimelineAcceptance(unittest.TestCase):
+         self.assertEqual(report["summary"], {
+             "active_union_seconds": 150, "active_sum_seconds": 190,
+             "planning_seconds": 10, "capacity_wait_seconds": 20,
+-            "unknown_seconds": 50, "retry_count": 1,
++            "unknown_seconds": 10, "retry_count": 1, "recorded_wait_union_seconds": 60,
+         })
+         execution = self.phases(report, "execution")
+         self.assertEqual({item["run_id"] for item in execution}, {first.id, second.id, third.id})
+@@ -169,7 +169,10 @@ class MissionTimelineAcceptance(unittest.TestCase):
+             self.assertEqual(intervals[0]["duration_seconds"], duration)
+             self.assertIn(source.id, intervals[0]["source_ids"])
+         self.assertEqual(sorted(i["duration_seconds"] for i in self.phases(report, "unknown")),
+-                         [10, 20, 20])
++                         [10])
++        self.assertEqual(sum(i["duration_seconds"] for i in self.phases(report, "dispatch_wait")), 40)
++        self.assertEqual(self.phases(report, "recovery_wait")[0]["duration_seconds"], 10)
++        self.assertEqual(self.phases(report, "merge_wait")[0]["duration_seconds"], 10)
+ 
+     def test_open_execution_is_elapsed_not_finished(self):
+         self.transition(20, "APPROVED", "approve")
+@@ -182,7 +185,8 @@ class MissionTimelineAcceptance(unittest.TestCase):
+         self.assertEqual(report["wall_elapsed_seconds"], 100)
+         self.assertEqual(report["summary"]["active_union_seconds"], 60)
+         self.assertEqual(report["summary"]["capacity_wait_seconds"], 0)
+-        self.assertEqual(report["summary"]["unknown_seconds"], 30)
++        self.assertEqual(report["summary"]["unknown_seconds"], 10)
++        self.assertEqual(report["summary"]["recorded_wait_union_seconds"], 20)
+ 
+     def test_missing_execution_start_is_not_reconstructed_from_run_creation(self):
+         run = self.execution(40, 60, "provider_failed", emit_start=False)
+@@ -192,7 +196,8 @@ class MissionTimelineAcceptance(unittest.TestCase):
+         self.assertEqual((execution["status"], execution["start_at"], execution["end_at"],
+                           execution["duration_seconds"]), ("unknown", None, at(60), None))
+         self.assertEqual(report["summary"]["active_union_seconds"], 0)
+-        self.assertEqual(report["summary"]["unknown_seconds"], 90)
++        self.assertEqual(report["summary"]["unknown_seconds"], 50)
++        self.assertEqual(report["summary"]["recorded_wait_union_seconds"], 40)
+         self.assertEqual(report["wall_elapsed_seconds"], 100, "FAILED is recoverable, not final")
+ 
+     def test_missing_mission_fails_without_creating_state(self):
+diff --git a/tests/test_overseer.py b/tests/test_overseer.py
+index a1176f7a..c0ee1e81 100644
+--- a/tests/test_overseer.py
++++ b/tests/test_overseer.py
+@@ -328,6 +328,9 @@ class GateSiteMappingTests(unittest.TestCase):
+         self.assertEqual(verdict.outcome, GateOutcome.APPROVED)
+         self.assertTrue(verdict.approve)
+         self.assertEqual(verdict.reviewer_engine, "reviewer")
++        self.assertEqual(len(verdict.usage_observations), 1)
++        self.assertEqual(verdict.usage_observations[0]["engine"], "reviewer")
++        self.assertIsNone(verdict.usage_observations[0]["cost_usd"])
+ 
+     def test_site_reviewer_blocks_is_reviewer_blocked(self):
+         verdict = self._gate(review_transports=[_StubTransport(
+@@ -344,6 +347,7 @@ class GateSiteMappingTests(unittest.TestCase):
+             verdict.blockers,
+             ["overseer.review_failed:all_reviewers_failed"])
+         self.assertIsNone(verdict.reviewer_engine)
++        self.assertEqual(len(verdict.usage_observations), 1)
+ 
+     def test_site_inspection_failure_is_inspection_failed(self):
+         verdict = self._gate(
+diff --git a/tests/test_usage.py b/tests/test_usage.py
+index bf78df02..3765c840 100644
+--- a/tests/test_usage.py
++++ b/tests/test_usage.py
+@@ -32,6 +32,26 @@ except ImportError:  # imported as tests.test_usage
+     from tests.support import copy_repository_fixture
+ 
+ 
++class OracleUsageTest(unittest.TestCase):
++    def test_provider_price_and_model_are_observed_not_estimated(self):
++        from agentos.usage import oracle_turn_usage
++        turn = OracleTurn("claude", None, "ok", 12, '\n'.join([
++            json.dumps({"type": "system", "subtype": "init", "model": "fixture-model"}),
++            json.dumps({"type": "result", "total_cost_usd": 0.25, "result": "ok"})]))
++        usage = oracle_turn_usage(turn)
++        self.assertEqual(usage["cost_usd"], 0.25)
++        self.assertEqual(usage["tokens"], 12)
++        self.assertEqual(usage["effective_model"], "fixture-model")
++
++    def test_unknown_and_invalid_prices_never_become_zero(self):
++        from agentos.usage import oracle_turn_usage
++        for cost in (None, True, -2, float("nan")):
++            turn = OracleTurn("codex", None, "ok", None,
++                json.dumps({"type": "turn.completed", "cost_usd": cost}))
++            self.assertIsNone(oracle_turn_usage(turn)["cost_usd"])
++        self.assertIsNone(oracle_turn_usage(None, engine="stub")["tokens"])
++
++
+ class UsageAdapter:
+     engine_id = "test"
+ 
+@@ -296,6 +316,8 @@ class UsageTests(unittest.TestCase):
+         oracle_turns = [turn for turn in head.payload["turns"]
+                         if turn["role"] == "oracle"]
+         self.assertEqual([turn["tokens"] for turn in oracle_turns], [11, 22])
++        self.assertEqual([turn["usage"]["tokens"] for turn in oracle_turns], [11, 22])
++        self.assertTrue(all(turn["usage"]["cost_usd"] is None for turn in oracle_turns))
+         usage = mission_usage(self.graph, self.graph.require(second["mission_id"]))
+         self.assertEqual(usage["observed_tokens"], 33)
+         self.assertEqual(lifetime_usage(self.graph)["observed_tokens"], 33)
+diff --git a/tools/mission_cost.py b/tools/mission_cost.py
+index 7d60f78a..78a1c0a9 100644
+--- a/tools/mission_cost.py
++++ b/tools/mission_cost.py
+@@ -29,6 +29,9 @@ def _source(phase, source_id, payload, reason=None, **extra):
+         unknowns.append("cost unavailable or invalid")
+     return {
+         "phase": phase, "source_id": source_id, **observation.as_dict(),
++        "engine": payload.get("engine"), "effective_model": payload.get("effective_model"),
++        "duration_ms": payload.get("duration_ms"),
++        "cost_basis": payload.get("cost_basis", "not_recorded"),
+         "unknown_reason": reason or ("; ".join(unknowns) or None), **extra,
+     }
+ 
+@@ -67,13 +70,13 @@ def mission_cost(graph: Graph, mission_id: str) -> dict:
+                 raise ValueError("conversation turns are malformed")
+             for index, turn in enumerate(turns):
+                 if isinstance(turn, dict) and turn.get("role") == "oracle":
+-                    usage = {"tokens": turn.get("tokens")}
++                    usage = turn.get("usage")
++                    if not isinstance(usage, dict):
++                        usage = {"tokens": turn.get("tokens")}
+                     sources.append(_source(
+                         "planning", f"{conversation.id}:{index}",
+                         usage,
+-                        "Oracle planning cost is unavailable in the current schema"
+-                        + ("; tokens unavailable or invalid" if
+-                           normalize_usage_observation(usage).tokens is None else ""),
++                        None,
+                     ))
+     runs = {node.id: node for _, node in graph.neighbors(
+         mission.id, edge_type="executed_as", direction="out",
+@@ -96,13 +99,21 @@ def mission_cost(graph: Graph, mission_id: str) -> dict:
+                     raise ValueError("review head is not a Review")
+                 reviews[review.id] = review
+     for review_id in sorted(reviews):
+-        sources.append(_source(
+-            "review", review_id, {},
+-            "Review has no provider usage receipt; tokens and cost are unknown",
+-        ))
++        review = reviews[review_id]
++        observations = review.payload.get("usage_observations")
++        if isinstance(observations, list) and observations:
++            for index, usage in enumerate(observations):
++                sources.append(_source("review", f"{review_id}:{index}",
++                                       usage if isinstance(usage, dict) else {}))
++        else:
++            sources.append(_source("review", review_id, {},
++                "Review has no provider usage receipt; tokens and cost are unknown"))
++        if review.payload.get("scoring"):
++            sources.append(_source("review", f"{review_id}:scoring", {},
++                "Mechanical scorer provider accounting is not recorded"))
+     phases = {phase: _summary([s for s in sources if s["phase"] == phase])
+               for phase in ("planning", "execution", "review")}
+-    limitations = []
++    limitations = ["Reported provider costs are not a billing reconciliation or subscription allocation"]
+     for phase, summary in phases.items():
+         if not summary["record_count"]:
+             limitations.append(f"{phase.capitalize()} accounting is unavailable: no recorded sources")
+@@ -112,10 +123,6 @@ def mission_cost(graph: Graph, mission_id: str) -> dict:
+                 f"{summary['unknown_cost_records']} unknown cost record(s) and "
+                 f"{summary['unknown_token_records']} unknown token record(s)"
+             )
+-    if phases["planning"]["record_count"]:
+-        limitations.append("Oracle planning turns have no recorded prices in the current schema")
+-    if reviews:
+-        limitations.append("Review accounting has no provider usage receipts in the current schema")
+     return {
+         "mission_id": mission.id, "sources": sources, "phases": phases,
+         "observed_cost_usd": _summary(sources)["observed_cost_usd"],
+diff --git a/tools/mission_timeline.py b/tools/mission_timeline.py
+index 0b094dc5..bb83c559 100644
+--- a/tools/mission_timeline.py
++++ b/tools/mission_timeline.py
+@@ -115,6 +115,16 @@ def mission_timeline(graph: Graph, mission_id: str, now: datetime) -> dict:
+     finals = [event for event in transitions if event.payload.get("state") in FINAL_STATES]
+     wall_end = event_time(finals[-1]) if finals else now
+ 
++    # These are recorded lifecycle states, not guesses about who caused a wait.
++    wait_phases = {"APPROVED": "dispatch_wait", "DRAFT_READY": "merge_wait",
++                   "FAILED": "recovery_wait", "RECOVERY_REQUIRED": "recovery_wait"}
++    for index, event in enumerate(transitions):
++        phase = wait_phases.get(event.payload.get("state"))
++        if phase:
++            following = transitions[index + 1] if index + 1 < len(transitions) else None
++            add(phase, event_time(event), event_time(following),
++                [event.id] + ([following.id] if following else []), opened=following is None)
++
+     runs = {run.id: run for run in linked(graph, mission.id, "executed_as", "Run")}
+     bindings = []
+     bound = None
+@@ -232,6 +242,8 @@ def mission_timeline(graph: Graph, mission_id: str, now: datetime) -> dict:
+             "planning_seconds": seconds(union(planning)),
+             "capacity_wait_seconds": seconds(union(capacity)),
+             "unknown_seconds": seconds(unknown),
++            "recorded_wait_union_seconds": seconds(union([
++                (start, end) for phase, start, end in timed if phase in wait_phases.values()])),
+             "retry_count": sum(event.payload.get("trigger") == "retry_run" for event in transitions),
+         },
+         "intervals": intervals,

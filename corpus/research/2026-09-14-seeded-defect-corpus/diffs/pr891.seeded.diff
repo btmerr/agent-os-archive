@@ -1,0 +1,429 @@
+diff --git a/agentos/architecture_modules.json b/agentos/architecture_modules.json
+index 2bdb2d48..b20fe76e 100644
+--- a/agentos/architecture_modules.json
++++ b/agentos/architecture_modules.json
+@@ -2,6 +2,18 @@
+  "schema": "agentos-architecture-modules.v1",
+  "version": 1,
+  "modules": [
++  {
++   "path": "agentos/goal_acceptance.py",
++   "domain_owner": "operator-brain",
++   "purpose": "Queue and record contained acceptance of exact Goal-covered merge commits.",
++   "allowed_dependency_direction": "Brain and Jobs invoke acceptance; acceptance reuses graph, verification, and hardened Git helpers.",
++   "public_entry_points": ["enqueue", "latest", "run_goal_acceptance"],
++   "artifact_schemas_read": ["GoalContract", "Mission", "Receipt", "planning_jobs"],
++   "artifact_schemas_written": ["operator_brain.goal_acceptance"],
++   "platform_constraints": ["POSIX file locks; VerificationRunner containment must be available."],
++   "generated_files": [],
++   "focused_test_modules": ["test_goal_acceptance", "test_planning_jobs"]
++  },
+   {
+    "path": "agentos/goal_contract.py",
+    "domain_owner": "operator-brain",
+diff --git a/agentos/brain.py b/agentos/brain.py
+index 9749fbe6..4e4e27e1 100644
+--- a/agentos/brain.py
++++ b/agentos/brain.py
+@@ -24,6 +24,7 @@ from . import brain_autopilot
+ from . import brain_delegation
+ from . import sense_loop
+ from .goal_contract import parse_goal_contract
++from . import goal_acceptance
+ from .brain_senses import BrainSenses, SenseError
+ from . import brain_transport_health
+ from .flight_recorder import redact as _redact_shared_secrets
+@@ -1806,6 +1807,7 @@ class OperatorBrain:
+                 ]
+                 projection["planning_questions"] = brain_autopilot.planning_questions(self, scope)
+                 projection["assignment_targets"] = self._assignment_targets(intent)
++                projection["goal_acceptance"] = goal_acceptance.latest(self, intent)
+                 projection["queued_idea_depth"] = sum(
+                     1 for target in projection["assignment_targets"]
+                     if target["type"] == "Idea" and target["status"] == "queued")
+@@ -4471,6 +4473,7 @@ class OperatorBrain:
+         """
+         if getattr(self, "role", "operator") == "assistant":
+             return {**self.step(), "turns": 1}
++        goal_acceptance.enqueue(self)
+         if observed_progress is None:
+             before_state, _ = self.sense()
+             observed_progress = self.progress_digest(before_state)
+diff --git a/agentos/goal_acceptance.py b/agentos/goal_acceptance.py
+new file mode 100644
+index 00000000..fa0c72f2
+--- /dev/null
++++ b/agentos/goal_acceptance.py
+@@ -0,0 +1,181 @@
++"""Durable, merge-bound acceptance checks for explicit owner assignments."""
++
++from contextlib import contextmanager
++import fcntl
++from pathlib import Path
++import re
++import uuid
++
++from .flight_recorder import redact
++from .goal_contract import parse_goal_contract
++from .ids import content_digest
++from .manifest import generate_manifest
++from .projections import canonical_mission_rows
++from .runner.verify import VerificationRunner
++from .runner.worktrees import WorktreeManager
++
++
++KIND = "operator_brain.goal_acceptance"
++
++
++def _record(graph, goal_digest, commit, actor):
++    records = graph.events_with_kind_prefix(
++        kind_prefix=KIND, payload_equals={"goal_digest": goal_digest, "merge_commit": commit},
++        creator=actor, limit=1, newest_first=True)
++    return records[0] if records else None
++
++
++def _binding(graph, mission_id):
++    rows = canonical_mission_rows(graph, mission_id=mission_id)
++    if not rows or rows[0]["state"] != "MERGED":
++        raise ValueError("Mission has no canonical MERGED settlement")
++    with graph.lock:
++        ids = graph.operational().execute(
++            "SELECT id FROM nodes WHERE type='Receipt' "
++            "AND json_extract(payload,'$.effect')='merge' "
++            "AND json_extract(payload,'$.run')=? "
++            "AND json_extract(provenance,'$.creator')='agentos'",
++            (rows[0].get("run_id"),)).fetchall()
++    receipts = [graph.require(row["id"]) for row in ids]
++    commits = {r.payload.get("sha") for r in receipts}
++    if len(commits) != 1:
++        raise ValueError("Mission merge commit is missing or ambiguous")
++    commit = commits.pop()
++    if not isinstance(commit, str) or not re.fullmatch("[0-9a-f]{40}", commit):
++        raise ValueError("Mission merge commit is not an exact Git object id")
++    return graph.require(mission_id).payload["repository"]["root"], commit
++
++
++def latest(brain, goal):
++    """Read-only model context; missing evidence is never a pass."""
++    if goal is None or not parse_goal_contract(goal.payload.get("statement", "")).acceptance:
++        return None
++    records = brain.graph.events_with_kind_prefix(
++        kind_prefix=KIND, payload_equals={"goal_digest": goal.digest},
++        creator=brain.actor, limit=1, newest_first=True)
++    jobs = []
++    if brain.jobs is not None:
++        with brain.graph.lock:
++            jobs = [dict(row) for row in brain.graph.operational().execute(
++                "SELECT j.job_id,a.status,a.error_code FROM planning_jobs j "
++                "JOIN planning_job_attempts a ON a.job_id=j.job_id AND a.attempt=j.current_attempt "
++                "WHERE j.kind='goal_acceptance' AND json_extract(j.request_json,'$.goal_digest')=? "
++                "AND a.status<>'done' ORDER BY j.accepted_at DESC LIMIT 20", (goal.digest,))]
++    if records:
++        node = records[0]
++        return {"event_id": node.id, **dict(node.payload), "unsettled_jobs": jobs}
++    return {"signal": "not_recorded", "goal_id": goal.id, "unsettled_jobs": jobs}
++
++
++def enqueue(brain):
++    """Queue each exact Goal/merge pair once; sensing itself stays read-only."""
++    goal = brain._active_intent_node()
++    if brain.jobs is None or goal is None:
++        return
++    contract = parse_goal_contract(goal.payload.get("statement", ""))
++    if not contract.acceptance or contract.findings:
++        return
++    scope = brain._goal_scope(goal)
++    for row in canonical_mission_rows(brain.graph, states=("MERGED",)):
++        mission_id = row["mission_id"]
++        if brain._mission_in_scope(mission_id, goal, scope):
++            continue
++        try:
++            repo, commit = _binding(brain.graph, mission_id)
++        except ValueError:
++            continue  # No exact commit is not permission to check current HEAD.
++        with brain.graph.transaction():
++            if _record(brain.graph, goal.digest, commit, brain.actor):
++                continue
++            previous = brain.graph.operational().execute(
++                "SELECT job_id FROM planning_jobs WHERE kind='goal_acceptance' "
++                "AND json_extract(request_json,'$.goal_digest')=? "
++                "AND json_extract(request_json,'$.merge_commit')=? LIMIT 1",
++                (goal.digest, commit)).fetchone()
++            if previous:
++                continue  # Includes interrupted attempts: retain the explicit retry door.
++            job_id = brain.jobs.submit(kind="goal_acceptance", launch=False,
++                request={"goal_id": goal.id, "goal_digest": goal.digest,
++                         "mission_id": mission_id, "merge_commit": commit,
++                         "repo_root": repo, "actor": brain.actor},
++                meta={"source_kind": "goal_acceptance", "actor": brain.actor})
++        brain.jobs.launch(job_id)
++
++
++@contextmanager
++def _checkout(repo, root, commit):
++    manager = WorktreeManager(repository_root=repo, allocation_root=root)
++    manager._resolve_base_commit(commit)
++    manager._reject_executable_checkout_configuration(commit)
++    path = manager.allocation_root / uuid.uuid4().hex
++    manager._git(Path(repo), "worktree", "add", "--detach", str(path), commit)
++    try:
++        yield path
++    finally:
++        # Only this UUID-named disposable checkout is removed, never the source.
++        manager._git(Path(repo), "worktree", "remove", "--force", str(path))
++
++
++def _authority(service, request):
++    from .brain import OperatorBrain
++    brain = OperatorBrain(service, request["repo_root"], actor=request["actor"],
++                          transport=next(iter(service.transports)))
++    goal = brain._active_intent_node()
++    if (goal is None or goal.id != request["goal_id"] or goal.digest != request["goal_digest"]
++            or not brain._mission_in_scope(request["mission_id"], goal, brain._goal_scope(goal))):
++        raise ValueError("Goal was withdrawn, superseded, or does not cover this Mission")
++    repo, commit = _binding(service.graph, request["mission_id"])
++    if Path(repo).resolve() != Path(request["repo_root"]).resolve() or commit != request["merge_commit"]:
++        raise ValueError("Recorded Mission merge binding changed")
++    return goal
++
++
++def run_goal_acceptance(service, *, goal_id, goal_digest, mission_id, merge_commit,
++                        repo_root, actor="operator-brain", stream_path=None,
++                        planning_job_id=None, runner_factory=VerificationRunner):
++    """Persist one observation. Never complete Goals or originate new work."""
++    from .brain import BRAIN_EPOCH
++    request = dict(goal_id=goal_id, goal_digest=goal_digest, mission_id=mission_id,
++                   merge_commit=merge_commit, repo_root=repo_root, actor=actor)
++    root = Path(service.state_root) / "goal-acceptance"
++    root.mkdir(parents=True, exist_ok=True)
++    key = content_digest([goal_digest, merge_commit]).split(":")[-1]
++    with (root / f"{key}.lock").open("a") as lock:
++        fcntl.flock(lock, fcntl.LOCK_EX)
++        prior = _record(service.graph, goal_digest, merge_commit, actor)
++        if prior:
++            return {"event_id": prior.id, "signal": prior.payload["signal"]}
++        payload = {"kind": KIND, "brain_epoch": BRAIN_EPOCH, "agent_role": "operator",
++                   "repo_root": repo_root, "standing_intent_id": goal_id,
++                   "goal_digest": goal_digest, "mission_id": mission_id,
++                   "merge_commit": merge_commit, "signal": "unavailable",
++                   "status": "success", "observations": [], "job_id": planning_job_id}
++        try:
++            goal = _authority(service, request)
++            with _checkout(repo_root, root / "worktrees", merge_commit) as checkout:
++                contract = parse_goal_contract(goal.payload["statement"], repo_root=str(checkout))
++                if contract.findings or not contract.acceptance:
++                    raise ValueError("Acceptance contract is missing or fails current preflight")
++                payload["acceptance_digest"] = content_digest(contract.as_dict()["acceptance"])
++                manifest = generate_manifest(checkout, merge_commit, merge_commit)
++                runner = runner_factory(output_root=root / "evidence" / key)
++                payload["signal"] = "passed"
++                for argv in contract.acceptance:
++                    _authority(service, request)
++                    observation = runner.run(argv=list(argv), cwd=checkout,
++                        base_commit=merge_commit, head_commit=merge_commit,
++                        manifest_digest=manifest.digest, manifest=manifest.to_dict(), network=False)
++                    record = observation.to_dict()
++                    for field in ("stdout_tail", "stderr_tail"):
++                        record[field] = redact(str(record.get(field, ""))).encode()[-4000:].decode(errors="ignore")
++                    payload["observations"].append(record)
++                    if not observation.ok:
++                        payload["signal"] = "failed"
++                        break
++        except Exception as exc:
++            payload["signal"] = "unavailable"
++            payload["error"] = redact(str(exc))[:4000]
++        with service.graph.transaction():
++            event = service.graph.put_node("Event", payload, {"creator": actor})
++            service.graph.put_edge(event.id, mission_id, "derived_from")
++        return {"event_id": event.id, "signal": payload["signal"]}
+diff --git a/agentos/oracle/jobs.py b/agentos/oracle/jobs.py
+index 3b4bfaea..e15058f8 100644
+--- a/agentos/oracle/jobs.py
++++ b/agentos/oracle/jobs.py
+@@ -11,6 +11,7 @@ import time
+ import traceback
+ 
+ from .. import policy as policy_mod
++from ..goal_acceptance import run_goal_acceptance
+ from ..engine_quota import classify_engine_quota
+ from ..git_inspection import refresh_canonical_checkout
+ from ..routing import auto_retry_decision, escalate_oracle_effort
+@@ -588,6 +589,7 @@ class Jobs:
+             self._refresh_managed_planning_checkout(
+                 job_id, attempt, row["kind"], request)
+             target = {
++                "goal_acceptance": lambda **kwargs: run_goal_acceptance(self.service, **kwargs),
+                 "new_idea": self.service.new_idea,
+                 "plan_queued_idea": self.service.plan_queued_idea,
+                 "reply": self.service.reply,
+diff --git a/docs/AGENT_API.md b/docs/AGENT_API.md
+index 12b5aeda..f18212c2 100644
+--- a/docs/AGENT_API.md
++++ b/docs/AGENT_API.md
+@@ -75,8 +75,13 @@ Creator-facing control is also available through authenticated twins:
+   or directory prefixes, without globs or enforcement paths). Malformed
+   contracts return `brain.goal_contract_invalid` with line-bound findings
+   before replacing the Goal. `standing_intent.scope.contract` exposes the
+-  parsed values. These fields alone do not execute checks, grant derived
+-  work, or mark a Goal complete.
++  parsed values. After a covered Mission reaches canonical MERGED with an
++  exact merge receipt, the Operator queues one durable acceptance job per
++  Goal digest and merge commit. It uses a disposable checkout and contained
++  verification with network disabled. Results are `passed`, `failed`, or
++  `unavailable`; missing evidence is `not_recorded`, never a pass. Interrupted
++  attempts retain their exact request and require explicit job retry.
++  These checks neither grant derived work nor mark a Goal complete.
+   The last command creates one owner Decision for the exact Idea IDs named in
+   the active Goal. An authorized grant covers only ready, non-enforcement
+   Missions that Brain later produces from those Ideas. It is revalidated from
+diff --git a/tests/gate_manifest.json b/tests/gate_manifest.json
+index abc05a91..316de188 100644
+--- a/tests/gate_manifest.json
++++ b/tests/gate_manifest.json
+@@ -122,6 +122,7 @@
+       "test_tool_result",
+       "test_brain",
+       "test_goal_contract",
++      "test_goal_acceptance",
+       "test_brain_senses",
+       "test_brain_delegation",
+       "test_brain_autopilot",
+diff --git a/tests/test_goal_acceptance.py b/tests/test_goal_acceptance.py
+new file mode 100644
+index 00000000..69f29e13
+--- /dev/null
++++ b/tests/test_goal_acceptance.py
+@@ -0,0 +1,133 @@
++"""Disposable Git and fake runner proof; no provider or live acceptance calls."""
++
++from pathlib import Path
++from types import SimpleNamespace
++from unittest import mock
++
++from agentos.brain import OperatorBrain
++from agentos import goal_acceptance as acceptance
++from agentos.ids import utc_now
++from agentos.oracle.jobs import Jobs
++from tests.factories import GraphCase, make_service
++from tests.support import git, wait_until
++
++
++class GoalAcceptanceTest(GraphCase):
++    def setUp(self):
++        super().setUp()
++        self.repo = self.root / "repo"
++        self.repo.mkdir()
++        git(self.repo, "init", "-q")
++        git(self.repo, "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
++            "commit", "--allow-empty", "-m", "fixture")
++        self.commit = git(self.repo, "rev-parse", "HEAD")
++        self.service = make_service(self.graph, self.root / "state", oracle_transports={"stub": object()})
++        self.mission = self.graph.put_node("Mission", {
++            "goal": "fixture", "repository": {"root": str(self.repo), "base_commit": self.commit}},
++            {"creator": "test"})
++        run = self.graph.put_node("Run", {}, {"creator": "test"})
++        self.graph.put_edge(self.mission.id, run.id, "executed_as")
++        self.graph.put_node("Receipt", {"effect": "merge", "run": run.id, "sha": self.commit},
++                            {"creator": "agentos"})
++        with self.graph.lock, self.graph.operational() as db:
++            db.execute("INSERT INTO missions(mission_id,state,run_id,updated_at) VALUES(?,?,?,?)",
++                       (self.mission.id, "MERGED", run.id, utc_now()))
++        self.jobs = Jobs(self.service)
++        self.addCleanup(self.jobs.close)
++        self.brain = OperatorBrain(self.service, self.repo, transport="stub", jobs=self.jobs)
++        self.brain.nudge(f"Check {self.mission.id}\n## Acceptance\n[\"python3\", \"-c\", \"assert 1 == 1\"]")
++        self.goal = self.brain._active_intent_node()
++        self.request = {"goal_id": self.goal.id, "goal_digest": self.goal.digest,
++                        "mission_id": self.mission.id, "merge_commit": self.commit,
++                        "repo_root": str(self.repo), "actor": self.brain.actor}
++
++    def runner(self, ok=True):
++        observation = SimpleNamespace(ok=ok, to_dict=lambda: {
++            "exit_code": 0 if ok else 1, "stdout_tail": "x" * 5000, "stderr_tail": ""})
++        runner = mock.Mock()
++        runner.run.return_value = observation
++        return mock.Mock(return_value=runner), runner
++
++    def test_merge_bound_pass_is_idempotent_and_cleans_disposable_checkout(self):
++        factory, runner = self.runner()
++        first = acceptance.run_goal_acceptance(self.service, **self.request, runner_factory=factory)
++        second = acceptance.run_goal_acceptance(self.service, **self.request, runner_factory=factory)
++        self.assertEqual(first, second)
++        self.assertEqual(first["signal"], "passed")
++        runner.run.assert_called_once()
++        kwargs = runner.run.call_args.kwargs
++        self.assertEqual(kwargs["head_commit"], self.commit)
++        self.assertFalse(kwargs["network"])
++        self.assertFalse(kwargs["cwd"].exists())
++        self.assertEqual(git(self.repo, "rev-parse", "HEAD"), self.commit)
++        event = self.graph.require(first["event_id"])
++        self.assertEqual(len(event.payload["observations"][0]["stdout_tail"].encode()), 4000)
++        self.assertEqual(self.brain._active_intent_node().id, self.goal.id)
++
++    def test_nonzero_is_failed_not_complete(self):
++        factory, _ = self.runner(False)
++        result = acceptance.run_goal_acceptance(self.service, **self.request, runner_factory=factory)
++        self.assertEqual(result["signal"], "failed")
++        self.assertEqual(self.brain.standing_intent()["status"], "active")
++
++    def test_checkout_failure_is_unavailable_not_a_failed_check(self):
++        factory, runner = self.runner()
++        with mock.patch.object(acceptance, "_checkout", side_effect=OSError("fixture missing")):
++            result = acceptance.run_goal_acceptance(self.service, **self.request, runner_factory=factory)
++        self.assertEqual(result["signal"], "unavailable")
++        runner.run.assert_not_called()
++
++    def test_superseded_goal_cannot_launch(self):
++        self.brain.nudge("New assignment")
++        factory, runner = self.runner()
++        result = acceptance.run_goal_acceptance(self.service, **self.request, runner_factory=factory)
++        self.assertEqual(result["signal"], "unavailable")
++        runner.run.assert_not_called()
++
++    def test_queued_binding_cannot_select_another_commit(self):
++        factory, runner = self.runner()
++        request = {**self.request, "merge_commit": "a" * 40}
++        result = acceptance.run_goal_acceptance(self.service, **request, runner_factory=factory)
++        self.assertEqual(result["signal"], "unavailable")
++        runner.run.assert_not_called()
++
++    def test_queue_deduplicates_and_jobs_delivers_recorded_result(self):
++        factory, runner = self.runner()
++        def run(**request):
++            return acceptance.run_goal_acceptance(self.service, **request, runner_factory=factory)
++        with mock.patch("agentos.oracle.jobs.run_goal_acceptance", side_effect=lambda service, **request: run(**request)):
++            acceptance.enqueue(self.brain)
++            acceptance.enqueue(self.brain)
++            wait_until(lambda: self.jobs.snapshot()[0]["status"] == "done", describe=lambda: "fixture job did not finish")
++        self.assertEqual(len(self.jobs.snapshot()), 1)
++        runner.run.assert_called_once()
++        self.assertEqual(acceptance.latest(self.brain, self.goal)["signal"], "passed")
++
++    def test_empty_contract_queues_nothing(self):
++        self.brain.nudge(f"Observe {self.mission.id}")
++        acceptance.enqueue(self.brain)
++        self.assertEqual(self.jobs.snapshot(), [])
++
++    def test_restart_preserves_queued_work_and_requires_retry_for_uncertain_attempt(self):
++        with mock.patch.object(self.jobs, "launch"):
++            acceptance.enqueue(self.brain)
++        job_id = self.jobs.snapshot()[0]["job_id"]
++        with self.graph.lock, self.graph.operational() as db:
++            db.execute("UPDATE planning_job_attempts SET status='running' WHERE job_id=?", (job_id,))
++        self.jobs.close()
++        recovered = Jobs(self.service)
++        self.addCleanup(recovered.close)
++        recovered.reconcile()
++        self.brain.jobs = recovered
++        acceptance.enqueue(self.brain)
++        self.assertEqual(len(recovered.snapshot()), 1)
++        state = acceptance.latest(self.brain, self.goal)
++        self.assertEqual(state["signal"], "not_recorded")
++        self.assertEqual(state["unsettled_jobs"][0]["error_code"], "planning.interrupted_restart")
++        factory, runner = self.runner()
++        with mock.patch("agentos.oracle.jobs.run_goal_acceptance", side_effect=lambda service, **request:
++                        acceptance.run_goal_acceptance(service, **request, runner_factory=factory)):
++            recovered.retry(job_id)
++            wait_until(lambda: recovered.get(job_id)["status"] == "done", describe=lambda: "retry did not settle")
++        runner.run.assert_called_once()
++        self.assertEqual(recovered.get(job_id)["request"]["merge_commit"], self.commit)

@@ -1,0 +1,22 @@
+{
+  "id": "flow-vtm-degraded-replay",
+  "kind": "flow",
+  "name": "Missing or unreplayable Version",
+  "band": "visual-memory-flows",
+  "order": -96,
+  "figma_node": "166:205",
+  "description": "Retain visual, source, and lineage value independently; degrade replay claims and offer the strongest safe recovery.",
+  "variants": ["Runtime unavailable", "Visual reference only", "Preview missing"],
+  "surfaces": ["shared", "web", "mobile-web", "ios", "ipados"],
+  "states": ["recovery"],
+  "steps": [
+    {"label": "Select Version", "note": "History remains", "tone": "neutral"},
+    {"label": "Inspect artifacts", "note": "Visual, source, runtime", "tone": "active"},
+    {"label": "State strength", "note": "Strongest supported claim", "tone": "attention"},
+    {"label": "Recover source", "note": "New Build when possible", "tone": "active"},
+    {"label": "Relaunch", "note": "Recorded inputs", "tone": "active"},
+    {"label": "Failure path", "note": "Preserve source and evidence", "tone": "recovery"},
+    {"label": "Resume", "note": "Retry or fix forward", "tone": "proof"}
+  ],
+  "related": ["version-replay-strength", "visual-recovery-consequence", "view-vtm-restore-storyboard"]
+}

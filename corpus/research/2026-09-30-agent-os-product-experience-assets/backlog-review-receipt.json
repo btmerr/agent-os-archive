@@ -1,0 +1,360 @@
+{
+  "campaign": "product-experience-review-2026-09-30",
+  "updates": [
+    {
+      "key": "C01",
+      "root_id": "01M3T435RV25PG9AK5WDE5ASAS",
+      "head_id": "01M3TBVX3YZDZ1A225M27GDQQH",
+      "digest": "sha256:2b9bc6ba58022184b224da9c9d7be57971677c769d83082b6c1a7a4252cd8541",
+      "title": "[P1] C01 — Compare complete product experiences and fix the highest-friction steps",
+      "verification": "Independent live read confirms queued successor, full retained scope/additions, unchanged tags/repository",
+      "dependency_change": null,
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3T435RV25PG9AK5WDE5ASAS"
+    },
+    {
+      "key": "C02",
+      "root_id": "01M3T437SSN0E1Z3JM1P847KTY",
+      "head_id": "01M3TBWTWAE5E8JKD16DJBZ8ZJ",
+      "title": "[P1] C02 — Make request, review and return-to-work one coherent flow",
+      "verification": "Independent live read confirms queued successor, full retained scope/additions, unchanged tags/repository",
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3T437SSN0E1Z3JM1P847KTY"
+    },
+    {
+      "key": "C03",
+      "root_id": "01M3T43DMDVT5BYCED02DTGJKJ",
+      "head_id": "01M3TBZCRRT977PG2JRHDWRS5P",
+      "digest": "sha256:6a154df6b126d73b871c0cb48acb412d82044ca5e72b7298002475404e6b4f03",
+      "title": "[P1] C03 — Apply the approved visual design and accessible interaction patterns",
+      "verification": "Independent live read confirms queued successor, full retained scope/additions, unchanged tags/repository",
+      "dependency_change": null,
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3T43DMDVT5BYCED02DTGJKJ"
+    },
+    {
+      "key": "C04",
+      "root_id": "01M3T43MEWTDRA6Y5M8F594QKX",
+      "head_id": "01M3TC0A0BD811W03XHFQRBFQX",
+      "digest": "sha256:546d4ceed7a06a9954ea1e09ffa1ab23cf2834fba1f4997a372395c3eee34ad9",
+      "title": "[P1] C04 — Explain blocked work and recovery in plain language",
+      "verification": "Independent live read confirms queued successor, full retained scope/additions, unchanged tags/repository",
+      "dependency_change": null,
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3T43MEWTDRA6Y5M8F594QKX"
+    },
+    {
+      "key": "C05",
+      "root_id": "01M3T43P96XN1KEJ3NW6CP9W3A",
+      "head_id": "01M3TC1DVKBSBNKH7FTNGCQJH4",
+      "digest": "sha256:abb571be439f0e2c9ba1710bd7b130d63c43a7821c93b3f949fdc35a02542e7a",
+      "title": "[P1] C05 — Give users clear notification preferences and dependable deep links",
+      "verification": "Independent live read confirms queued successor, full retained scope/additions, unchanged tags/repository",
+      "dependency_change": null,
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3T43P96XN1KEJ3NW6CP9W3A"
+    },
+    {
+      "key": "C06",
+      "root_id": "01M3T43SAJZHXXANM9QDRQWKY0",
+      "head_id": "01M3TC2RRV7BGCBTD89VSNSTD5",
+      "digest": "sha256:2f0eba0569efa0ebaad66549fa46c1df97fc12e7a877688da800c9d53f488253",
+      "title": "[P1] C06 — Send line-level diff feedback back to the coding agent",
+      "verification": "Independent live read confirms queued successor, full retained scope/additions, unchanged tags/repository",
+      "dependency_change": null,
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3T43SAJZHXXANM9QDRQWKY0"
+    },
+    {
+      "key": "C08",
+      "root_id": "01M3T44DP7XZGVGF5YVC6TN25A",
+      "head_id": "01M3TC40AS9CMCPYXHMKTCHVF6",
+      "digest": "sha256:13a6ec585ebfed8ad73d7089e8a442b7b76f739917f8c1eec5034cb0285d7359",
+      "title": "[P1] C08 — Show model payment routes and recover from limits without surprise charges",
+      "verification": "Independent live read confirms queued successor, full retained scope/additions, unchanged tags/repository",
+      "dependency_change": null,
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3T44DP7XZGVGF5YVC6TN25A"
+    },
+    {
+      "key": "E11",
+      "root_id": "01M3SYPZ1YGHXTC8QR2HGTG0SJ",
+      "head_id": "01M3TC64MB976GD3CYW9RXRMQN",
+      "digest": "sha256:c5066985112cacc4b5c34c81462f4ee20c0aa35f55e260bd333d1263a5ecdb7f",
+      "title": "[P1] E11 — Plan-versus-result reconciliation",
+      "verification": "Independent live read confirms queued successor, full retained scope/additions, unchanged tags/repository",
+      "dependency_change": null,
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3SYPZ1YGHXTC8QR2HGTG0SJ"
+    },
+    {
+      "key": "E18",
+      "root_id": "01M3SYT8F59P3N4RDR423VRMSM",
+      "head_id": "01M3TC6JPE1EX10HA88BD55CV8",
+      "title": "[P1] E18 — Mobile return-to-work and team handoff",
+      "verification": "Independent live read confirms queued successor, full retained scope/additions, unchanged tags/repository",
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3SYT8F59P3N4RDR423VRMSM"
+    },
+    {
+      "key": "E20",
+      "root_id": "01M3SYPDQ4AN5AWN58NT1VW4QH",
+      "head_id": "01M3TC9FS7C1QKA30X1V06MEPP",
+      "digest": "sha256:0aa84c5281c940bf6e8ef7375331c34d8e060328dc34fdc78d9d3d6980839023",
+      "title": "[P0] E20 — Proof of customer value",
+      "verification": "Independent live read confirms queued successor, full retained scope/additions, unchanged tags/repository",
+      "dependency_change": null,
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3SYPDQ4AN5AWN58NT1VW4QH"
+    },
+    {
+      "key": "E22",
+      "root_id": "01M3SYPPJBYHXYKZWWK8P87GQG",
+      "head_id": "01M3TCB48JWM3WNFBM6502EH2G",
+      "digest": "sha256:cf62bd9ff24e1f3c582e1e10fd6d65c1dd74a24ecc4bc5cd27f353ca60d1e38a",
+      "title": "[P0] E22 — Install, readiness and first verified result",
+      "verification": "Independent live read confirms queued successor, full retained scope/additions, unchanged tags/repository",
+      "dependency_change": null,
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3SYPPJBYHXYKZWWK8P87GQG"
+    },
+    {
+      "key": "E28",
+      "root_id": "01M3SYTTXXNDV4C2VWVCK1P2QG",
+      "head_id": "01M3TCCKKTW2T35B12FS7S0QFY",
+      "title": "[P1] E28 — Reviewable product intent and visual acceptance",
+      "verification": "Independent live read confirms queued successor, full retained scope/additions, unchanged tags/repository",
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3SYTTXXNDV4C2VWVCK1P2QG"
+    },
+    {
+      "key": "E30",
+      "root_id": "01M3SYV9AMW52KB9EF5FHEGWGE",
+      "head_id": "01M3TCDEAF2V9SVFXF78VYAVEY",
+      "digest": "sha256:f81adffd37aff85a9943e04abc49a60d588e2c2b2509820faccac16d4e2ac483",
+      "title": "[P2] E30 — Commercial service operations",
+      "verification": "Independent live read confirms queued successor, full retained scope/additions, unchanged tags/repository",
+      "dependency_change": "Full parent gate replaced by launch-qualification references; child release slices must declare applicable dependencies",
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3SYV9AMW52KB9EF5FHEGWGE"
+    }
+  ],
+  "creates": [
+    {
+      "key": "PX03",
+      "id": "01M3TCDWT3J85P2TP87V578XFS",
+      "digest": "sha256:026b7aac74813d85b12c4ddf57ed46c675fd79aafd25f0294cc4fd1d87e508d4",
+      "title": "[P1] PX03 — Unify Work and Build contracts across API, MCP and terminal clients",
+      "dependencies": [],
+      "related_ids": {
+        "E11": "01M3SYPZ1YGHXTC8QR2HGTG0SJ",
+        "E16": "01M3SYV57ZZN1551GA7X8EEDXE",
+        "E17": "01M3SYWD5RF9TQYN9K2Y1MYJWK",
+        "C02": "01M3T437SSN0E1Z3JM1P847KTY",
+        "E18": "01M3SYT8F59P3N4RDR423VRMSM"
+      },
+      "verification": "independent live list read: queued, correct repository and campaign tags",
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3TCDWT3J85P2TP87V578XFS"
+    },
+    {
+      "key": "PX01",
+      "id": "01M3TCE59C1TJT582QVCVMMHN5",
+      "digest": "sha256:89dcf275d5d856bf853ad724dd4fd4f6943e67b97ad7394d4f7b58a51df94350",
+      "title": "[P1] PX01 — Define and apply a distinctive public brand and positioning",
+      "dependencies": [],
+      "related_ids": {
+        "C03": "01M3T43DMDVT5BYCED02DTGJKJ",
+        "E20": "01M3SYPDQ4AN5AWN58NT1VW4QH",
+        "E30": "01M3SYV9AMW52KB9EF5FHEGWGE"
+      },
+      "verification": "independent live list read: queued, correct repository and campaign tags",
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3TCE59C1TJT582QVCVMMHN5"
+    },
+    {
+      "key": "PX02",
+      "id": "01M3TCEM9NFX79CG4328KEX2CH",
+      "digest": "sha256:d5219e017164469abc41249322e143f6cf79a9903facb79efa614389d15ca446",
+      "title": "[P1] PX02 — Ship consistent product copy and complete cross-surface documentation",
+      "dependencies": [],
+      "related_ids": {
+        "C04": "01M3T43MEWTDRA6Y5M8F594QKX",
+        "E22": "01M3SYPPJBYHXYKZWWK8P87GQG",
+        "PX03": "01M3TCDWT3J85P2TP87V578XFS"
+      },
+      "verification": "independent live list read: queued, correct repository and campaign tags",
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3TCEM9NFX79CG4328KEX2CH"
+    },
+    {
+      "key": "PX04",
+      "id": "01M3TCF69H2QGXMH3H856JTZ2H",
+      "digest": "sha256:f1d9d1d7907c7cc07ac8b6f50ad78deb4159482deffc08bfd3b19cd94e566b98",
+      "title": "[P1] PX04 — Deliver the complete small-team collaboration experience",
+      "dependencies": [
+        "01M3SYP8DFWVZXG6DE2NXMH2ZZ"
+      ],
+      "related_ids": {
+        "C02": "01M3T437SSN0E1Z3JM1P847KTY",
+        "C06": "01M3T43SAJZHXXANM9QDRQWKY0",
+        "E18": "01M3SYT8F59P3N4RDR423VRMSM",
+        "PX03": "01M3TCDWT3J85P2TP87V578XFS"
+      },
+      "verification": "independent live list read: queued, correct repository and campaign tags",
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3TCF69H2QGXMH3H856JTZ2H"
+    },
+    {
+      "key": "PX05",
+      "id": "01M3TCFGZGDPVHH2165FMJYNSS",
+      "digest": "sha256:eec48e9c33666ae9e51bfc212ce208e279809a60dd5622514fb9c6345f7bf73b",
+      "title": "[P1] PX05 — Make Work and Library findable at realistic project scale",
+      "dependencies": [],
+      "related_ids": {
+        "C02": "01M3T437SSN0E1Z3JM1P847KTY",
+        "E15": "01M3SYT1VWYS2ZQPWC0F8E6QFS",
+        "PX02": "01M3TCEM9NFX79CG4328KEX2CH"
+      },
+      "verification": "independent live list read: queued, correct repository and campaign tags",
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3TCFGZGDPVHH2165FMJYNSS"
+    },
+    {
+      "key": "PX06",
+      "id": "01M3TCFRT46122Z0P68T0H5MNP",
+      "digest": "sha256:4d3ccea5abf6da43853808ab00e60d38ea0ed1ae5195791b87f50e9137f75547",
+      "title": "[P2] PX06 — Build and qualify the native macOS Agent OS companion",
+      "dependencies": [
+        "01M3TCDWT3J85P2TP87V578XFS"
+      ],
+      "related_ids": {
+        "C03": "01M3T43DMDVT5BYCED02DTGJKJ",
+        "C05": "01M3T43P96XN1KEJ3NW6CP9W3A",
+        "E18": "01M3SYT8F59P3N4RDR423VRMSM",
+        "E22": "01M3SYPPJBYHXYKZWWK8P87GQG"
+      },
+      "verification": "independent live list read: queued, correct repository and campaign tags",
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3TCFRT46122Z0P68T0H5MNP"
+    },
+    {
+      "key": "PX07",
+      "id": "01M3TCGG7RR4R7RK5A98F5Q20S",
+      "digest": "sha256:9b94c8b794e4daf51df2906f1f550f74c103481422163eac1bbfe41805cf475e",
+      "title": "[P2] PX07 — Qualify and deliver native Windows support for the core workflow",
+      "dependencies": [
+        "01M3TCDWT3J85P2TP87V578XFS"
+      ],
+      "related_ids": {
+        "PX06": "01M3TCFRT46122Z0P68T0H5MNP",
+        "C03": "01M3T43DMDVT5BYCED02DTGJKJ",
+        "E22": "01M3SYPPJBYHXYKZWWK8P87GQG"
+      },
+      "verification": "independent live list read: queued, correct repository and campaign tags",
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3TCGG7RR4R7RK5A98F5Q20S"
+    },
+    {
+      "key": "PX08",
+      "id": "01M3TCGWR944YPME1FGQJYZTAH",
+      "digest": "sha256:0b5640db460684bfa3bb6022037088d43a2141815ceaaaf036af934d54ef8d83",
+      "title": "[P2] PX08 — Qualify and deliver native Linux desktop support for the core workflow",
+      "dependencies": [
+        "01M3TCDWT3J85P2TP87V578XFS"
+      ],
+      "related_ids": {
+        "PX06": "01M3TCFRT46122Z0P68T0H5MNP",
+        "C03": "01M3T43DMDVT5BYCED02DTGJKJ",
+        "E22": "01M3SYPPJBYHXYKZWWK8P87GQG"
+      },
+      "verification": "independent live list read: queued, correct repository and campaign tags",
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3TCGWR944YPME1FGQJYZTAH"
+    },
+    {
+      "key": "PX09",
+      "id": "01M3TCH15A9Y2S0RA9M896HFKN",
+      "digest": "sha256:d668c0ddd5562316161dbdfabf3005f7dfcaddf7ec164468ac5b4604fc7ddb3d",
+      "title": "[P2] PX09 — Deliver qualified Android supervision and return-to-work",
+      "dependencies": [
+        "01M3TCDWT3J85P2TP87V578XFS"
+      ],
+      "related_ids": {
+        "E18": "01M3SYT8F59P3N4RDR423VRMSM",
+        "C05": "01M3T43P96XN1KEJ3NW6CP9W3A",
+        "C03": "01M3T43DMDVT5BYCED02DTGJKJ",
+        "E22": "01M3SYPPJBYHXYKZWWK8P87GQG"
+      },
+      "verification": "independent live list read: queued, correct repository and campaign tags",
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3TCH15A9Y2S0RA9M896HFKN"
+    },
+    {
+      "key": "PX10",
+      "id": "01M3TCHCPG23VS5S7ZGVXK22QV",
+      "digest": "sha256:204a4ab5da8854cce5d8e27af022e91b35482fb1d8dac811f539b548fdb2f83c",
+      "title": "[P2] PX10 — Finish first-class iPad Canvas editing and visual review",
+      "dependencies": [
+        "01M3SYT8F59P3N4RDR423VRMSM"
+      ],
+      "related_ids": {
+        "C03": "01M3T43DMDVT5BYCED02DTGJKJ",
+        "E28": "01M3SYTTXXNDV4C2VWVCK1P2QG",
+        "PX03": "01M3TCDWT3J85P2TP87V578XFS"
+      },
+      "verification": "independent live list read: queued, correct repository and campaign tags",
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3TCHCPG23VS5S7ZGVXK22QV"
+    },
+    {
+      "key": "PX11",
+      "id": "01M3TCHGFTH707KD00JPV3J14H",
+      "digest": "sha256:08e4bf439cbbc7fc2a188afd91113045f56c9f531d27f20a9538520739126c7f",
+      "title": "[P2] PX11 — Complete adjacent research and design work as versioned product results",
+      "dependencies": [],
+      "related_ids": {
+        "E20": "01M3SYPDQ4AN5AWN58NT1VW4QH",
+        "E28": "01M3SYTTXXNDV4C2VWVCK1P2QG",
+        "E14": "01M3SYW2DMBD2294ZPMXGPN21R",
+        "E15": "01M3SYT1VWYS2ZQPWC0F8E6QFS",
+        "PX03": "01M3TCDWT3J85P2TP87V578XFS"
+      },
+      "verification": "independent live list read: queued, correct repository and campaign tags",
+      "work_url": "https://jammy.example.ts.net/work#/work/idea-01M3TCHGFTH707KD00JPV3J14H"
+    }
+  ],
+  "authority": "User requested independent review, improvements and Agent OS backlog tasks; no execution requested.",
+  "queued_count_before": 53,
+  "queued_count_after": 64,
+  "final_verification": "All 13 queued successors and 11 new queued Ideas independently observed; no duplicate campaign entries; no implementation started by this task.",
+  "existing_roots_at_reconciliation": {
+    "C13": "01M3T45589EXG1FM1P1FVZQ9XZ",
+    "C12": "01M3T453DF96NCTJQQRVFF1N5M",
+    "C11": "01M3T44VNKYBN726GRNMX3ZAHD",
+    "C10": "01M3T44RRR0A3GY7N85G4VQ9HG",
+    "C09": "01M3T44GSEYY2DW6693XDAPVP0",
+    "C08": "01M3T44DP7XZGVGF5YVC6TN25A",
+    "C07": "01M3T441G392APCEZVJGY6RBVW",
+    "C06": "01M3T43SAJZHXXANM9QDRQWKY0",
+    "C05": "01M3T43P96XN1KEJ3NW6CP9W3A",
+    "C04": "01M3T43MEWTDRA6Y5M8F594QKX",
+    "C03": "01M3T43DMDVT5BYCED02DTGJKJ",
+    "C02": "01M3T437SSN0E1Z3JM1P847KTY",
+    "C01": "01M3T435RV25PG9AK5WDE5ASAS",
+    "E26": "01M3SYX8D86MS90P8Q1JAC249G",
+    "E17": "01M3SYWD5RF9TQYN9K2Y1MYJWK",
+    "E14": "01M3SYW2DMBD2294ZPMXGPN21R",
+    "E29": "01M3SYVWZGTDHNFTQQ6XV3AY3R",
+    "E27": "01M3SYVGKZAZ7F39V5FP6B1GGR",
+    "E30": "01M3SYV9AMW52KB9EF5FHEGWGE",
+    "E16": "01M3SYV57ZZN1551GA7X8EEDXE",
+    "E28": "01M3SYTTXXNDV4C2VWVCK1P2QG",
+    "E19": "01M3SYTE3EWBZS54HBG29601V7",
+    "E18": "01M3SYT8F59P3N4RDR423VRMSM",
+    "E15": "01M3SYT1VWYS2ZQPWC0F8E6QFS",
+    "E12": "01M3SYSR6MHH91JR98P6HXE33K",
+    "E08": "01M3SYSMMHETAT1K3MN7MD84DM",
+    "E25": "01M3SYSAVDP9J692N7ZE81TH2V",
+    "E23": "01M3SYS40TEF87K9DDN0N4FTR5",
+    "E21": "01M3SYRZSTSM17DWXNA930QRZG",
+    "E10": "01M3SYRRVGFKN335G9W5BJZ37M",
+    "E09": "01M3SYRHP4NM1AW3JH4GXEN0EN",
+    "E07": "01M3SYR4R66R1F04DCZ879KFV0",
+    "E13": "01M3SYQKG9GCVQ8KFM7VJS8H72",
+    "E24": "01M3SYQAHGB1HPCETPQSQAKMEY",
+    "E06": "01M3SYQ6QVP0ZBK1KHBJHP8ZJC",
+    "E11": "01M3SYPZ1YGHXTC8QR2HGTG0SJ",
+    "E22": "01M3SYPPJBYHXYKZWWK8P87GQG",
+    "E20": "01M3SYPDQ4AN5AWN58NT1VW4QH",
+    "E05": "01M3SYP8DFWVZXG6DE2NXMH2ZZ",
+    "E04": "01M3SYNJ60CTCPRVPJF8RKAC7A",
+    "E03": "01M3SYN32R7VKHBJGKGYCHA3Z3",
+    "E02": "01M3SYMN0CQHYT0CBSW83VD7E3",
+    "E01": "01M3SYKXE6VJ297HWV61CHRNP2"
+  },
+  "verified_at": "2026-10-01T00:07:19.786894+00:00",
+  "record_kind": "Historical graph mutation receipt; current status remains in Agent OS",
+  "counts": {
+    "existing_lifecycles_refined": 13,
+    "new_ideas": 11,
+    "independent_reviewers": 2
+  }
+}

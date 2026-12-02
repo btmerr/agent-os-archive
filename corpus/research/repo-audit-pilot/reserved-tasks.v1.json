@@ -1,0 +1,34 @@
+{
+  "schema": "repo-audit-reserved-task-commitment.v1",
+  "base_commit": "d619c52ddd8f00c575aad34812a963a753e1110c",
+  "tasks": [
+    {
+      "id": "H-P1",
+      "theme": "planning"
+    },
+    {
+      "id": "H-P2",
+      "theme": "planning"
+    },
+    {
+      "id": "H-L1",
+      "theme": "late_failure"
+    },
+    {
+      "id": "H-L2",
+      "theme": "late_failure"
+    },
+    {
+      "id": "H-M1",
+      "theme": "maintenance"
+    },
+    {
+      "id": "H-M2",
+      "theme": "maintenance"
+    }
+  ],
+  "sha256": "bfe57b4cafe7a8cfe5f84ff91bde82f7555886a97265531afbefe160a80f379e",
+  "private_evaluator_artifact": "/Users/owner/.codex/artifacts/repo-audit-phase0-20261107-n5dri72t/reserved-agent-tasks.v1.json",
+  "execution_status": "not_run",
+  "limitation": "Frozen briefs and rubrics, not an agent-performance result. Fixture preflight is required before running participants."
+}

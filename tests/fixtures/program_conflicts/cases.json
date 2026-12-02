@@ -1,0 +1,185 @@
+{
+  "binding": {
+    "repository_identity": "acme/widgets",
+    "base_commit": "1111111111111111111111111111111111111111",
+    "tree_digest": "sha256:base-tree"
+  },
+  "cases": [
+    {
+      "id": "disjoint_modules",
+      "children": [
+        {"identity": {"child_id": "catalog", "head": "aaa"}, "paths": ["src/catalog.py"], "facts": {"symbols": ["catalog.load"], "tests": ["tests/test_catalog.py"]}},
+        {"identity": {"child_id": "billing", "head": "bbb"}, "paths": ["src/billing.py"], "facts": {"symbols": ["billing.charge"], "tests": ["tests/test_billing.py"]}}
+      ],
+      "classification": "proven_disjoint",
+      "match_kinds": [],
+      "gap_kinds": [],
+      "bypass_candidate": true
+    },
+    {
+      "id": "shared_writable_path",
+      "children": [
+        {"identity": "path-a", "paths": ["src/shared/"]},
+        {"identity": "path-b", "paths": ["src/shared/model.py"]}
+      ],
+      "classification": "proven_conflict",
+      "match_kinds": ["writable_paths"],
+      "gap_kinds": [],
+      "bypass_candidate": false
+    },
+    {
+      "id": "shared_transitive_consumer",
+      "children": [
+        {"identity": "consumer-a", "paths": ["src/a.py"], "facts": {"transitive_consumers": [{"path": "src/app.py", "changed_dependency": "src/a.py", "depth": 2}]}},
+        {"identity": "consumer-b", "paths": ["src/b.py"], "facts": {"transitive_consumers": [{"path": "src/app.py", "changed_dependency": "src/b.py", "depth": 3}]}}
+      ],
+      "classification": "proven_conflict",
+      "match_kinds": ["transitive_consumers"],
+      "gap_kinds": [],
+      "bypass_candidate": false
+    },
+    {
+      "id": "generated_file",
+      "children": [
+        {"identity": "generator-a", "paths": ["schemas/a.yaml"], "facts": {"generated_outputs": [{"path": "generated/client.py", "generator": "schemas/a.yaml"}]}},
+        {"identity": "generator-b", "paths": ["schemas/b.yaml"], "facts": {"generated_outputs": [{"path": "generated/client.py", "generator": "schemas/b.yaml"}]}}
+      ],
+      "classification": "proven_conflict",
+      "match_kinds": ["generated_outputs"],
+      "gap_kinds": [],
+      "bypass_candidate": false
+    },
+    {
+      "id": "schema_migration",
+      "children": [
+        {"identity": "migration-a", "paths": ["features/a.py"], "facts": {"migrations": [{"migration_id": "0042_accounts", "operation": "add index"}]}},
+        {"identity": "migration-b", "paths": ["features/b.py"], "facts": {"migrations": [{"migration_id": "0042_accounts", "operation": "add column"}]}}
+      ],
+      "classification": "proven_conflict",
+      "match_kinds": ["migrations"],
+      "gap_kinds": [],
+      "bypass_candidate": false
+    },
+    {
+      "id": "common_test",
+      "children": [
+        {"identity": "test-a", "paths": ["src/a.py"], "facts": {"tests": ["tests/test_integration.py"]}},
+        {"identity": "test-b", "paths": ["src/b.py"], "facts": {"tests": ["tests/test_integration.py"]}}
+      ],
+      "classification": "proven_conflict",
+      "match_kinds": ["tests"],
+      "gap_kinds": [],
+      "bypass_candidate": false
+    },
+    {
+      "id": "shared_symbols_public_contract_runtime_state",
+      "children": [
+        {"identity": "surface-a", "paths": ["src/a.py"], "facts": {"symbols": [{"qualified_name": "api.Widget"}], "public_contracts": [{"endpoint": "POST /widgets"}], "runtime_state": [{"resource": "widget-cache"}]}},
+        {"identity": "surface-b", "paths": ["src/b.py"], "facts": {"symbols": [{"qualified_name": "api.Widget"}], "public_contracts": [{"endpoint": "POST /widgets"}], "runtime_state": [{"resource": "widget-cache"}]}}
+      ],
+      "classification": "proven_conflict",
+      "match_kinds": ["public_contracts", "runtime_state", "symbols"],
+      "gap_kinds": [],
+      "bypass_candidate": false
+    },
+    {
+      "id": "unknown_language",
+      "children": [
+        {"identity": "python", "paths": ["src/a.py"]},
+        {"identity": "rust", "paths": ["src/b.rs"], "dossier_extra": {"unsupported_languages": [{"language": "Rust", "path": "src/b.rs"}]}}
+      ],
+      "classification": "unknown",
+      "match_kinds": [],
+      "gap_kinds": ["unsupported_evidence"],
+      "bypass_candidate": false
+    },
+    {
+      "id": "three_child_interaction",
+      "children": [
+        {"identity": {"child_id": "c", "head": "ccc"}, "paths": ["src/c.py"], "facts": {"tests": ["tests/test_c.py"]}},
+        {"identity": {"child_id": "a", "head": "aaa"}, "paths": ["src/a.py"], "facts": {"tests": ["tests/test_ab.py"]}},
+        {"identity": {"child_id": "b", "head": "bbb"}, "paths": ["src/b.py"], "facts": {"tests": ["tests/test_ab.py"]}}
+      ],
+      "classifications": ["proven_conflict", "proven_disjoint", "proven_disjoint"],
+      "pair_count": 3
+    },
+    {
+      "id": "stale_dossier",
+      "children": [
+        {"identity": "current", "paths": ["src/a.py"]},
+        {"identity": "stale", "paths": ["src/b.py"], "dossier_binding": {"base_commit": "2222222222222222222222222222222222222222"}}
+      ],
+      "classification": "unknown",
+      "match_kinds": [],
+      "gap_kinds": ["stale_dossier_binding"],
+      "bypass_candidate": false
+    },
+    {
+      "id": "truncated_dossier",
+      "children": [
+        {"identity": "complete", "paths": ["src/a.py"]},
+        {"identity": "truncated", "paths": ["src/b.py"], "dossier_extra": {"truncated": true, "truncation": {"cap": 10, "omitted_count": 1}}}
+      ],
+      "classification": "unknown",
+      "match_kinds": [],
+      "gap_kinds": ["truncated_evidence"],
+      "bypass_candidate": false
+    },
+    {
+      "id": "ambiguous_dossier",
+      "children": [
+        {"identity": "complete", "paths": ["src/a.py"]},
+        {"identity": "ambiguous", "paths": ["src/b.py"], "dossier_extra": {"ambiguous_facts": [{"kind": "dynamic_reference", "path": "src/b.py"}]}}
+      ],
+      "classification": "unknown",
+      "match_kinds": [],
+      "gap_kinds": ["ambiguous_evidence"],
+      "bypass_candidate": false
+    },
+    {
+      "id": "missing_facts",
+      "children": [
+        {"identity": "complete", "paths": ["src/a.py"]},
+        {"identity": "missing", "paths": ["src/b.py"], "omit_fact": "runtime_state"}
+      ],
+      "classification": "unknown",
+      "match_kinds": [],
+      "gap_kinds": ["missing_impact_facts"],
+      "bypass_candidate": false
+    },
+    {
+      "id": "protected_scope",
+      "children": [
+        {"identity": "protected", "paths": ["agentos/service.py"]},
+        {"identity": "ordinary", "paths": ["src/ordinary.py"]}
+      ],
+      "classification": "proven_disjoint",
+      "match_kinds": [],
+      "gap_kinds": [],
+      "bypass_candidate": false
+    },
+    {
+      "id": "empty_scope",
+      "children": [
+        {"identity": "empty", "paths": []},
+        {"identity": "ordinary", "paths": ["src/ordinary.py"]}
+      ],
+      "classification": "unknown",
+      "match_kinds": [],
+      "gap_kinds": ["empty_writable_scope"],
+      "bypass_candidate": false
+    },
+    {
+      "id": "combined_candidate_verification",
+      "children": [
+        {"identity": "verify-a", "paths": ["src/a.py"]},
+        {"identity": "verify-b", "paths": ["src/b.py"]}
+      ],
+      "classification": "proven_disjoint",
+      "match_kinds": [],
+      "gap_kinds": [],
+      "bypass_candidate": true,
+      "assert_combined_requirement": true
+    }
+  ]
+}

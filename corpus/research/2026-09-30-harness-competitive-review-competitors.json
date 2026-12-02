@@ -1,0 +1,301 @@
+{
+  "as_of": "2026-09-30",
+  "cohort_authority": "https://learn.chatgpt.com/docs/sign-in-with-chatgpt",
+  "announcement": "2026-09-29 DevDay",
+  "core_competitors": [
+    {
+      "id": "AMP",
+      "name": "Amp Code",
+      "segment": "Direct: coding agent and team platform",
+      "homepage": "https://ampcode.com/",
+      "partner_status": "Listed for ChatGPT plan usage / open-source integration",
+      "source_ids": [
+        "amp-tools",
+        "amp-workspaces",
+        "amp-orbs",
+        "amp-shipping",
+        "amp-security"
+      ],
+      "definition": "A broad coding product with specialist models, cloud development machines, shared projects, team configuration, and mobile continuation.",
+      "strengths": "Specialist tools; cloud workspaces; team sharing; passkeys and enterprise identity; provider routing; SDK and project shipping.",
+      "caveats": "Current Tools documentation says tools run without approval by default and points to custom policy plugins. Self-hosted execution documentation does not imply a customer-operated Amp control plane. Shipping can be prompt-driven; do not infer a cryptographically bound release gate.",
+      "competitive_implication": "High overlap in daily development, team administration, and agent operation. Mobile access, multi-model work, and team controls are not Agent OS differentiators."
+    },
+    {
+      "id": "CONDUCTOR",
+      "name": "Conductor",
+      "segment": "Direct: multi-harness workspace",
+      "homepage": "https://www.conductor.build/",
+      "partner_status": "Listed for ChatGPT plan usage / open-source integration",
+      "source_ids": [
+        "conductor-workflow",
+        "conductor-harness",
+        "conductor-security"
+      ],
+      "definition": "A Mac-oriented workspace layer that runs multiple coding harnesses and moves branch-based work through review and pull requests.",
+      "strengths": "Claude Code/Codex/Cursor/OpenCode; parallel workspaces; terminals; diff comments; checks; issue-to-PR flows; local and cloud execution.",
+      "caveats": "Its documentation describes the app as free, with provider usage billed separately. Local agents use the Mac user's permissions; cloud workspaces use Vercel-hosted Linux sandboxes and can receive secrets and approved local access.",
+      "competitive_implication": "A direct price and usability threat to a paid agent-management shell. Agent OS needs demonstrable acceptance and governance value beyond worktrees and a cleaner queue."
+    },
+    {
+      "id": "DEVIN",
+      "name": "Devin / Cognition",
+      "segment": "Direct: software engineering and security platform",
+      "homepage": "https://devin.ai/",
+      "partner_status": "Listed for ChatGPT plan usage / open-source integration",
+      "source_ids": [
+        "devin-capabilities",
+        "devin-profiles",
+        "devin-swarm",
+        "devin-outposts",
+        "devin-admin-security"
+      ],
+      "definition": "An end-to-end engineering platform with delegated sessions, reusable operating knowledge, security investigation, and enterprise deployment options.",
+      "strengths": "Parallel managed sessions; playbooks; knowledge; APIs and integrations; reusable security profiles; threat-model-led security scans; validation and fix PRs; self-hosted workers.",
+      "caveats": "Security Swarm distinguishes confirmed, false-positive and inconclusive validation. Mandatory profiles restrict lower-level overrides, but profile changes generally apply when sessions next boot or wake. Self-hosted workers and dedicated enterprise offerings require separate deployment scrutiny.",
+      "competitive_implication": "One of the strongest direct competitors. Generic secure-code generation, security remediation, audit logs, or customer-owned runners are not sufficient differentiation."
+    },
+    {
+      "id": "KILO",
+      "name": "Kilo Code",
+      "segment": "Direct: open coding and enterprise platform",
+      "homepage": "https://kilo.ai/",
+      "partner_status": "Listed for ChatGPT plan usage / open-source integration",
+      "source_ids": [
+        "kilo-index",
+        "kilo-enterprise",
+        "kilo-security",
+        "kilo-automate",
+        "kilo-deploy-retired"
+      ],
+      "definition": "An open coding platform spanning editors, CLI, cloud agents, model access, code review, and enterprise administration.",
+      "strengths": "VS Code/JetBrains/CLI; multi-model gateway and BYOK; custom modes; automated reviews; dependency triage; organization policies; identity and audit controls.",
+      "caveats": "Published sandboxing is labeled experimental. The Deploy documentation is retained for existing users but says the product is ending and unavailable to new users; do not count that as a current general deployment advantage.",
+      "competitive_implication": "A strong rival for provider-neutral enterprise coding. Agent OS cannot differentiate simply by open model choice, spend reporting, audit logs or security-agent branding."
+    },
+    {
+      "id": "OPENCODE",
+      "name": "OpenCode",
+      "segment": "Direct: open coding harness",
+      "homepage": "https://opencode.ai/",
+      "partner_status": "Listed for ChatGPT plan usage / open-source integration",
+      "source_ids": [
+        "opencode-index",
+        "opencode-agents",
+        "opencode-permissions"
+      ],
+      "definition": "An open coding harness with configurable agents, providers, tools, permissions, and multiple client surfaces.",
+      "strengths": "Build/Plan modes; custom primary agents and subagents; per-agent models; fine-grained tool permissions; external-directory controls; MCP and extensibility; local/provider choice.",
+      "caveats": "Tool allow/ask/deny rules are not proof of OS containment for every child process. Product extensibility can supply features beyond this research snapshot; undocumented enterprise guarantees remain unknown.",
+      "competitive_implication": "A low-cost and extensible generator underneath or alongside Agent OS. It is both a competitor and an existing execution integration."
+    },
+    {
+      "id": "PI",
+      "name": "Pi by Earendil",
+      "segment": "Direct: minimal extensible agent harness",
+      "homepage": "https://pi.dev/",
+      "partner_status": "Listed for ChatGPT plan usage / open-source integration",
+      "source_ids": [
+        "pi-readme",
+        "pi-index",
+        "pi-security",
+        "pi-sessions",
+        "pi-models",
+        "pi-extensions"
+      ],
+      "definition": "A small terminal agent and embedding toolkit designed to be adapted through packages, extensions, skills and prompts.",
+      "strengths": "Provider/subscription choice; session resume and branching; structured streams; RPC/SDK; extensible tools and interface; project trust and current MCP configuration.",
+      "caveats": "Current documentation supersedes older descriptions that say Pi has no MCP. Project trust controls resource loading; tools and extensions still use process permissions unless externally isolated. Do not treat the working folder as a security boundary.",
+      "competitive_implication": "Competes on simplicity and customization. A strong integration candidate for a separate assurance layer; Agent OS should not duplicate its terminal ergonomics."
+    },
+    {
+      "id": "T3",
+      "name": "T3 Code",
+      "segment": "Direct: open multi-harness control surface",
+      "homepage": "https://t3.codes/",
+      "partner_status": "Listed for ChatGPT plan usage / open-source integration",
+      "source_ids": [
+        "t3-readme",
+        "t3-guide",
+        "t3-internals"
+      ],
+      "definition": "A free, open control surface for installed coding agents, spanning desktop, browser, iOS and Android.",
+      "strengths": "Multiple provider CLIs; subscription accounts; remote access; server-owned execution; Git/PR context; durable intent and checkpoint architecture; packaged installation.",
+      "caveats": "The README calls the project early and warns of bugs. Agent permissions depend on the selected provider and host; remote control is not proof of independent release assurance.",
+      "competitive_implication": "Makes multi-agent dashboards and mobile access difficult to charge for on their own. Its durable-intent architecture also weakens claims that persistence alone is special."
+    },
+    {
+      "id": "WARP",
+      "name": "Warp / Warp Factories",
+      "segment": "Direct: development and software-factory platform",
+      "homepage": "https://www.warp.dev/",
+      "partner_status": "Listed for ChatGPT plan usage / open-source integration",
+      "source_ids": [
+        "warp-enterprise",
+        "warp-security",
+        "warp-factory",
+        "warp-factory-flow",
+        "warp-factory-security",
+        "warp-factory-bench",
+        "warp-harnesses"
+      ],
+      "definition": "A terminal and agent platform with configurable software factories, shared infrastructure, multiple harnesses and enterprise controls.",
+      "strengths": "Triage/spec/build/review workflows; definitions as code; multi-harness stages; event/schedule triggers; scoped secrets; self-hosted execution; dashboards; benchmarks; reviewed improvement proposals.",
+      "caveats": "Factory documentation calls the review agent's verdict advisory and leaves final action with people. Self-hosting moves execution, while Warp retains the control plane and run data. Native policies, plugins and custom gates may extend that baseline.",
+      "competitive_implication": "The closest broad platform rival. Agent OS must be narrower and prove stronger acceptance/release invariants, not claim to have invented software factories or measured agent improvement."
+    },
+    {
+      "id": "HERMES",
+      "name": "Hermes Agent / Nous Research",
+      "segment": "Adjacent: persistent general-purpose agent",
+      "homepage": "https://hermes-agent.nousresearch.com/",
+      "partner_status": "Listed for ChatGPT plan usage / open-source integration",
+      "source_ids": [
+        "hermes-overview",
+        "hermes-features",
+        "hermes-security",
+        "hermes-skills"
+      ],
+      "definition": "A persistent assistant with learned skills, cross-session memory, many communication channels and several execution backends.",
+      "strengths": "Autonomous skill creation/reuse; memory and recall; browser/voice/media tools; MCP; routines; delegation; local/container/remote backends; provider routing and fallback.",
+      "caveats": "The upstream product documents command approvals and container options. Agent OS's existing Hermes adapter is classified uncontained, so upstream options do not establish the adapter's safety. Learning features are not automatically governed enterprise policy.",
+      "competitive_implication": "Competes for persistent automation and knowledge work; can also provide execution capability. Memory and skills are shared market features, not an Agent OS moat."
+    },
+    {
+      "id": "OPENCLAW",
+      "name": "OpenClaw",
+      "segment": "Adjacent: self-hosted personal/team agent platform",
+      "homepage": "https://openclaw.ai/",
+      "partner_status": "Listed for ChatGPT plan usage / open-source integration",
+      "source_ids": [
+        "openclaw-features",
+        "openclaw-security",
+        "openclaw-sandbox",
+        "openclaw-readme"
+      ],
+      "definition": "A self-operated gateway for agents, channels, devices, memory, tools, and scheduled work.",
+      "strengths": "Messaging channels; mobile/device nodes; model choice; browser and command tools; skills/plugins; cron and webhooks; multi-agent routing; optional sandbox backends; security diagnostics.",
+      "caveats": "Official guidance defines one trusted boundary per gateway, not hostile multi-tenant isolation. Tool sandboxing is off by default, and the gateway remains on the host. Explicit elevation can run outside a sandbox.",
+      "competitive_implication": "Strong competition for self-hosting and personal automation. Agent OS's plausible advantage is repository-change authority and evidence, not merely running locally or exposing a security checklist."
+    },
+    {
+      "id": "HYPERAGENT",
+      "name": "Hyperagent",
+      "segment": "Adjacent: persistent team-agent workspace",
+      "homepage": "https://www.hyperagent.com/",
+      "partner_status": "Listed for ChatGPT plan usage / open-source integration",
+      "source_ids": [
+        "hyperagent-overview",
+        "hyperagent-config",
+        "hyperagent-tools",
+        "hyperagent-schedules",
+        "hyperagent-delegation",
+        "hyperagent-workspaces"
+      ],
+      "definition": "A workspace for persistent AI roles, reusable skills and knowledge, recurring jobs, connected apps and shareable results.",
+      "strengths": "Role/model/tool configuration; projects and Library; knowledge profiles; scoped integrations; browser sessions; schedules; delegation; exact write-approval previews; documents and interactive outputs.",
+      "caveats": "Conversational Ask first is documented as behavioral oversight, not adversarial isolation. Standard schedules have separate read-only/ask-before-write controls; approved writes execute the previewed action. Do not conflate the two surfaces.",
+      "competitive_implication": "A direct rival for the general team-agent direction. Exact-action approvals, persistent roles and shared libraries are not unique; software-release proof is the more relevant Agent OS specialty."
+    },
+    {
+      "id": "VORFLUX",
+      "name": "Vorflux",
+      "segment": "Direct: managed autonomous software engineering",
+      "homepage": "https://vorflux.com/",
+      "partner_status": "Listed for ChatGPT plan usage / open-source integration",
+      "source_ids": [
+        "vorflux-manifesto",
+        "vorflux-privacy",
+        "vorflux-terms"
+      ],
+      "definition": "A managed cloud engineering service aimed at taking requests through planning, real-stack execution, testing and pull requests.",
+      "strengths": "Dedicated environments; multi-repository setup; snapshots; parallel orchestration; cross-lab adversarial review; live branch previews; phone review; assisted onboarding.",
+      "caveats": "The manifesto mixes present workflow claims and future goals; its token-allocation vision is explicitly unfinished. Public technical documentation is thinner than the larger platforms, so runtime guarantees and comparative performance remain unverified.",
+      "competitive_implication": "A close competitor to Agent OS's stated philosophy. Cross-provider review and outcome-first delivery cannot be claimed as unique ideas."
+    },
+    {
+      "id": "DACTYL",
+      "name": "Dactyl",
+      "segment": "Adjacent: native mobile app builder",
+      "homepage": "https://dactyl.dev/",
+      "partner_status": "Listed for ChatGPT plan usage / open-source integration",
+      "source_ids": [
+        "dactyl-home",
+        "dactyl-workspace",
+        "dactyl-architecture"
+      ],
+      "definition": "A prompt-driven builder for native iPhone, iPad and Android applications, with immediate previews and a publishing workflow.",
+      "strengths": "SwiftUI source; browser and device preview; real device capabilities; authentication/data services; source ownership; install and app-store workflow; ChatGPT plan connection.",
+      "caveats": "The cross-platform renderer and publishing path are vendor-described, not tested here. Building native apps is a specialized product capability, not evidence of general repository governance or code security.",
+      "competitive_implication": "Strong in a focused app-building niche that Agent OS does not yet deliver. Partner or verify outputs rather than reproduce its simulator, renderer and publishing stack first."
+    },
+    {
+      "id": "LOVABLE",
+      "name": "Lovable",
+      "segment": "Adjacent: full-stack web app builder",
+      "homepage": "https://lovable.dev/",
+      "partner_status": "Announced; ChatGPT plan usage coming soon",
+      "source_ids": [
+        "lovable-overview",
+        "lovable-plan",
+        "lovable-cloud",
+        "lovable-testing",
+        "lovable-security",
+        "lovable-enterprise",
+        "lovable-trust",
+        "lovable-git"
+      ],
+      "definition": "A natural-language application builder with design, managed backend, deployment, testing, security checks and enterprise governance.",
+      "strengths": "Plan/visual design; templates/components; generated backend; Git integration; browser tests; quick/deep security scans; identity and publishing policies; audit exports; deployment-specific trust pages.",
+      "caveats": "OpenAI lists ChatGPT plan sharing as coming soon; the existing ChatGPT app is a different integration. Trust pages report observed facts and do not certify compliance or block deployment. Enterprise audit retention is documented as 13 weeks with export options.",
+      "competitive_implication": "A stronger security competitor than its builder label suggests. Customer-facing trust pages already exist; Agent OS needs private, portable, generator-independent change evidence with enforceable acceptance."
+    },
+    {
+      "id": "NOTION",
+      "name": "Notion",
+      "segment": "Adjacent: collaborative knowledge and team-agent platform",
+      "homepage": "https://www.notion.com/",
+      "partner_status": "Listed for ChatGPT plan usage / open-source integration",
+      "source_ids": [
+        "notion-agents",
+        "notion-security",
+        "notion-ai"
+      ],
+      "definition": "A documents, databases and knowledge workspace with personal and shared background agents.",
+      "strengths": "Rich shared knowledge; connected-app search; recurring/event-driven agents; delegation; independent agent permissions; activity history; ownership controls; enterprise audit and model governance.",
+      "caveats": "Custom Agents require a Notion Business or Enterprise plan. Agent access can differ from an invoking person's access; the documented editor-access checks and sharing controls matter. It is not a general code execution/release harness.",
+      "competitive_implication": "Competes for where teams define and supervise work. Integrate with its planning and knowledge surfaces; do not build a full Notion replacement."
+    },
+    {
+      "id": "VERCEL",
+      "name": "Vercel / v0 and agent infrastructure",
+      "segment": "Adjacent and infrastructure: application building and release platform",
+      "homepage": "https://vercel.com/",
+      "partner_status": "Listed for ChatGPT plan usage / open-source integration",
+      "source_ids": [
+        "v0-index",
+        "v0-agent",
+        "v0-chatgpt",
+        "v0-security",
+        "v0-enterprise",
+        "vercel-sandbox",
+        "vercel-gateway",
+        "vercel-workflow"
+      ],
+      "definition": "A broad build-and-deploy ecosystem. v0 is the directly relevant app-building surface; Vercel adds hosting and agent infrastructure.",
+      "strengths": "Design-to-code; browser/terminal tools; versions and Git; managed deployments; databases/integrations; agent sandbox; model gateway; durable workflows; enterprise administration.",
+      "caveats": "v0's ChatGPT route covers eligible OpenAI responses; images, delegated subagents and supporting work may still consume v0 credits. Hitting a plan cap pauses generation rather than silently switching AI responses to paid credits.",
+      "competitive_implication": "Competes in creating and shipping apps while also being a potential infrastructure supplier. Agent OS should verify delivery across destinations rather than recreate a hosting cloud."
+    }
+  ],
+  "excluded_sign_in_only": [
+    "Airtable",
+    "Canva",
+    "GitLab",
+    "HubSpot",
+    "Supabase"
+  ],
+  "strategic_baseline_not_in_partner_count": [
+    "OpenAI Codex / ChatGPT Work / Codex Security"
+  ]
+}

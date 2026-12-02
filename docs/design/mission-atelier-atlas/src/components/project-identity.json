@@ -1,0 +1,1 @@
+{"id":"project-identity","kind":"component","name":"Project Identity","band":"controls","figma_node":"16:67","description":"Stable repository and branch identity for every workspace.","variants":["Wide","Compact"],"surfaces":["shared"],"states":["neutral"],"related":["workspace-toolbar","apple-navigation-bar"]}

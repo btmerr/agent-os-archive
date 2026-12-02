@@ -1,0 +1,14 @@
+{
+  "id": "visual-version-card",
+  "kind": "component",
+  "name": "Visual Version card",
+  "band": "visual-memory",
+  "order": -100,
+  "figma_node": "153:106",
+  "description": "Recognizable visual result with explicit current, Known Good, restored, selected, and missing-artifact states.",
+  "variants": ["4 statuses × 2 selections × 2 artifact states"],
+  "surfaces": ["shared", "web", "mobile-web", "ios", "ipados"],
+  "states": ["neutral", "ready", "recovery"],
+  "preview": {"type": "visual-version-card"},
+  "related": ["visual-timeline-marker", "version-replay-strength", "view-vtm-desktop-timeline"]
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "repo-audit-pilot-baseline-cases.v1",
+  "base_commit": "d619c52ddd8f00c575aad34812a963a753e1110c",
+  "created_at": "2026-11-07T20:48:40.374763+00:00",
+  "cases": [
+    {
+      "id": "P1",
+      "theme": "planning",
+      "title": "Confirmable acceptance criteria",
+      "expected_current_behavior": "A valid ordinary criterion must pass; a criterion that review cannot observe must be rejected before execution.",
+      "checks": [
+        "tests.test_spec_gate.UnconfirmableCriteriaTest.test_a_test_impact_plan_criterion_blocks",
+        "tests.test_spec_gate.UnconfirmableCriteriaTest.test_ordinary_criteria_pass"
+      ],
+      "source_sha256": {
+        "tests/test_spec_gate.py": "3fcd393a4b09d9665425742624aac0e441b0874490a8da2e695de7ea62800768"
+      },
+      "control_type": "existing fixture-backed regression controls; not an agent A/B result"
+    },
+    {
+      "id": "P2",
+      "theme": "planning",
+      "title": "Proof host feasibility",
+      "expected_current_behavior": "A supported merge-gate route must be accepted; a proof with no qualified landing host must be rejected early with its reason.",
+      "checks": [
+        "tests.test_proof_stages.LandingCapabilityTest.test_approval_accepts_each_known_case_on_the_core",
+        "tests.test_proof_stages.LandingCapabilityTest.test_approval_refuses_a_host_proof_no_landing_host_can_run_and_names_why"
+      ],
+      "source_sha256": {
+        "tests/test_proof_stages.py": "35799cb5c2b7d7f8a98f22950db990891f0e7091f7a264ae76decdcf635c8221"
+      },
+      "control_type": "existing fixture-backed regression controls; not an agent A/B result"
+    },
+    {
+      "id": "L1",
+      "theme": "late_failure",
+      "title": "Keep existing proof obligations",
+      "expected_current_behavior": "Candidate metadata cannot remove trusted checks; valid same-change tool coverage works; deletion retains base obligations.",
+      "checks": [
+        "tests.test_release_gate.FocusedScopeTest.test_candidate_cannot_replace_protected_driver_checks",
+        "tests.test_release_gate.FocusedScopeTest.test_candidate_may_declare_coverage_for_the_tool_it_touches",
+        "tests.test_release_gate.FocusedScopeTest.test_deleted_protected_module_keeps_bound_base_checks"
+      ],
+      "source_sha256": {
+        "tests/test_release_gate.py": "9bfb91c1def0794e672a19a43c3182d0b69e58a82a6b7cf79069157130f049c7"
+      },
+      "control_type": "existing fixture-backed regression controls; not an agent A/B result"
+    },
+    {
+      "id": "L2",
+      "theme": "late_failure",
+      "title": "Reuse a retained candidate",
+      "expected_current_behavior": "A collected candidate resumes without rerunning the engine; a mismatched collected ref remains refused.",
+      "checks": [
+        "tests.test_remote_lifecycle.RemoteLifecycleServiceTests.test_retry_pipeline_resumes_from_the_collected_candidate_without_the_engine",
+        "tests.test_remote_lifecycle.RemoteLifecycleServiceTests.test_retry_pipeline_without_a_matching_collected_ref_keeps_todays_refusal"
+      ],
+      "source_sha256": {
+        "tests/test_remote_lifecycle.py": "115657a468c95e99315ff93e85dd379fb5a871b6d3c15525602c27c3a6a7d6b2"
+      },
+      "control_type": "existing fixture-backed regression controls; not an agent A/B result"
+    },
+    {
+      "id": "M1",
+      "theme": "maintenance",
+      "title": "Scheduled refresh and recovery",
+      "expected_current_behavior": "The factory walk is daily; a failure retries hourly and a successful schedule survives restart.",
+      "checks": [
+        "tests.test_report_walks.FactoryWalkTest.test_the_factory_report_is_a_daily_workspace_walk_retried_hourly",
+        "tests.test_report_walks.FactoryWalkTest.test_a_failure_retries_in_an_hour_and_a_success_waits_a_day_across_restarts"
+      ],
+      "source_sha256": {
+        "tests/test_report_walks.py": "4134abc4ac0a9049685208195cc8e616a5dcba82188a6b28af756743e6f71fd0"
+      },
+      "control_type": "existing fixture-backed regression controls; not an agent A/B result"
+    },
+    {
+      "id": "M2",
+      "theme": "maintenance",
+      "title": "Freshness and valid controls",
+      "expected_current_behavior": "Old reports are stale and reportable; fresh reports remain usable and do not trigger a finding.",
+      "checks": [
+        "tests.test_pulse.PulseSnapshotTest.test_old_report_is_labeled_stale_without_losing_evidence",
+        "tests.test_pulse.PulseSnapshotTest.test_latest_report_is_projected_without_private_coverage_paths",
+        "tests.test_infra_watchdog.FactoryReportTest.test_a_fresh_report_is_quiet",
+        "tests.test_infra_watchdog.FactoryReportTest.test_a_report_past_36_hours_pages_with_its_age_and_runbook"
+      ],
+      "source_sha256": {
+        "tests/test_infra_watchdog.py": "646868f9bca57a06fcfcae248a9b1d8023f99bd0403ada6489c996d06236536d",
+        "tests/test_pulse.py": "1899728304b9db817da825c450bc77e7f4ed670e0211651bad43419d1701662d"
+      },
+      "control_type": "existing fixture-backed regression controls; not an agent A/B result"
+    }
+  ],
+  "scope": "offline/disposable fixtures; no production effects or new gates",
+  "proof_runner": "tools/operator.py prove",
+  "limits": [
+    "These cases establish current regression behavior, not effectiveness of a new catalog.",
+    "Mocked host and scheduler cases do not establish a live deployment or scheduled refresh.",
+    "Fresh-agent baseline/treatment trials remain a separate milestone."
+  ]
+}

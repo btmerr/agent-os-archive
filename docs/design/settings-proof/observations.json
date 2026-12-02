@@ -1,0 +1,47 @@
+{
+  "physical_device": false,
+  "runtime": [
+    {
+      "viewport": "1440x900",
+      "row_count": 52,
+      "search_single_result": true,
+      "search_shortcut_focus": true,
+      "escape_clears_search": true,
+      "safety_filter_count": 5,
+      "reset_confirmed": true,
+      "clamped_value_confirmed": true,
+      "empty_value_restored": true,
+      "local_error_visible": true,
+      "no_horizontal_overflow": true,
+      "minimum_control_height": 44,
+      "compact_disclosure": false,
+      "disclosure_matches_viewport": true,
+      "control_before_details": true,
+      "description_collapsed": true,
+      "description_revealed": true,
+      "calm_status_after_save": true,
+      "page_errors": []
+    },
+    {
+      "viewport": "390x844",
+      "row_count": 52,
+      "search_single_result": true,
+      "search_shortcut_focus": true,
+      "escape_clears_search": true,
+      "safety_filter_count": 5,
+      "reset_confirmed": true,
+      "clamped_value_confirmed": true,
+      "empty_value_restored": true,
+      "local_error_visible": true,
+      "no_horizontal_overflow": true,
+      "minimum_control_height": 44,
+      "compact_disclosure": true,
+      "disclosure_matches_viewport": true,
+      "control_before_details": true,
+      "description_collapsed": true,
+      "description_revealed": true,
+      "calm_status_after_save": true,
+      "page_errors": []
+    }
+  ]
+}

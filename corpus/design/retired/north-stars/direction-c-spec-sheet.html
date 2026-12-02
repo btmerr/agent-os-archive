@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Direction C — Spec Sheet</title>
+<!-- NORTH STAR COMP. FIXTURE data shaped from real graph nodes. -->
+<style>
+  /* USGC spec-sheet: dense fixed-format part cards on a ruled sheet.
+     Top tab strip; detail is a full-screen takeover (not shown). */
+  :root{
+    --row: 18px;
+    --bg: #f4f2ec;          /* paper, light-first */
+    --surface: #fbfaf6;
+    --ink: #26291f;
+    --ink-dim: #8a8878;
+    --amber: #b26a00;       /* needs-you on paper */
+    --green: #3d7a2e;
+    --red: #b03038;
+    --line: #cfcabb;
+    --focus: #2456c9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font:12px/var(--row) "Commit Mono", ui-monospace, "SF Mono", Menlo, monospace}
+  body{background:var(--bg);color:var(--ink);padding:0 3ch}
+  header{display:flex;gap:0;border-bottom:2px solid var(--ink);line-height:calc(var(--row)*2);align-items:baseline}
+  header .lg{letter-spacing:.3ch;font-weight:bold}
+  header .tabs{margin-left:6ch;display:flex}
+  header .tabs a{color:var(--ink-dim);text-decoration:none;padding:0 2ch;border:1px solid transparent}
+  header .tabs a.on{color:var(--ink);border:1px solid var(--ink);border-bottom-color:var(--bg)}
+  header .stat{margin-left:auto;color:var(--ink-dim)}
+  .sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(48ch,1fr));gap:0;border-left:1px solid var(--line)}
+  .part{border:1px solid var(--line);border-left:none;margin-top:-1px;background:var(--surface);padding:var(--row) 2ch}
+  .part .no{color:var(--ink-dim);display:flex;justify-content:space-between}
+  .part h2{font-size:12px;font-weight:bold;margin:calc(var(--row)/2) 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .part table{width:100%;border-collapse:collapse}
+  .part td{padding:0;line-height:var(--row);vertical-align:top}
+  .part td:first-child{color:var(--ink-dim);width:12ch}
+  .tok{font-weight:bold}
+  .tok.needs{color:var(--amber)}
+  .tok.run{color:var(--green)}
+  .tok.fail{color:var(--red)}
+  .part.attention{outline:2px solid var(--amber);outline-offset:-2px}
+  .part .act{margin-top:calc(var(--row)/2)}
+  button{font:inherit;background:none;border:1px solid var(--ink);color:var(--ink);padding:0 2ch;line-height:calc(var(--row)*1.4);cursor:pointer;margin-right:1ch}
+  button.approve{border-color:var(--green);color:var(--green)}
+  button:focus-visible{outline:2px solid var(--focus)}
+</style>
+</head>
+<body>
+<header>
+  <span class="lg">AGENT OS</span>
+  <nav class="tabs"><a class="on" href="#">WORK</a><a href="#">HISTORY</a><a href="#">BACKLOG</a><a href="#">SYSTEM</a></nav>
+  <span class="stat">SHEET 1/1 · 3 RUNNING · $27.14 · DOCTOR OK</span>
+</header>
+<div class="sheet">
+  <div class="part attention">
+    <div class="no"><span>NO. 01KXVK7GGQ</span><span class="tok needs">■ NEEDS YOU</span></div>
+    <h2>AUTO-MERGE BLOCKED: PR #22</h2>
+    <table>
+      <tr><td>TYPE</td><td>decision · risk HIGH</td></tr>
+      <tr><td>CAUSE</td><td>conflicts with main (batch #23–#26 landed first)</td></tr>
+      <tr><td>RADIUS</td><td>service.py · app.js · tests</td></tr>
+      <tr><td>COST</td><td>$1.82 · 412k tok · codex</td></tr>
+      <tr><td>WAITING</td><td>41m</td></tr>
+    </table>
+    <div class="act"><button class="approve">ACKNOWLEDGE</button><button>DEFER</button></div>
+  </div>
+  <div class="part">
+    <div class="no"><span>NO. 01KXVJ2SW8</span><span class="tok run">● RUNNING</span></div>
+    <h2>RESTORE JOB-PROJECTION SANITIZATION</h2>
+    <table>
+      <tr><td>ENGINE</td><td>codex · slot 2/3</td></tr>
+      <tr><td>PHASE</td><td>verify · 12m elapsed</td></tr>
+      <tr><td>DELTA</td><td>+2 phases since last look · tests red→green</td></tr>
+      <tr><td>LEASE</td><td>agentos/ (2 queued behind)</td></tr>
+    </table>
+  </div>
+  <div class="part">
+    <div class="no"><span>NO. 01KXVDGVAS</span><span class="tok fail">✗ RECOVERY</span></div>
+    <h2>B4 ROLE PRESETS — FIX BUDGET EXHAUSTED</h2>
+    <table>
+      <tr><td>BLOCKER</td><td>plan-queued CLI missing --role</td></tr>
+      <tr><td>RUNS</td><td>3 (1 original + 2 fix)</td></tr>
+      <tr><td>COST</td><td>$4.10 · claude</td></tr>
+    </table>
+    <div class="act"><button>RETRY PIPELINE</button><button>RE-PLAN</button></div>
+  </div>
+  <div class="part">
+    <div class="no"><span>NO. 01KXVJ7JPF</span><span class="tok run">● QUEUED</span></div>
+    <h2>CANONICAL GATE IN CI ON EVERY PUSH</h2>
+    <table>
+      <tr><td>STATE</td><td>approved · lease held by 01KXVJ2Y06</td></tr>
+      <tr><td>EST</td><td>small · docs+workflow only</td></tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>

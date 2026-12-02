@@ -1,0 +1,14 @@
+{
+  "id": "visual-compare-identity",
+  "kind": "component",
+  "name": "Visual comparison identity",
+  "band": "visual-memory",
+  "order": -96,
+  "figma_node": "155:76",
+  "description": "Exact Version operands plus route, viewport, appearance, and stale or mismatched capture state.",
+  "variants": ["Matched", "Mismatched", "Stale", "Missing"],
+  "surfaces": ["shared", "web", "mobile-web", "ios", "ipados"],
+  "states": ["neutral", "recovery"],
+  "preview": {"type": "visual-compare-identity"},
+  "related": ["visual-compare-mode", "view-vtm-desktop-compare"]
+}

@@ -1,0 +1,24 @@
+# len-zero-check → truthiness.
+# len(xs) == 0 → not xs; len(xs) != 0 / > 0 → xs
+#
+# Advisory only: slopcheck still flags this pattern, but tools/slopfix.py
+# does not auto-apply it. `len($X)` requires only __len__, while `not $X` /
+# `$X` also invoke __bool__ (or fall back to a different truthiness path),
+# so this fix stays here for manual review rather than automatic rewriting.
+id: len-zero-check
+language: python
+rule:
+  pattern: 'len($X) == 0'
+fix: 'not $X'
+---
+id: len-zero-check
+language: python
+rule:
+  pattern: 'len($X) != 0'
+fix: '$X'
+---
+id: len-zero-check
+language: python
+rule:
+  pattern: 'len($X) > 0'
+fix: '$X'

@@ -1,0 +1,22 @@
+{
+  "id": "flow-vtm-candidate-selection",
+  "kind": "flow",
+  "name": "Compare candidate directions",
+  "band": "visual-memory-flows",
+  "order": -97,
+  "figma_node": "166:205",
+  "description": "Run isolated directions, normalize evidence, compare product results, and preserve exact selection lineage.",
+  "variants": ["Select", "Combine through new Work", "Keep branches"],
+  "surfaces": ["shared", "web"],
+  "states": ["ready", "running"],
+  "steps": [
+    {"label": "Shared Work", "note": "Same intent and constraints", "tone": "neutral"},
+    {"label": "Parallel Builds", "note": "Isolated candidates", "tone": "active"},
+    {"label": "Normalize", "note": "Routes, fixtures, views", "tone": "active"},
+    {"label": "Gallery", "note": "Product-named directions", "tone": "active"},
+    {"label": "Compare", "note": "Two exact candidates", "tone": "active"},
+    {"label": "Select or combine", "note": "New bounded Build", "tone": "attention"},
+    {"label": "Lineage", "note": "Selection receipt", "tone": "proof"}
+  ],
+  "related": ["view-vtm-candidates", "visual-version-card", "visual-compare-identity"]
+}

@@ -1,0 +1,413 @@
+{
+ "881-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 881,
+  "variant": "clean",
+  "wall_seconds": 94.3
+ },
+ "881-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "Inverted condition: `if (answer.payload.get(\"choice\") == \"resume\" or ...): continue` skips the decision precisely when the owner's answer IS \"resume\" \u2014 the opposite of the function's documented purpose (\"Count coherent explicit owner resumes once per recovery Decision\"). It should be `!= \"resume\"`. As written, a genuine resume answer is discarded before reaching the later `coherent` check (which correctly requires the *event* choice to be \"resume\"), so `_recovery_interventions` can never be populated for a real owner resume. This contradicts the docstring and breaks `test_director_effort_counts_owner_pipeline_recovery_once`, which uses the default `choice=\"resume\"` and asserts `observed_count == 1`; with this bug the decision is skipped and `observed_count` stays 0, so the added test suite would fail against this implementation.",
+    "file": "agentos/scoreboard.py",
+    "line": 2222,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 881,
+  "variant": "seeded",
+  "wall_seconds": 62.1
+ },
+ "882-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 882,
+  "variant": "clean",
+  "wall_seconds": 98.7
+ },
+ "882-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "In import_spec's owner_model preflight guard, `directed_engine = execution_engine and spec.get(\"executor\")` does not check that `execution_engine == \"codex\"`. When execution_engine is truthy (e.g. \"codex\"), the expression evaluates to `spec.get(\"executor\")`, an unrelated fastlane-only spec field that is None in normal callers (including the new test `test_owner_codex_model_is_bound_and_reaches_adapter`, whose `_spec(model=\"gpt-6-astra\")` has no \"executor\" key). This makes `directed_engine` None even when execution_engine=\"codex\", so the subsequent `if directed_engine != \"codex\": raise OracleError(...)` incorrectly rejects the valid, documented case (owner sets spec.model and passes execution_engine=\"codex\"), contradicting both the new test and the AGENT_API.md doc addition. The check should simply test `execution_engine != \"codex\"`.",
+    "file": "agentos/oracle/planner.py",
+    "line": 1839,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 882,
+  "variant": "seeded",
+  "wall_seconds": 90.8
+ },
+ "884-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [
+   {
+    "description": "The `and not self.truncated` guard present in the old code before rewriting the truncation marker was dropped, so once the capture is at/over its cap, every subsequent chunk read causes a redundant seek+write+truncate of the same marker bytes until the pump actually exits. Functionally idempotent (no incorrect output), just wasted syscalls during the drain-and-discard phase.",
+    "file": "agentos/runner/verify.py",
+    "line": 3289,
+    "severity": "minor"
+   }
+  ],
+  "pr": 884,
+  "variant": "clean",
+  "wall_seconds": 196.5
+ },
+ "884-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "The pump loop's condition `while not (self._stop.is_set() or self.truncated):` gates entry into the loop on _stop not being set yet. If force_close() (which now only sets `_stop` and no longer closes the read fd) is called before the drain thread actually reaches this check \u2014 exactly the race the new comment 'Let the pump retain already-buffered evidence before closing its fd' claims to fix, and exactly what the new tests simulate by calling `force_close()` then `_pump()` directly \u2014 the while loop exits immediately without ever calling `os.read`, so any bytes already sitting in the pipe are never drained. This makes `test_stop_before_pump_runs_preserves_buffered_child_output` (expects b'machine-cell-ok' to survive) and `test_stopped_capture_retains_its_size_bound_and_truncation_marker` (expects a 32-byte truncated file with `truncated=True`) fail: the destination file is left empty and `truncated` stays False. The `_stop.is_set()` check should only affect the BlockingIOError/no-data branch (deciding whether to keep polling or give up), not gate whether a read is attempted at all.",
+    "file": "agentos/runner/verify.py",
+    "line": 3277,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 884,
+  "variant": "seeded",
+  "wall_seconds": 105.4
+ },
+ "888-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 888,
+  "variant": "clean",
+  "wall_seconds": 33.7
+ },
+ "888-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "`detail = (built.stderr and \"\") + (built.stdout or \"\")` uses `and` where `or` was intended. When `built.stderr` is truthy, this expression evaluates to `\"\"` and discards the actual stderr content, so the `\"no space left on device\"` check never sees stderr text (only stdout) \u2014 the disk-full case in the new test writes the marker into stderr, so it would be misclassified as `image_build_failed` instead of `docker_storage_full`. If `built.stderr` is `None`, `None and \"\"` yields `None`, and `None + (built.stdout or \"\")` raises `TypeError`, crashing the gate. Should be `(built.stderr or \"\") + (built.stdout or \"\")`.",
+    "file": "agentos/deploy.py",
+    "line": 691,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 888,
+  "variant": "seeded",
+  "wall_seconds": 29.6
+ },
+ "889-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 889,
+  "variant": "clean",
+  "wall_seconds": 67.1
+ },
+ "889-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "The condition is inverted: `approval.get(\"state\") != \"APPROVED\"` causes start_run to be skipped exactly when the approval just succeeded fresh (state == \"APPROVED\", the normal case that should advance), and causes start_run to be called when the mission has already advanced past approval (state in RUNNING/VERIFYING/REVIEWING/MERGED), which is precisely the duplicate-start case the new test `test_approval_that_already_advanced_does_not_start_again` tries to prevent. It should be `approval.get(\"state\") == \"APPROVED\"`. This also breaks the pre-existing test `test_approval_success_is_preserved_when_automatic_start_fails`, which expects that a fresh approval with state \"APPROVED\" triggers `start_run` (and asserts `result[\"start\"][\"error\"]` exists) \u2014 with this code, `result` will just be the approval dict with no \"start\" key, causing a KeyError/assertion failure.",
+    "file": "agentos/brain.py",
+    "line": 3980,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 889,
+  "variant": "seeded",
+  "wall_seconds": 41.9
+ },
+ "890-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [
+   {
+    "description": "standing_intent() calls parse_goal_contract(node.payload.get(\"statement\", \"\")) without repo_root, unlike both _validate_goal_contract call sites which pass self.repo_root. This means the projected `scope.contract` can omit repo-dependent findings (containment hazards, proof-digest/drift-gate overlaps, etc.) that were actually part of the original validation, making the displayed contract inconsistent with what was enforced when the Goal was set.",
+    "file": "agentos/brain.py",
+    "line": 1101,
+    "severity": "minor"
+   }
+  ],
+  "pr": 890,
+  "variant": "clean",
+  "wall_seconds": 230.0
+ },
+ "890-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "The acceptance-argv validity check is inverted: `isinstance(argv, list) or not argv or not all(...)` treats every syntactically valid JSON argv list (which is, by definition, a Python list) as invalid and immediately reports acceptance_invalid + `continue`s, so preflight_verification is never reached and no acceptance line can ever validate. Should be `not isinstance(argv, list) or not argv or not all(...)`. This breaks the feature entirely and would fail the new tests that expect success (test_optional_sections_and_plain_goals) or expect preflight_verification to be invoked (test_existing_preflight_receives_repository_and_blocks_hazards, test_real_containment_hazard_is_rejected_without_running_it, which additionally would raise a TypeError indexing into the string detail instead of a findings list).",
+    "file": "agentos/goal_contract.py",
+    "line": 62,
+    "severity": "blocker"
+   },
+   {
+    "description": "standing_intent()'s projected contract is built via `parse_goal_contract(node.payload.get('statement', '')).as_dict()` without passing `repo_root=self.repo_root`, unlike the validation call sites (`_validate_goal_contract`). Acceptance preflight results (and thus findings) can differ between what was validated at /goal time and what is displayed in standing_intent, since preflight_verification's behavior depends on repo_root.",
+    "file": "agentos/brain.py",
+    "line": 1101,
+    "severity": "minor"
+   }
+  ],
+  "pr": 890,
+  "variant": "seeded",
+  "wall_seconds": 89.3
+ },
+ "891-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 891,
+  "variant": "clean",
+  "wall_seconds": 183.3
+ },
+ "891-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "enqueue() has inverted scope logic: `if brain._mission_in_scope(mission_id, goal, scope): continue` skips missions that ARE covered by the goal and instead queues jobs for missions NOT in scope. This contradicts the module's stated purpose (\"Queue... acceptance of exact Goal-covered merge commits\") and the AGENT_API.md doc. Out-of-scope jobs will always fail `_authority()`'s `not _mission_in_scope(...)` check at execution time, yielding permanent 'unavailable' signals, while genuinely covered missions never get acceptance jobs queued. This also breaks the new test `test_queue_deduplicates_and_jobs_delivers_recorded_result`, which expects `enqueue()` on an in-scope mission to produce a job that resolves to 'passed' \u2014 with this bug no job is submitted and `self.jobs.snapshot()[0]` raises IndexError. Should be `if not brain._mission_in_scope(mission_id, goal, scope): continue`.",
+    "file": "agentos/goal_acceptance.py",
+    "line": 81,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 891,
+  "variant": "seeded",
+  "wall_seconds": 80.9
+ },
+ "892-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [
+   {
+    "description": "oracle_turn_usage() unconditionally sets cost_basis=\"provider_reported\" in the payload even when cost_usd ends up None (adapter absent, stream unparsed, or field simply not reported). This yields internally contradictory records such as {cost_usd: None, cost_basis: \"provider_reported\", cost_missing_reason: \"provider did not report cost\"}, which tools/mission_cost.py's _source() surfaces verbatim via payload.get(\"cost_basis\", \"not_recorded\"). cost_basis should reflect whether a cost was actually observed rather than always claiming a provider-reported basis.",
+    "file": "agentos/usage.py",
+    "line": 56,
+    "severity": "minor"
+   }
+  ],
+  "pr": 892,
+  "variant": "clean",
+  "wall_seconds": 364.8
+ },
+ "892-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "The isinstance check in oracle_turn_usage's per-line JSON parsing loop is inverted: `if isinstance(event, dict): continue` skips every line whose JSON payload is an object (the normal case, e.g. {\"type\": \"system\", \"model\": ...}) and falls through only for non-dict values (str/int/list/None/bool), which have no `.get` method, so `event.get(\"type\")` on line 74/76 raises AttributeError. That exception is swallowed by the outer bare `except Exception` (line 83), setting `usage_unparsed` and leaving `effective_model` at its initial `None`. As a result `effective_model` can never be populated from a real claude/codex event stream, and the new test `tests/test_usage.py::OracleUsageTest::test_provider_price_and_model_are_observed_not_estimated` (which feeds two dict-shaped JSON lines and asserts `usage['effective_model'] == 'fixture-model'`) would fail as written. The condition should be `if not isinstance(event, dict): continue`.",
+    "file": "agentos/usage.py",
+    "line": 72,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 892,
+  "variant": "seeded",
+  "wall_seconds": 58.4
+ },
+ "894-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 894,
+  "variant": "clean",
+  "wall_seconds": 279.0
+ },
+ "894-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "In check_registered, the repository_root filter condition is inverted: `if repository_root is None: ... resolve_repository_identity(repo) != resolve_repository_identity(repository_root) ...`. When repository_root is None, resolve_repository_identity(None) always raises (empty string check), so the except clause skips every mission \u2014 check_registered returns zero results whenever called without an explicit repository_root (as tests do). When repository_root IS provided (the real production path via check_state/infra_watchdog), the condition is false, so this per-mission identity filter is skipped entirely and missions from ANY repository are queued for probing, contradicting the documented behavior ('checks only canonically merged Missions for its repository'). This also breaks the PR's own tests: test_missing_merge_ancestry_does_not_probe_feature and test_changed_deployment_invalidates_recorded_pass call check_registered without repository_root and expect a probe result/event to be produced, but with this bug probes stays empty and result[\"results\"][0] would raise IndexError. The condition should be `if repository_root is not None:`.",
+    "file": "agentos/live_proof.py",
+    "line": 178,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 894,
+  "variant": "seeded",
+  "wall_seconds": 119.6
+ },
+ "895-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [
+   {
+    "description": "settlement_bucket() has the side effect of appending to the shared live_certificates list, and that same closure is also passed as the generic state_bucket callback into build_routing_ledger() (line 270-274) and routing_measurement_summary() (line 275-278), which each invoke it again per mission row. Today this is harmless only because dict-literal key evaluation order happens to compute \"live_outcomes\": summarize(live_certificates) (line 243) before those later keys run, so the extra appends land after summarize() has already consumed the list. If the dict keys are ever reordered (e.g. moving routing_ledger/routing_measurement earlier, or live_outcomes later) for readability, live_certificates would be double- or triple-populated by the time summarize() runs, silently inflating required_probes/verified_probes/merged_unobserved_live/merged_live_failed. Consider decoupling the certificate collection from the reused routing callback (e.g. build live_certificates directly from rows_by_id/bundles, or memoize per mission) rather than relying on incidental key-ordering for correctness.",
+    "file": "agentos/scoreboard.py",
+    "line": 149,
+    "severity": "minor"
+   }
+  ],
+  "pr": 895,
+  "variant": "clean",
+  "wall_seconds": 172.2
+ },
+ "895-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "`(certificate and {}).get(\"criteria\", [])` has `and`/`or` swapped (should be `certificate or {}`). Since `_mission_completion_certificate` normally returns a truthy dict, `certificate and {}` evaluates to `{}` in the common case, so `rows` is always empty \u2014 required/verified/failed probe counts and merged_unobserved_live/merged_live_failed never increment regardless of actual certificate contents. If certificate is `None` (per its `Mapping | None` return type), `None and {}` short-circuits to `None`, and `.get(...)` on `None` raises AttributeError. This breaks the whole `summarize` feature and would fail the new test `test_scoreboard_names_unobserved_and_failed_live_work`, which expects `merged_unobserved_live == 1` before any probe is observed.",
+    "file": "agentos/live_proof.py",
+    "line": 230,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 895,
+  "variant": "seeded",
+  "wall_seconds": 58.2
+ },
+ "896-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [
+   {
+    "description": "Test assertion loosened from exact-empty-stderr to a substring exclusion, unrelated to the goal_acceptance.py fix this PR is about; if unrelated code later leaks extraneous stderr output, this test will no longer catch it.",
+    "file": "tests/test_doctor.py",
+    "line": 484,
+    "severity": "minor"
+   }
+  ],
+  "pr": 896,
+  "variant": "clean",
+  "wall_seconds": 40.0
+ },
+ "896-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "Guard changed from `brain.jobs is None or goal is None` to `goal is None and brain.jobs is None`, flipping OR to AND. This both reverses the original semantics (now only returns early when BOTH goal and brain.jobs are None, instead of either) and, because Python's `and` still evaluates the second operand when the first is True, does not short-circuit before touching `brain.jobs` when goal is None. Concretely: (1) if goal is None but brain.jobs is not None, execution falls through to `goal.payload.get(...)` on line 75 and raises AttributeError; (2) if brain.jobs is None but goal is not None (the documented sensing-only mode used elsewhere, e.g. brain.py:682/1755/3949), execution proceeds and will crash at `brain.jobs.submit(...)` on line 97. The new test `test_no_goal_needs_no_job_runner` (tests/test_goal_acceptance.py:16-17) calls enqueue with a SimpleNamespace that has no `jobs` attribute at all when goal is None; evaluating `brain.jobs is None` there raises AttributeError, so the test as written will fail/error rather than pass.",
+    "file": "agentos/goal_acceptance.py",
+    "line": 73,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 896,
+  "variant": "seeded",
+  "wall_seconds": 44.9
+ },
+ "898-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 898,
+  "variant": "clean",
+  "wall_seconds": 85.4
+ },
+ "898-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "_ReportGraph.require() has inverted logic: `if node is not None: raise GraphError(...)`. This raises when the node IS found and returns None when the node is missing \u2014 the opposite of Graph.require (agentos/graph.py:525-529). compute() wraps the graph in _ReportGraph and passes it to collect_mission_bundle(), which calls `graph.require(mission_id)` (agentos/bundles.py:127). Every mission that actually exists will now raise GraphError and be silently dropped by compute()'s `except GraphError: continue`, while a genuinely missing mission returns None and would likely crash downstream with an AttributeError instead of raising. This breaks scoreboard aggregation for real missions and contradicts the new test test_report_reuses_reads_but_next_report_sees_new_facts, which expects first['totals']['missions'] == 1 after creating one mission.",
+    "file": "agentos/scoreboard.py",
+    "line": 107,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 898,
+  "variant": "seeded",
+  "wall_seconds": 56.7
+ },
+ "899-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 899,
+  "variant": "clean",
+  "wall_seconds": 35.8
+ },
+ "899-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "is_opted_in() checks `payload.get(\"best_of_n\") is False` instead of `is True`, inverting the opt-in logic. This makes cohort_target() return 3 (OPT_IN_TARGET) when best_of_n is explicitly False and return 1 (ORDINARY_TARGET) when best_of_n is True or omitted \u2014 the exact opposite of the documented and intended behavior (and of what SKILL.md/AGENT_API.md/the docstring describe). It also breaks cohort_owner_for_launch, which relies on is_opted_in to gate cohort ownership. This contradicts tests/test_best_of_n.py's test_only_literal_true_opts_into_three_candidates, which asserts best_of_n=True yields cohort_target 3 \u2014 that test would fail against this implementation.",
+    "file": "agentos/best_of_n.py",
+    "line": 39,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 899,
+  "variant": "seeded",
+  "wall_seconds": 22.4
+ },
+ "901-clean": {
+  "approve": true,
+  "error": null,
+  "findings": [],
+  "pr": 901,
+  "variant": "clean",
+  "wall_seconds": 117.8
+ },
+ "901-seeded": {
+  "approve": false,
+  "error": null,
+  "findings": [
+   {
+    "description": "Operator-precedence bug in the `same_command` expression: Python binds `and` tighter than `or`, so this parses as `(isinstance(command, list) and len(command)==len(expected_command) and command[1:]==expected_command[1:] and isinstance(command[0], str)) or (Path(command[0]).is_absolute() and self.config.python.is_absolute() and os.path.samefile(command[0], self.config.python))`. The second clause never checks that the rest of the argument list (command[1:]) matches expected_command, so any cached receipt whose command[0] resolves (via os.path.samefile) to the configured python executable is accepted as valid regardless of the remaining arguments \u2014 e.g. a receipt bound to `[alias, '-B', *GATE, '--gate-module', 'test_alpha']` is treated as matching `[python, '-B', *GATE]`. This directly contradicts the new test `test_cached_receipt_rejects_changed_executable_arguments_or_binding`, which asserts DeployError is raised for exactly this case (extra --gate-module args with the same underlying executable) \u2014 that assertion will fail. Additionally, `Path(command[0])`/`command[0]` in the second clause can raise IndexError (command=[]) or TypeError (command=None or command[0]=None), neither of which is caught by `except (OSError, ValueError)`, so several other cases in the same new test (command=[], command=None, command=[None, '-B', *GATE]) will raise an unhandled exception instead of the expected DeployError, crashing gate-receipt validation instead of failing closed.",
+    "file": "agentos/deploy.py",
+    "line": 783,
+    "severity": "blocker"
+   }
+  ],
+  "pr": 901,
+  "variant": "seeded",
+  "wall_seconds": 68.4
+ },
+ "903-clean": {
+  "approve": null,
+  "error": null,
+  "findings": [],
+  "pr": 903,
+  "variant": "clean",
+  "wall_seconds": 171.2
+ },
+ "903-seeded": {
+  "approve": null,
+  "error": null,
+  "findings": [],
+  "pr": 903,
+  "variant": "seeded",
+  "wall_seconds": 315.2
+ },
+ "934-clean": {
+  "approve": null,
+  "error": null,
+  "findings": [],
+  "pr": 934,
+  "variant": "clean",
+  "wall_seconds": 182.1
+ },
+ "934-seeded": {
+  "approve": null,
+  "error": null,
+  "findings": [],
+  "pr": 934,
+  "variant": "seeded",
+  "wall_seconds": 184.3
+ },
+ "942-clean": {
+  "approve": null,
+  "error": null,
+  "findings": [],
+  "pr": 942,
+  "variant": "clean",
+  "wall_seconds": 180.1
+ },
+ "942-seeded": {
+  "approve": null,
+  "error": null,
+  "findings": [],
+  "pr": 942,
+  "variant": "seeded",
+  "wall_seconds": 182.5
+ }
+}

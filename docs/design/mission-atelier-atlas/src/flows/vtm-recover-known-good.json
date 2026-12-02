@@ -1,0 +1,22 @@
+{
+  "id": "flow-vtm-recover-known-good",
+  "kind": "flow",
+  "name": "Recover a Known Good Version",
+  "band": "visual-memory-flows",
+  "order": -100,
+  "figma_node": "166:205",
+  "description": "Recognize, compare, confirm, restore as a new Build, reproduce, and resume without deleting the current direction.",
+  "variants": ["Code-restorable happy path", "Replay failure"],
+  "surfaces": ["shared", "web", "mobile-web", "ios", "ipados"],
+  "states": ["ready", "running", "recovery"],
+  "steps": [
+    {"label": "Current Version", "note": "Open visual history", "tone": "neutral"},
+    {"label": "Known Good", "note": "Select Version 12", "tone": "proof"},
+    {"label": "Compare", "note": "Exact side by side", "tone": "active"},
+    {"label": "Confirm", "note": "Name scope and consequence", "tone": "attention"},
+    {"label": "New Build", "note": "Request accepted", "tone": "active"},
+    {"label": "Reproduce", "note": "Observe saved views", "tone": "active"},
+    {"label": "Current", "note": "Version 16 · restored", "tone": "proof"}
+  ],
+  "related": ["view-vtm-desktop-timeline", "view-vtm-desktop-compare", "view-vtm-restore-storyboard"]
+}

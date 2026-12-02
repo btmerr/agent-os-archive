@@ -1,0 +1,14 @@
+{
+  "id": "protected-quality",
+  "kind": "component",
+  "name": "Protected quality",
+  "band": "visual-memory",
+  "order": -93,
+  "figma_node": "155:235",
+  "description": "Editable future Work constraint bound to a visual Version and explicit scope.",
+  "variants": ["Active/Drifted/Unavailable × Element/Screen/Flow/Visual language"],
+  "surfaces": ["shared", "web", "mobile-web", "ios", "ipados", "push"],
+  "states": ["ready", "recovery"],
+  "preview": {"type": "protected-quality"},
+  "related": ["view-vtm-divergence", "flow-vtm-protected-drift"]
+}

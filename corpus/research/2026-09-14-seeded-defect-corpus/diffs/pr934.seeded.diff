@@ -1,0 +1,180 @@
+diff --git a/agentos/backup.py b/agentos/backup.py
+index 96ee86fb..a022d7bb 100644
+--- a/agentos/backup.py
++++ b/agentos/backup.py
+@@ -1,8 +1,11 @@
+ """Recovery backup sets, mirror publication, and restore drills.
+ 
+-The server's startup and periodic scheduler produces consistent WAL-safe
+-SQLite snapshots under ``<state root>/backups`` and keeps a bounded local
+-rotation. A completed backup also carries the effective policy, mutable
++``BackupScheduler`` produces consistent WAL-safe snapshots under
++``<state root>/backups`` and keeps a bounded local rotation, but the server
++starts it only when ``AGENTOS_BACKUP_INTERVAL_SECONDS`` names a positive
++interval (owner decision 2026-09-12: the automatic hourly sets, 6.8 GiB each
++for a 1 GiB database, plus their iCloud mirror, consumed 120 GiB and helped
++fill the disk). Explicit backups still go through ``create_backup``. A completed backup also carries the effective policy, mutable
+ operational database, and a content manifest for run artifacts referenced by
+ Evidence/Receipt nodes. Its graph member is also published to the resolved
+ backup mirror — ``AGENTOS_BACKUP_MIRROR`` when set, otherwise the iCloud Drive
+@@ -38,6 +41,23 @@ from typing import Mapping
+ from .graph import Graph, GraphError
+ 
+ BACKUP_INTERVAL_SECONDS = 60 * 60
++BACKUP_INTERVAL_ENV = "AGENTOS_BACKUP_INTERVAL_SECONDS"
++
++
++def scheduled_backup_interval(env: Mapping[str, str] | None = None) -> float | None:
++    """The automatic backup interval, or None: automatic backups are off.
++
++    Owner decision 2026-09-12. A positive number of seconds in
++    AGENTOS_BACKUP_INTERVAL_SECONDS (forwarded to serve like every other
++    AGENTOS_* posture variable) turns the startup-and-periodic scheduler
++    back on; anything else, including unset, keeps it off.
++    """
++    raw = (os.environ if env is None else env).get(BACKUP_INTERVAL_ENV, "")
++    try:
++        interval = float(str(raw).strip())
++    except ValueError:
++        return None
++    return interval if interval > 0 else None
+ BACKUP_RETAIN = 8
+ MIRROR_RETAIN = 8
+ MIRROR_ENV = "AGENTOS_BACKUP_MIRROR"
+diff --git a/agentos/server.py b/agentos/server.py
+index 192cdfaa..5cb14221 100644
+--- a/agentos/server.py
++++ b/agentos/server.py
+@@ -36,6 +36,7 @@ from .backup import (
+     BACKUP_INTERVAL_SECONDS,
+     BACKUP_RETAIN,
+     BackupScheduler,
++    scheduled_backup_interval,
+     completed_backups,
+     create_backup,
+ )
+@@ -3989,12 +3990,15 @@ def serve(
+                 chain=False)
+     except (OSError, ValueError, AttributeError, TypeError):
+         pass
+-    backups = BackupScheduler(service.graph, service.state_root)
++    backup_interval = scheduled_backup_interval()
++    backups = (BackupScheduler(service.graph, service.state_root, interval=backup_interval)
++               if backup_interval else None)
+     jobs = None
+     worker_supervisor = None
+     brain_runtime = None
+     server = None
+-    backups.start()
++    if backups is not None:
++        backups.start()
+     try:
+         # RUNTIME-1: the worker plane owns canaries, reconcile,
+         # dispatch, interrupted-pipeline observation, and the Driver loop
+@@ -4047,14 +4051,15 @@ def serve(
+                 server.server_close()
+             if isinstance(server.RequestHandlerClass, type) and hasattr(server.RequestHandlerClass, 'close_contexts'):
+                 server.RequestHandlerClass.close_contexts()
+-        backups.stop()
++        if backups is not None:
++            backups.stop()
+         if worker_supervisor is not None:
+             worker_supervisor.stop()
+             if worker_supervisor.ident is not None:
+                 worker_supervisor.join()
+         if brain_runtime is not None:
+             brain_runtime.close()
+-        if backups.ident is not None:
++        if backups is None and backups.ident is not None:
+             backups.join()
+         if jobs is not None:
+             jobs.close()
+diff --git a/docs/OPERATIONS.md b/docs/OPERATIONS.md
+index 9fb3952a..04683569 100644
+--- a/docs/OPERATIONS.md
++++ b/docs/OPERATIONS.md
+@@ -859,9 +859,13 @@ registry, so rollback does not require a serve restart.
+ ## Local recovery backup sets
+ 
+ 
+-The running server (`agentos serve`) creates a recovery backup set at startup
+-and then every hour (`BACKUP_INTERVAL_SECONDS = 3600`). One set is identified
+-by a shared timestamp and contains:
++The running server (`agentos serve`) creates no backups on its own. Owner
++decision 2026-09-12: the automatic hourly sets, 6.8 GiB each for a 1 GiB
++database plus an iCloud mirror, consumed 120 GiB and helped fill the disk.
++Setting `AGENTOS_BACKUP_INTERVAL_SECONDS` to a positive number in the service
++posture turns the startup-and-periodic scheduler back on at that interval;
++explicit backups go through `agentos.backup.create_backup`. One set is
++identified by a shared timestamp and contains:
+ 
+ ```
+ <state root>/backups/graph-<timestamp-ns>.sqlite3
+diff --git a/tests/test_backups.py b/tests/test_backups.py
+index 2e00030a..94400861 100644
+--- a/tests/test_backups.py
++++ b/tests/test_backups.py
+@@ -4,6 +4,7 @@ import sqlite3
+ import tempfile
+ import threading
+ import unittest
++from unittest import mock
+ from pathlib import Path
+ from unittest.mock import patch
+ 
+@@ -14,6 +15,7 @@ from agentos.backup import (
+     MIRROR_RETAIN,
+     RUNS_MANIFEST_SCHEMA,
+     BackupScheduler,
++    scheduled_backup_interval,
+     backup_set_paths,
+     completed_backups,
+     completed_mirrored,
+@@ -364,3 +366,19 @@ class FullSetCaptureTest(unittest.TestCase):
+ 
+ if __name__ == "__main__":
+     unittest.main()
++
++
++class ScheduledIntervalTest(unittest.TestCase):
++    def test_automatic_backups_are_off_unless_a_positive_interval_is_set(self):
++        self.assertIsNone(scheduled_backup_interval({}))
++        for raw in ("", "0", "-5", "abc", " "):
++            self.assertIsNone(scheduled_backup_interval({"AGENTOS_BACKUP_INTERVAL_SECONDS": raw}), raw)
++        self.assertEqual(scheduled_backup_interval({"AGENTOS_BACKUP_INTERVAL_SECONDS": "3600"}), 3600.0)
++        self.assertEqual(scheduled_backup_interval({"AGENTOS_BACKUP_INTERVAL_SECONDS": " 90.5 "}), 90.5)
++
++    def test_environment_decides_the_default(self):
++        with mock.patch.dict("os.environ", {}, clear=False):
++            os.environ.pop("AGENTOS_BACKUP_INTERVAL_SECONDS", None)
++            self.assertIsNone(scheduled_backup_interval())
++        with mock.patch.dict("os.environ", {"AGENTOS_BACKUP_INTERVAL_SECONDS": "60"}):
++            self.assertEqual(scheduled_backup_interval(), 60.0)
+diff --git a/tests/test_cooccurrence.py b/tests/test_cooccurrence.py
+index 819d3a97..14c35544 100644
+--- a/tests/test_cooccurrence.py
++++ b/tests/test_cooccurrence.py
+@@ -832,7 +832,8 @@ class ServeStartupHookTest(unittest.TestCase):
+         service.state_root = Path("/tmp")
+         service.observe_orphaned_pipelines = mock.Mock()
+ 
+-        with mock.patch.dict("os.environ", {"AGENTOS_BRAIN": "on"}), \
++        with mock.patch.dict("os.environ", {"AGENTOS_BRAIN": "on",
++                                            "AGENTOS_BACKUP_INTERVAL_SECONDS": "3600"}), \
+              mock.patch.object(
+                  server_mod.policy_api, "get_bool",
+                  side_effect=lambda key: key == "brain.enabled",
+diff --git a/tests/test_server.py b/tests/test_server.py
+index 8b18a707..42fa8b99 100644
+--- a/tests/test_server.py
++++ b/tests/test_server.py
+@@ -378,7 +378,8 @@ class ServeCompositionTest(unittest.TestCase):
+         jobs = mock.Mock()
+ 
+         with self._unsplit_policy(brain_enabled=False), \
+-                mock.patch.dict("os.environ", {"AGENTOS_BRAIN": "off"}), \
++                mock.patch.dict("os.environ", {"AGENTOS_BRAIN": "off",
++                                               "AGENTOS_BACKUP_INTERVAL_SECONDS": "3600"}), \
+                 mock.patch("agentos.server.BackupScheduler",
+                            return_value=backups), \
+                 mock.patch("agentos.server.schedule_rebuild"), \

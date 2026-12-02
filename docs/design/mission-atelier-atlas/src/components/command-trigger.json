@@ -1,0 +1,1 @@
+{"id":"command-trigger","kind":"component","name":"Command Trigger","band":"controls","figma_node":"19:112","description":"Search or command entry close to the mission set it affects.","variants":["Field × Default/Hover/Focus/Open","Icon × Default/Hover/Focus/Open"],"surfaces":["web","macos","ipados"],"states":["neutral"],"related":["workspace-toolbar"]}

@@ -1,0 +1,1605 @@
+{
+  "schema": "agentos.file-purpose-pilot.v1",
+  "reviewed_base_commit": "4359ddac0430b3767538f55b5f435b4c4d75ce9f",
+  "scope_note": "Source-purpose review of 50 assigned short modules at the stated baseline. All 2717 assigned source lines were read. These 48 records accept the existing canonical purpose; two declaration gaps are deferred in 002-short-modules-b-review.md. Purpose, owner and proof references resolve from architecture_modules.json and are not duplicated. Relationships follow source imports or selectively read callers. Proof references are not test results. No behavior tests, runtime actions, repairs, network calls or live inspection were performed. This optional review adds no blocking rule or freshness requirement.",
+  "records": [
+    {
+      "path": "agentos/runner/resource_exec.py",
+      "kind": "module",
+      "lifecycle": "Provider-launch entry point",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Applies the validated resource plan, writes the applied plan to the ready descriptor, restores the provider PYTHONPATH and replaces the launcher process.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/resources.py",
+          "note": "Imports validate_applied and preexec to validate and apply the resource plan before execve."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/runner/resource_exec.py",
+          "symbol": "main; LIMITS_ENV; READY_FD_ENV; PROVIDER_PYTHONPATH_ENV",
+          "note": "Complete source read. Applies the validated resource plan, writes the applied plan to the ready descriptor, restores the provider PYTHONPATH and replaces the launcher process."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "3c2b7cf532171c5f1aca619358909c644b0f4bfbc2321fa052f9a1a8862b64f0",
+        "meaning_sha256": "bba2edc5b0f6e693f1ace5c8be2a4e5349bddd0aa1d5801c3143fc72a4f7ccdc",
+        "evidence_sha256": {
+          "agentos/runner/resource_exec.py": "3c2b7cf532171c5f1aca619358909c644b0f4bfbc2321fa052f9a1a8862b64f0"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/__init__.py",
+      "kind": "module",
+      "lifecycle": "Package marker",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Marks the PostgreSQL storage package; it contains no initialization, backend selection or connection code.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "registered_by",
+          "path": "agentos/architecture_modules.json",
+          "note": "Descriptive declared_by link; normalized to registered_by without inferring a stronger contract. The selected module entry declares this package marker and its storage owner."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/__init__.py",
+          "symbol": "module docstring",
+          "note": "Complete source read. Marks the PostgreSQL storage package; it contains no initialization, backend selection or connection code."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established.",
+        "The one-line docstring includes a historical backend-enablement statement. This review accepts only the package-marker purpose and does not assert current backend selection."
+      ],
+      "review": {
+        "content_sha256": "b2ee15864af3c16d03ceb8574e4fd53886035e51d2529ffdca9eb6aaca57386f",
+        "meaning_sha256": "903733a78bf657dac2304d0e368eb5c309b3b5f507183515e026809ab7cd06e4",
+        "evidence_sha256": {
+          "agentos/storage/__init__.py": "b2ee15864af3c16d03ceb8574e4fd53886035e51d2529ffdca9eb6aaca57386f"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/acceptance_jobs.py",
+      "kind": "module",
+      "lifecycle": "Native acceptance lookup helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Matches Goal jobs by archived immutable request content and checks existing acceptance records before a new job is accepted.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/goal_acceptance.py",
+          "note": "existing imports _authority and _record to validate the request and consult an existing acceptance record."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/acceptance_jobs.py",
+          "symbol": "matching; existing",
+          "note": "Complete source read. Matches Goal jobs by archived immutable request content and checks existing acceptance records before a new job is accepted."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "8682973f64c58a489db7bfd34b1a77549fe256a8760098afc8b5b5895532ad1e",
+        "meaning_sha256": "a491d38435f4bb4d2e474d8b73ca0e5d8f9574dc8d3b98a63115a98a05aba40b",
+        "evidence_sha256": {
+          "agentos/storage/acceptance_jobs.py": "8682973f64c58a489db7bfd34b1a77549fe256a8760098afc8b5b5895532ad1e"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/action_consume.py",
+      "kind": "module",
+      "lifecycle": "Native notification action executor",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Reserves a notification action, invokes answer_decision through a claim-validated database wrapper, and retains callback failures as ambiguous.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/action_capabilities.py",
+          "note": "Uses ActionCapabilities to reserve, validate and finish a single action claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/action_consume.py",
+          "symbol": "invoke; consume",
+          "note": "Complete source read. Reserves a notification action, invokes answer_decision through a claim-validated database wrapper, and retains callback failures as ambiguous."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "7e4c44480813158c57007dcb204f63a9f8d6a2e85b2d78b62361c3bb5707aa0d",
+        "meaning_sha256": "72022f643fa7b9641508d136c78e84fb0f613a52db667477e5e419fcbc1f90c5",
+        "evidence_sha256": {
+          "agentos/storage/action_consume.py": "7e4c44480813158c57007dcb204f63a9f8d6a2e85b2d78b62361c3bb5707aa0d"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/action_history.py",
+      "kind": "module",
+      "lifecycle": "Native notification action history helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Publishes commitments in place of private nonce and claim values, journals state changes and compares the current table with ordered history.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/journal.py",
+          "note": "record appends notification.action_changed events before updating the source position."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/action_history.py",
+          "symbol": "public; record; settle; comparison",
+          "note": "Complete source read. Publishes commitments in place of private nonce and claim values, journals state changes and compares the current table with ordered history."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "9636a3ca17333c25e4d6a44ac2c2268cc412dad4cdadb99a255e4b6c89eaf150",
+        "meaning_sha256": "2751011c45c13da7421d380864c8b7fc78ba8f54b533047d24fcbcb22cd8be14",
+        "evidence_sha256": {
+          "agentos/storage/action_history.py": "9636a3ca17333c25e4d6a44ac2c2268cc412dad4cdadb99a255e4b6c89eaf150"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/action_schema.py",
+      "kind": "module",
+      "lifecycle": "Version 26 schema installer",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Creates owner-private notification action rows with a bounded expiry and reserved-state claim-token constraint.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "called_by",
+          "path": "agentos/storage/schema.py",
+          "note": "_upgrade_current calls install for schema version 26; expected_versions includes DIGEST."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/action_schema.py",
+          "symbol": "DDL; DIGEST; install",
+          "note": "Complete source read. Creates owner-private notification action rows with a bounded expiry and reserved-state claim-token constraint."
+        },
+        {
+          "path": "agentos/storage/schema.py",
+          "symbol": "expected_versions; _upgrade_current",
+          "note": "Read the version list and upgrade dispatch. They reference this migration digest and installer."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "8714e88df8abc7d3dc4f93b61f797b03e0d13806cca8217907eba0ef119aa3c1",
+        "meaning_sha256": "fbb7d6fbf439d64e664bf231c4bc605d5f6100d7665f548332fe1630c504190b",
+        "evidence_sha256": {
+          "agentos/storage/action_schema.py": "8714e88df8abc7d3dc4f93b61f797b03e0d13806cca8217907eba0ef119aa3c1",
+          "agentos/storage/schema.py": "7d85c72443b81d6b58994d7f9e5f84ae668a304bb547f828c8018505761d1f67"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/admission_adoption.py",
+      "kind": "module",
+      "lifecycle": "Native occupancy reconciliation helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Checks a current native Run binding and records a resolved reservation plus reconciliation-required capacity occupancy without a dispatch token.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/capacity_history.py",
+          "note": "apply journals the adopted capacity claim through record_capacity."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/admission_adoption.py",
+          "symbol": "observe; apply",
+          "note": "Complete source read. Checks a current native Run binding and records a resolved reservation plus reconciliation-required capacity occupancy without a dispatch token."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "901c0fcb01ee6a9d100e915b51ac42a3096d97f1a586daff12cf722dcba39d02",
+        "meaning_sha256": "6928cbaf2971bf544cbc52626331bf023e6c9319cccbe4ef35b534865b991a1e",
+        "evidence_sha256": {
+          "agentos/storage/admission_adoption.py": "901c0fcb01ee6a9d100e915b51ac42a3096d97f1a586daff12cf722dcba39d02"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/admission_holds.py",
+      "kind": "module",
+      "lifecycle": "Retained admission history reader",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Pages imported inactive holds and compares their archived baselines, reconciliation history and current rows.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/admission_reconciliation.py",
+          "note": "verify applies reconciliation history to expected baselines before comparing rows."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/admission_holds.py",
+          "symbol": "AdmissionHoldStore.page; verify",
+          "note": "Complete source read. Pages imported inactive holds and compares their archived baselines, reconciliation history and current rows."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "be36b33404eb7884febedffed502cd282e1be3f5f3fdd511d4fbb66fd83eadab",
+        "meaning_sha256": "3498eb05d4fd596380082015e9bc5cd44e95462ede2515d0e6f21c77c5e077c5",
+        "evidence_sha256": {
+          "agentos/storage/admission_holds.py": "be36b33404eb7884febedffed502cd282e1be3f5f3fdd511d4fbb66fd83eadab"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/admission_import.py",
+      "kind": "module",
+      "lifecycle": "Legacy admission import helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Archives exact source reservations, claims and assessments into inactive holds after checking project mappings and graph bindings.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/admission_holds.py",
+          "note": "Runs verify before returning the import result with claims_transferred false."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/admission_import.py",
+          "symbol": "import_admission",
+          "note": "Complete source read. Archives exact source reservations, claims and assessments into inactive holds after checking project mappings and graph bindings."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "e4027f45e6284331b3f9adc1a04a01d40fc0e838b0e5c42c8b6000f2c5851cb5",
+        "meaning_sha256": "c51517a22de549ff427bd573368d2ef0dc524b5d31201895d5d3fbb786e055c1",
+        "evidence_sha256": {
+          "agentos/storage/admission_import.py": "e4027f45e6284331b3f9adc1a04a01d40fc0e838b0e5c42c8b6000f2c5851cb5"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/admission_preview.py",
+      "kind": "module",
+      "lifecycle": "Native admission preview adapter",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Combines configured policy caps and capacity observations into admission evidence and eligible placement fields without reserving work.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/repo_identity.py",
+          "note": "RepositoryIdentityError is converted into an unavailable admission observation."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/admission_preview.py",
+          "symbol": "assessment",
+          "note": "Complete source read. Combines configured policy caps and capacity observations into admission evidence and eligible placement fields without reserving work."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "b0f449c2c6246ffe59829d92322130193a45080fd8f4fc838441a4e37264bae3",
+        "meaning_sha256": "d4d80cfc5c092a95b1ee812805a5ff690f9fc1d2619e818b1a248d1c1896be20",
+        "evidence_sha256": {
+          "agentos/storage/admission_preview.py": "b0f449c2c6246ffe59829d92322130193a45080fd8f4fc838441a4e37264bae3"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/admission_schema.py",
+      "kind": "module",
+      "lifecycle": "Version 12 schema installer",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Creates read-only retained admission holds whose only status is reconciliation_required.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "called_by",
+          "path": "agentos/storage/schema.py",
+          "note": "_upgrade_current calls install for schema version 12; expected_versions includes DIGEST."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/admission_schema.py",
+          "symbol": "DDL; DIGEST; install",
+          "note": "Complete source read. Creates read-only retained admission holds whose only status is reconciliation_required."
+        },
+        {
+          "path": "agentos/storage/schema.py",
+          "symbol": "expected_versions; _upgrade_current",
+          "note": "Read the version list and upgrade dispatch. They reference this migration digest and installer."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "db1da27626fdf933a6993ef81d07c772e47dd025694d044eb42083486a8e0303",
+        "meaning_sha256": "6ff92167fd6371239fbd1020564ff0c06c336447a8630cc2d1350c2e07f89932",
+        "evidence_sha256": {
+          "agentos/storage/admission_schema.py": "db1da27626fdf933a6993ef81d07c772e47dd025694d044eb42083486a8e0303",
+          "agentos/storage/schema.py": "7d85c72443b81d6b58994d7f9e5f84ae668a304bb547f828c8018505761d1f67"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/artifact_import.py",
+      "kind": "module",
+      "lifecycle": "Legacy artifact archive and read helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Archives indexed compressed prompt bodies with explicit project mapping, verifies them against the copied SQLite index and reads bodies after project checks.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/artifact_source.py",
+          "note": "Uses snapshot, read_file and decode for exact indexed source bytes and body validation."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/artifact_import.py",
+          "symbol": "import_artifacts; verify; load",
+          "note": "Complete source read. Archives indexed compressed prompt bodies with explicit project mapping, verifies them against the copied SQLite index and reads bodies after project checks."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "8f6cf0e3c6679ad9dc32a1abf8ab1b7bbc61d058212e403321b9f00dcba10c88",
+        "meaning_sha256": "e974f85701132418d39b44fe3544717470a1aa9369276185478733f22953dba1",
+        "evidence_sha256": {
+          "agentos/storage/artifact_import.py": "8f6cf0e3c6679ad9dc32a1abf8ab1b7bbc61d058212e403321b9f00dcba10c88"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/assessment_schema.py",
+      "kind": "module",
+      "lifecycle": "Version 15 schema installer",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Creates project-scoped admission assessment rows with evidence-node and journal-position references and writer membership checks.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "called_by",
+          "path": "agentos/storage/schema.py",
+          "note": "_upgrade_current calls install for schema version 15; expected_versions includes DIGEST."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/assessment_schema.py",
+          "symbol": "DDL; DIGEST; install",
+          "note": "Complete source read. Creates project-scoped admission assessment rows with evidence-node and journal-position references and writer membership checks."
+        },
+        {
+          "path": "agentos/storage/schema.py",
+          "symbol": "expected_versions; _upgrade_current",
+          "note": "Read the version list and upgrade dispatch. They reference this migration digest and installer."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "9b2a7e1b523b8ffcde9e36418822e5b8cf5d84651e5b4ec746c9114f55539409",
+        "meaning_sha256": "38ce75f7dce9e549aa943feea4a0c5d3edf8c3359e8bd45fb730aaaf2eeec285",
+        "evidence_sha256": {
+          "agentos/storage/assessment_schema.py": "9b2a7e1b523b8ffcde9e36418822e5b8cf5d84651e5b4ec746c9114f55539409",
+          "agentos/storage/schema.py": "7d85c72443b81d6b58994d7f9e5f84ae668a304bb547f828c8018505761d1f67"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/backup_diagnostics.py",
+      "kind": "module",
+      "lifecycle": "Native backup diagnostics helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Finds completed local and mirror recovery sets, verifies manifests and reports restore-drill age without restoring a database.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/native_backup.py",
+          "note": "inspect calls verify and compares the returned manifest schema with SCHEMA."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/backup_diagnostics.py",
+          "symbol": "completed; inspect; report",
+          "note": "Complete source read. Finds completed local and mirror recovery sets, verifies manifests and reports restore-drill age without restoring a database."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "4b6cc5139a1eeb63ba4a08764de19b9480bbb5a06c80227b6072b28fea8dff0f",
+        "meaning_sha256": "590ad4c035b8bdee708f58115945f2643d2e0a30024c5c3d4c51bac76d8e68e2",
+        "evidence_sha256": {
+          "agentos/storage/backup_diagnostics.py": "4b6cc5139a1eeb63ba4a08764de19b9480bbb5a06c80227b6072b28fea8dff0f"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/bearer_history.py",
+      "kind": "module",
+      "lifecycle": "Native private credential history helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Checks prior private credential history before an update, journals only its digest and compares retained versions with current authority rows.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/credential_history.py",
+          "note": "Imports digest and bound_principal for private archive commitments and enrolled identity checks."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/bearer_history.py",
+          "symbol": "principal; current; record; verify",
+          "note": "Complete source read. Checks prior private credential history before an update, journals only its digest and compares retained versions with current authority rows."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "d2ee3d9351fd19d19ad8e108438eb944718e7bf9c40b9fe4b7d7587ee1befdf6",
+        "meaning_sha256": "7a718f30d2b759da6c8f689066020ac5801efa718858ba7caf735c19b8a84dd2",
+        "evidence_sha256": {
+          "agentos/storage/bearer_history.py": "d2ee3d9351fd19d19ad8e108438eb944718e7bf9c40b9fe4b7d7587ee1befdf6"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/bearer_schema.py",
+      "kind": "module",
+      "lifecycle": "Version 24 schema installer",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Creates private bearer tables and grants narrow authentication functions that reject invalid scope, revocation, fencing and expiry.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "called_by",
+          "path": "agentos/storage/schema.py",
+          "note": "_upgrade_current calls install for schema version 24; expected_versions includes DIGEST."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/bearer_schema.py",
+          "symbol": "DDL; DIGEST; install",
+          "note": "Complete source read. Creates private bearer tables and grants narrow authentication functions that reject invalid scope, revocation, fencing and expiry."
+        },
+        {
+          "path": "agentos/storage/schema.py",
+          "symbol": "expected_versions; _upgrade_current",
+          "note": "Read the version list and upgrade dispatch. They reference this migration digest and installer."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "2f393e9c32b3c5c2cfaa549abd7ce2ac5e74be958c7dafb2617728a3e72970c0",
+        "meaning_sha256": "97e27212a245d637575c5c3ba7a4631da793971572544ab05874e97d13ba3a49",
+        "evidence_sha256": {
+          "agentos/storage/bearer_schema.py": "2f393e9c32b3c5c2cfaa549abd7ce2ac5e74be958c7dafb2617728a3e72970c0",
+          "agentos/storage/schema.py": "7d85c72443b81d6b58994d7f9e5f84ae668a304bb547f828c8018505761d1f67"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/blobs.py",
+      "kind": "module",
+      "lifecycle": "Private content-addressed storage helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Uses private files, create-only hard links and fsync for writes; verifies regular-file type, permissions, length and SHA256 on reads.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/ids.py",
+          "note": "put_json uses canonical_json to obtain stable serialized bytes."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/blobs.py",
+          "symbol": "BlobStore.path; BlobStore.put; BlobStore.read; BlobStore.put_json; BlobStore.read_json",
+          "note": "Complete source read. Uses private files, create-only hard links and fsync for writes; verifies regular-file type, permissions, length and SHA256 on reads."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "e5a3e3ee87ce7797a462b1d3800c873cc5a6664cd7b0cd4a29febd17b15a99ea",
+        "meaning_sha256": "0e32f0889b9d7b2a8425f1a5fd3c4b201d59d36320b19f4d582e9b51caecf9e6",
+        "evidence_sha256": {
+          "agentos/storage/blobs.py": "e5a3e3ee87ce7797a462b1d3800c873cc5a6664cd7b0cd4a29febd17b15a99ea"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/bookkeeping.py",
+      "kind": "module",
+      "lifecycle": "Historical whole-workspace bookkeeping reader",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Requires complete workspace visibility for pages and verifies retained graph-wide counters and grooming records separately from current project totals.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/bookkeeping_source.py",
+          "note": "verify uses retained and TABLES to reconstruct exact expected historical values."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/bookkeeping.py",
+          "symbol": "require_coverage; BookkeepingHistoryStore.page; verify",
+          "note": "Complete source read. Requires complete workspace visibility for pages and verifies retained graph-wide counters and grooming records separately from current project totals."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "daa2633d1867684ad66a87c720c2a48b9bec23ad464d91cdc893c5fc7a054aaa",
+        "meaning_sha256": "ee682cacaefc9b0940fe381b504ef88cad34e8996ad527b2e084b14b09ddf3cd",
+        "evidence_sha256": {
+          "agentos/storage/bookkeeping.py": "daa2633d1867684ad66a87c720c2a48b9bec23ad464d91cdc893c5fc7a054aaa"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/bookkeeping_import.py",
+      "kind": "module",
+      "lifecycle": "Legacy global bookkeeping import helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Requires administrative and complete-workspace access, archives source counters and grooming state, and records them as historical evidence only.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/bookkeeping.py",
+          "note": "Uses require_coverage and verify around the import."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/bookkeeping_import.py",
+          "symbol": "import_bookkeeping",
+          "note": "Complete source read. Requires administrative and complete-workspace access, archives source counters and grooming state, and records them as historical evidence only."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "165fac748b0b8ec41b2b1815fdd8982d0eac84a3204e2ca5a168b5b9a07bff3c",
+        "meaning_sha256": "9e497a01b306646d3c8a409f185a465ec04c2df82546cc32b909c931a853ee0c",
+        "evidence_sha256": {
+          "agentos/storage/bookkeeping_import.py": "165fac748b0b8ec41b2b1815fdd8982d0eac84a3204e2ca5a168b5b9a07bff3c"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/bookkeeping_schema.py",
+      "kind": "module",
+      "lifecycle": "Version 19 schema installer",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Stores graph-wide historical bookkeeping and restricts both table and journal visibility to complete workspace coverage.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "called_by",
+          "path": "agentos/storage/schema.py",
+          "note": "_upgrade_current calls install for schema version 19; expected_versions includes DIGEST."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/bookkeeping_schema.py",
+          "symbol": "DDL; JOURNAL_VISIBILITY; DIGEST; install",
+          "note": "Complete source read. Stores graph-wide historical bookkeeping and restricts both table and journal visibility to complete workspace coverage."
+        },
+        {
+          "path": "agentos/storage/schema.py",
+          "symbol": "expected_versions; _upgrade_current",
+          "note": "Read the version list and upgrade dispatch. They reference this migration digest and installer."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "9edc1b45abc01f98d5646d2fc3069d3eb10ec050451739a33911caf8df81935f",
+        "meaning_sha256": "82780ac3bc36b24d4ae7c6bf723d90a7577eb7f116c3178fcb678e5f732cc9ee",
+        "evidence_sha256": {
+          "agentos/storage/bookkeeping_schema.py": "9edc1b45abc01f98d5646d2fc3069d3eb10ec050451739a33911caf8df81935f",
+          "agentos/storage/schema.py": "7d85c72443b81d6b58994d7f9e5f84ae668a304bb547f828c8018505761d1f67"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/bookkeeping_source.py",
+      "kind": "module",
+      "lifecycle": "Bounded legacy bookkeeping decoder",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Checks exact table columns and row shapes, preserves malformed observation JSON with a validity flag, and enforces count and byte bounds.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/database.py",
+          "note": "Raises StorageError for unsupported schemas, invalid values and oversized source data."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/bookkeeping_source.py",
+          "symbol": "TABLES; COLUMNS; retained; rows",
+          "note": "Complete source read. Checks exact table columns and row shapes, preserves malformed observation JSON with a validity flag, and enforces count and byte bounds."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "8b7cc65eccc07bcc1a2d79d5c20f4e1fa4a6a1d0e9b0dd3748b797edc6762428",
+        "meaning_sha256": "79ab817e35526e1d99bb322b035105e426c323455ed24d807b39ecf819cef1e1",
+        "evidence_sha256": {
+          "agentos/storage/bookkeeping_source.py": "8b7cc65eccc07bcc1a2d79d5c20f4e1fa4a6a1d0e9b0dd3748b797edc6762428"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/brain_thread_reads.py",
+      "kind": "module",
+      "lifecycle": "Advisory Brain thread query helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Filters repository scope per view and batches relationship traversal and target decoding in groups of 128 identities for native graph reads.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/query_documents.py",
+          "note": "related_nodes uses read_scope for a shared project read view."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/brain_thread_reads.py",
+          "symbol": "repository_filter; thread_sources; related_nodes",
+          "note": "Complete source read. Filters repository scope per view and batches relationship traversal and target decoding in groups of 128 identities for native graph reads."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "17fcebcd749710a1bbaa0b3127073ec7a6eb90d46d348e0152f8e21d120ad900",
+        "meaning_sha256": "7d79e5e8a723d0b6cb36f380d91eab58a2204054b1ece6379b106c98e7804038",
+        "evidence_sha256": {
+          "agentos/storage/brain_thread_reads.py": "17fcebcd749710a1bbaa0b3127073ec7a6eb90d46d348e0152f8e21d120ad900"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/capacity_history.py",
+      "kind": "module",
+      "lifecycle": "Native capacity history and fencing helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Journals occupancy, removes dispatch tokens during fencing or cancellation, retains uncertain claims and compares current capacity with ordered events.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/journal.py",
+          "note": "Uses append for capacity.changed and envelopes for recovery comparison."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/capacity_history.py",
+          "symbol": "record; fence; cancel_mission; comparison",
+          "note": "Complete source read. Journals occupancy, removes dispatch tokens during fencing or cancellation, retains uncertain claims and compares current capacity with ordered events."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "fb1b33d78394b0121bf8b19f16517647071d95526e2b5efbc07153cec0b9b876",
+        "meaning_sha256": "05791edee2c5cc73a0ba79f54b8034b4b18c693596063ad2e128de11af82bcb2",
+        "evidence_sha256": {
+          "agentos/storage/capacity_history.py": "fb1b33d78394b0121bf8b19f16517647071d95526e2b5efbc07153cec0b9b876"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/capacity_rules.py",
+      "kind": "module",
+      "lifecycle": "Shared native capacity policy helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Validates caps and checkout bindings, then checks duplicate mission occupancy, writable-path conflicts and repository or host capacity.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/admission.py",
+          "note": "assess reuses AdmissionController protected-prefix and hot-file overlap checks."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/capacity_rules.py",
+          "symbol": "policy; requirements; assess",
+          "note": "Complete source read. Validates caps and checkout bindings, then checks duplicate mission occupancy, writable-path conflicts and repository or host capacity."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "b177cfcf62d46d86d0e4fd1bd40a259f4925d4520a1f7c35c66f6b6bc1a84813",
+        "meaning_sha256": "68757e2680b1585cc5866033fd0830fd68c227161a59e5d7144e085d45918753",
+        "evidence_sha256": {
+          "agentos/storage/capacity_rules.py": "b177cfcf62d46d86d0e4fd1bd40a259f4925d4520a1f7c35c66f6b6bc1a84813"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/capacity_schema.py",
+      "kind": "module",
+      "lifecycle": "Version 17 schema installer",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Creates reservation-bound capacity claims with retained uncertain occupancy, a unique held mission index and scoped runtime writes.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "called_by",
+          "path": "agentos/storage/schema.py",
+          "note": "_upgrade_current calls install for schema version 17; expected_versions includes DIGEST."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/capacity_schema.py",
+          "symbol": "DDL; DIGEST; install",
+          "note": "Complete source read. Creates reservation-bound capacity claims with retained uncertain occupancy, a unique held mission index and scoped runtime writes."
+        },
+        {
+          "path": "agentos/storage/schema.py",
+          "symbol": "expected_versions; _upgrade_current",
+          "note": "Read the version list and upgrade dispatch. They reference this migration digest and installer."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "269bc9e14351ca4fb10cd095959031b634857bec079fdbe1c810a3bdf37b24cc",
+        "meaning_sha256": "52cb80ed14e20678eb6565050981e1eca988615a022f8a616857e7160f0cc215",
+        "evidence_sha256": {
+          "agentos/storage/capacity_schema.py": "269bc9e14351ca4fb10cd095959031b634857bec079fdbe1c810a3bdf37b24cc",
+          "agentos/storage/schema.py": "7d85c72443b81d6b58994d7f9e5f84ae668a304bb547f828c8018505761d1f67"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/cli_principals.py",
+      "kind": "module",
+      "lifecycle": "Credential administration CLI adapter",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Selects legacy principal storage only when no native configuration exists; native administration requires an explicit private administration DSN.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/runtime.py",
+          "note": "Uses selected_config, read_config and private_text before opening the native credential administrator."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/cli_principals.py",
+          "symbol": "open_principals",
+          "note": "Complete source read. Selects legacy principal storage only when no native configuration exists; native administration requires an explicit private administration DSN."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "eb2431f2694148f7998ea29b9e897e1e35a26d7b7a539e740cfe792a6b748b3d",
+        "meaning_sha256": "905e258562b51579199409799b7d29f7362262760bed157486e6b6b2ebad6beb",
+        "evidence_sha256": {
+          "agentos/storage/cli_principals.py": "eb2431f2694148f7998ea29b9e897e1e35a26d7b7a539e740cfe792a6b748b3d"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/cockpit_reads.py",
+      "kind": "module",
+      "lifecycle": "Native cockpit query helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Selects a bounded recent activity set before decoding payloads and reads up to 50 open conversation bindings.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/query_documents.py",
+          "note": "Both query functions use read_scope for the graph project."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/cockpit_reads.py",
+          "symbol": "activity_nodes; open_conversation_rows",
+          "note": "Complete source read. Selects a bounded recent activity set before decoding payloads and reads up to 50 open conversation bindings."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "b0988f04f32fb04530c19a0d05ec19288026c2671b485a11444e80768cf6c48f",
+        "meaning_sha256": "7f52d4900c368736abd09fd7f5f7a737facf1ed2ed645a56f8e76f13a15eb952",
+        "evidence_sha256": {
+          "agentos/storage/cockpit_reads.py": "b0988f04f32fb04530c19a0d05ec19288026c2671b485a11444e80768cf6c48f"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/commands.py",
+      "kind": "module",
+      "lifecycle": "Native command idempotency helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Binds an idempotency key to principal, operation, project and payload digest; stores the returned result in the same transaction as mutate.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/ids.py",
+          "note": "Uses canonical_json before hashing the command payload."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/commands.py",
+          "symbol": "execute",
+          "note": "Complete source read. Binds an idempotency key to principal, operation, project and payload digest; stores the returned result in the same transaction as mutate."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "91aa4889db50e06cd15edcae8870d3ceb0942d1f14aa8ce1e8c3bd4a3660b028",
+        "meaning_sha256": "66f028bce1291d0eb7b1e48afd67a7a9679b95ac09e08921c1eb4d325efee2ed",
+        "evidence_sha256": {
+          "agentos/storage/commands.py": "91aa4889db50e06cd15edcae8870d3ceb0942d1f14aa8ce1e8c3bd4a3660b028"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/connector_history.py",
+      "kind": "module",
+      "lifecycle": "Native connector history helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Updates connector device or challenge rows alongside versioned public events and compares their latest states with journal history.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/journal.py",
+          "note": "record appends connector.recorded with the exact project, kind and key stream."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/connector_history.py",
+          "symbol": "record; get; consume; consume_pending; comparison",
+          "note": "Complete source read. Updates connector device or challenge rows alongside versioned public events and compares their latest states with journal history."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "ec49b240974c51970704e6bc5881d485a3c5b4d00a20088d1605b3e6b844208a",
+        "meaning_sha256": "fe44966ede9c6115bb29de606357afe6720b1aec00c35e4f58bedf71c2577df4",
+        "evidence_sha256": {
+          "agentos/storage/connector_history.py": "ec49b240974c51970704e6bc5881d485a3c5b4d00a20088d1605b3e6b844208a"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/connector_schema.py",
+      "kind": "module",
+      "lifecycle": "Version 25 schema installer",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Creates owner-writable device and challenge records with graph evidence references and one pending challenge per identity.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "called_by",
+          "path": "agentos/storage/schema.py",
+          "note": "_upgrade_current calls install for schema version 25; expected_versions includes DIGEST."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/connector_schema.py",
+          "symbol": "DDL; DIGEST; install",
+          "note": "Complete source read. Creates owner-writable device and challenge records with graph evidence references and one pending challenge per identity."
+        },
+        {
+          "path": "agentos/storage/schema.py",
+          "symbol": "expected_versions; _upgrade_current",
+          "note": "Read the version list and upgrade dispatch. They reference this migration digest and installer."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "daca6fb7b610329ddd49eefe464481c14fa4c29298b0f4e6057cd674ad20e6a0",
+        "meaning_sha256": "eb3b22f5032c1ff860c0e0f1f1b7b19926a2c8a1d62032220da328680a89ff75",
+        "evidence_sha256": {
+          "agentos/storage/connector_schema.py": "daca6fb7b610329ddd49eefe464481c14fa4c29298b0f4e6057cd674ad20e6a0",
+          "agentos/storage/schema.py": "7d85c72443b81d6b58994d7f9e5f84ae668a304bb547f828c8018505761d1f67"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/credential_history.py",
+      "kind": "module",
+      "lifecycle": "Private historical credential verifier",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Checks imported private credential archives, unique identity and hash mappings, inactive status and immutable import coverage.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/credential_source.py",
+          "note": "verify calls validate on every archived legacy credential row."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/credential_history.py",
+          "symbol": "digest; bound_principal; verify",
+          "note": "Complete source read. Checks imported private credential archives, unique identity and hash mappings, inactive status and immutable import coverage."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "345499d89a03fd9770eb3cbf8255c49551b1a61790f30b8e31b25895f870cfcb",
+        "meaning_sha256": "7b38099f2227aae42df77f3bee75be3391c2f4d05dff3d984076892607d0bbc9",
+        "evidence_sha256": {
+          "agentos/storage/credential_history.py": "345499d89a03fd9770eb3cbf8255c49551b1a61790f30b8e31b25895f870cfcb"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/credential_import.py",
+      "kind": "module",
+      "lifecycle": "Legacy private credential importer",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Requires complete explicit UUID identity mappings, retains credential rows privately and journals only archive digests without activating credentials.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/credential_history.py",
+          "note": "Checks bound_principal, computes digest and verifies the final retained import."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/credential_import.py",
+          "symbol": "import_credentials",
+          "note": "Complete source read. Requires complete explicit UUID identity mappings, retains credential rows privately and journals only archive digests without activating credentials."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "d1384ca7a7404ba82ac604f5efc40c77d876532514de01d8cd5e613ae64c2b5a",
+        "meaning_sha256": "61198690ebbdaabae9723be1481c662bf3e60fdc457ef2e89e7f6370f1f73993",
+        "evidence_sha256": {
+          "agentos/storage/credential_import.py": "d1384ca7a7404ba82ac604f5efc40c77d876532514de01d8cd5e613ae64c2b5a"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/credential_schema.py",
+      "kind": "module",
+      "lifecycle": "Version 21 schema installer",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Creates administrator-only historical credential rows that cannot be activated and hides credential journal events from runtime reads.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "called_by",
+          "path": "agentos/storage/schema.py",
+          "note": "_upgrade_current calls install for schema version 21; expected_versions includes DIGEST."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/credential_schema.py",
+          "symbol": "DDL; DIGEST; install",
+          "note": "Complete source read. Creates administrator-only historical credential rows that cannot be activated and hides credential journal events from runtime reads."
+        },
+        {
+          "path": "agentos/storage/schema.py",
+          "symbol": "expected_versions; _upgrade_current",
+          "note": "Read the version list and upgrade dispatch. They reference this migration digest and installer."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "e760e6b42bf073698c974ac81a768b0b6abcfe1bea3231afcdae53411acd4310",
+        "meaning_sha256": "c31aff92753239b2d5ba9f2c0fa6acd485e5f6da0be1c9bd0c96aea65cba89a0",
+        "evidence_sha256": {
+          "agentos/storage/credential_schema.py": "e760e6b42bf073698c974ac81a768b0b6abcfe1bea3231afcdae53411acd4310",
+          "agentos/storage/schema.py": "7d85c72443b81d6b58994d7f9e5f84ae668a304bb547f828c8018505761d1f67"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/credential_source.py",
+      "kind": "module",
+      "lifecycle": "Bounded legacy credential decoder",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Accepts exact legacy principal schemas with or without owner markers and rejects duplicate identities, hashes and oversized captures.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/database.py",
+          "note": "Raises StorageError for malformed or oversized credential source data."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/credential_source.py",
+          "symbol": "TABLE; COLUMNS; validate; rows",
+          "note": "Complete source read. Accepts exact legacy principal schemas with or without owner markers and rejects duplicate identities, hashes and oversized captures."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "d1fd59a9e46ebe1a2f84f19b88e240447bc71a6bdbd7c7e5bea08691c42c587e",
+        "meaning_sha256": "41e0e046aa617e3edbb959b5bff2cc37047396135f7924cf3188d0203f1a7dd5",
+        "evidence_sha256": {
+          "agentos/storage/credential_source.py": "d1fd59a9e46ebe1a2f84f19b88e240447bc71a6bdbd7c7e5bea08691c42c587e"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/deferral_import.py",
+      "kind": "module",
+      "lifecycle": "Legacy GitHub hold importer",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Checks exact Run and Mission project bindings, archives retry and delegation rows and imports them with no transferred worker claim.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/deferrals.py",
+          "note": "Uses normalized and verify to compare retained inactive rows with their archives."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/deferral_import.py",
+          "symbol": "import_deferrals",
+          "note": "Complete source read. Checks exact Run and Mission project bindings, archives retry and delegation rows and imports them with no transferred worker claim."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "584f824cfe580766c042721a1d385a819480900fd2af231a5265c3ee9d41e0f9",
+        "meaning_sha256": "bc0e3b24e57c2c5e3fae25228540c2d8c3a69ce2ee16cded7939d04a0fec345b",
+        "evidence_sha256": {
+          "agentos/storage/deferral_import.py": "584f824cfe580766c042721a1d385a819480900fd2af231a5265c3ee9d41e0f9"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/deferral_schema.py",
+      "kind": "module",
+      "lifecycle": "Version 9 schema installer",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Creates project-readable GitHub holds fixed to reconciliation_required status and gives the runtime only SELECT access.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "called_by",
+          "path": "agentos/storage/schema.py",
+          "note": "_upgrade_current calls install for schema version 9; expected_versions includes DIGEST."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/deferral_schema.py",
+          "symbol": "DDL; DIGEST; install",
+          "note": "Complete source read. Creates project-readable GitHub holds fixed to reconciliation_required status and gives the runtime only SELECT access."
+        },
+        {
+          "path": "agentos/storage/schema.py",
+          "symbol": "expected_versions; _upgrade_current",
+          "note": "Read the version list and upgrade dispatch. They reference this migration digest and installer."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "109270c79c1b3917d80fd4282cc151d6d2488738ee8441d97d3af706a99aafb7",
+        "meaning_sha256": "e30ccb5065778695de2ea0831a1550dd916fd01d2cfe2495ef1138b7ee11380c",
+        "evidence_sha256": {
+          "agentos/storage/deferral_schema.py": "109270c79c1b3917d80fd4282cc151d6d2488738ee8441d97d3af706a99aafb7",
+          "agentos/storage/schema.py": "7d85c72443b81d6b58994d7f9e5f84ae668a304bb547f828c8018505761d1f67"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/deferrals.py",
+      "kind": "module",
+      "lifecycle": "Retained GitHub hold reader",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Reports due historical holds as requiring reconciliation, pages them by project and compares exact archives without replaying delivery.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/journal.py",
+          "note": "verify reads github_deferral.baseline and github_deferrals.imported envelopes."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/deferrals.py",
+          "symbol": "pending_reconciliation; normalized; DeferralStore.page; verify",
+          "note": "Complete source read. Reports due historical holds as requiring reconciliation, pages them by project and compares exact archives without replaying delivery."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "6eaacdbbf974ae9360dc94f133a819252e688a4237778a7c00c85c73b6133b91",
+        "meaning_sha256": "c40a5ed482a196e0c896d92c72ae8a3a415b629d6fc04a6f64a9738dd8bff0e7",
+        "evidence_sha256": {
+          "agentos/storage/deferrals.py": "6eaacdbbf974ae9360dc94f133a819252e688a4237778a7c00c85c73b6133b91"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/delivery_attempt_heads.py",
+      "kind": "module",
+      "lifecycle": "Current native delivery occupancy projection",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Writes each mission's current delivery intent, refuses other reserved or issued project occupancy and compares the projection with intent history.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/database.py",
+          "note": "project_idle raises StorageError when another delivery holds the project."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/delivery_attempt_heads.py",
+          "symbol": "FIELDS; write; project_idle; compare",
+          "note": "Complete source read. Writes each mission's current delivery intent, refuses other reserved or issued project occupancy and compares the projection with intent history."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "9c021e87ceb9a22f18d5512420a791d375a10df42310070e845674408ba15d4d",
+        "meaning_sha256": "431ebc1361a07171d3cd8ad9d27fd77cf01dbf06b525a6c6966f164b4e31ef67",
+        "evidence_sha256": {
+          "agentos/storage/delivery_attempt_heads.py": "9c021e87ceb9a22f18d5512420a791d375a10df42310070e845674408ba15d4d"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/delivery_attempt_schema.py",
+      "kind": "module",
+      "lifecycle": "Version 20 schema installer",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Creates scoped current delivery heads and backfills the latest intent from each journal stream without discarding competing historical claims.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "called_by",
+          "path": "agentos/storage/schema.py",
+          "note": "_upgrade_current calls install for schema version 20; expected_versions includes DIGEST."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/delivery_attempt_schema.py",
+          "symbol": "DDL; DIGEST; install",
+          "note": "Complete source read. Creates scoped current delivery heads and backfills the latest intent from each journal stream without discarding competing historical claims."
+        },
+        {
+          "path": "agentos/storage/schema.py",
+          "symbol": "expected_versions; _upgrade_current",
+          "note": "Read the version list and upgrade dispatch. They reference this migration digest and installer."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "7d32c6aeeb9dd293365bfad7136b74b585bd6f29778327624152236c26cff505",
+        "meaning_sha256": "54eaa7c0bcec9b90f32cb75d96d108063565dc1e8fc82bbe091a1b0c45632af3",
+        "evidence_sha256": {
+          "agentos/storage/delivery_attempt_schema.py": "7d32c6aeeb9dd293365bfad7136b74b585bd6f29778327624152236c26cff505",
+          "agentos/storage/schema.py": "7d85c72443b81d6b58994d7f9e5f84ae668a304bb547f828c8018505761d1f67"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/delivery_call.py",
+      "kind": "module",
+      "lifecycle": "Native delivery call lease and refusal helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Extends a reserved call lease and aborts an issued attempt only after recording a trusted, gate-bound pre-mutation refusal.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/runner/deliver.py",
+          "note": "refuse requires an instance of DeliveryPreflightRefused."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/delivery_call.py",
+          "symbol": "renew; refuse",
+          "note": "Complete source read. Extends a reserved call lease and aborts an issued attempt only after recording a trusted, gate-bound pre-mutation refusal."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "a4827b755affbe239290bfc8e374ec3b54cfd4bc2d6ebf11c739067c58569d63",
+        "meaning_sha256": "585233092f68d64c7ae561de15435a77feadaff36ff9c661e1cc877d0cb8f5ae",
+        "evidence_sha256": {
+          "agentos/storage/delivery_call.py": "a4827b755affbe239290bfc8e374ec3b54cfd4bc2d6ebf11c739067c58569d63"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/delivery_gates.py",
+      "kind": "module",
+      "lifecycle": "Native delivery gate and attention helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Binds gate receipts to the current Run and PR, excludes operational failures from cached test verdicts and records blockage decisions atomically.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/delivery_settlement.py",
+          "note": "Uses binding and record_binding to verify the immutable delivery relationship."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/delivery_gates.py",
+          "symbol": "current; receipts; put; record; prior_blocked; should_offer; blockage",
+          "note": "Complete source read. Binds gate receipts to the current Run and PR, excludes operational failures from cached test verdicts and records blockage decisions atomically."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "35dd3781d0b43cdafd758f0e2c6bd82c7527f8d34cbe369715842084201c70d5",
+        "meaning_sha256": "6f94ae509c6be313f1c9148e1533ce047a455efa6374768d54ffcf5f26d62a95",
+        "evidence_sha256": {
+          "agentos/storage/delivery_gates.py": "35dd3781d0b43cdafd758f0e2c6bd82c7527f8d34cbe369715842084201c70d5"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/delivery_recompose.py",
+      "kind": "module",
+      "lifecycle": "Native composition failure recovery helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Validates the latest two failed composition receipts, parks the mission and records fallback attention before attempting corrective planning.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/corrective_replan.py",
+          "note": "record invokes attempt only after park commits the blocked state and fallback decision."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/delivery_recompose.py",
+          "symbol": "failed_pair; park; record",
+          "note": "Complete source read. Validates the latest two failed composition receipts, parks the mission and records fallback attention before attempting corrective planning."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "56bc8a519f60147f4ebf1b582546bc3dc355b2537aa7631ff62e4c70ebe22ebe",
+        "meaning_sha256": "97d678746d9361aebc7c965ae78cde53d3a777cf034c7c8467ba14f94d05875f",
+        "evidence_sha256": {
+          "agentos/storage/delivery_recompose.py": "56bc8a519f60147f4ebf1b582546bc3dc355b2537aa7631ff62e4c70ebe22ebe"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/delivery_repository.py",
+      "kind": "module",
+      "lifecycle": "Native delivery repository binding helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Requires a positive numeric GitHub repository ID in the project catalog and compares observed provider fields with that exact binding.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/database.py",
+          "note": "Raises StorageError when a provider binding is missing or does not match."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/delivery_repository.py",
+          "symbol": "catalog_fields; observed_fields",
+          "note": "Complete source read. Requires a positive numeric GitHub repository ID in the project catalog and compares observed provider fields with that exact binding."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "89a507973be54b8196b33a190c28f7b67676561e4374b1623cd1e04527cfbd50",
+        "meaning_sha256": "dd427b07bf5a9e06ec24aa4e328223c16a2b8d2046ba390fef740945345afb22",
+        "evidence_sha256": {
+          "agentos/storage/delivery_repository.py": "89a507973be54b8196b33a190c28f7b67676561e4374b1623cd1e04527cfbd50"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/derived_cache.py",
+      "kind": "module",
+      "lifecycle": "Append-only derived-cache reset helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Appends a versioned project-and-method cache reset through the current edge position instead of deleting graph history.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/journal.py",
+          "note": "reset calls append with graph.derived_cache_reset."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/derived_cache.py",
+          "symbol": "KIND; reset",
+          "note": "Complete source read. Appends a versioned project-and-method cache reset through the current edge position instead of deleting graph history."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "958661f9b7e2a28c5b3618e983e5a97f87804e01f30236ce9feb8a5f39d015ee",
+        "meaning_sha256": "001c6cbc72fc0d1067c75bc8f90641e6db0c0decbf92c29a8e56b2fb76b00561",
+        "evidence_sha256": {
+          "agentos/storage/derived_cache.py": "958661f9b7e2a28c5b3618e983e5a97f87804e01f30236ce9feb8a5f39d015ee"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/diagnostics.py",
+      "kind": "module",
+      "lifecycle": "Native project diagnostics adapter",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Assembles scoped graph, process, backup and host observations while marking retained process liveness and incomplete diagnostic sections explicitly.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/doctor.py",
+          "note": "diagnose delegates general shallow, host and permission diagnostics to doctor."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/diagnostics.py",
+          "symbol": "shallow; operational; diagnose",
+          "note": "Complete source read. Assembles scoped graph, process, backup and host observations while marking retained process liveness and incomplete diagnostic sections explicitly."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established.",
+        "Deep diagnosis can probe hosts when the caller requests it; this source review did not invoke diagnostics."
+      ],
+      "review": {
+        "content_sha256": "047b9063120ec1f1563d799fbf66c467c50f4b19e8656919ed8008d2ce6a8028",
+        "meaning_sha256": "f1230cf94e7f6a816c9a845f3981af8b295f07fb769bd89e788018c4e4d1f484",
+        "evidence_sha256": {
+          "agentos/storage/diagnostics.py": "047b9063120ec1f1563d799fbf66c467c50f4b19e8656919ed8008d2ce6a8028"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/dispatch_worker.py",
+      "kind": "module",
+      "lifecycle": "Native dispatch execution adapter",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Reserves and renews one capacity claim around the trusted launch callback, transfers it to the registered Run and retains ambiguous failures without retry.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/capacity.py",
+          "note": "Uses CapacityStore to reserve, begin, renew, transfer and interrupt the one dispatch claim."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/dispatch_worker.py",
+          "symbol": "DispatchWorker.__init__; DispatchWorker.run",
+          "note": "Complete source read. Reserves and renews one capacity claim around the trusted launch callback, transfers it to the registered Run and retains ambiguous failures without retry."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "813c2de2f59d6f13dc8f7ab0fd90a9034958763f3ac301b420f90f14d01abd20",
+        "meaning_sha256": "f64bf37bed351315340f1435dba89c5064a58759634ab4fb94072f2b982588a3",
+        "evidence_sha256": {
+          "agentos/storage/dispatch_worker.py": "813c2de2f59d6f13dc8f7ab0fd90a9034958763f3ac301b420f90f14d01abd20"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/effect_queue.py",
+      "kind": "module",
+      "lifecycle": "Native workflow-effect persistence adapter",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Adapts the existing workflow-effect driver to scoped native claims, server-clock leases and completion or interruption receipts.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/workflow_effects.py",
+          "note": "PostgresEffectQueue subclasses WorkflowEffectDriver and delegates normal execution after bounded automatic reconciliation."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/effect_queue.py",
+          "symbol": "PostgresEffectQueue.drive; claim; renew; complete; release",
+          "note": "Complete source read. Adapts the existing workflow-effect driver to scoped native claims, server-clock leases and completion or interruption receipts."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "60e7eac7316bef422a1dd134af1cdafb6bee202b1bdafec8bc2f3b30bd17caf4",
+        "meaning_sha256": "16fbfacce12a778130fe94bec251eea95fd3f0209b1ad916e80f8b9e386b50a7",
+        "evidence_sha256": {
+          "agentos/storage/effect_queue.py": "60e7eac7316bef422a1dd134af1cdafb6bee202b1bdafec8bc2f3b30bd17caf4"
+        }
+      }
+    },
+    {
+      "path": "agentos/storage/failed_recovery.py",
+      "kind": "module",
+      "lifecycle": "Native automatic failed-Run recovery helper",
+      "meaning_source": "architecture_modules",
+      "supporting_role": "Selects a bounded failure page, checks startup and epoch readiness, and binds retries to the recorded transition and worker restart correlation.",
+      "supporting_features": [],
+      "relationships": [
+        {
+          "type": "uses",
+          "path": "agentos/storage/run_retry.py",
+          "note": "recover calls retry with the checked restart_row and retains reconciliation findings on expected refusals."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "agentos/storage/failed_recovery.py",
+          "symbol": "context; recover",
+          "note": "Complete source read. Selects a bounded failure page, checks startup and epoch readiness, and binds retries to the recorded transition and worker restart correlation."
+        }
+      ],
+      "limits": [
+        "Source-purpose review only. Canonical proof references were retained, not executed or fully audited. Current deployment, runtime configuration and behavioral correctness were not established."
+      ],
+      "review": {
+        "content_sha256": "cc529eb01c1929320feea87397d39e733a43eb5f62dc33c5e5b340dbda1613f5",
+        "meaning_sha256": "9802d6e98cadc679e340ad813b3a68a858192ffc91d13c4804186abba4638001",
+        "evidence_sha256": {
+          "agentos/storage/failed_recovery.py": "cc529eb01c1929320feea87397d39e733a43eb5f62dc33c5e5b340dbda1613f5"
+        }
+      }
+    }
+  ]
+}

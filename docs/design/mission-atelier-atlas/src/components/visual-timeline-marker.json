@@ -1,0 +1,14 @@
+{
+  "id": "visual-timeline-marker",
+  "kind": "component",
+  "name": "Visual timeline marker",
+  "band": "visual-memory",
+  "order": -99,
+  "figma_node": "154:26",
+  "description": "Chronology for meaningful captured Versions rather than every file write or agent turn.",
+  "variants": ["4 statuses × default/selected"],
+  "surfaces": ["shared", "web", "mobile-web", "ios", "ipados"],
+  "states": ["neutral", "ready"],
+  "preview": {"type": "visual-timeline-marker"},
+  "related": ["visual-version-card", "view-vtm-desktop-timeline"]
+}

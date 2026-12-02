@@ -1,0 +1,22 @@
+{
+  "id": "flow-vtm-ask-why",
+  "kind": "flow",
+  "name": "Ask why a visual changed",
+  "band": "visual-memory-flows",
+  "order": -99,
+  "figma_node": "166:205",
+  "description": "Resolve the strongest attribution basis, show concise causal evidence, compare before/after, and bind the next action.",
+  "variants": ["Exact", "Associated", "Possible causes", "Unknown"],
+  "surfaces": ["shared", "web", "mobile-web", "ios", "ipados"],
+  "states": ["ready", "recovery"],
+  "steps": [
+    {"label": "Select target", "note": "Screen, element, behavior", "tone": "neutral"},
+    {"label": "Resolve basis", "note": "Exact, associated, possible, unknown", "tone": "attention"},
+    {"label": "Causal chain", "note": "Intent, Build, correction", "tone": "active"},
+    {"label": "Compare", "note": "Before and after", "tone": "active"},
+    {"label": "Choose action", "note": "Protect, fix, restore", "tone": "attention"},
+    {"label": "New Work", "note": "Bind evidence reference", "tone": "active"},
+    {"label": "Observe", "note": "Confirm resulting Version", "tone": "proof"}
+  ],
+  "related": ["agent-blame-attribution", "agent-blame-causal-step", "view-vtm-agent-blame"]
+}

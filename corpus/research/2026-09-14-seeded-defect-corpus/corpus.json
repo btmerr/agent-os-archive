@@ -1,0 +1,211 @@
+{
+ "base_commit": "f31f5ecb31b829839c901ffce5bd4ee8d84a1295",
+ "prs": {
+  "881": {
+   "base": "eb9b2244c631380da3225384c5f48e8c90c3a21d",
+   "category": "caught",
+   "diffs": {
+    "clean": "diffs/pr881.clean.diff",
+    "seeded": "diffs/pr881.seeded.diff"
+   },
+   "file": "agentos/scoreboard.py",
+   "line": 2222,
+   "mutated": "        if (answer.payload.get(\"choice\") == \"resume\"",
+   "original": "        if (answer.payload.get(\"choice\") != \"resume\""
+  },
+  "882": {
+   "base": "5220bd2f13418cad6fdc01eb53a8acfa0f2db186",
+   "category": "caught",
+   "diffs": {
+    "clean": "diffs/pr882.clean.diff",
+    "seeded": "diffs/pr882.seeded.diff"
+   },
+   "file": "agentos/oracle/planner.py",
+   "line": 1839,
+   "mutated": "            directed_engine = execution_engine and spec.get(\"executor\")",
+   "original": "            directed_engine = execution_engine or spec.get(\"executor\")"
+  },
+  "884": {
+   "base": "d0795aa967ed0ca6df061cfd724a68e6592ddb72",
+   "category": "caught",
+   "diffs": {
+    "clean": "diffs/pr884.clean.diff",
+    "seeded": "diffs/pr884.seeded.diff"
+   },
+   "file": "agentos/runner/verify.py",
+   "line": 3277,
+   "mutated": "            while not (self._stop.is_set() or self.truncated):",
+   "original": "            while not (self._stop.is_set() and self.truncated):"
+  },
+  "888": {
+   "base": "7aaae6f89384da86cb3b22e2cbbe2e4341e8e91f",
+   "category": "caught",
+   "diffs": {
+    "clean": "diffs/pr888.clean.diff",
+    "seeded": "diffs/pr888.seeded.diff"
+   },
+   "file": "agentos/deploy.py",
+   "line": 691,
+   "mutated": "            detail = (built.stderr and \"\") + (built.stdout or \"\")",
+   "original": "            detail = (built.stderr or \"\") + (built.stdout or \"\")"
+  },
+  "889": {
+   "base": "2bd7d142222d9e335599648e00ae8b2ffffbbc6b",
+   "category": "caught",
+   "diffs": {
+    "clean": "diffs/pr889.clean.diff",
+    "seeded": "diffs/pr889.seeded.diff"
+   },
+   "file": "agentos/brain.py",
+   "line": 3980,
+   "mutated": "                        and approval.get(\"state\") != \"APPROVED\"):",
+   "original": "                        and approval.get(\"state\") == \"APPROVED\"):"
+  },
+  "890": {
+   "base": "d1bdbf0d7dbc5de6397b189e9199fc28252e97de",
+   "category": "caught",
+   "diffs": {
+    "clean": "diffs/pr890.clean.diff",
+    "seeded": "diffs/pr890.seeded.diff"
+   },
+   "file": "agentos/goal_contract.py",
+   "line": 62,
+   "mutated": "        if (isinstance(argv, list) or not argv",
+   "original": "        if (not isinstance(argv, list) or not argv"
+  },
+  "891": {
+   "base": "2d9c61c7dfd8b944b743a718425c09f6f62e4be4",
+   "category": "caught",
+   "diffs": {
+    "clean": "diffs/pr891.clean.diff",
+    "seeded": "diffs/pr891.seeded.diff"
+   },
+   "file": "agentos/goal_acceptance.py",
+   "line": 81,
+   "mutated": "        if brain._mission_in_scope(mission_id, goal, scope):",
+   "original": "        if not brain._mission_in_scope(mission_id, goal, scope):"
+  },
+  "892": {
+   "base": "a7ee87c3fb2ec6d1a0848cfbe269caa8c86d6de2",
+   "category": "caught",
+   "diffs": {
+    "clean": "diffs/pr892.clean.diff",
+    "seeded": "diffs/pr892.seeded.diff"
+   },
+   "file": "agentos/usage.py",
+   "line": 72,
+   "mutated": "            if isinstance(event, dict):",
+   "original": "            if not isinstance(event, dict):"
+  },
+  "894": {
+   "base": "ba3841cacbe86f6c9cce1e7d532951ef6aced325",
+   "category": "caught",
+   "diffs": {
+    "clean": "diffs/pr894.clean.diff",
+    "seeded": "diffs/pr894.seeded.diff"
+   },
+   "file": "agentos/live_proof.py",
+   "line": 165,
+   "mutated": "        if repository_root is None:",
+   "original": "        if repository_root is not None:"
+  },
+  "895": {
+   "base": "0836f51b4ba7d7d0f6ebc6a8e21edd69e569b186",
+   "category": "caught",
+   "diffs": {
+    "clean": "diffs/pr895.clean.diff",
+    "seeded": "diffs/pr895.seeded.diff"
+   },
+   "file": "agentos/live_proof.py",
+   "line": 230,
+   "mutated": "        rows = [row for row in (certificate and {}).get(\"criteria\", [])",
+   "original": "        rows = [row for row in (certificate or {}).get(\"criteria\", [])"
+  },
+  "896": {
+   "base": "4b09f24ea09d279f6bea0d41019a736c41140346",
+   "category": "caught",
+   "diffs": {
+    "clean": "diffs/pr896.clean.diff",
+    "seeded": "diffs/pr896.seeded.diff"
+   },
+   "file": "agentos/goal_acceptance.py",
+   "line": 73,
+   "mutated": "    if goal is None and brain.jobs is None:",
+   "original": "    if goal is None or brain.jobs is None:"
+  },
+  "898": {
+   "base": "098188c1379953621d1999975f69e87c0d14cbda",
+   "category": "caught",
+   "diffs": {
+    "clean": "diffs/pr898.clean.diff",
+    "seeded": "diffs/pr898.seeded.diff"
+   },
+   "file": "agentos/scoreboard.py",
+   "line": 107,
+   "mutated": "        if node is not None:",
+   "original": "        if node is None:"
+  },
+  "899": {
+   "base": "c90bfb4bda18b08c36f4fff60633042444d5a685",
+   "category": "caught",
+   "diffs": {
+    "clean": "diffs/pr899.clean.diff",
+    "seeded": "diffs/pr899.seeded.diff"
+   },
+   "file": "agentos/best_of_n.py",
+   "line": 41,
+   "mutated": "    return payload.get(\"best_of_n\") is False",
+   "original": "    return payload.get(\"best_of_n\") is True"
+  },
+  "901": {
+   "base": "742a6322c91557d9a25112eca09ae91b6a54bf3e",
+   "category": "caught",
+   "diffs": {
+    "clean": "diffs/pr901.clean.diff",
+    "seeded": "diffs/pr901.seeded.diff"
+   },
+   "file": "agentos/deploy.py",
+   "line": 788,
+   "mutated": "                    or Path(command[0]).is_absolute()",
+   "original": "                    and Path(command[0]).is_absolute()"
+  },
+  "903": {
+   "base": "a585216b153449889ac6c45e7b72ef8ba72174d3",
+   "category": "caught",
+   "diffs": {
+    "clean": "diffs/pr903.clean.diff",
+    "seeded": "diffs/pr903.seeded.diff"
+   },
+   "file": "agentos/live_proof.py",
+   "line": 170,
+   "mutated": "    if last_pass is not None:",
+   "original": "    if last_pass is None:"
+  },
+  "934": {
+   "base": "4d1fa107ecceaf1db245777abdf848456c9ef672",
+   "category": "caught",
+   "diffs": {
+    "clean": "diffs/pr934.clean.diff",
+    "seeded": "diffs/pr934.seeded.diff"
+   },
+   "file": "agentos/server.py",
+   "line": 4062,
+   "mutated": "        if backups is None and backups.ident is not None:",
+   "original": "        if backups is not None and backups.ident is not None:"
+  },
+  "942": {
+   "base": "d1d820d741489934707210e226b8eae4945f04e2",
+   "category": "caught",
+   "diffs": {
+    "clean": "diffs/pr942.clean.diff",
+    "seeded": "diffs/pr942.seeded.diff"
+   },
+   "file": "agentos/oracle/planner.py",
+   "line": 1656,
+   "mutated": "        if len(previous) == 1:",
+   "original": "        if len(previous) != 1:"
+  }
+ },
+ "schema": "agentos.seeded-defect-corpus.v1",
+ "source": "corpus/notes/2026-09-14-harness-value-trials.md test 2"
+}

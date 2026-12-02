@@ -1,0 +1,49 @@
+# Agent OS database Machine: the core's PostgreSQL on its own Machine, so a
+# core release or crash no longer restarts the database.
+# Runbook: docs-scratch/postgres-move-runbook.md.
+#
+#   fly deploy --config fly.db.toml --app agentos-db
+#
+# There is deliberately no [http_service] and no [[services]] block: Fly
+# allocates no public address and opens no public port. The core reaches the
+# server over the organization's private network (agentos-db.internal:5432).
+# pg_hba.conf, written at every boot from AGENTOS_DB_ALLOWED_CLIENTS, accepts
+# only scram-sha-256 over TLS from the listed addresses and rejects the rest.
+
+app = "agentos-db"
+primary_region = "lax"
+kill_signal = "SIGINT"  # PostgreSQL fast shutdown
+kill_timeout = "120s"
+
+[build]
+  dockerfile = "containers/db/Dockerfile"
+
+[env]
+  AGENTOS_VOLUME = "/data"
+  # The core's measured settings (agentos/core_supervisor.py postgres_options).
+  AGENTOS_POSTGRES_SHARED_BUFFERS = "2GB"
+  # The core Machine's private IPv6 address (fly ssh console -a agentos-core
+  # -C 'printenv FLY_PRIVATE_IP'); comma-separated, one address each. Empty
+  # means nothing may connect. Update it if the core Machine is replaced.
+  AGENTOS_DB_ALLOWED_CLIENTS = "2001:db8::2"
+
+[[mounts]]
+  source = "agentos_db_data"
+  destination = "/data"
+  initial_size = "40gb"
+
+[[vm]]
+  size = "performance-4x"
+  memory = "8gb"
+
+[[restart]]
+  policy = "always"
+
+# A private TCP check on the server port; it opens nothing publicly.
+[checks]
+  [checks.postgres]
+    type = "tcp"
+    port = 5432
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "60s"

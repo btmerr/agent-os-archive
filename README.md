@@ -1,185 +1,164 @@
-# Agent OS v1
+# Agent OS
 
-> **Archived on 2026-11-29.** The project is stopped. Two trials showed it was
-> slower than a plain model session without better results. What is kept, and
-> how to start it again: `docs/runbooks/archive-and-restart-agent-os.md`.
+**A multi-model system for planning, executing, reviewing, and delivering code changes—with a record of what actually happened.**
 
-> **This is a cleaned public copy.** The private repository holds the full
-> history: 5,605 commits on main and 1,983 pull requests over 136 days
-> (2026-07-17 to 2026-11-29). This copy is one snapshot of main. Reference
-> images, generated design data, some business notes, private host names and
-> another party's project names were removed or replaced. Links to
-> `github.com/btmerr/agent-os-v1` point at the private repository and do not
-> open. A few tests read files that were removed and fail here. There is no
-> license file: the code is published to be read.
+Agent OS explored a practical question: can a system around coding agents turn a request into a verified change with less supervision and better outcomes than an ordinary agent session?
 
-Agent OS is the verified change-control plane for AI coding agents.
+The implementation grew to include provider integrations, isolated worktrees, verification workers, review and approval flows, Git delivery, durable execution history, and web and mobile interfaces. This archive preserves that engineering work, its tests, and the decisions behind it.
 
-Its differentiators are **exact authority**, **recorded review**,
-**causal provenance**, and **exact-head delivery**. Agent OS binds a
-change to the approved scope and base commit, records the reviewer and
-the evidence behind each result, and leaves acceptance at the exact delivered
-head to the repository owner.
+> **Project development stopped on November 29, 2026.** This is a cleaned source snapshot for study, not a maintained product distribution. Individual mechanisms produced useful results; the full platform did not demonstrate enough benefit to justify its operating burden. The experiments and their limitations are published separately.
 
-This README is the primary product overview; `docs/POSITIONING.md` is the
-canonical source for product positioning. There is no roadmap file, no status
-ledger, no decision log — history lives in git, run evidence lives in the graph
-and in draft PRs. Security and integrity terms follow the
-[claim lexicon](docs/CLAIM_LEXICON.md).
+[Explore the code](#explore-the-code) · [What we learned](#what-we-learned) · [Experiments](#experiments-and-evidence) · [Reading and running the archive](#reading-and-running-the-archive)
 
-## The loop
+## What the system did
 
+A user supplied an outcome. Agent OS planned the change, selected coding engines, tracked execution, checked the resulting work, and handled delivery under the configured permissions.
+
+| Capability | What was implemented |
+| --- | --- |
+| Planning and requirements | Conversations that produced scoped plans, verification commands, and approval decisions; larger work could be represented as dependent Builds. |
+| Multiple model providers | Separate planning, execution, and review roles, with adapters for providers including Codex, Claude, Grok, Kimi, Muse, and OpenCode. |
+| Managed execution | Git worktrees, detached process supervision, local and remote worker paths, cancellation, output capture, and recorded outcomes. |
+| Verification and review | Real verification commands, change-impact analysis, candidate-bound evidence, and model review with correction paths. Which checks ran depended on policy and execution route. |
+| Permission and delivery | Approval bound to a particular action, scope, and relevant state; draft pull requests, merge preparation, and authorized merge paths. |
+| Durable history and recovery | PostgreSQL-backed state and history, recorded questions and answers, tool interrupts, handoff summaries, and recovery checkpoints. |
+| User interfaces | A web workspace, command-line and terminal interfaces, an HTTP API, an MCP interface, and a native iPhone/iPad app. |
+| Repository knowledge | Module and feature maps, file-purpose records, searchable project documentation, and usage and operational reporting. |
+
+These are implemented areas to inspect, not a claim that every feature was complete or every provider and host was equally qualified. The [feature registry](docs/FEATURES.md) records both capabilities and gaps, including a dated roadmap audit.
+
+### A change through the system
+
+A typical guarded change moved through:
+
+1. **Request and plan.** Define the requested behavior, writable scope, and evidence needed.
+2. **Authorization.** Record the applicable approval and its consequential inputs.
+3. **Execution.** Run the selected coding agent in a worktree and retain its output.
+4. **Verification and review.** Execute the relevant checks and inspect the candidate against the request.
+5. **Correction or delivery.** Preserve findings for another attempt, or prepare the pull request and authorized merge.
+6. **Observation.** Record the result and distinguish a proposed action, a completed command, and delivered work.
+
+The implementation also has faster routes and recovery states. This is a conceptual flow, not one universal state sequence. A draft PR, a merged change, and a verified deployed result are different outcomes.
+
+In the code, an **Idea** is requested work, a **Build** is a planned unit of change represented by a `Mission`, and a **Run** is an execution attempt. The [glossary](docs/GLOSSARY.md) translates the remaining product and implementation terms.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Clients["Web, CLI, MCP, iOS"] --> Core["Planning and orchestration"]
+    Core --> Workers["Provider adapters and workers"]
+    Workers --> Checks["Verification and review"]
+    Checks --> Delivery["Pull requests and authorized merges"]
+    Checks -->|Correction| Core
+    Core <--> State["PostgreSQL state and history"]
+    Workers -.-> Artifacts["Run output and evidence artifacts"]
+    Checks -.-> Artifacts
 ```
-idea → Oracle chat (any provider) → proposed Mission → Decision checklist (phone/desktop)
-     → approval (one digest + base commit) → one write-contained run (engine-dependent)
-     → verification (real commands) → overseer gate (independent-first review + hard bounds)
-     → private draft PR → DRAFT_READY
+
+The core is Python. PostgreSQL is the native write authority in this snapshot; SQLite remains in read-only graph snapshots and some derived local stores. The browser interface uses web assets under `agentos/web/`, and the native app uses SwiftUI.
+
+The main boundaries are:
+
+- **Orchestration:** planning, admission, state transitions, and the operator loop in [`agentos/service.py`](agentos/service.py), [`agentos/oracle/`](agentos/oracle/), and [`agentos/brain.py`](agentos/brain.py).
+- **Execution:** provider-specific launch and stream handling behind [`EngineAdapter`](agentos/runner/adapter.py); process lifetime handled by the [supervisor](agentos/runner/supervisor.py).
+- **Storage:** native writes in [`agentos/storage/`](agentos/storage/); shared graph types and snapshot reading in [`agentos/graph.py`](agentos/graph.py).
+- **Interfaces:** [HTTP API](docs/AGENT_API.md), [MCP transport](docs/MCP.md), [web workspace](agentos/web/), and [iOS app](apps/ios/).
+
+The graph preserves versioned records and relationships. Operational state and derived caches have different lifecycles. Those distinctions matter when studying recovery, performance, or the limits of an audit claim.
+
+## Explore the code
+
+Read a focused implementation beside its tests before tracing the entire service.
+
+| If you are interested in… | Start here | Tests and examples |
+| --- | --- | --- |
+| Integrating coding providers | [Adapter contract](agentos/runner/adapter.py), [Codex](agentos/runner/codex.py), [Claude](agentos/runner/claude.py), [usage parsing](agentos/runner/usage.py) | [Adapter tests](tests/test_adapters.py) |
+| Running and cancelling work | [Process tracking](agentos/runner/process.py), [supervisor](agentos/runner/supervisor.py), [worktrees](agentos/runner/worktrees.py) | [Process tests](tests/test_codex_process.py), [Git inspection tests](tests/test_git_inspection.py) |
+| Knowing what a check established | [Verification](agentos/runner/verify.py), [test-impact selection](agentos/test_impact.py), [Git observations](agentos/git_inspection.py) | [Test-impact cases](tests/test_test_impact.py) |
+| Approvals and interrupted actions | [Approval bindings](agentos/approval_binding.py), [tool interrupts](agentos/tool_interrupts.py) | [Binding tests](tests/test_approval_binding.py), [interrupt tests](tests/test_tool_interrupts.py) |
+| Inspecting history without trusting narration | [Artifact recorder](agentos/flight_recorder.py), [context accounting](agentos/context_bill.py), [handoff summaries](agentos/handoff_summary.py) | [Recorder tests](tests/test_flight_recorder.py), [handoff tests](tests/test_handoff_summary.py) |
+| Preserving recoverable state | [Recovery checkpoints](agentos/storage/recovery_checkpoint.py), [native graph](agentos/storage/project_graph.py) | [Checkpoint tests](tests/test_recovery_checkpoint.py) |
+| Making a large repository understandable | [Impact map](agentos/impact_map.py), [file-purpose lookup](tools/file_purpose.py), [feature registry](agentos/feature_registry.py) | [Impact-map tests](tests/test_impact_map.py), [file-purpose tests](tests/test_file_purpose.py) |
+| Human and agent control surfaces | [Server](agentos/server.py), [MCP implementation](agentos/mcp.py), [native app](apps/ios/) | [API reference](docs/AGENT_API.md), [MCP reference](docs/MCP.md) |
+
+These are starting points for understanding or evaluating an extraction. They are not independently packaged libraries. Some depend on the wider service and storage model, and provider behavior may have changed since the snapshot.
+
+## What worked and what is worth studying
+
+**Execution history made performance diagnosable.** Recorded stage transitions let us separate time spent planning, coding, verifying, reviewing, and merging. That exposed repeated verification rather than attributing all delay to the model. The [stage-by-stage investigation](https://github.com/btmerr/agent-os-retrospective/blob/main/05-where-the-time-went.md) includes the measurements and limits.
+
+**Precise evidence reuse removed repeated work.** A merge path reran commands even when their results still applied. After a repair, one follow-up merge took 15 seconds, beside an earlier 4.1-minute average. That was one follow-up, not a sustained new average. The useful idea is to define the inputs that make a result reusable.
+
+**Reproducing runtime conditions led to substantial repairs.** One query took 35.6 seconds on the application path and 54 milliseconds after a query-shape change. The investigation depended on using the application's permissions rather than a privileged diagnostic role. This was a result for that query and environment. See the [operating incidents](https://github.com/btmerr/agent-os-retrospective/blob/main/06-production-stories.md).
+
+**Review found defects outside the benchmark.** A rejected date implementation passed all 62 hidden date checks while review identified additional behavior differences. A passing score did not settle whether the candidate met the complete requirement. The [candidate results](https://github.com/btmerr/agent-harness-trials/blob/main/RESULTS.md#14-agent-os-with-the-smallest-model-as-builder) retain the reasons for refusal.
+
+**Some contracts remain useful even when the platform does not.** Identifying the action an approval covers, keeping missing telemetry distinct from zero, preserving interrupted work, and separating source evidence from model narration are concrete design problems with code and tests here.
+
+Useful component behavior does not establish that the surrounding platform was necessary. Conversely, a platform that did not earn its cost can still contain engineering worth learning from.
+
+## What we learned
+
+These are the practices I would carry into a smaller system:
+
+| Conclusion | What to do differently |
+| --- | --- |
+| Start with the simplest credible workflow. | Compare a capable single session, a second look, and a simple role sequence before adding orchestration infrastructure. |
+| Review needs a repair path. | Give the builder the violated requirement, a reproducing example, expected behavior, and a check that confirms the correction. |
+| Measure the complete outcome. | Count delivered work, unresolved defects, valid refusals, elapsed time, and help supplied by outside operators or scripts. |
+| Context should serve a decision. | Supply relevant source and constraints at the point of planning or recovery; test that use rather than equating documentation coverage with better results. |
+| Predictable blockers should appear early. | Check known environment and delivery requirements before a long run, then evaluate the actual candidate when it exists. |
+| Automation creates lifecycle obligations. | Name the owner, closing condition, cancellation behavior, and recovery path for durable tasks and temporary resources. |
+| Verification needs an applicability rule. | Reuse a passing result only while its relevant inputs still match; preserve uncertainty for missing or interrupted checks. |
+| A scheduled feature must keep operating. | Observe an ordinary later cycle and distinguish fresh output, fresh inputs, and actual notification delivery. |
+
+These are lessons and recommended practices, not a claim that every proposed improvement received a controlled evaluation.
+
+## Experiments and evidence
+
+The evidence is split across three repositories:
+
+| Repository | What it contains |
+| --- | --- |
+| **[agent-os-archive](https://github.com/btmerr/agent-os-archive)** | This cleaned implementation snapshot, tests, reference documents, and historical project records. |
+| **[agent-harness-trials](https://github.com/btmerr/agent-harness-trials)** | Requests, scorers, result files, and methodology for sequential jq changes, trap tasks, and real-issue pilots. |
+| **[agent-os-retrospective](https://github.com/btmerr/agent-os-retrospective)** | Accounts of the experiments, performance work, incidents, and decisions. |
+
+Read the [results and caveats](https://github.com/btmerr/agent-harness-trials/blob/main/RESULTS.md) together. Comparisons differed in reference-tool access, shared memory, hardware, model roles, and retry behavior. Some cells were single runs or incomplete pilots. Scoring separate candidates is not equivalent to measuring one integrated result.
+
+The practical decision was to stop developing the full platform because its demonstrated benefits did not justify its operating burden. The evidence does **not** establish that orchestration never helps, that every review block was wrong, or that a test score captures all software quality.
+
+The companion reports have their own publication history. This README does not present unpublished follow-up numbers as if they were already in the public results.
+
+## Reading and running the archive
+
+For source inspection:
+
+```sh
+git clone https://github.com/btmerr/agent-os-archive.git
+cd agent-os-archive
 ```
 
-Verification and the overseer gate run on the guarded lane
-(`workflow.guarded_paths`); fast-lane missions go run → delivery, with the
-unconditional deploy gate as the checkpoint.
+For a guided reading order:
 
-Mission states: `DRAFT → PLANNING → SPEC_READY → APPROVED → RUNNING →
-VERIFYING → REVIEWING → DRAFT_READY`, with side states `WAITING | FAILED |
-CANCELLED | RECOVERY_REQUIRED` (VERIFYING/REVIEWING are guarded-lane states;
-fast-lane missions transit directly to delivery). `DRAFT_READY` means
-delivered, not accepted — merging is always Brian's exact-head decision.
+1. [Feature map and recorded gaps](docs/FEATURES.md).
+2. One implementation-and-test pair from [the code guide](#explore-the-code).
+3. [API contract](docs/AGENT_API.md), [invariants](docs/INVARIANTS.md), and [threat model](docs/SECURITY_THREAT_MODEL.md) for the relevant boundary.
+4. [Historical notes, research, and reviews](corpus/README.md) for the reasoning behind the implementation.
 
-## Role presets
+The code declares **Python 3.12 or later**. Native storage and many integration tests require PostgreSQL; the historical gate used PostgreSQL 18. Other dependencies and optional features are in [`pyproject.toml`](pyproject.toml). Provider execution requires the corresponding tools and authentication.
 
-Planning defaults to the `implementer` execution role. Callers may instead
-select `docs-upkeep`, `infosec`, or `compliance`; `reviewer` is reserved for
-the independent review phase. List the installed configuration with
-`agentos roles`, `GET /api/agent/v1/roles`, or the MCP `list_roles` tool, and
-select a role with `agentos idea --role docs-upkeep ...` or the HTTP/MCP
-`role` planning field.
+This export is not a turnkey reproduction of the original environment. Some tests refer to material removed during publication, infrastructure identifiers are placeholders, and older documents may describe superseded behavior. The [installation guide](docs/INSTALL.md), [operations reference](docs/OPERATIONS.md), and [runbooks](docs/runbooks/README.md) are preserved historical documentation, not a claim that a clean clone has been qualified against today's providers.
 
-Presets live in the packaged `agentos/role_presets.json`. When planning makes
-a proposal, Agent OS snapshots the chosen preset (including instructions,
-version, and deterministic digest) into the Mission. The Mission approval
-digest therefore binds execution and repair behavior even if the packaged
-configuration later changes. Legacy Missions without a snapshot run with the
-implementer default without changing their stored payload or approval digest.
-Independent review uses the configured reviewer preset and records its ID,
-version, and digest on the Review artifact.
+To study the experiments, start with the trial repository's own instructions and limitations rather than trying to reconstruct the full service.
 
-## Principles
+## About this public copy
 
-1. **Everything is an artifact.** Every meaningful object is an immutable,
-   typed, versioned node in one append-only graph. Corrections are new nodes
-   linked by `supersedes`. Provenance (creator, model, mission, parents) rides
-   on every node. Human-readable views are generated from artifacts, never the
-   reverse.
-2. **One digest is the whole authority model.** Approval binds a single
-   content digest over the complete canonical Mission plus the immutable base
-   commit. Change anything consequential and approval invalidates itself.
-3. **Observed facts only.** Model narration is never evidence. Verification
-   runs real commands; state changes derive from completed commands and
-   observed process/git state.
-4. **Bounds are enforced outside the model.** Writable paths, diff size, time
-   and token budgets are harness-enforced, never requested of the agent.
-5. **A recorded review gate before delivery.** Eligible independent providers
-   review the exact diff first against the approved Mission — "does this do
-   what the spec says and nothing else?" Normal review can use a fresh-context
-   same-provider reviewer as a recorded last resort when independent routes
-   fail. High-assurance review excludes that fallback. Review has blocking
-   power on the guarded lane — the paths
-   in `workflow.guarded_paths` plus `workflow.mode=guarded`.
-   Mission file and changed-line limits are digest-bound estimates. Any overage
-   below 2× continues through the guarded pipeline with advisory evidence that
-   preserves the approved and observed counts. Reaching exactly 2× either
-   estimate, or touching outside `writable_paths`, is a fixed mechanical stop.
-   `timeout_seconds` remains separate supervisor-owned wall-clock protection.
-6. **Retries never duplicate effects.** External effects and notifications
-   produce Receipt nodes; an effect with a receipt is never repeated.
-7. **The Oracle does not shrink your ideas.** It proposes the full outcome as
-   one run whenever an agent can plausibly complete and verify it; it splits
-   only at real dependency or verification boundaries, never into a timid MVP.
+This repository began as a cleaned snapshot of the private project's main branch, covering work from July 17 to November 29, 2026. It does not include the private repository's full Git history or original runtime data.
 
-## Anti-goals
+Publication removed or replaced private identifiers, material involving other people's projects, reference images, screenshots, and generated design assets. Some historical links therefore cannot resolve. See [PUBLIC_COPY.md](PUBLIC_COPY.md) for the export boundaries.
 
-No authority/freshness lattices. No multi-digest reconciliation. No context
-packs. No role frameworks (a role is a 30-line preset). No status documents.
-No refusal-wall validation. No recursive self-build as proof. The graph
-taxonomy is bounded by the canonical `NODE_TYPES` and `EDGE_TYPES` sets in
-`agentos/graph.py` — new types require a demonstrated need.
+There is **no project-wide license file**. The source was published for reading and study; third-party files may carry their own license notices.
 
-## Layout
-
-- `agentos/graph.py` — append-only artifact graph (SQLite, two edge classes)
-- `agentos/oracle/` — planning conversation over provider-neutral transports
-- `agentos/attention.py` — Decision/Answer/Receipt + notification channels
-- `agentos/runner/` — adapter seam, worktrees, supervisor, verification, delivery
-- `agentos/overseer.py` — bounds, mid-run checkpoints, cross-provider gate
-- `agentos/service.py` — the mission state machine
-- `agentos/skillscan.py` — read-time skill candidates from repeated work (writes nothing)
-- `agentos/server.py`, `agentos/web/` — the web control surface (Tailscale-ready)
-- `agentos/cli.py` — `agentos serve | show | run | doctor | state-permissions`
-
-State root: `~/.local/state/agent-os-v1/` (the legacy product's root is
-untouched). Donor code vendored from the audited `agent-os` spine is marked
-`# vendored:` with its origin.
-
-## Test gate
-
-The canonical verification command is
-`python3 tools/release_gate.py --focused`. It checks structure ceilings and
-asset routing; approved mission commands verify the affected behavior.
-Operator landing selects focused checks from the existing architecture map.
-Deployment runs those checks plus a disposable product smoke check: real HTTP
-pages/assets, native server and worker startup on PostgreSQL, and a mission
-reaching MERGED in a private Git remote with deterministic providers.
-The gate Python needs this checkout's `postgres` and `analytics` extras
-(`python -m pip install '.[postgres,analytics]'`) and installed PostgreSQL 18
-binaries. It creates socket-only temporary databases, never using a live DSN.
-Unit test modules can use the same kind of database: subclass `NativeCase`
-from `tests/native_case.py` to get a `ProjectGraph` on a private cluster per
-test class (`tests/test_portfolio_native.py` is the pattern). The Fly gate
-image carries PostgreSQL 18 too, so those modules run when shards offload.
-`tools/operator.py prove` runs modules with that gate Python when it is installed.
-Existing disposable command proofs are registered in `tests/gate_manifest.json`
-and selected through `agentos/test_impact.py` alongside architecture declarations.
-Whole registered test modules in the selection run through the sharded gate
-(`tools/test_gate.py --gate-module`): ten calibrated shards, the wedge
-watchdog, and no wall-clock deadline, exactly as the full gate ran them. The
-remaining items (single test methods, unregistered modules, and PostgreSQL
-command proofs) run in up to four isolated workers. Each of those items has
-its own five-minute budget (ten minutes for the registered native rehearsals
-named in `EXTENDED_CHECKS` in `tools/release_gate.py`), and that pool has a
-hard fifteen-minute ceiling: an item starts only when its full budget fits
-before the ceiling, and anything not started is recorded as incomplete, never
-as a truncated failure. The smoke runs outside nested mission containment and has
-a five-minute budget. A timeout or skipped required check is incomplete
-proof, never success. Missing coverage names the path and blocks once; it never
-falls back to the full suite. A change may declare coverage for an unprotected
-tool it touches in its own `SUPPORT_CHECKS`; protected paths and production
-modules use only the running driver's declarations. Mission review and approval policy is unchanged.
-
-`python3 tools/test_gate.py` remains an explicit, on-demand full-suite command.
-It is not a routine merge or deployment requirement and is not scheduled.
-
-## Kimi live acceptance (operator only)
-
-Checked-in Kimi streams provide deterministic integration coverage, not a live
-provider claim. After this integration is merged and deployed, create one
-bounded real mission with execution engine `kimi` and digest-approve it through
-the normal flow. Let normal verification produce green Evidence and let an
-eligible, non-Kimi reviewer approve it.
-
-Then, outside the agent sandbox on the deployed host, run
-`python3 tools/verify_kimi_live.py MISSION_ID`. This read-only operator check
-requires a Kimi Run, authoritative provider exit zero, recorded session and
-usage data, green Evidence, and an approving cross-engine Review. It performs
-no provider launch, approval, production graph mutation, delivery, or merge,
-and is intentionally never run by repository verification.
-
-## Phase engine mixer
-
-Planning intake independently selects the Oracle planning engine, execution
-engine (`auto` uses risk-and-size routing), and preferred reviewer (`auto` uses
-independent-review order). Grok, OpenCode, Kimi, and the executor are ineligible as
-explicit reviewers. Canonical `engine_mix` evidence is approval-digest-bound;
-the compatibility `engine` field always equals its resolved executor. When a
-policy recommendation lacks an execution adapter, the deterministic configured
-fallback is recorded as `auto_fallback` with a named reason—not as an override.
+Created and directed by **[Brian Merritt](https://github.com/btmerr)**. AI agents wrote most of the code and helped with investigation, experiments, and documentation. The archive makes that work and its tradeoffs available for inspection.
